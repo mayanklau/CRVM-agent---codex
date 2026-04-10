@@ -1,0 +1,327 @@
+<div class="tab-overflow">
+  <div class="container-fluid">
+    <div class="row gx-2 gy-2">
+      <div class="col-md-12 col-xl-12 col-sm-12 col-lg-12">
+        <div class="d-flex flex-row justify-content-between">
+          <span class="large-text font-bold">
+            {{
+              isIpFiltered
+                ? "Cyber Risk Overview for IP: " + ipAddress
+                : "Cyber Risk Overview (Global View)"
+            }}
+          </span>
+          <div class="d-flex align-items-center">
+            <div
+              class="ey-search-container global-search"
+              [ngClass]="{ focused: isFocused, hovered: isHovered }"
+              (mouseenter)="isHovered = true"
+              (mouseleave)="isHovered = false"
+            >
+              <i class="pi pi-search ey-search-icon" (click)="onSearch()"></i>
+              <input
+                type="text"
+                [(ngModel)]="ipAddress"
+                (keyup.enter)="onSearch()"
+                (focus)="isFocused = true"
+                (blur)="isFocused = false"
+                placeholder="Enter IP Address"
+                class="ey-search-input"
+                style="padding-right: 1.8rem"
+              />
+              <i
+              class="pi pi-times ey-clear-icon"
+              (click)="clearSearch()"
+              pTooltip="Clear and reset to global"
+              style="
+                cursor: pointer;
+                color: #aaa;">
+              </i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div> 
+  <div class="container-fluid mt-2">
+    <div class="row gx-2 gy-2">
+      <div class="col-md-4 col-sm-4 col-xl-4 col-lg-4">
+        <div class="card-primary h-100">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center">
+              <div class="d-flex gap-2 align-items-center">
+                <div class="dashboard-icon pi pi-bolt"></div>
+                <div class="heading-text">{{ npv.label }}</div>
+              </div>
+              <i
+                *ngIf="npv.tooltip"
+                pTooltip="{{ npv.tooltip }}"
+                class="pi pi-info-circle heading-text"
+              >
+              </i>
+            </div>
+            <div class="d-flex flex-row gap-2 ml-2 mt-2 mb-2">
+              <div class="category-card d-flex justify-content-between align-items-center w-100 h-100 mt-1">
+                <div class="value-text ">
+                  {{ npv.value }}
+                </div>
+              </div>
+              <div class="d-flex flex-row gap-2 align-items-stretch mt-1">
+                <div class="recommendation"></div>
+                <div class="d-flex flex-column" *ngIf="npv.recommendation">
+                  <span class="value-text">Recommendation :</span>
+                  <div
+                    class="text-truncate multi-line-text-ellipsis lines-2 value-text"
+                    [pTooltip]="npv.recommendation"
+                  >
+                    {{ getRecommendationTail(npv.recommendation) }}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 col-sm-4 col-xl-4 col-lg-4">
+        <div class="card-primary h-100">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center">
+              <div class="d-flex gap-2 align-items-center">
+                <div class="dashboard-icon pi pi-bolt"></div>
+                <div class="heading-text">{{ positiveNpv.label }}</div>
+              </div>
+              <i
+                *ngIf="positiveNpv.tooltip"
+                pTooltip="{{ positiveNpv.tooltip }}"
+                class="pi pi-info-circle heading-text"
+              >
+              </i>
+            </div>
+            <div class="d-flex flex-row gap-2 ml-2 mt-2 mb-2">
+              <div class="category-card d-flex justify-content-between align-items-center w-100 h-100 mt-1">
+                <div class="value-text ">
+                  {{ positiveNpv.value }}
+                </div>
+              </div>
+              <div class="d-flex flex-row gap-2 align-items-stretch mt-1">
+                <div class="recommendation"></div>
+                <div class="d-flex flex-column" *ngIf="positiveNpv.recommendation">
+                  <span class="value-text">Recommendation :</span>
+                  <div
+                    class="text-truncate multi-line-text-ellipsis lines-2 value-text"
+                    [pTooltip]="positiveNpv.recommendation"
+                  >
+                    {{ getRecommendationTail(positiveNpv.recommendation) }}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 col-sm-4 col-xl-4 col-lg-4">
+        <div class="card-primary h-100">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center">
+              <div class="d-flex gap-2 align-items-center">
+                <div class="dashboard-icon pi pi-bolt"></div>
+                <div class="heading-text">{{ negativeNpv.label }}</div>
+              </div>
+              <i
+                *ngIf="negativeNpv.tooltip"
+                pTooltip="{{ negativeNpv.tooltip }}"
+                class="pi pi-info-circle heading-text"
+              >
+              </i>
+            </div>
+            <div class="d-flex flex-row gap-2 ml-2 mt-2 mb-2">
+              <div class="category-card d-flex justify-content-between align-items-center w-100 h-100 mt-1">
+                <div class="value-text ">
+                  {{ negativeNpv.value }}
+                </div>
+              </div>
+              <div class="d-flex flex-row gap-2 align-items-stretch mt-1">
+                <div class="recommendation"></div>
+                <div class="d-flex flex-column" *ngIf="negativeNpv.recommendation">
+                  <span class="value-text">Recommendation :</span>
+                  <div
+                    class="text-truncate multi-line-text-ellipsis lines-2 value-text"
+                    [pTooltip]="negativeNpv.recommendation"
+                  >
+                    {{ getRecommendationTail(negativeNpv.recommendation) }}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="container-fluid mt-2">
+    <div class="row gx-2 gy-2">
+      <div class="col-md-4 col-sm-4 col-xl-4 col-lg-4">
+        <div class="row gx-2 gy-2 d-flex h-100">
+          <div class="col-md-6 col-xl-6 col-lg-6 col-sm-12">
+            <div class="card-primary h-100">
+              <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                  <div class="d-flex gap-2 align-items-center">
+                    <div class="dashboard-icon pi pi-bolt"></div>
+                    <div class="heading-text">Compensatory Controls Number</div>
+                  </div>
+                </div>
+                <div class="d-flex flex-column gap-2 ml-2 mt-2 mb-2">
+                  <div class="main-count-text">
+                    {{ totalCompensatoryControlNumbers }}
+                  </div>
+                  <div class="value-text">
+                    Count
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-xl-6 col-lg-6 col-sm-12">
+            <div class="card-primary h-100">
+              <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                  <div class="d-flex gap-2 align-items-center">
+                    <div class="dashboard-icon pi pi-bolt"></div>
+                    <div class="heading-text">{{potentialSavings.label}}</div>
+                  </div>
+                </div>
+                <div class="d-flex flex-column gap-2 ml-2 mt-2 mb-2">
+                  <div class="main-count-text">
+                    {{ potentialSavings.value}}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 col-sm-4 col-xl-4 col-lg-4">
+        <div class="row gx-2 gy-2 d-flex h-100">
+          <div class="col-md-6 col-xl-6 col-lg-6 col-sm-12">
+            <div class="card-primary h-100">
+              <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                  <div class="d-flex gap-2 align-items-center">
+                    <div class="dashboard-icon pi pi-bolt"></div>
+                    <div class="heading-text">Economic Capital</div>
+                  </div>
+                </div>
+                <div class="d-flex flex-column gap-2 ml-2 mt-2 mb-2">
+                  <div class="main-count-text">
+                    $ {{ totalEconomicCapital }}
+                  </div>
+                  <div class="value-text">
+                    Value
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-xl-6 col-lg-6 col-sm-12">
+            <div class="card-primary h-100">
+              <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                  <div class="d-flex gap-2 align-items-center">
+                    <div class="dashboard-icon pi pi-bolt"></div>
+                    <div class="heading-text">Compensatory Value</div>
+                  </div>
+                </div>
+                <div class="d-flex flex-column gap-2 ml-2 mt-2 mb-2">
+                  <div class="main-count-text">
+                    $ {{ totalCompensatoryControlAmount }}
+                  </div>
+                  <div class="value-text">
+                    Value
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 col-sm-4 col-xl-4 col-lg-4">
+        <div class="row gx-2 gy-2 d-flex h-100">
+          <div class="col-md-6 col-xl-6 col-lg-6 col-sm-12">
+            <div class="card-primary h-100">
+              <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                  <div class="d-flex gap-2 align-items-center">
+                    <div class="dashboard-icon pi pi-bolt"></div>
+                    <div class="heading-text">Security Cost</div>
+                  </div>
+                </div>
+                <div class="d-flex flex-column gap-2 ml-2 mt-2 mb-2">
+                  <div class="main-count-text">
+                    $ {{ totalSecurityCost }}
+                  </div>
+                  <div class="value-text">
+                    Value
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-xl-6 col-lg-6 col-sm-12">
+            <div class="card-primary h-100">
+              <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                  <div class="d-flex gap-2 align-items-center">
+                    <div class="dashboard-icon pi pi-bolt"></div>
+                    <div class="heading-text">Number of Past Incidents</div>
+                  </div>
+                </div>
+                <div class="d-flex flex-column gap-2 ml-2 mt-2 mb-2">
+                  <div class="main-count-text">
+                    {{ totalNumberOfPastIncidents }}
+                  </div>
+                  <div class="value-text">
+                    Count
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="container-fluid mt-2">
+    <div class="row gx-2 gy-2">
+      <div class="col-md-6 col-lg-6 col-xl-6 col-sm-6">
+        <div class="card h-100">
+          <span class="heading-text mb-2">Distribution of Capital Components</span>
+          <div class="card-body d-flex flex-row justify-content-between align-items-center">
+            <p-chart
+              type="bar"
+              [data]="stackedBardata"
+              [options]="stackedBarOptions"
+              style="width: 100%; height: 100%;"
+              height="35vh"
+            >
+            </p-chart>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-6 col-xl-6 col-sm-6">
+        <div class="card h-100">
+          <span class="heading-text mb-2">Security Investment Impact Analysis</span>
+          <div class="card-body d-flex flex-row justify-content-between align-items-center">
+            <p-chart
+              type="bubble"
+              [data]="probabilityImpactData"
+              [options]="bubbleChartOptions"
+              style="width: 100%; height: 100%;"
+              height="35vh"
+            >
+            </p-chart>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> 

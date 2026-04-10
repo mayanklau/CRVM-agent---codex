@@ -1,0 +1,35 @@
+img {
+  height: 3vh;
+  width: 3vh;
+}
+
+.text {
+  font-size: var(--text-lg);
+  padding-top: 1vh;
+}
+
+.ng-footer-show {
+  color: var(--text-color);
+  height: 100%;
+  z-index: 1000;
+  left: 0;
+  width: calc(100% - 8vw);
+  padding: 0 2rem;
+  background-color: var(--neutral-00);
+  transition: left 0.2s;
+  margin-left: 8vw;
+  border-top: 0.1vh solid var(--neutral-100);
+}
+
+.ng-footer-hide {
+  color: var(--text-color);
+  height: 100%;
+  z-index: 1000;
+  left: 0;
+  width: calc(100% - 0vw);
+  padding: 0 2rem;
+  background-color: var(--neutral-00);
+  transition: left 0.2s;
+  // margin-left: 8vw;
+  border-top: 0.1vh solid var(--neutral-100);
+}

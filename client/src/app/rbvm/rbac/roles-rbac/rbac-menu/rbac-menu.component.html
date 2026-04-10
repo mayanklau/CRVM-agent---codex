@@ -1,0 +1,190 @@
+<div class="container-fluid">
+  <div class="row gx-2 gy-2 align-items-center">
+    <div class="col-md-6 col-lg-7 col-sm-9">
+      <span class="font-bold large-text">Manage Menu</span>
+    </div>
+    <div class="col-md-6 col-lg-5 col-sm-3">
+      <div class="d-flex flex-row gap-2 align-items-end justify-content-end">
+        <p-button
+          label="Create"
+          icon="pi pi-plus"
+          styleClass="ey-primary-button"
+          (click)="showAddDialog()"
+        ></p-button>
+        <div class="ey-search-container">
+          <i class="pi pi-search ey-search-icon"></i>
+          <input
+            class="ey-search-input"
+            type="text"
+            placeholder="Search Menu"
+            [(ngModel)]="searchTerm"
+            (input)="filterMenu()"
+            name="searchTerm"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="container-fluid mt-2">
+  <p-treeTable [value]="menuTree" [scrollable]="true" scrollHeight="69.3vh">
+    <ng-template pTemplate="header">
+      <tr>
+        <th>Menu Name</th>
+        <th>Menu URL</th>
+        <th style="width: 20%">Action</th>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
+      <tr [ttRow]="rowNode">
+        <td>
+          <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
+          {{ rowData?.MenuName }}
+        </td>
+        <td>{{ rowData?.MenuUrl }}</td>
+        <td style="width: 20%">
+          <p-button
+            icon="pi pi-pencil"
+            styleClass="value-text"
+            (click)="showEditDialog(rowData)"
+            pTooltip="Edit"
+          ></p-button>
+          <p-button
+            icon="pi pi-trash"
+            styleClass="value-text"
+            (click)="confirmDelete(rowNode)"
+            pTooltip="Delete"
+          ></p-button>
+        </td>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="emptymessage">
+      <tr>
+        <td colspan="3" class="text-center">No Menu Items Found</td>
+      </tr>
+    </ng-template>
+  </p-treeTable>
+</div>
+<p-dialog
+  [draggable]="false"
+  header="{{ isEditMenu ? 'Edit Menu' : 'Add Menu' }}"
+  [modal]="true"
+  [(visible)]="popup"
+>
+  <div class="flex flex-col grid mt-4">
+    <div class="col-12 heightmc">
+      <div class="heightmc">
+        <label>Is it a Parent ?<span class="required">*</span>:</label>
+        <div class="mt-2 ml-2 flex flex-column gap-3">
+          <div class="radio gap-2">
+            <p-radioButton
+              name="status"
+              label="Yes"
+              [value]="true"
+              [(ngModel)]="selectedStatus"
+              (click)="toggleStatus(true)"
+            />
+            <p-radioButton
+              class="ml-2"
+              name="status"
+              label="No"
+              [value]="false"
+              [(ngModel)]="selectedStatus"
+              (click)="toggleStatus(false)"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+    <form [formGroup]="menuForm" class="mt-2 w-full">
+      <div class="flex flex-row">
+        <div class="grid custmp-panel col-6">
+          <div class="field label-col">
+            <label>Menu Name<span class="required">*</span>:</label>
+            <div class="p-1 search-form">
+              <input
+                class="search-input"
+                type="text"
+                formControlName="menuname"
+                placeholder="Add/Edit Menu"
+                name="searchTerm"
+              />
+            </div>
+            <div
+              *ngIf="
+                submitted && menuForm.get('menuname')?.hasError('required')
+              "
+              class="error-message"
+            >
+              Menu Name is Required
+            </div>
+          </div>
+        </div>
+        <div class="grid custmp-panel col-6">
+          <div class="field label-col">
+            <label>Menu Url<span class="required">*</span>:</label>
+            <div class="p-1 search-form">
+              <input
+                class="search-input"
+                type="text"
+                formControlName="menuurl"
+                placeholder="Add/Edit Menu Url"
+                name="searchTerm"
+              />
+            </div>
+            <div
+              *ngIf="submitted && menuForm.get('menuurl')?.hasError('required')"
+              class="error-message"
+            >
+              Menu Url is Required
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="flex flex-row">
+        <div class="grid custmp-panel col-6 mt-2">
+          <div class="field label-col">
+            <label>Is Sidebar Menu?<span class="required">*</span>:</label>
+            <p-inputSwitch formControlName="isSidebarMenu"></p-inputSwitch>
+          </div>
+        </div>
+        <div class="grid custmp-panel col-6">
+          <div *ngIf="selectedStatus == false" class="grid custmp-panel mt-2">
+            <div class="grid custmp-panel">
+              <div class="field label-col">
+                <label>Select Parent<span class="required">*</span>:</label>
+                <p-autoComplete
+                  formControlName="parentId"
+                  [suggestions]="filteredParentMenu"
+                  (completeMethod)="filterParentMenu($event)"
+                  optionLabel="name"
+                  optionValue="code"
+                  [dropdown]="true"
+                  [forceSelection]="true"
+                  [placeholder]="'Select Parent Menu'"
+                  (onFocus)="showAllParentOptions()"
+                  appendTo="body"
+                  class="autocomplete-inline"
+                  [style]="{ width: '100%' }"
+                ></p-autoComplete>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="flex justify-content-end mr-10 mb-4">
+        <div
+          class="submitbx pointer flex flex-row"
+          (click)="isEditMenu ? onUpdateSubmit() : onAddSubmit()"
+          pTooltip="Submit"
+        >
+          Submit
+        </div>
+      </div>
+    </form>
+  </div>
+</p-dialog>
+<p-toast key="menuToast"></p-toast>
+<p-confirmDialog key="deleteConfirm"></p-confirmDialog>
+<p-confirmDialog></p-confirmDialog>

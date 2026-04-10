@@ -1,0 +1,9 @@
+{
+    "/api": {
+        "target": "http://192.168.2.8:3000",
+        "secure": false,
+        "pathRewrite": {
+            "^/api": ""
+        }
+    }
+}

@@ -1,0 +1,257 @@
+::ng-deep .container {
+  display: flex;
+  height: 72vh;
+  overflow: hidden;
+  position: relative;
+  flex: 1;
+  // background-color: rgb(215, 162, 162);
+}
+
+::ng-deep .graph-container {
+  flex-grow: 1;
+  height: 100vh; /* Full height */
+  position: relative;
+  background-color: transparent;
+}
+::ng-deep .p-tieredmenu ul {
+  margin: 0;
+}
+::ng-deep .p-tieredmenu .p-menuitem {
+  margin-left: -5vh;
+}
+.sidebar {
+  padding-right: 1vh;
+  background-color: var(--neutral-25);
+  height: 11vh;
+  color: var(--text-color);
+  margin-top: 1vh;
+  border: 0.1vh solid var(--neutral-50);
+  border-radius: 0.5vh;
+  padding-top: 0.5vh;
+}
+
+.filter-section {
+  height: 9vh;
+  margin-bottom: 1vh;
+  background-color: var(--neutral-00);
+  padding: 0.8vh;
+  margin-right: 0.5vh;
+  border-radius: 0.6vh;
+  border: 0.1vh solid var(--neutral-50);
+}
+
+.w-7vw{
+  width: 7vw;
+}
+
+.w-8vw{
+  width: 8vw;
+}
+
+.w-10vw{
+  width: 9.5vw;
+}
+
+label {
+  color: var(--text-color);
+  display: block;
+  font-size: var(--text-md1);
+}
+
+select,
+input[type="date"],
+input[type="time"],
+input[type="text"],
+input[type="number"] {
+  display: block;
+  margin-top: 5px;
+  width: 100%;
+  padding: 5px;
+  border-radius: 4px;
+  border: 0.1vh solid var(--neutral-25);
+  background-color: var(--neutral-00);
+  color: var(--text-color);
+  font-size: var(--text-md);
+}
+
+button {
+  padding: 0.5vh;
+  color: white;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+  font-size: var(--text-md);
+  border-radius: 0.5vh;
+  transition: background-color 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1vh;
+}
+
+.apply-button {
+  background-color: #4caf50;
+  height: 3vh;
+  // margin-right: 1vh;
+}
+
+.apply-button:hover {
+  background-color: #45a049;
+}
+
+.reset-button {
+  background-color: #f44336;
+  height: 3vh;
+}
+
+.reset-button:hover {
+  background-color: #e53935;
+}
+
+.zoom-button {
+  background-color: #2196f3;
+  width: 5vw;
+  height: 4vh;
+}
+
+.zoom-button:hover {
+  background-color: #1e88e5;
+}
+
+// button i {
+//   margin-right: 8px;
+// }
+
+.tooltip::after {
+  content: attr(title);
+  position: absolute;
+  bottom: 125%; /* Position above the button */
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #000;
+  color: #fff;
+  padding: 5px;
+  border-radius: 4px;
+  white-space: nowrap;
+  display: none;
+  z-index: 10;
+  font-size: 12px;
+  line-height: 1.2;
+}
+
+.tooltip:hover::after {
+  display: block;
+}
+
+.legend {
+  position: absolute;
+  bottom: 20px;
+  right: 200px; /* Adjusted to be to the left of the filter sidebar */
+  background: rgba(43, 43, 43, 0.8);
+  padding: 10px;
+  border-radius: 5px;
+  color: #fff;
+  font-size: 12px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 5px;
+  margin-right: 10px;
+}
+
+.legend-color {
+  width: 15px;
+  height: 15px;
+  margin-right: 5px;
+  border-radius: 50%;
+}
+
+.legend-color.ip {
+  background-color: #d62728; /* Red for IP */
+}
+
+.legend-color.os {
+  background-color: #1f77b4; /* Blue for OS */
+}
+
+.legend-color.hardware {
+  background-color: #ff7f0e; /* Orange for Hardware */
+}
+
+.legend-color.software {
+  background-color: #2ca02c; /* Green for Software */
+}
+
+.heading {
+  color: var(--text-color);
+  font-size: var(--text-lg);
+}
+
+.node-details {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background-color: var(--neutral-50);
+  border: 1px solid var(--neutral-100);
+  padding: 10px;
+  width: 19vw;
+  height: 34vh;
+  border-radius: 0.5vh;
+  box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.2);
+  z-index: 10;
+  // border: 0.1vh solid var(--button-color);
+}
+
+// Download Button
+::ng-deep .download-container {
+  position: relative;
+  display: inline-block;
+  padding-left: 2vh;
+}
+
+::ng-deep .p-splitbutton .p-splitbutton-defaultbutton,
+.p-splitbutton.p-button-rounded > .p-splitbutton-defaultbutton.p-button,
+.p-splitbutton.p-button-outlined > .p-splitbutton-defaultbutton.p-button {
+  flex: 1 1 auto;
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+  border-right: 0 none;
+}
+
+/* Aligns the download button to the right */
+.download-container {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 10;
+}
+
+::ng-deep .p-button.p-button-icon-only {
+  width: 1.2vw;
+  padding: 0.75rem 0;
+}
+
+/* PrimeNG button styling */
+
+.p-menuitem-icon.pi-file-excel {
+  color: #27ae60; /* Green for Excel */
+}
+
+::ng-deep .download-button .p-button {
+  background-color: #4caf50; 
+  border-radius: 8px 0  0 8px;
+  height: 1.5vh;
+  width: 1.7vw;
+  color: white;
+  border: none;
+}
+
+::ng-deep .download-button .p-splitbutton-menubutton {
+  background-color: #4caf50;
+  border-radius: 0 8px 8px 0;
+  height: 1.5vh;
+  color: white;
+  border: none;
+}

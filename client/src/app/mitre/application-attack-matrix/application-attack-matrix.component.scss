@@ -1,0 +1,237 @@
+.phase-column {
+  flex: 1;
+  // min-width: 280px;
+  min-height: 600px;
+  display: flex;
+  flex-direction: column;
+}
+
+// .phase-column:nth-child(1) {
+//   background-color: #2d1b1b !important;
+// }
+
+// .phase-column:nth-child(2) {
+//   background-color: #2d1f1b !important;
+// }
+
+// .phase-column:nth-child(3) {
+//   background-color: #1b252d !important; 
+// }
+
+// .phase-column:nth-child(4) {
+//   background-color: #1f1b2d !important; 
+// }
+
+.phase-header {
+//   background-color: rgba(0, 0, 0, 0.3);
+  background-color: var(--neutral-50);
+  border-bottom: 2px solid var(--neutral-100);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.phase-header h5 {
+  font-size: 1.1rem;
+  letter-spacing: 0.5px;
+  color: var(--neutral-800) !important;
+}
+
+.sub-phase {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.sub-phase-header {
+  background-color: rgba(0, 0, 0, 0.4) !important;
+  border-color: #33333e !important;
+  position: sticky;
+  top: 60px;
+  z-index: 9;
+}
+
+.sub-phase-header h6 {
+  font-size: 0.95rem;
+  color: var(--neutral-800) !important;
+}
+
+.techniques-list {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.technique-item {
+  padding: 8px 12px;
+  margin-bottom: 6px;
+  background-color: rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+  border-left: 3px solid #5f5f72;
+  transition: all 0.2s ease;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.technique-item:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  transform: translateX(2px);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.technique-name {
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--neutral-800) !important; 
+}
+
+.badge {
+  font-size: 0.7em;
+  padding: 3px 6px;
+  border-radius: 3px;
+  font-weight: 600;
+}
+
+.badge.bg-primary {
+  background-color: #0d6efd !important;
+  color: #fff !important;
+}
+
+.badge.bg-warning {
+  background-color: var(--ey-yellow) !important;
+  color: #000 !important;
+}
+
+@media (max-width: 1200px) {
+  .phase-column {
+    min-width: 250px;
+  }
+  
+  .technique-name {
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 992px) {
+  
+  .phase-column {
+    min-width: 100%;
+    min-height: auto;
+  }
+  
+  .sub-phase-header {
+    position: static;
+  }
+  
+  .phase-header {
+    position: static;
+  }
+}
+
+@media (max-width: 576px) {
+  .techniques-list {
+    padding: 1rem;
+  }
+  
+  .technique-item {
+    padding: 6px 10px;
+  }
+  
+  .technique-name {
+    font-size: 0.8rem;
+  }
+  
+  .badge {
+    font-size: 0.65em;
+    padding: 2px 4px;
+  }
+}
+
+.phase-column .technique-item {
+    border-radius: 0.3vh;
+    background-color: var(--neutral-25);
+    border: 0.1vh solid var(--neutral-100);
+    border-left: 0.2vh solid #bfb4b5 !important; 
+}
+
+// .phase-column:nth-child(1) .technique-item {
+//   border-left-color: #dc3545;
+//   background-color: rgba(220, 53, 69, 0.1);
+// }
+
+// .phase-column:nth-child(1) .technique-item:hover {
+//   background-color: rgba(220, 53, 69, 0.2);
+// }
+
+// .phase-column:nth-child(2) .technique-item {
+//   border-left-color: #fd7e14;
+//   background-color: rgba(253, 126, 20, 0.1);
+// }
+
+// .phase-column:nth-child(2) .technique-item:hover {
+//   background-color: rgba(253, 126, 20, 0.2);
+// }
+
+// .phase-column:nth-child(3) .technique-item {
+//   border-left-color: #20c997;
+//   background-color: rgba(32, 201, 151, 0.1);
+// }
+
+// .phase-column:nth-child(3) .technique-item:hover {
+//   background-color: rgba(32, 201, 151, 0.2);
+// }
+
+// .phase-column:nth-child(4) .technique-item {
+//   border-left-color: #6f42c1;
+//   background-color: rgba(111, 66, 193, 0.1);
+// }
+
+// .phase-column:nth-child(4) .technique-item:hover {
+//   background-color: rgba(111, 66, 193, 0.2);
+// }
+
+.techniques-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.techniques-list::-webkit-scrollbar-track {
+  background: rgba(255,255,255,0.1);
+  border-radius: 3px;
+}
+
+.techniques-list::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.3);
+  border-radius: 3px;
+}
+
+.techniques-list::-webkit-scrollbar-thumb:hover {
+  background: rgba(255,255,255,0.5);
+}
+
+.border-bottom {
+  border-color: var(--neutral-100) !important;
+}
+
+.border-top {
+  border-color: var(--neutral-100) !important;
+}
+
+.bg-light {
+  background-color: rgba(0, 0, 0, 0.4) !important;
+}
+
+.text-dark {
+  color: #e0e0e0 !important;
+}
+
+.card-transparent {
+    margin-right:1vh;
+  background-color: var(--overlay-content-bg);
+  padding: 1vh;
+  border-radius: 0.6vh;
+  border: 0.2vh solid var(--neutral-100);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+
+  .card-body {
+    padding: 1vh;
+  }
+}

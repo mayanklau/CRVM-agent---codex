@@ -1,0 +1,26 @@
+<!-- <div class="flex-row justify-content-center">
+  Role Name: {{ config.data?.RoleName }}
+</div> -->
+<div class="container-fluid">
+  <div class="row gx-2">
+    <p-tree
+      *ngIf="finalData"
+      [value]="finalData"
+      selectionMode="checkbox"
+      name="tree"
+      (selectionChange)="onSelectionChange($event)"
+      [(selection)]="selectedFiles"
+    />
+    <div class="d-flex flex-row justify-content-end gap-2 mt-2">
+      <p-button
+        label="Submit"
+        [disabled]="submitted"
+        styleClass="ey-primary-button"
+        (click)="submit()"
+      >
+      </p-button>
+      <p-button label="Cancel" styleClass="ey-primary-button" (click)="onCancel()">
+      </p-button>
+    </div>
+  </div>
+</div>

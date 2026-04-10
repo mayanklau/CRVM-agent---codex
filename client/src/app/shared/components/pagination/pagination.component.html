@@ -1,0 +1,29 @@
+<div class="d-flex justify-content-start align-items-center pagination-bar">
+  <span class="me-1">Rows:</span>
+
+  <p-dropdown
+    [options]="dropdownOptions"
+    [(ngModel)]="rowsPerPage"
+    (onChange)="onPageChange({ page: 0, rows: $event.value })"
+    styleClass="compact-dropdown"
+  >
+  </p-dropdown>
+
+  <span class="mx-2">
+    {{ startRecord }}-{{ endRecord }} of {{ totalRecords }}
+  </span>
+
+  <app-custom-button
+    type="primary"
+    icon="pi pi-angle-left"
+    [disabled]="currentPage === 0"
+    (btnClick)="onPageChange({ page: currentPage - 1, rows: rowsPerPage })"
+  ></app-custom-button>
+
+  <app-custom-button
+    type="primary"
+    icon="pi pi-angle-right"
+    [disabled]="(currentPage + 1) * rowsPerPage >= totalRecords"
+    (btnClick)="onPageChange({ page: currentPage + 1, rows: rowsPerPage })"
+  ></app-custom-button>
+</div>

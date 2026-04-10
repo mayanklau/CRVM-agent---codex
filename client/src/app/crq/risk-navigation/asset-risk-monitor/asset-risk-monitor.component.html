@@ -1,0 +1,255 @@
+<div class="tab-overflow">
+  <div class="d-flex justify-content-end me-3">
+    <p-dropdown [options]="categoryOptions" [(ngModel)]="selectedCategory" [placeholder]="'Select Category'"
+      [style]="{width: '22vw', height: '5vh'}" (onChange)="onCategoryChange($event)" appendTo="body">
+     </p-dropdown>
+  </div>
+  <div class="container-fluid">
+    <div class="row gx-2 gy-2">
+      <div class="col-md-6 col-lg-6 col-sm-6 col-sm-6">
+        <div class="row gx-2 gy-2">
+          <div class="col-md-6 col-lg-6 col-sm-6 col-xl-6">
+            <div class="card-transparent h-100 p-3">
+              <div class="d-flex flex-column justify-content-between">
+                <div class="d-flex flex-row justify-content-between align-items-center">
+                  <div class="heading-text">{{ riskScore.label }}
+                  <img src="assets/images/simulations.svg" (click)="openCrqPopup('QRS')" class="ey-ibutton status-icon pointer" alt="simulation-icon"
+                      aria-hidden="true" />
+                  </div>
+                  <i
+                    *ngIf="riskScore.tooltip"
+                    pTooltip="{{ riskScore.tooltip }}"
+                    class="pi pi-info-circle heading-text"
+                  >
+                  </i>
+                </div>
+                <div class="d-flex flex-column justify-content-between align-items-center mt-2">
+                  <div
+                    echarts
+                    [options]="avgRiskGuageOption"
+                    class="gauge"
+                    style="height: 70px; width: 100%; margin-bottom: -16px"
+                  ></div>
+                  <div class="main-count-text">{{ riskScore.value | number:'1.2-2' }}</div>
+                </div>
+                <div class="line"></div>
+                <div class="d-flex flex-row align-items-center gap-2 mt-2">
+                  <i class="fa fa-check-circle large-text font-lt-green"></i>
+                  <div class="d-flex flex-column gap-2">
+                    <div class="value-text font-neutral-600">Recommendation</div>
+                    <div class="value-text">{{ riskScore.recommendation }}</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-6 col-sm-6 col-xl-6">
+            <div class="card-transparent h-100 p-3">
+              <div class="d-flex flex-column justify-content-between gap-2 align-items-center">
+                <div class="d-flex flex-row justify-content-between align-items-center gap-4">
+                    <div class="heading-text">Cybersecurity Breach probability
+                    <img src="assets/images/simulations.svg" (click)="openCrqPopup('cyberSecurityBreachProbability')" class="ey-ibutton status-icon pointer" alt="simulation-icon"
+                      aria-hidden="true" />
+                  </div>
+                  <i
+                    *ngIf="breachProbability.tooltip"
+                    pTooltip="{{ breachProbability.tooltip }}"
+                    class="pi pi-info-circle heading-text"
+                  >
+                  </i>
+                </div>
+                <div class="main-count-text">{{breachProbability.value}} %</div>
+                <div class="d-flex flex-row align-items-center gap-2 w-100 pl-4 pr-4">
+                  <div class="value-text">0</div>
+                  <div class="flex-grow-1">
+                    <p-progressBar
+                      [value]="breachProbability.value"
+                      [showValue]="false"
+                      [style]="{
+                        position: 'relative',
+                        height: '1.7vh',
+                        'border-radius': '3rem'
+                      }"
+                      tooltipStyleClass="custom-tooltip"
+                      unit=""
+                      [ngClass]="{
+                        'progress-blue':
+                          (55) * 100 > 0 && (55) * 100 <= 20,
+                        'progress-green':
+                          (55) * 100 > 20 && (55) * 100 <= 40,
+                        'progress-orange':
+                          (55) * 100 > 40 && (55) * 100 <= 80,
+                        'progress-red':
+                          (55) * 100 > 80 && (55) * 100 <= 100
+                      }"
+                    ></p-progressBar>
+                  </div>
+                  <div class="value-text">100</div>
+                </div>
+                <div class="heading-text">
+                  {{
+                    (breachProbability.value || 0) > 80
+                      ? "Critical"
+                      : (breachProbability.value || 0) > 60
+                      ? "High"
+                      : (breachProbability.value || 0)  > 30
+                      ? "Medium"
+                      : "Low"
+                  }}
+                </div>
+                <div class="d-flex flex-row align-items-center gap-2 mt-2">
+                  <i class="fa fa-check-circle large-text font-lt-green"></i>
+                  <div class="d-flex flex-column gap-2">
+                    <div class="value-text font-neutral-600">Recommendation</div>
+                    <div class="value-text">{{ breachProbability.recommendation }}</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-6 col-sm-6 col-xl-6">
+            <div class="card-transparent h-100 p-3">
+              <div
+                class="d-flex flex-column justify-content-between gap-2 align-items-center"
+              >
+                <div class="d-flex justify-content-end w-100">
+                  <i *ngIf="opImpact.tooltip" pTooltip="{{ opImpact.tooltip }}"
+                    class="pi pi-info-circle heading-text"></i>
+                </div>
+                <div
+                  class="red-circle d-flex justify-content-center align-items-center"
+                >
+                  <div class="large-text pi pi-stopwatch font-yellow"></div>
+                </div>
+                <div class="heading-text mt-2">{{ opImpact.label }}
+                    <img src="assets/images/simulations.svg" (click)="openCrqPopup('OperationalImpact')" class="ey-ibutton status-icon pointer" alt="simulation-icon"
+                        aria-hidden="true" />
+                    </div>
+                <div class="main-count-text">${{ opImpact.value | formatNumberShort}}</div>
+              </div>
+              <div class="line mt-2"></div>
+              <div class="d-flex flex-row align-items-center gap-2 mt-2">
+                <i class="fa fa-check-circle large-text font-lt-green"></i>
+                <div class="d-flex flex-column gap-2">
+                  <div class="value-text font-neutral-600">Recommendation</div>
+                  <div class="value-text">
+                    {{ opImpact.recommendation }}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-6 col-sm-6 col-xl-6">
+            <div class="card-transparent h-100 p-3">
+              <div class="d-flex flex-column justify-content-between">
+                <div 
+                  class="d-flex flex-row justify-content-between align-items-center"
+                >
+                  <div class="heading-text">{{ resistanceStrength.label }}
+                    <img src="assets/images/simulations.svg" (click)="openCrqPopup('ResistanceStrength')" class="ey-ibutton status-icon pointer" alt="simulation-icon"
+                        aria-hidden="true" />
+                  </div>
+                  <i
+                    *ngIf="resistanceStrength.tooltip"
+                    pTooltip="{{ resistanceStrength.tooltip }}"
+                    class="pi pi-info-circle heading-text"
+                  >
+                  </i>
+                </div>
+                <div
+                  class="d-flex flex-row justify-content-between align-items-center position-relative"
+                >
+                  <div class="main-count-text">{{ resistanceStrength.value }}/1</div>
+                  <p-knob
+                    [(ngModel)]="resistanceStrengthPercentage"
+                    [strokeWidth]="10"
+                    [size]="80"
+                    valueColor="#51ff36"
+                    rangeColor="#2e2e38"
+                    [readonly]="true"
+                    [textColor]="'#bfbfc8'"
+                    [showValue]="false"
+                  ></p-knob>
+                  <div class="knob-value-overlay heading-text">
+                    {{ resistanceStrength.value | number:'1.1-2' }}
+                  </div>
+                </div>
+                <div class="line"></div>
+                <div class="d-flex flex-row align-items-center gap-2 margin-top">
+                  <i class="fa fa-check-circle large-text font-lt-green"></i>
+                  <div class="d-flex flex-column gap-2">
+                    <div class="value-text font-neutral-600">Recommendation</div>
+                    <div class="value-text">
+                      {{ resistanceStrength.recommendation }}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-6 col-sm-6 col-xl-6">
+        <div class="card-primary h-100">
+          <div class="heading-text mt-1 ml-2 mb-1">
+            Business Continuity and Impact Analysis
+          </div>
+          <div class="ml-2 mr-2">
+            <p-chart
+              type="bar"
+              [data]="barChartData"
+              [options]="barOptions"
+              style="width: 100%; height: 100%"
+              height="25vh"
+            >
+            </p-chart>
+          </div>
+          <div class="col-md-12 col-lg-12 col-sm-12 col-xl-12 mt-2">
+            <div class="row gx-2">
+              <div class="col-md-3 col-lg-3 col-xl-3 col-sm-3"></div>
+              <div class="col-md-3 col-lg-3 col-xl-3 col-sm-3">
+                <div class="table-headers-sco rto-bg text-center">RTO Metric</div>
+              </div>
+              <div class="col-md-3 col-lg-3 col-xl-3 col-sm-3">
+                <div class="table-headers-sco operation-bg text-center">
+                  Operational Impact
+                </div>
+              </div>
+              <div class="col-md-3 col-lg-3 col-xl-3 col-sm-3">
+                <div class="table-headers-sco business-bg text-center">
+                  Business Impact
+                </div>
+              </div>
+            </div>
+          </div>
+          <div
+            class="col-md-12 col-lg-12 col-sm-12 col-xl-12 mt-2 max-height-card min-height-card"
+          >
+            <div class="row gx-2" *ngFor="let item of businessUnitsData">
+              <div class="col-md-3 col-lg-3 col-xl-3 col-sm-3">
+                <div class="table-details-sco text-left">
+                  {{ item.name }}
+                </div>
+              </div>
+              <div class="col-md-3 col-lg-3 col-xl-3 col-sm-3">
+                <div class="table-details-sco text-left">
+                  {{ item.rtoMetric }}
+                </div>
+              </div>
+              <div class="col-md-3 col-lg-3 col-xl-3 col-sm-3">
+                <div class="table-details-sco text-left">
+                  {{ item.optMetric }}
+                </div>
+              </div>
+              <div class="col-md-3 col-lg-3 col-xl-3 col-sm-3">
+                <div class="table-details-sco text-left ">
+                  {{ item.bi || "-" }} $
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

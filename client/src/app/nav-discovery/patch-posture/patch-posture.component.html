@@ -1,0 +1,167 @@
+<div class="container-fluid">
+  <div class="row gx-2 d-flex align-items-stretch">
+    <div class="col-md-6 col-lg-6 d-flex flex-column">
+      <div class="row gx-2">
+        <div class="col-md-4 col-lg-4">
+          <div class="card-neutral-00 p-3 h-100 d-flex flex-column justify-content-between">
+            <span class="heading-text font-muted">Patch Compliance</span>
+            <div class="d-flex flex-row justify-content-between gap-2 align-items-center">
+              <span class="main-count-text">82%</span>
+              <div class="flex-grow-1">
+                <p-progressBar
+                  [value]="82"
+                  [showValue]="false"
+                  [style]="{ height: '0.3vh' }"
+                ></p-progressBar>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 col-lg-4">
+          <div class="card-neutral-00 p-3 h-100 d-flex flex-column justify-content-between">
+            <span class="heading-text font-muted">Configuration Drift</span>
+            <div class="main-count-text">37 <span class="heading-text">drifts</span></div>
+          </div>
+        </div>
+        <div class="col-md-4 col-lg-4">
+          <div class="card-neutral-00 p-3 h-100 d-flex flex-column justify-content-between">
+            <span class="heading-text font-muted">PROD-SQL</span>
+            <div class="d-flex flex-row align-items-center">
+              <div class="d-flex flex-column w-50">
+                <span class="heading-text">Success</span>
+                <span class="main-count-text">194</span>
+              </div>
+              <div class="d-flex flex-column w-50">
+                <span class="heading-text">Pending</span>
+                <span class="main-count-text">-</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row gx-2 mt-2 flex-grow-1">
+        <div class="col-md-12">
+          <div class="card-transparent p-3 h-100">
+            <span class="heading-text">Endpoints by Patch State</span>
+            <p-chart
+              type="doughnut"
+              [data]="patchState"
+              [options]="donughtOptions"
+              height="27vh"
+            >
+            </p-chart>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-6 d-flex flex-column">
+      <div class="row gx-2">
+        <div class="col-md-12">
+          <div class="card-transparent h-100 p-3">
+            <span class="heading-text">Auto Remidiation Status</span>
+            <div class="row gx-2 card-body">
+              <div class="col-md-4 col-lg-4">
+                <div class="d-flex flex-column gap-1 align-items-center justify-content-center">
+                  <span class="main-count-text">3210</span>
+                  <div class=" pill pill-success d-flex align-items-center">
+                    <span class="heading-text font-black font-bold">Success</span>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-4 col-lg-4">
+                <div class="d-flex flex-column gap-1 align-items-center justify-content-center">
+                  <span class="main-count-text">194</span>
+                  <div class=" pill pill-failure d-flex align-items-center">
+                    <span class="heading-text font-black font-bold">Failure</span>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-4 col-lg-4">
+                <div class="d-flex flex-column gap-1 align-items-center justify-content-center">
+                  <span class="main-count-text">627</span>
+                  <div class=" pill pill-pending d-flex align-items-center">
+                    <span class="heading-text font-black font-bold">Pending</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row gx-2 mt-2 flex-grow-1">
+        <div class="col-md-12">
+          <div class="card-transparent h-100 p-3">
+            <span class="heading-text">Patch Distribution over last 30 days</span>
+            <p-chart
+              type="bar"
+              [data]="patchDistribution"
+              [options]="barOptions"
+              height="25vh"
+            >
+            </p-chart>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row gx-2 d-flex align-items-stretch mt-2">
+    <div class="col-md-6 col-lg-6 d-flex flex-column">
+      <div class="card-transparent p-3">
+        <span class="heading-text">Configuration Drift</span>
+        <div class="row gx-2">
+          <div class="col-md-12 col-lg-12">
+            <div class="row gx-2 justify-content-center text-center">
+              <div class="col-md-4 col-lg-4" *ngFor="let gauge of top3Gauges; let i = index">
+                <div class="d-flex flex-column gap-2">
+                  <div echarts [options]="gauge" class="gauge-small"></div>
+                  <div class="heading-text">{{ top3Drifts[i].name }}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row gx-2 mt-2">
+        <div class="col-md-12 col-lg-12">
+          <div class="card-transparent p-3">
+            <span class="heading-text">Remediation SLA Tracking</span>
+            <div class="p-2">
+              <p-meterGroup [value]="slaTracking"/>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card-transparent p-3 flex-fill mt-2">
+        <span class="heading-text">Top 10 Assets With Repeated Patch Failures</span>
+        <div class="card-neutral-00 p-2 pl-3 pr-3 mt-1" *ngFor="let fail of topRepeatedPatchFailures">
+          <div class="d-flex flex-row align-items-center">
+            <span class="heading-text w-75">{{ fail.name }}</span>
+            <div class="d-flex flex-row gap-1 align-items-center pill pill-failure px-2 py-1">
+              <span class="heading-text font-bold font-black">{{ fail.value }} fails</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-6 d-flex flex-column gap-2">
+      <div class="card-transparent p-3 flex-fill">
+          <span class="heading-text">Risk by OS (staggered)</span>
+          <p-chart
+                type="pie"
+                [data]="riskByOs"
+                [options]="pieOptions"
+                height="27vh"
+              >
+          </p-chart>
+      </div>
+      <div class="card-transparent p-3 flex-fill">
+        <span class="heading-text">Top 5 Critical Missing Patches</span>
+        <div class="card-neutral-00 p-2 pl-3 pr-3 mt-1" *ngFor="let patch of topCriticalPatches">
+          <span class="heading-text">{{ patch.name }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

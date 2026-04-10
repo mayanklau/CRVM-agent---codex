@@ -1,0 +1,117 @@
+<p-tabView>
+    <p-tabPanel header="IP">
+        <div class=" flex">
+            <div class="checkbox">
+          <p-checkbox 
+          label="Approved"
+          value="Approved" 
+          [(ngModel)]="selectedStatus"
+          (onChange)="updateFilters()" /></div>
+              <div class="checkbox">
+          <p-checkbox 
+          label="Pending" 
+          value="Pending" 
+          [(ngModel)]="selectedStatus"
+          (onChange)="updateFilters()"/></div>
+              <div class="checkbox">  
+          <p-checkbox 
+          label="Rejected" 
+          value="Rejected" 
+          [(ngModel)]="selectedStatus"
+          (onChange)="updateFilters()" /></div>
+        </div><br />
+      <p-table
+        [value]="ipList"
+        responsiveLayout="scroll"
+        [responsive]="true"
+        [(rows)]="pageSize"
+        [resizableColumns]="true" 
+        [paginator]="true" 
+        [totalRecords]="totalRecords"
+        (onPage)="onPageChange($event, 'ip')"
+        [showCurrentPageReport]="true"
+        [lazy]="true"
+        [tableStyle]="{ 'min-width': '50rem' }"
+        currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
+      >
+        <ng-template pTemplate="header">
+          <tr>
+            <th pResizableColumn>IP Address</th>
+            <th pResizableColumn>Status</th>
+            <th pResizableColumn>StartDate</th>
+            <th pResizableColumn>Expiration Date</th>
+            <th pResizableColumn>Reason</th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-rowData>
+          <tr>
+            <td>{{ rowData.IpAddress }}</td>
+            <td>{{ rowData.Status }}</td>
+            <td>{{ rowData.StartDate | date:'dd/MM/yyyy' }}</td>
+            <td>{{ rowData.ExpiryDate | date:'dd/MM/yyyy' }}</td>
+            <td>{{ rowData.Reason }}</td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </p-tabPanel>
+    <p-tabPanel header="Vulnerability">
+        <div class=" flex">
+        <div class="checkbox">
+          <p-checkbox 
+          label="Approved"
+          value="Approved" 
+          [(ngModel)]="selectedStatus"
+          (onChange)="updateFilters()" /></div>
+              <div class="checkbox">
+          <p-checkbox 
+          label="Pending" 
+          value="Pending" 
+          [(ngModel)]="selectedStatus"
+          (onChange)="updateFilters()"/></div>
+              <div class="checkbox">  
+          <p-checkbox 
+          label="Rejected" 
+          value="Rejected" 
+          [(ngModel)]="selectedStatus"
+          (onChange)="updateFilters()" /></div>
+        </div>
+        <br />
+        <p-table
+          [value]="vulnList"
+          responsiveLayout="scroll"
+          [responsive]="true"
+          [resizableColumns]="true" 
+          [(rows)]="pageSize"
+          [paginator]="true" 
+          [totalRecords]="totalRecordsVuln"
+          (onPage)="onPageChange($event, 'vuln')"
+          [showCurrentPageReport]="true"
+          [lazy]="true"
+          [tableStyle]="{ 'min-width': '50rem' }"
+          currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
+        >
+          <ng-template pTemplate="header">
+            <tr>
+              <th pResizableColumn>IP Address</th>
+              <th pResizableColumn>Vulnerability Title</th>
+              <th pResizableColumn>Status</th>
+              <th pResizableColumn>StartDate</th>
+              <th pResizableColumn>Expiration Date</th>
+              <th pResizableColumn>Feedback</th>
+              <th pResizableColumn>Reason</th>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="body" let-rowData>
+            <tr>
+              <td>{{ rowData.IpAddress }}</td>
+              <td>{{ rowData.VulnerabilityTitle }}</td>
+              <td>{{ rowData.Status }}</td>
+              <td>{{ rowData.StartDate | date:'dd/MM/yyyy' }}</td>
+              <td>{{ rowData.ExpiryDate | date:'dd/MM/yyyy' }}</td>
+              <td>{{ rowData.Feedback }}</td>
+              <td>{{ rowData.Reason }}</td>
+            </tr>
+          </ng-template>
+        </p-table>
+      </p-tabPanel>
+</p-tabView>

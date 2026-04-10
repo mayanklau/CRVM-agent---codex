@@ -1,0 +1,34 @@
+<p-table
+  [value]="listData"
+  responsiveLayout="scroll"
+  [rows]="15"
+  [responsive]="true"
+  [paginator]="true"
+  [lazy]="true"
+  [totalRecords]="totalRecords"
+  [showCurrentPageReport]="true"
+  currentPageReportTemplate="Showing 1 to {totalRecords} entries"
+>
+  <ng-template pTemplate="header">
+    <tr>
+      <th>IP Address</th>
+      <th *ngIf="!isAsset">Vulnerability Title</th>
+      <th>Start Date</th>
+      <th>Expiry Date</th>
+      <th>Reason</th>
+    </tr>
+  </ng-template>
+  <ng-template pTemplate="body" let-product>
+    <tr>
+      <td>{{ product.IpAddress }}</td>
+      <td *ngIf="!isAsset">{{ product.VulnerabilityTitle }}</td>
+      <td>{{ product.StartDate  | date : "dd/MM/yyyy" }}</td>
+      <td>{{ product.ExpiryDate | date : "dd/MM/yyyy" }}</td>
+      <td>{{ product.Reason }}</td>
+    </tr>
+  </ng-template>
+</p-table>
+
+<button class="custombutton pointer" (click)="close()">
+  Send For Approval
+</button>

@@ -1,0 +1,58 @@
+.pagination-bar {
+  font-size: 10px;
+  gap: 4px;
+  height: 22px;
+  align-items: center;
+}
+
+.pagination-bar span {
+  font-size: 10px;
+  white-space: nowrap;
+  line-height: 1;
+}
+
+
+.pagination-bar .compact-dropdown {
+  font-size: 10px !important;
+  height: 20px !important;
+  min-width: 45px !important;
+}
+
+.pagination-bar .compact-dropdown .p-inputtext {
+  padding: 1px 4px !important;
+  font-size: 10px !important;
+  height: 20px !important;
+  line-height: 1 !important;
+}
+
+.pagination-bar .compact-dropdown .p-dropdown-trigger {
+  width: 16px !important;
+  height: 20px !important;
+}
+
+.pagination-bar .compact-dropdown .p-dropdown-trigger .p-dropdown-trigger-icon {
+  font-size: 8px !important;
+}
+
+
+.pagination-bar .compact-btn {
+  font-size: 10px !important;
+  padding: 1px 3px !important;
+  height: 20px !important;
+  width: 20px !important;
+  min-width: 20px !important;
+}
+
+.pagination-bar .compact-btn .p-button-icon {
+  font-size: 10px !important;
+}
+
+
+.pagination-bar .me-1 {
+  margin-right: 0.2rem !important;
+}
+
+.pagination-bar .mx-2 {
+  margin-left: 0.3rem !important;
+  margin-right: 0.3rem !important;
+}

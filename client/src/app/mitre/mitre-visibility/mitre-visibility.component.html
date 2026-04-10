@@ -1,0 +1,11 @@
+<p-tabView [(activeIndex)]="activeTab" (onChange)="onTabChange($event)">
+    <p-tabPanel *ngFor="let tab of dynamicTabs; let i = index" [header]="tab.MenuName">
+        <ng-container *ngIf="activeTab === i">
+            <app-attack-mitre *ngIf="tab.MenuName === 'MITRE ATT&CK'"></app-attack-mitre>
+            <app-defence-mitre *ngIf="tab.MenuName === 'D3FEND MITRE'"></app-defence-mitre>
+            <app-atlas-mitre *ngIf="tab.MenuName === 'MITRE ATLAS'"></app-atlas-mitre>
+            <app-application-attack-matrix *ngIf="tab.MenuName === 'Application Attack Matrix'"></app-application-attack-matrix>
+            <app-mitre-navigator *ngIf="tab.MenuName === 'CREF Navigator'"></app-mitre-navigator>
+        </ng-container>
+    </p-tabPanel>
+</p-tabView>

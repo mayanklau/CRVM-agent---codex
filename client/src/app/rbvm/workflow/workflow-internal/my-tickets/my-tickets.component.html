@@ -1,0 +1,70 @@
+<div *ngIf="isLoading" class="loading">Loading tickets...</div>
+<div *ngIf="error" class="error">{{ errorMessage }}</div>
+<div *ngIf="!isLoading && !error">
+  <div class="d-flex justify-content-start align-items-center mb-2">
+    <button 
+      *ngIf="showDetails"
+      pButton 
+      type="button" 
+      (click)="backToList()" 
+      class="ey-primary-button mb-2" 
+      label="Back to List">
+    </button>
+  </div>
+  <div *ngIf="!showDetails">
+    <p-table [value]="tickets" [paginator]="true" [rows]="10">
+      <ng-template pTemplate="header">
+        <tr>
+          <th>Ticket Id</th>
+          <th>Asset</th>
+          <th>Subject</th>
+          <th>Description</th>
+          <th>Priority</th>
+          <th>Department</th>
+          <th>Status</th>
+          <th>Technician</th>
+          <th>Due Date</th>
+          <th>Created Date</th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-ticket>
+        <tr>
+          <td class="pointer underline" (click)="viewTicketDetails(ticket?.Id)">{{ ticket.Id || "Not Available" }}</td>
+          <td>{{ ticket.CpmAssetId || "Not Available" }}</td>
+          <td class="pointer underline" (click)="viewTicketDetails(ticket?.Id)">{{ ticket.Subject || "Not Available" }}</td>
+          <td>{{ ticket.Description || "Not Available" }}</td>
+          <td>
+            <span class="tag" [ngClass]="getPriorityTagClass(ticket.Priority)">
+              {{ ticket.Priority }}
+            </span>
+          </td>
+          <td>{{ ticket.DepartmentName || "Not Available" }}</td>
+          <td>
+            <span class="tag" [ngClass]="getStatusTagClass(ticket.StatusName)">
+              {{ ticket.StatusName }}
+            </span>
+          </td>
+          <td>{{ ticket.TechnicianEmailId || "Not Available" }}</td>
+          <td>
+            {{
+              ticket.DueDate
+                ? (ticket.DueDate | date : "short")
+                : "Not Available"
+            }}
+          </td>
+          <td>
+            {{
+              ticket.CreatedDate
+                ? (ticket.CreatedDate | date : "short")
+                : "Not Available"
+            }}
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+  <ng-container *ngIf="showDetails">
+    <app-subject-detail [ticketId]="ticketId"></app-subject-detail>
+  </ng-container>
+</div>
+  

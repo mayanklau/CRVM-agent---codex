@@ -1,0 +1,149 @@
+<ng-container *ngIf="!searchCompleted">
+  <div class="filters-container">
+    <div class="filters-wrapper">
+      <ul class="filter-tabs" role="tablist" aria-label="Search Type Tabs">
+        <li *ngFor="let tab of tabs">
+          <button
+            class="filter-button heading-text"
+            role="tab"
+            [attr.aria-selected]="tab.isActive"
+            [attr.aria-label]="tab.label"
+            [class.filter-active]="tab.isActive"
+            (click)="onTabClick(tab)"
+          >
+            {{ tab.label }}
+          </button>
+        </li>
+      </ul>
+    </div>
+  </div>
+</ng-container>
+
+<ng-container>
+  <div class="centered-tab-menu" *ngIf="activeTab.label === 'Host IP'">
+    <p-autoComplete
+      class="customInput"
+      [(ngModel)]="searchQuery"
+      [suggestions]="filteredIps"
+      (completeMethod)="filterIPs($event)"
+      placeholder="Search IP..."
+      [showClear]="true"
+      (keydown.enter)="onSearchIP()"
+      inputId="ipSearchInput"
+      aria-label="Search by Host IP"
+      role="combobox"
+      [attr.aria-expanded]="filteredIps.length > 0"
+      aria-autocomplete="list"
+      aria-owns="ipSearchList"
+      aria-haspopup="listbox"
+    >
+    </p-autoComplete>
+    <button
+      aria-label="Submit Search"
+      (click)="onSearchIP()"
+      (keyup.enter)="onSearchIP()"
+      class="button"
+      pButton
+      type="button"
+      severity="secondary"
+      *ngIf="!searchCompleted"
+    >
+      <i class="pi pi-search icon"></i>
+    </button>
+    <i
+      id="back"
+      class="pi pi-undo pointer icon"
+      *ngIf="searchCompleted"
+      (click)="goBack()"
+      style="margin-left: 1rem"
+      aria-label="Go back"
+      role="button"
+      tabindex="0"
+    ></i>
+  </div>
+
+  <div class="centered-tab-menu" *ngIf="activeTab.label === 'Global Search'">
+    <p-autoComplete
+      #globalAuto
+      class="customInput"
+      [(ngModel)]="selectedWidget"
+      [suggestions]="filteredWidgets"
+      (completeMethod)="filterWidget($event)"
+      (input)="onInputChange1($event)"
+      placeholder="Search"
+      [showClear]="true"
+      (onSelect)="searchGlobal1(selectedWidget, globalAuto)"
+      (keydown.enter)="onEnterKey(globalAuto)"
+      appendTo="body"
+      inputId="globalSearchInput"
+      aria-label="Search for widgets"
+      role="combobox"
+      [attr.aria-expanded]="filteredWidgets?.length > 0"
+      aria-autocomplete="list"
+      aria-owns="globalSearchList"
+      aria-haspopup="listbox"
+    />
+
+    <ul
+      *ngIf="filteredWidgets?.length"
+      id="globalSearchList"
+      role="listbox"
+      aria-label="Widget search suggestions"
+      class="visually-hidden"
+    >
+      <li *ngFor="let widget of filteredWidgets" role="option">
+        {{ widget.label || widget }}
+      </li>
+    </ul>
+
+    <button
+      (click)="searchGlobal1(selectedWidget, globalAuto)"
+      class="button"
+      pButton
+      type="button"
+      severity="secondary"
+    >
+      <i class="pi pi-search icon"></i>
+    </button>
+  </div>
+
+  <div class="centered-tab-menu" *ngIf="activeTab.label === 'CVE'">
+    <p-autoComplete
+      class="customInput"
+      [(ngModel)]="searchQuery"
+      [suggestions]="filteredItems"
+      (completeMethod)="filterCVEItems($event)"
+      (input)="onInputChange($event)"
+      placeholder="Search CVE (e.g. CVE-2023-1234)"
+      [showClear]="true"
+      (keydown.enter)="onSearchCVE()"
+      inputId="cveSearchInput"
+      aria-label="Search by CVE"
+    >
+    </p-autoComplete>
+
+    <button
+      aria-label="Submit CVE Search"
+      (click)="onSearchCVE()"
+      class="button"
+      pButton
+      type="button"
+      severity="secondary"
+    >
+      <i class="pi pi-search icon"></i>
+    </button>
+  </div>
+
+</ng-container>
+
+<div *ngIf="activeItem.label === 'Asset' && showMindmap">
+  <app-sample-mindmap [searchIP]="searchQuery"></app-sample-mindmap>
+</div>
+
+<div *ngIf="activeItem.label === 'CVE'">
+  <app-cve [cveId]="searchQuery"></app-cve>
+</div>
+
+<ng-container *ngIf="showDetails">
+  <app-asset-horoscope [pathParam]="pathParam"></app-asset-horoscope>
+</ng-container>

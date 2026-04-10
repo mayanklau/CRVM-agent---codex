@@ -1,0 +1,98 @@
+.error-message {
+  font-size: var(--text-sm);
+  color: red;
+  margin-top: 1vh;
+}
+
+.field > label {
+  display: inline-block;
+  margin-bottom: 0.25rem;
+  font-size: var(--text-md);
+  font-weight: bold;
+  color: var(--text-color);
+}
+
+.margin-sm {
+  margin: 0.5rem;
+}
+
+.col-btn {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  overflow: hidden;
+  padding-top: 1rem;
+}
+
+.custombutton {
+  padding: 0.75rem 1.5rem;
+  border-radius: 1vh;
+  font-weight: bold;
+  background-color: var(--button-color, #ffd700) !important;
+  color: var(--button-text, black) !important;
+  transition: background-color 0.3s, transform 0.2s;
+}
+
+.custombutton:hover {
+  background-color: var(--button-hover-color, #e6be00) !important;
+  transform: translateY(-0.1vh);
+}
+
+.custombutton[severity="secondary"] {
+  background-color: var(--secondary-button-color, #6c757d);
+  color: var(--text-color, white);
+}
+
+.custombutton[severity="secondary"]:hover {
+  background-color: var(--secondary-button-hover-color, #5a6268);
+}
+
+p-divider {
+  margin: 1.5rem 0;
+  border-top: 1vh solid var(--neutral-100, #444);
+  color: var(--text-color-secondary, #777);
+}
+
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  overflow: visible;
+  width: 100%;
+}
+
+.field.col-4,
+.field.col-3 {
+  flex: 1;
+  min-width: 200px;
+}
+
+.field.col-3 {
+  flex: 0 0 calc(33.333% - 1rem);
+}
+
+.field.col-2 {
+  flex: 0 0 calc(50% - 1rem);
+}
+
+/* Responsive Layout */
+@media (max-width: 768px) {
+  .grid {
+    flex-direction: column;
+    overflow: visible;
+  }
+
+  .col-btn {
+    justify-content: center;
+  }
+}
+
+::ng-deep .p-inputgroup-addon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--neutral-50);
+  color: white;
+  border: none;
+}

@@ -1,0 +1,1153 @@
+<p-toast
+  key="exportToast"
+  position="top-right"
+  [style]="{ margin: '40px 20px 0 0' }"
+  [baseZIndex]="6000"
+>
+</p-toast>
+
+<div class="container-fluid">
+  <div class="row gx-2 gy-2">
+    <div class="col-md-3 col-lg-3 col-xl-3">
+      <div class="row gx-2 gy-2 mb-2">
+        <div class="col-md-12 col-lg-12 col-xl-12 col-sm-12">
+          <div
+            class="card-transparent gap-2 p-3 d-flex flex-row justify-content-between"
+          >
+            <div class="heading-text">IP Address</div>
+            <div class="heading-text font-yellow">
+              {{ assetIp?.IpAddress }}
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row gx-2 gy-2 mb-2">
+        <div class="col-md-5 col-lg-5 col-xl-5">
+          <div class="card-neutral-00 p-3 h-100 text-center">
+            <div class="value-text">
+              Compromisability Predictability Percentage
+            </div>
+            <div class="main-count-text font-yellow">
+              {{ comproData?.compromisibilityProbabilityPercentage || 0 }}
+            </div>
+          </div>
+        </div>
+        <div class="col-md-7 col-lg-7 col-xl-7">
+          <div class="card-neutral-00 p-1 h-100">
+            <div id="graph"></div>
+          </div>
+        </div>
+      </div>
+      <div class="row gx-2 gy-2 mb-2">
+        <div class="col-md-4 col-lg-4 col-xl-4">
+          <div class="card-neutral-00 p-3 h-100 text-center">
+            <div class="value-text">MTTC</div>
+            <div class="heading-text font-yellow">
+              {{ comproData ? comproData?.MTTCDays : 0 }}
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 col-lg-4 col-xl-4">
+          <div class="card-neutral-00 p-3 h-100 text-center">
+            <div class="value-text">MTTR</div>
+            <div class="heading-text font-yellow">
+              {{ comproData && comproData.MTTR !== null ? comproData.MTTR : 0 }}
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 col-lg-4 col-xl-4">
+          <div class="card-neutral-00 p-3 h-100 text-center">
+            <div class="value-text">Severity</div>
+            <div class="heading-text font-yellow">
+              {{ comproData ? comproData?.severity : 0 }}
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row gx-2 gy-2 mb-2">
+        <div class="col-md-12 col-xl-12 col-sm-12 col-lg-12">
+          <div class="card-neutral-00 p-2 h-100">
+            <div class="value-text mb-3">CVE ID's</div>
+            <div *ngIf="comproData?.cveList?.length">
+              <div class="row gx-2 gy-2 max-height-card">
+                <div
+                  class="col-lg-6 col-sm-4 col-md-3 col-lg-2"
+                  *ngFor="let cve of comproData?.cveList"
+                >
+                  <a
+                    class="sub-card-neutral-00 sub-value-text px-1 py-1 d-block text-center text-decoration-none"
+                  >
+                    {{ cve }}
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row gx-2 gy-2 mb-2">
+        <div class="col-md-12 col-lg-12 col-xl-12">
+          <div class="card-neutral-00 p-2 h-100">
+            <div class="value-text mb-2">Attack Technique ID's</div>
+            <div *ngIf="comproData?.attackTechniqueID">
+              <div class="row gx-2 gy-2 max-height-card">
+                <div
+                  class="col-lg-6 col-sm-4 col-md-3 col-lg-2"
+                  *ngFor="
+                    let attack of comproData?.attackTechniqueID.split(',')
+                  "
+                >
+                  <div
+                    class="card-neutral-00-border-none border-attack sub-value-text px-1 py-1 d-block text-center text-decoration-none"
+                  >
+                    {{ attack }}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row gx-2 gy-2 mb-2">
+        <div class="col-md-12 col-lg-12 col-xl-12">
+          <div class="card-neutral-00 p-2 h-100">
+            <div class="value-text mb-2">Defend Technique ID's</div>
+            <div *ngIf="comproData?.attackTechniqueID">
+              <div class="row gx-2 gy-2 max-height-card">
+                <div
+                  class="col-lg-6 col-sm-4 col-md-3 col-lg-2"
+                  *ngFor="
+                    let defend of comproData?.defendTechniqueID.split(',')
+                  "
+                >
+                  <div
+                    class="card-neutral-00-border-none border-defend sub-value-text px-1 py-1 d-block text-center text-decoration-none"
+                  >
+                    {{ defend }}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row gx-2 gy-2 mb-2">
+        <div class="col-md-12 col-lg-12 col-xl-12">
+          <div class="card-neutral-00 p-2 h-100">
+            <div class="value-text mb-2">Impact Details</div>
+            <div class="row gx-2 gy-2">
+              <div class="col-md-12 col-sm-12 col-lg-12 col-xl-12">
+                <div class="d-flex flex-column">
+                  <div class="impact-card">
+                    <div class="row gx-2 gy-2">
+                      <div
+                        class="col-md-4 col-sm-4 col-lg-4 col-xl-4 d-flex justify-content-start"
+                      >
+                        <div class="value-text">Data</div>
+                      </div>
+                      <div class="col-md-2 col-sm-2 col-lg-2 col-xl-2">
+                        <div class="value-text">
+                          {{
+                            assetDetail?.DataImpact
+                              ? assetDetail?.DataImpact
+                              : 0
+                          }}
+                        </div>
+                      </div>
+                      <div class="col-md-6 col-sm-6 col-lg-6 col-xl-6 mt-2-5">
+                        <p-progressBar
+                          [value]="assetDetail?.DataImpact"
+                          [showValue]="false"
+                          tooltipStyleClass="custom-tooltip"
+                          [style]="{ height: '0.5vh' }"
+                          unit=""
+                          [ngClass]="{
+                            'progress-green':
+                              assetDetail?.DataImpact > 0 &&
+                              assetDetail?.DataImpact <= 30,
+                            'progress-orange':
+                              assetDetail?.DataImpact > 30 &&
+                              assetDetail?.DataImpact <= 70,
+                            'progress-red':
+                              assetDetail?.DataImpact > 70 &&
+                              assetDetail?.HardwareImpact <= 100
+                          }"
+                        ></p-progressBar>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-12 col-sm-12 col-lg-12 col-xl-12">
+                <div class="d-flex flex-column">
+                  <div class="impact-card">
+                    <div class="row gx-2 gy-2">
+                      <div
+                        class="col-md-4 col-sm-4 col-lg-4 col-xl-4 d-flex justify-content-start"
+                      >
+                        <div class="value-text">Database</div>
+                      </div>
+                      <div class="col-md-2 col-sm-2 col-lg-2 col-xl-2">
+                        <div class="value-text">
+                          {{
+                            assetDetail?.DatabaseImpact
+                              ? assetDetail?.DatabaseImpact
+                              : 0
+                          }}
+                        </div>
+                      </div>
+                      <div class="col-md-6 col-sm-6 col-lg-6 col-xl-6 mt-2-5">
+                        <p-progressBar
+                          [value]="assetDetail?.DatabaseImpact"
+                          [showValue]="false"
+                          tooltipStyleClass="custom-tooltip"
+                          [style]="{ height: '0.5vh' }"
+                          unit=""
+                          [ngClass]="{
+                            'progress-green':
+                              assetDetail?.DatabaseImpact > 0 &&
+                              assetDetail?.DatabaseImpact <= 30,
+                            'progress-orange':
+                              assetDetail?.DatabaseImpact > 30 &&
+                              assetDetail?.DatabaseImpact <= 70,
+                            'progress-red':
+                              assetDetail?.DatabaseImpact > 70 &&
+                              assetDetail?.HardwareImpact <= 100
+                          }"
+                        ></p-progressBar>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-12 col-sm-12 col-lg-12 col-xl-12">
+                <div class="d-flex flex-column">
+                  <div class="impact-card">
+                    <div class="row gx-2 gy-2">
+                      <div
+                        class="col-md-4 col-sm-4 col-lg-4 col-xl-4 d-flex justify-content-start"
+                      >
+                        <div class="value-text">API</div>
+                      </div>
+                      <div class="col-md-2 col-sm-2 col-lg-2 col-xl-2">
+                        <div class="value-text">
+                          {{
+                            assetDetail?.APIImpact ? assetDetail?.APIImpact : 0
+                          }}
+                        </div>
+                      </div>
+                      <div class="col-md-6 col-sm-6 col-lg-6 col-xl-6 mt-2-5">
+                        <p-progressBar
+                          [value]="assetDetail?.APIImpact"
+                          [showValue]="false"
+                          tooltipStyleClass="custom-tooltip"
+                          [style]="{ height: '0.5vh' }"
+                          unit=""
+                          [ngClass]="{
+                            'progress-green':
+                              assetDetail?.APIImpact > 0 &&
+                              assetDetail?.APIImpact <= 30,
+                            'progress-orange':
+                              assetDetail?.APIImpact > 30 &&
+                              assetDetail?.APIImpact <= 70,
+                            'progress-red':
+                              assetDetail?.APIImpact > 70 &&
+                              assetDetail?.APIImpact <= 100
+                          }"
+                        ></p-progressBar>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-9 col-lg-9 col-xl-9">
+      <div class="row gx-2 gy-2 mb-2">
+        <div class="col-md-2 col-lg-2 col-xl-2">
+          <div class="card-neutral-00 p-2 h-100">
+            <div class="card-body">
+              <div
+                class="d-flex flex-column justify-content-between align-items-center"
+              >
+                <div>
+                  <div class="value-text text-center">
+                    Scanner Severity Score
+                  </div>
+                </div>
+                <div
+                  echarts
+                  [options]="scannerSeverity"
+                  class="gauge-scanner"
+                ></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-2 col-lg-2 col-xl-2">
+          <div class="card-neutral-00 p-2 h-100">
+            <div class="card-body">
+              <div
+                class="d-flex flex-column justify-content-between align-items-center"
+              >
+                <div class="value-text text-center">
+                  Vulnerability Discovery Score
+                </div>
+                <div echarts [options]="vulnScore" class="gauge-scanner"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-2 col-lg-2 col-xl-2">
+          <div class="card-neutral-00 h-100">
+            <div class="card-body">
+              <div
+                class="d-flex flex-column justify-content-between align-items-center"
+              >
+                <div class="value-text text-center">
+                  Environmental Discovery Score
+                </div>
+
+                <div echarts [options]="envScore" class="gauge-scanner"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-2 col-lg-2 col-xl-2">
+          <div
+            class="card-neutral-00 h-100 d-flex align-items-center justify-content-center"
+          >
+            <div
+              class="card-body p-2 d-flex flex-column align-items-center justify-content-between text-center"
+            >
+              <div class="value-text text-center">CPM Risk Score</div>
+
+              <div
+                echarts
+                [options]="cpmRiskScore"
+                class="gauge-scanner mb-1"
+              ></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 col-lg-4 col-xl-4">
+          <div
+            class="card-transparent1 gap-2 h-100 d-flex justify-content-center"
+          >
+            <div class="row gx-2">
+              <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                <div
+                  class="d-flex flex-column justify-content-between align-items-center"
+                >
+                  <div class="heading-text">Ransomware Details</div>
+                </div>
+              </div>
+              <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                <div class="d-flex justify-content-between px-2">
+                  <div class="value-text">Ransomware By IP</div>
+                  <div class="value-text-hover" (click)="ransomwareList()">
+                    {{ ransomwareCount }}
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                <div class="d-flex flex-row justify-content-between px-2">
+                  <div class="value-text">Anonymous Group Lead</div>
+                  <div class="value-text">
+                    {{ anonymousGroupLead }}
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                <div class="d-flex flex-row justify-content-between px-2">
+                  <div class="heading-text">CWE</div>
+                  <div class="heading-text-hover" (click)="cweList()">
+                    {{ totalCweCount }}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row gx-2 mb-2">
+        <div class="col-md-12 col-lg-12 col-xl-12">
+          <div class="card-neutral-00 p-3">
+            <div class="value-text mb-2">Asset Vulnerability Summary</div>
+            <div class="value-text">
+              {{ recommendationData ? recommendationData : "Check data input" }}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container-fluid mt-2" *ngIf="showTable">
+        <div class="row gx-2 gy-2">
+          <div class="col-md-12 col-sm-12 col-lg-12 col-xl-12">
+            <div class="grid flex-row justify-content-between w-full">
+              <div class="value flex justify-content-end pointer gap-2">
+                <i class="pi pi-times-circle close-icon" (click)="goBack()"></i>
+                <div class="flex justify-content-center align-items-center">
+                  <div class="cve-id">
+                    <div class="flex justify-content-center align-items-center">
+                      {{ listTitle }}
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="flex justify-content-end mb-1">
+                <div class="flex flex-row gap-1">
+                  <div class="flex flex-row download-container gap-1 mt-2">
+                    <div
+                      class="download-holder pointer"
+                      (click)="toggleDownloadMenu($event)"
+                    >
+                      <i class="pi pi-download download-btn"></i>
+                      <span>Download</span>
+                    </div>
+                    <p-tieredMenu
+                      #downloadMenu
+                      [model]="menuItems"
+                      [popup]="true"
+                      appendTo="body"
+                    ></p-tieredMenu>
+                  </div>
+                  <div *ngIf="!showCheckBoxes">
+                    <button
+                      pButton
+                      type="button"
+                      severity="secondary"
+                      class="custom-button1"
+                      (click)="showCheckBox()"
+                    >
+                      Create Incident
+                    </button>
+                  </div>
+                  <div *ngIf="showCheckBoxes">
+                    <button
+                      pButton
+                      type="button"
+                      severity="secondary"
+                      class="custom-button1"
+                      (click)="showPopup()"
+                    >
+                      Create Ticket
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div (scroll)="onScroll($event)" class="scroll-div">
+              <p-table
+                [value]="tableData"
+                responsiveLayout="scroll"
+                [responsive]="true"
+                [scrollable]="true"
+              >
+                <ng-template pTemplate="header">
+                  <tr>
+                    <th *ngFor="let header of model[this.case].tableHeaders">
+                      {{ header.tableHeader }}
+                    </th>
+                  </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-product>
+                  <tr>
+                    <td
+                      *ngFor="let data of model[this.case].tableDetails"
+                      [ngClass]="{
+                        'truncate-description':
+                          data.tableDetail === 'description'
+                      }"
+                    >
+                      <span
+                        *ngIf="data.icon"
+                        [ngClass]="getClass(product[data.tableDetail])"
+                      >
+                        <i class="fa-solid fa-gauge"></i>
+                        {{ product[data.tableDetail] }}
+                      </span>
+                      <ng-container *ngIf="!data.icon">
+                        <ng-container
+                          *ngIf="
+                            data.tableDetail !== 'description' && !data.icon;
+                            else tooltipColumn
+                          "
+                        >
+                          {{ product[data.tableDetail] }}
+                        </ng-container>
+                        <ng-template #tooltipColumn>
+                          <span
+                            [pTooltip]="product.description"
+                            tooltipPosition="top"
+                            >{{ product.description }}</span
+                          >
+                        </ng-template>
+                      </ng-container>
+                    </td>
+                  </tr>
+                </ng-template>
+              </p-table>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row g-3">
+        <div class="col-md-4 col-lg-4 col-xl-4">
+          <div class="card-transparent d-flex flex-column h-100 gap-2 p-3">
+            <div
+              class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-2"
+            >
+              <div class="heading-text">Vulnerability By Severity</div>
+              <div
+                class="d-flex justify-content-center align-items-center flex-column"
+              >
+                <div class="value-text">
+                  {{ totalSeverityCount }}
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="d-flex flex-column justify-content-between flex-grow-1 gap-2"
+            >
+              <div class="w-100">
+                <p-progressBar
+                  [value]="getSeverityPercentage(hostSeverityData, 'Critical')"
+                  [showValue]="false"
+                  [style]="{ position: 'relative', height: '0.5vh' }"
+                  tooltipStyleClass="custom-tooltip"
+                  [styleClass]="'critical-bar'"
+                  unit=""
+                ></p-progressBar>
+                <div
+                  class="card-critical d-flex justify-content-between align-items-center"
+                  role="button"
+                  tabindex="0"
+                  (click)="getSeverityForVulnChart('Critical')"
+                  (keydown.enter)="getSeverityForVulnChart('Critical')"
+                >
+                  <div class="heading-text">Critical</div>
+                  <div class="text-center value-text">
+                    {{
+                      getSeverityCount(hostSeverityData, "Critical")
+                    }}
+                    vulnerabilities
+                  </div>
+                </div>
+              </div>
+
+              <div class="w-100">
+                <p-progressBar
+                  [value]="getSeverityPercentage(hostSeverityData, 'High')"
+                  [showValue]="false"
+                  [style]="{ position: 'relative', height: '0.5vh' }"
+                  tooltipStyleClass="custom-tooltip"
+                  [styleClass]="'high-bar'"
+                  unit=""
+                ></p-progressBar>
+                <div
+                  class="card-high d-flex justify-content-between align-items-center"
+                  role="button"
+                  tabindex="0"
+                  (click)="getSeverityForVulnChart('High')"
+                  (keydown.enter)="getSeverityForVulnChart('High')"
+                >
+                  <div class="heading-text">High</div>
+                  <div class="text-center value-text">
+                    {{
+                      getSeverityCount(hostSeverityData, "High")
+                    }}
+                    vulnerabilities
+                  </div>
+                </div>
+              </div>
+
+              <div class="w-100">
+                <p-progressBar
+                  [value]="getSeverityPercentage(hostSeverityData, 'Medium')"
+                  [showValue]="false"
+                  [style]="{ position: 'relative', height: '0.5vh' }"
+                  tooltipStyleClass="custom-tooltip"
+                  [styleClass]="'medium-bar'"
+                  unit=""
+                ></p-progressBar>
+                <div
+                  class="card-medium d-flex justify-content-between align-items-center"
+                >
+                  <div class="heading-text">Medium</div>
+                  <div
+                    class="text-center value-text"
+                    role="button"
+                    tabindex="0"
+                    (click)="getSeverityForVulnChart('Medium')"
+                    (keydown.enter)="getSeverityForVulnChart('Medium')"
+                  >
+                    {{
+                      getSeverityCount(hostSeverityData, "Medium")
+                    }}
+                    vulnerabilities
+                  </div>
+                </div>
+              </div>
+
+              <div class="w-100">
+                <p-progressBar
+                  [value]="getSeverityPercentage(hostSeverityData, 'Low')"
+                  [showValue]="false"
+                  [style]="{ position: 'relative', height: '0.5vh' }"
+                  tooltipStyleClass="custom-tooltip"
+                  [styleClass]="'low-bar'"
+                  unit=""
+                ></p-progressBar>
+                <div
+                  class="card-low d-flex justify-content-between align-items-center"
+                >
+                  <div class="heading-text">Low</div>
+                  <div
+                    class="value-text text-center"
+                    role="button"
+                    tabindex="0"
+                    (click)="getSeverityForVulnChart('Low')"
+                    (keydown.enter)="getSeverityForVulnChart('Low')"
+                  >
+                    {{
+                      getSeverityCount(hostSeverityData, "Low")
+                    }}
+                    vulnerabilities
+                  </div>
+                </div>
+              </div>
+
+              <div class="w-100">
+                <p-progressBar
+                  [value]="getSeverityPercentage(hostSeverityData, 'None')"
+                  [showValue]="false"
+                  [style]="{ position: 'relative', height: '0.5vh' }"
+                  tooltipStyleClass="custom-tooltip"
+                  styleClass="none-bar"
+                  unit="%"
+                ></p-progressBar>
+                <div
+                  class="card-none d-flex justify-content-between align-items-center"
+                >
+                  <div class="heading-text">None</div>
+                  <div
+                    class="value-text text-center"
+                    role="button"
+                    tabindex="0"
+                    (click)="getSeverityForVulnChart('None')"
+                    (keydown.enter)="getSeverityForVulnChart('None')"
+                  >
+                    {{
+                      getSeverityCount(hostSeverityData, "None")
+                    }}
+                    vulnerabilities
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4 col-lg-4 col-xl-4">
+          <div class="card-transparent d-flex flex-column h-100 gap-2 p-3">
+            <div
+              class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-2"
+            >
+              <div class="heading-text">Patch By Severity</div>
+              <div
+                class="d-flex justify-content-center align-items-center flex-column"
+              >
+                <div class="value-text">
+                  {{ totalPatchSeverityCount }}
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="d-flex flex-column justify-content-between flex-grow-1 gap-2"
+            >
+              <div class="w-100">
+                <p-progressBar
+                  [value]="getSeverityPercentage(patchSeverityData, 'Critical')"
+                  [showValue]="false"
+                  [style]="{ position: 'relative', height: '0.5vh' }"
+                  tooltipStyleClass="custom-tooltip"
+                  [styleClass]="'critical-bar'"
+                  unit=""
+                ></p-progressBar>
+                <div
+                  class="card-critical d-flex justify-content-between align-items-center"
+                  role="button"
+                  tabindex="0"
+                  (click)="getSeverityForPatchChart('Critical')"
+                  (keydown.enter)="getSeverityForPatchChart('Critical')"
+                >
+                  <div class="heading-text">Critical</div>
+                  <div class="heading-text">
+                    {{
+                      getSeverityCount(patchSeverityData, "Critical")
+                    }}
+                    Patches
+                  </div>
+                </div>
+              </div>
+
+              <div class="w-100">
+                <p-progressBar
+                  [value]="getSeverityPercentage(patchSeverityData, 'High')"
+                  [showValue]="false"
+                  [style]="{ position: 'relative', height: '0.5vh' }"
+                  tooltipStyleClass="custom-tooltip"
+                  [styleClass]="'high-bar'"
+                  unit=""
+                ></p-progressBar>
+                <div
+                  class="card-high d-flex justify-content-between align-items-center"
+                  role="button"
+                  tabindex="0"
+                  (click)="getSeverityForPatchChart('High')"
+                  (keydown.enter)="getSeverityForPatchChart('High')"
+                >
+                  <div class="heading-text">High</div>
+                  <div class="heading-text">
+                    {{ getSeverityCount(patchSeverityData, "High") }} Patches
+                  </div>
+                </div>
+              </div>
+
+              <div class="w-100">
+                <p-progressBar
+                  [value]="getSeverityPercentage(patchSeverityData, 'Medium')"
+                  [showValue]="false"
+                  [style]="{ position: 'relative', height: '0.5vh' }"
+                  tooltipStyleClass="custom-tooltip"
+                  [styleClass]="'medium-bar'"
+                  unit=""
+                ></p-progressBar>
+                <div
+                  class="card-medium d-flex justify-content-between align-items-center"
+                  role="button"
+                  tabindex="0"
+                  (click)="getSeverityForPatchChart('Medium')"
+                  (keydown.enter)="getSeverityForPatchChart('Medium')"
+                >
+                  <div class="heading-text">Medium</div>
+                  <div class="heading-text">
+                    {{ getSeverityCount(patchSeverityData, "Medium") }} Patches
+                  </div>
+                </div>
+              </div>
+
+              <div class="w-100">
+                <p-progressBar
+                  [value]="getSeverityPercentage(patchSeverityData, 'Low')"
+                  [showValue]="false"
+                  [style]="{ position: 'relative', height: '0.5vh' }"
+                  tooltipStyleClass="custom-tooltip"
+                  [styleClass]="'low-bar'"
+                  unit=""
+                ></p-progressBar>
+                <div
+                  class="card-low d-flex justify-content-between align-items-center"
+                  role="button"
+                  tabindex="0"
+                  (click)="getSeverityForPatchChart('Low')"
+                  (keydown.enter)="getSeverityForPatchChart('Low')"
+                >
+                  <div class="heading-text">Low</div>
+                  <div class="heading-text">
+                    {{ getSeverityCount(patchSeverityData, "Low") }} Patches
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4 col-lg-4 col-xl-4">
+          <div class="card-transparent d-flex flex-column h-100 gap-2 p-3">
+            <div
+              class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-2"
+            >
+              <div class="heading-text">KEV By Severity</div>
+              <div
+                class="d-flex justify-content-center align-items-center flex-column"
+              >
+                <div class="value-text">
+                  {{ totalSeverityCount }}
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="d-flex flex-column justify-content-between flex-grow-1 gap-2"
+            >
+              <div class="w-100">
+                <p-progressBar
+                  [value]="getSeverityPercentage(kevSeverityData, 'Critical')"
+                  [showValue]="false"
+                  [style]="{ position: 'relative', height: '0.5vh' }"
+                  tooltipStyleClass="custom-tooltip"
+                  [styleClass]="'critical-bar'"
+                  unit=""
+                ></p-progressBar>
+                <div
+                  class="card-critical d-flex justify-content-between align-items-center"
+                  role="button"
+                  tabindex="0"
+                  (click)="getSeverityForkevChart('Critical')"
+                  (keydown.enter)="getSeverityForkevChart('Critical')"
+                >
+                  <div class="heading-text">Critical</div>
+                  <div class="heading-text">
+                    {{ getSeverityCount(kevSeverityData, "Critical") }} Vulnerabilities
+                  </div>
+                </div>
+              </div>
+
+              <div class="w-100">
+                <p-progressBar
+                  [value]="getSeverityPercentage(kevSeverityData, 'High')"
+                  [showValue]="false"
+                  [style]="{ position: 'relative', height: '0.5vh' }"
+                  tooltipStyleClass="custom-tooltip"
+                  [styleClass]="'high-bar'"
+                  unit=""
+                ></p-progressBar>
+                <div
+                  class="card-high d-flex justify-content-between align-items-center"
+                  role="button"
+                  tabindex="0"
+                  (click)="getSeverityForkevChart('High')"
+                  (keydown.enter)="getSeverityForkevChart('High')"
+                >
+                  <div class="heading-text">High</div>
+                  <div class="heading-text">
+                    {{ getSeverityCount(kevSeverityData, "High") }} Vulnerabilities
+                  </div>
+                </div>
+              </div>
+
+              <div class="w-100">
+                <p-progressBar
+                  [value]="getSeverityPercentage(kevSeverityData, 'Medium')"
+                  [showValue]="false"
+                  [style]="{ position: 'relative', height: '0.5vh' }"
+                  tooltipStyleClass="custom-tooltip"
+                  [styleClass]="'medium-bar'"
+                  unit=""
+                ></p-progressBar>
+                <div
+                  class="card-medium d-flex justify-content-between align-items-center"
+                  role="button"
+                  tabindex="0"
+                  (click)="getSeverityForkevChart('Medium')"
+                  (keydown.enter)="getSeverityForkevChart('Medium')"
+                >
+                  <div class="heading-text">Medium</div>
+                  <div class="heading-text">
+                    {{ getSeverityCount(kevSeverityData, "Medium") }} Vulnerabilities
+                  </div>
+                </div>
+              </div>
+
+              <div class="w-100">
+                <p-progressBar
+                  [value]="getSeverityPercentage(kevSeverityData, 'Low')"
+                  [showValue]="false"
+                  [style]="{ position: 'relative', height: '0.5vh' }"
+                  tooltipStyleClass="custom-tooltip"
+                  [styleClass]="'low-bar'"
+                  unit=""
+                ></p-progressBar>
+                <div
+                  class="card-low d-flex justify-content-between align-items-center"
+                  role="button"
+                  tabindex="0"
+                  (click)="getSeverityForkevChart('Low')"
+                  (keydown.enter)="getSeverityForkevChart('Low')"
+                >
+                  <div class="heading-text">Low</div>
+                  <div class="heading-text">
+                    {{ getSeverityCount(kevSeverityData, "Low") }} Vulnerabilities
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row gx-2 gy-2 mb-2">
+        <div class="row gx-2 gy-2">
+          <div class="col-md-4 col-sm-4 col-lg-4 col-xl-4">
+            <div class="row gx-2 gy-2">
+              <div class="col-md-12 col-sm-12 col-lg-12 col-xl-12">
+                <div class="card-transparent h-100">
+                  <div class="d-flex flex-row align-items-center">
+                    <div class="value-text w-50">Serial Number</div>
+                    <div class="value-text w-50">
+                      {{
+                        assetDetail?.SerialNumber
+                          ? assetDetail?.SerialNumber
+                          : "Check data input"
+                      }}
+                    </div>
+                  </div>
+
+                  <div class="col-md-12 col-sm-12 col-lg-12 col-xl-12">
+                    <div class="d-flex flex-row align-items-center">
+                      <div class="value-text w-50">Mac Address</div>
+                      <div class="value-text w-50">
+                        {{
+                          assetDetail?.MACAddress
+                            ? assetDetail?.MACAddress
+                            : "Check data input"
+                        }}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-6 col-sm-6 col-lg-6 col-xl-6">
+                <div class="card-transparent h-100 d-flex align-items-center">
+                  <div class="d-flex flex-column gap-3">
+                    <div class="d-flex flex-column gap-1">
+                      <div class="value-text">Hardware Type</div>
+                      <div class="sub-value-text">
+                        {{
+                          assetDetail?.HardwareType
+                            ? assetDetail?.HardwareType
+                            : "Check data input"
+                        }}
+                      </div>
+                    </div>
+                    <div class="horizontal-line w-100"></div>
+                    <div class="d-flex flex-column gap-1">
+                      <div class="value-text">User Interaction</div>
+                      <div class="sub-value-text">
+                        {{
+                          assetDetail?.UserInteraction
+                            ? assetDetail?.UserInteraction
+                            : "Check data input"
+                        }}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6 col-sm-6 col-lg-6 col-xl-6">
+                <div class="col-md-12 col-sm-12 col-lg-12 col-xl-12">
+                  <div class="d-flex flex-row mb-2 align-items-center">
+                    <div class="card-transparent h-100 gap-2">
+                      <div
+                        class="row gx-2 gy-2 d-flex justify-content-center align-items-center"
+                      >
+                        <div class="value-text w-100">Compliance status</div>
+                        <div class="status-compliance">
+                          <div class="sub-value-text w-50">
+                            {{
+                              assetDetail?.ComplianceStatus
+                                ? assetDetail?.ComplianceStatus
+                                : "Check data input"
+                            }}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-12 col-sm-12 col-lg-12 col-xl-12">
+                  <div class="d-flex flex-row align-items-center">
+                    <div class="card-transparent h-100">
+                      <div
+                        class="row gx-2 gy-2 d-flex justify-content-center align-items-center"
+                      >
+                        <div class="value-text w-100">Maintenance Schedule</div>
+                        <div class="status-Maintainance gap-2">
+                          <div class="sub-value-text w-100">
+                            {{
+                              assetDetail?.MaintenanceSchedule
+                                ? assetDetail?.MaintenanceSchedule
+                                : "Check data input"
+                            }}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4 col-sm-4 col-lg-4 col-xl-4">
+            <div class="card-transparent h-100">
+              <div
+                class="row gx-2 gy-2 d-flex justify-content-center align-items-center"
+              >
+                <div class="col-md-12 col-sm-12 col-lg-12 col-xl-12">
+                  <div class="d-flex flex-row align-items-center">
+                    <div class="value-text w-50">System Type</div>
+                    <div class="sub-value-text w-50">
+                      {{
+                        assetDetail?.SystemType
+                          ? assetDetail?.SystemType
+                          : "Check data input"
+                      }}
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-lg-12 col-xl-12">
+                  <div class="d-flex flex-row align-items-center">
+                    <div class="value-text w-50">Hardware Configuration</div>
+                    <div class="sub-value-text w-50">
+                      {{
+                        assetDetail?.HardwareConfiguration
+                          ? assetDetail?.HardwareConfiguration
+                          : "Check data input"
+                      }}
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-lg-12 col-xl-12">
+                  <div class="d-flex flex-row align-items-center">
+                    <div class="value-text w-50">Software Configuration</div>
+                    <div class="sub-value-text w-50">
+                      {{
+                        assetDetail?.SoftwareConfiguration
+                          ? assetDetail?.SoftwareConfiguration
+                          : "Check data input"
+                      }}
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-lg-12 col-xl-12">
+                  <div class="d-flex flex-row align-items-center">
+                    <div class="value-text w-50">GeoLocation</div>
+                    <div class="sub-value-text w-50">
+                      {{
+                        assetDetail?.PhysicalLocation
+                          ? assetDetail?.PhysicalLocation
+                          : "Check data input"
+                      }}
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-lg-12 col-xl-12">
+                  <div class="d-flex flex-row align-items-center">
+                    <div class="value-text w-50">Barcode</div>
+                    <div class="sub-value-text w-50">
+                      <ngx-barcode6
+                        [bc-format]="'CODE128'"
+                        bc-value="{{
+                          assetDetail?.Barcode ? assetDetail?.Barcode : 00000000
+                        }}"
+                        [bc-display-value]="true"
+                        [bc-height]="10"
+                        [bc-width]="0.8"
+                        [bc-margin]="0"
+                        [bc-font-size]="8"
+                      >
+                      </ngx-barcode6>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4 col-sm-4 col-lg-4 col-xl-4">
+            <div class="card-transparent h-100">
+              <div
+                class="row gx-2 gy-2 d-flex justify-content-center align-items-center"
+              >
+                <div class="col-md-12 col-sm-12 col-lg-12 col-xl-12">
+                  <div class="d-flex flex-row align-items-center">
+                    <div class="value-text w-50">Coordinates</div>
+                    <div class="sub-value-text w-50">
+                      {{
+                        assetDetail?.GeographicalCoordinates
+                          ? assetDetail?.GeographicalCoordinates
+                          : "Check data input"
+                      }}
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-lg-12 col-xl-12">
+                  <div class="d-flex flex-row align-items-center">
+                    <div class="value-text w-50">Vendor</div>
+                    <div class="sub-value-text w-50">
+                      {{
+                        assetDetail?.VendorName
+                          ? assetDetail?.VendorName
+                          : "Check data input"
+                      }}
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-lg-12 col-xl-12">
+                  <div class="d-flex flex-row align-items-center">
+                    <div class="value-text w-50">Vendor Contact</div>
+                    <div class="sub-value-text w-50">
+                      {{
+                        assetDetail?.VendorContact
+                          ? assetDetail?.VendorContact
+                          : "Check data input"
+                      }}
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-lg-12 col-xl-12">
+                  <div class="d-flex flex-row align-items-center">
+                    <div class="value-text w-50">Cost</div>
+                    <div class="sub-value-text w-50">
+                      {{
+                        assetDetail?.Cost
+                          ? "$ " + assetDetail?.Cost
+                          : "Check data input"
+                      }}
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-lg-12 col-xl-12">
+                  <div class="d-flex flex-row align-items-center">
+                    <div class="value-text w-50">QRCode</div>
+                    <div class="sub-value-text w-50">
+                      <qrcode
+                        qrdata="{{
+                          assetDetail?.QRcode ? assetDetail?.QRcode : 00000000
+                        }}"
+                        [width]="30"
+                        [elementType]="'canvas'"
+                        [margin]="1"
+                        [imageWidth]="30"
+                        [scale]="1"
+                        [imageHeight]="30"
+                        [allowEmptyString]="false"
+                      ></qrcode>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row gx-2 gy-2 tree-container">
+        <p-organizationChart
+          [value]="treeData"
+          [collapsible]="true"
+        ></p-organizationChart>
+      </div>
+    </div>
+  </div>
+</div>

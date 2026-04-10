@@ -1,0 +1,46 @@
+.asset-card-body {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 2vh;
+  border-radius: 5px;
+  box-shadow: 0vh 0vh 1vh 0vh var(--box-shadow);
+  border: 1px solid var(--button-color);
+  height: 20vh;
+  background-color: var(--neutral-25);
+  color: var(--text-color);
+}
+
+#box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 7vh;
+  width: 40vh;
+  border: 1px solid var(--button-color);
+  color: var(--text-color);
+  font-weight: 700;
+  margin-bottom: 2vh;
+}
+
+.customdivider {
+  border-color: #3f3f3f;
+}
+
+.label1 {
+  font-size: var(--text-md);
+  color:var(--text-color);
+  padding: 2vh;
+  display: inline-block;
+  min-width: 15vw;
+}
+
+.wid-line-rrrs {
+  background-color: var(--button-color);
+  width: 0.1vh;
+  height: 15vh;
+  margin-left: 5vh;
+  // position: relative;
+  align-self: center;
+  display: inline-flex;
+}

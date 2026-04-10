@@ -1,0 +1,24 @@
+
+@keyframes termBlink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+.log-line {
+  display: flex;
+  gap: 0.625rem;
+  opacity: 0;
+  animation: logFadeIn 0.2s ease forwards;
+}
+
+@keyframes logFadeIn {
+  from { opacity: 0; transform: translateY(3px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.log-ts      { color: var(--neutral-400); flex-shrink: 0; user-select: none; }
+.log-msg     { color: var(--green-400); }
+.badge-info  { color: var(--blue-400);   font-weight: 700; }
+.badge-warn  { color: var(--orange-300); font-weight: 700; }
+.badge-error { color: var(--red-400);    font-weight: 700; }
+.badge-ok    { color: var(--green-400);  font-weight: 700; }

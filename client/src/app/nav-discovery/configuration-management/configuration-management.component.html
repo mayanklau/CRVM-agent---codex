@@ -1,0 +1,365 @@
+<div class="tab-overflow"> 
+  <div class="d-flex ml-2">
+    <div class="large-text font-bold">Secure Configuration and Patch Environment</div>
+  </div>
+  <div class="container-fluid mt-2" *ngIf="showDashboard">
+    <div class="container-fluid">
+      <div class="row gx-2 gy-2">
+        <div class="col-md-3 col-sm-3 col-lg-3 col-xl-3">
+          <div class="card-transparent">
+            <div class="card-body p-4">
+              <div class="d-flex flex-column justify-content-start gap-2">
+                <div class="d-flex align-items-center gap-2">
+                  <div class="card-neutral-25">
+                    <img src="assets/images/sc-nodes.svg" class="image-size" alt="Nodes Image" />
+                  </div>
+                  <div class="heading-text font-neutral-500">
+                    Nodes
+                  </div>
+                </div>
+                <div class="text-xxl2-hover pointer" (click)="setActiveView('nodes')">
+                  {{ nodesData?.length || 0 }}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-3 col-lg-3 col-xl-3">
+          <div class="card-transparent">
+            <div class="card-body p-4">
+              <div class="d-flex flex-column justify-content-start gap-2">
+                <div class="d-flex align-items-center gap-2">
+                  <div class="card-neutral-25">
+                    <img src="assets/images/sc-pending.svg" class="image-size" alt="Pending Nodes Image" />
+                  </div>
+                  <div class="heading-text font-neutral-500">
+                    Pending Nodes
+                  </div>
+                </div>
+                <div class="text-xxl2-hover pointer" (click)="setActiveView('pendingNodes')">
+                  {{ pendingNodes?.length || 0 }}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-3 col-lg-3 col-xl-3">
+          <div class="card-transparent">
+            <div class="card-body p-4">
+              <div class="d-flex flex-column justify-content-start gap-2">
+                <div class="d-flex align-items-center gap-2">
+                  <div class="card-neutral-25">
+                    <img src="assets/images/sc-groups.svg" class="image-size" alt="Groups Image" />
+                  </div>
+                  <div class="heading-text font-neutral-500">
+                    Groups
+                  </div>
+                </div>
+                <div class="text-xxl2-hover pointer" (click)="setActiveView('groups')">
+                  {{ groups?.length || 0 }}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-3 col-lg-3 col-xl-3">
+          <div class="card-transparent">
+            <div class="card-body p-4">
+              <div class="d-flex flex-column justify-content-start gap-2">
+                <div class="d-flex align-items-center gap-2">
+                  <div class="card-neutral-25">
+                    <img src="assets/images/sc-rules.svg" class="image-size" alt="Rules Image" />
+                  </div>
+                  <div class="heading-text font-neutral-500">
+                    Rules
+                  </div>
+                </div>
+                <div class="text-xxl2-hover pointer" (click)="setActiveView('rules')">
+                  {{ rules?.length || 0 }}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-3 col-lg-3 col-xl-3">
+          <div class="card-transparent">
+            <div class="card-body p-4">
+              <div class="d-flex flex-column justify-content-start gap-2">
+                <div class="d-flex align-items-center gap-2">
+                  <div class="card-neutral-25">
+                    <img src="assets/images/sc-rulesCat.svg" class="image-size" alt="Rules Category Image" />
+                  </div>
+                  <div class="heading-text font-neutral-500">
+                    Rule Categories
+                  </div>
+                </div>
+                <div class="text-xxl2-hover pointer" (click)="setActiveView('rulesCategory')">
+                  {{ rulesCategory?.length || 0 }}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-3 col-lg-3 col-xl-3">
+          <div class="card-transparent">
+            <div class="card-body p-4">
+              <div class="d-flex flex-column justify-content-start gap-2">
+                <div class="d-flex align-items-center gap-2">
+                  <div class="card-neutral-25">
+                    <img src="assets/images/sc-tech.svg" class="image-size" alt="Techniques Image" />
+                  </div>
+                  <div class="heading-text font-neutral-500">
+                    Techniques
+                  </div>
+                </div>
+                <div class="text-xxl2-hover pointer" (click)="setActiveView('techniques')">
+                  {{ techniques?.length || 0 }}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-3 col-lg-3 col-xl-3">
+          <div class="card-transparent">
+            <div class="card-body p-4">
+              <div class="d-flex flex-column justify-content-start gap-2">
+                <div class="d-flex align-items-center gap-2">
+                  <div class="card-neutral-25">
+                    <img src="assets/images/sc-directive.svg" class="image-size" alt="Directives Image" />
+                  </div>
+                  <div class="heading-text font-neutral-500">
+                    Directives
+                  </div>
+                </div>
+                <div class="text-xxl2-hover pointer" (click)="setActiveView('directives')">
+                  {{ directives?.payload?.length || 0 }}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="mt-2">
+      <app-patch-posture></app-patch-posture>
+    </div>
+  </div>
+  <div *ngIf="!showDashboard">
+    <div class="d-flex justify-content-end align-items-center">
+      <app-custom-button
+        type="primary"
+        label="Back"
+        (btnClick)="showDashBoard()"
+      ></app-custom-button>
+    </div>
+    <div *ngIf="activeView === 'nodes'">
+      <div class="card-transparent d-flex justify-content-between align-items-center p-2 mt-2">
+        <div class="large-text">Nodes</div>
+        <span class="badge-scope heading-text">{{ nodesData?.length || 0 }} Nodes</span>
+      </div>
+      <div class="ids-table-container">
+        <table class="ids-data-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Hostname</th>
+              <th>Status</th>
+              <th>State</th>
+              <th>OS</th>
+              <th>Kernel</th>
+              <th>RAM (GB)</th>
+              <th>IP Address</th>
+              <th>Provider</th>
+              <th>Node Kind</th>
+              <th>Last Run</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let n of nodesData; let i = index">
+              <td>{{ i + 1 }}</td>
+              <td>{{ n.hostname }}</td>
+              <td>{{ n.status }}</td>
+              <td>{{ n.state }}</td>
+              <td>{{ n.os?.fullName }}</td>
+              <td>{{ n.os?.kernelVersion }}</td>
+              <td>{{ (n.ram / (1024*1024*1024)).toFixed(2) }}</td>
+              <td>{{ n.ipAddresses[n.ipAddresses.length - 1] }}</td>
+              <td>{{ n.machine?.provider }}</td>
+              <td>{{ n.managementTechnology[0]?.nodeKind }}</td>
+              <td>{{ n.lastRunDate | date:'yyyy-MM-dd HH:mm:ss' }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div *ngIf="activeView === 'pendingNodes'">
+      <div class="card-transparent d-flex justify-content-between align-items-center p-2 mt-2">
+        <div class="large-text">Pending Nodes</div>
+        <span class="badge-scope heading-text">{{ pendingNodes?.length || 0 }} Pending Nodes</span>
+      </div>
+      <div class="ids-table-container" *ngIf="pendingNodes && pendingNodes.length > 0">
+        <p>Pending nodes data would be displayed here</p>
+      </div>
+      <div *ngIf="!pendingNodes || pendingNodes.length === 0">
+        <p>No pending nodes found</p>
+      </div>
+    </div>
+
+    <div *ngIf="activeView === 'groups'">
+      <div class="card-transparent d-flex justify-content-between align-items-center p-2 mt-2">
+        <div class="large-text">Groups</div>
+        <span class="badge-scope heading-text">{{ groups?.length || 0 }} Groups</span>
+      </div>
+      <div class="ids-table-container">
+        <table class="ids-data-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Display Name</th>
+              <th>Description</th>
+              <th>Category</th>
+              <th>Dynamic</th>
+              <th>Enabled</th>
+              <th>System</th>
+              <th>Node Count</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let g of groups; let i = index">
+              <td>{{ i + 1 }}</td>
+              <td>{{ g.displayName }}</td>
+              <td>{{ g.description || '—' }}</td>
+              <td>{{ g.category }}</td>
+              <td>{{ g.dynamic ? 'Yes' : 'No' }}</td>
+              <td>{{ g.enabled ? 'Yes' : 'No' }}</td>
+              <td>{{ g.system ? 'Yes' : 'No' }}</td>
+              <td>{{ g.nodeIds?.length || 0 }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div *ngIf="activeView === 'rules'">
+      <div class="card-transparent d-flex justify-content-between align-items-center p-2 mt-2">
+        <div class="large-text">Rules</div>
+        <span class="badge-scope heading-text">{{ rules?.length || 0 }} Rules</span>
+      </div>
+      <div class="ids-table-container">
+        <table class="ids-data-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Display Name</th>
+              <th>Description</th>
+              <th>Category</th>
+              <th>Directives</th>
+              <th>Enabled</th>
+              <th>System</th>
+              <th>Policy Mode</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let r of rules; let i = index">
+              <td>{{ i + 1 }}</td>
+              <td>{{ r.displayName }}</td>
+              <td>{{ r.shortDescription || '—' }}</td>
+              <td>{{ r.categoryId }}</td>
+              <td>{{ r.directives?.length || 0 }}</td>
+              <td>{{ r.enabled ? 'Yes' : 'No' }}</td>
+              <td>{{ r.system ? 'Yes' : 'No' }}</td>
+              <td>{{ r.policyMode }}</td>
+              <td>{{ r.status?.value || '—' }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div *ngIf="activeView === 'rulesCategory'">
+      <div class="card-transparent d-flex justify-content-between align-items-center p-2 mt-2">
+        <div class="large-text">Rule Categories</div>
+        <span class="badge-scope heading-text">{{ rulesCategory?.length || 0 }} Categories</span>
+      </div>
+      <div class="ids-table-container" *ngIf="rulesCategory && rulesCategory.length > 0">
+        <p>Rule categories data would be displayed here</p>
+      </div>
+      <div *ngIf="!rulesCategory || rulesCategory.length === 0">
+        <p>No rule categories found</p>
+      </div>
+    </div>
+
+    <div *ngIf="activeView === 'techniques'">
+      <div class="card-transparent d-flex justify-content-between align-items-center p-2 mt-2">
+        <div class="large-text">Techniques</div>
+        <span class="badge-scope heading-text">{{ techniques?.length || 0 }} Techniques</span>
+      </div>
+      <div class="ids-table-container" *ngIf="techniques && techniques.length > 0">
+        <table class="ids-data-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Name</th>
+              <th>ID</th>
+              <th>Version</th>
+              <th>Source</th>
+              <th>Category</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let t of techniques; let i = index">
+              <td>{{ i + 1 }}</td>
+              <td>{{ t.name }}</td>
+              <td>{{ t.id }}</td>
+              <td>{{ t.version }}</td>
+              <td>{{ t.source || '-' }}</td>
+              <td>{{ t.category || '-' }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div *ngIf="!techniques || techniques.length === 0">
+        <p>No techniques found</p>
+      </div>
+    </div>
+
+    <div *ngIf="activeView === 'directives'">
+      <div class="card-transparent d-flex justify-content-between align-items-center p-2 mt-2">
+        <div class="large-text">Directives</div>
+        <span class="badge-scope heading-text">{{ directives?.payload?.length || 0 }} Directives</span>
+      </div>
+      <div class="ids-table-container">
+        <table class="ids-data-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Display Name</th>
+              <th>Description</th>
+              <th>Technique</th>
+              <th>Version</th>
+              <th>Priority</th>
+              <th>Enabled</th>
+              <th>System</th>
+              <th>Policy Mode</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let d of directives?.payload; let i = index">
+              <td>{{ i + 1 }}</td>
+              <td>{{ d.displayName }}</td>
+              <td>{{ d.shortDescription || '—' }}</td>
+              <td>{{ d.techniqueName }}</td>
+              <td>{{ d.techniqueVersion }}</td>
+              <td>{{ d.priority }}</td>
+              <td>{{ d.enabled ? 'Yes' : 'No' }}</td>
+              <td>{{ d.system ? 'Yes' : 'No' }}</td>
+              <td>{{ d.policyMode }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,23 @@
+.button{
+  min-width: 5vw;
+  border-radius: 0.5vh;
+  max-height: 3vh;
+}
+
+.inputbox{
+  padding: 1vh;
+  width: 12vw;
+  height: 4vh;
+}
+
+::ng-deep .custom-select-button .p-button {
+  padding: 1vh;
+  background-color: var(--neutral-25);
+  color: var(--text-color);
+  border: none;
+}
+
+::ng-deep .custom-select-button .p-button.p-highlight {
+  color: white;
+  background-color: #003b7d;
+}

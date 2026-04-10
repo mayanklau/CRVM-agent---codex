@@ -1,0 +1,298 @@
+<div class="container-fluid">
+  <div class="row gx-2 align-items-stretch">
+    <div class="col-md-8 col-lg-8">
+      <div class="row gx-2">
+        <div class="col-md-4 col-lg-4"></div>
+        <div class="col-md-4 col-lg-4">
+          <div
+            class="card-transparent border-blue-800 p-3 d-flex justify-content-center align-items-center"
+          >
+            <div class="d-flex flex-column gap-2">
+              <div
+                class="d-flex flex-row gap-2 align-items-center justify-content-center"
+              >
+                <div class="card-transparent bg-blue-900-05 pt-0 pb-0">
+                  <span class="pi pi-globe font-blue-400 value-text"></span>
+                </div>
+                <span class="heading-text">Domain</span>
+              </div>
+              <span class="heading-text font-bold"
+                >testtaxaidfiling.securetaxfilings</span
+              >
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 col-lg-4"></div>
+      </div>
+      <div class="row gx-2 mt-2">
+        <div class="col">
+          <div
+            class="card-transparent-no-border d-flex align-items-center h-100"
+          >
+            <div class="d-flex flex-column align-items-center">
+              <span class="line-subdomain bg-teal-600"></span>
+
+              <div class="card-primary border-radius pt-0 pb-0">
+                <i
+                  class="fa-solid fa-puzzle-piece large-text font-teal-600"
+                ></i>
+              </div>
+
+              <span class="line-subdomain bg-teal-600"></span>
+            </div>
+            <div
+              class="text-center d-flex flex-column gap-2 justify-content-center align-items-center flex-grow-1"
+            >
+              <div class="heading-text">Subdomain Identified</div>
+              <div class="font-bold">1</div>
+            </div>
+          </div>
+        </div>
+        <div class="col">
+          <div
+            class="card-transparent-no-border d-flex align-items-center h-100"
+          >
+            <div class="d-flex flex-column align-items-center">
+              <span class="line-subdomain bg-yellow"></span>
+
+              <div class="card-primary border-radius pt-0 pb-0">
+                <i class="pi pi-shield heading-text font-yellow pl-1 pr-1"></i>
+              </div>
+
+              <span class="line-subdomain bg-yellow"></span>
+            </div>
+            <div
+              class="text-center d-flex flex-column gap-2 justify-content-center align-items-center flex-grow-1"
+            >
+              <div class="heading-text">Total CVEs Identified</div>
+              <div class="font-bold">1</div>
+            </div>
+          </div>
+        </div>
+        <div class="col">
+          <div
+            class="card-transparent-no-border d-flex align-items-center h-100"
+          >
+            <div class="d-flex flex-column align-items-center">
+              <span class="line-subdomain bg-green-500"></span>
+
+              <div class="card-primary border-radius pt-0 pb-0">
+                <i
+                  class="pi pi-exclamation-triangle heading-text font-green-400 pl-1 pr-1"
+                ></i>
+              </div>
+
+              <span class="line-subdomain bg-green-500"></span>
+            </div>
+            <div
+              class="text-center d-flex flex-column gap-2 justify-content-center align-items-center flex-grow-1"
+            >
+              <div class="heading-text">Actively Exploited CVEs</div>
+              <div class="font-bold">1</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div
+      class="col-md-1 col-lg-1 d-flex align-items-center justify-content-center"
+    >
+      <div class="arrow-line"></div>
+    </div>
+    <div class="col-md-3 col-lg-3">
+      <div class="card-transparent-no-border h-100 d-flex flex-column gap-1">
+        <div echarts [options]="chartOption" class="gauge"></div>
+        <div
+          class="d-flex flex-column align-items-center text-center justify-content-center gap-1"
+        >
+          <span class="heading-text">High Risk</span>
+          <span class="heading-text">Overall Vulnerability Score</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p-divider></p-divider>
+</div>
+<div class="container-fluid">
+  <div class="row gx-2 mt-3">
+    <div class="col-md-7 col-lg-7 d-flex flex-column">
+      <div class="heading-text">Vulnerability Analysis</div>
+      <div class="row gx-2 flex-grow-1">
+        <div class="col-md-12 d-flex">
+          <div class="card-transparent h-100 w-100 d-flex align-items-center">
+            <div class="row w-100 gx-2">
+              <div
+                class="col-md-4 p-3 d-flex align-items-center justify-content-center"
+              >
+                <div
+                  class="card-transparent border-radius d-flex align-items-center justify-content-center border-neutral-100-dotted p-2 h-100 fixed-width fixed-height"
+                >
+                  <div
+                    class="card-transparent border-radius bg-gradient-m d-flex flex-column align-items-center justify-content-center p-4 w-100 h-100 fixed-width fixed-height-inner"
+                  >
+                    <span class="font-bold large-text">20</span>
+                    <span class="font-neutral-600 sub-value-text"
+                      >Issues Found</span
+                    >
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-8">
+                <div class="d-flex flex-column gap-3 p-3">
+                  <div class="d-flex flex-row gap-2 align-items-center w-100">
+                    <div class="tag bg-red-900-05 border-red-400 pt-0 pb-0">
+                      <span
+                        class="pi pi-exclamation-circle heading-text font-red"
+                      ></span>
+                    </div>
+                    <div class="d-flex flex-column flex-grow-1">
+                      <div
+                        class="d-flex flex-row justify-content-between align-items-center"
+                      >
+                        <span class="heading-text">Critical severity</span>
+                        <div class="large-text">
+                          1<span class="value-text">vulnerabilities</span>
+                        </div>
+                      </div>
+                      <p-progressBar
+                        [value]="1"
+                        [showValue]="false"
+                        [style]="{
+                          position: 'relative',
+                          height: '0.6vh',
+                          'border-radius': '3rem',
+                        }"
+                        tooltipStyleClass="custom-tooltip"
+                        unit=""
+                        [ngClass]="{
+                          'progress-blue': 55 * 100 > 0 && 55 * 100 <= 20,
+                          'progress-green': 55 * 100 > 20 && 55 * 100 <= 40,
+                          'progress-orange': 55 * 100 > 40 && 55 * 100 <= 80,
+                          'progress-red': 55 * 100 > 80 && 55 * 100 <= 100,
+                        }"
+                      ></p-progressBar>
+                    </div>
+                  </div>
+                  <div class="d-flex flex-row gap-2 align-items-center w-100">
+                    <div
+                      class="tag bg-orange-900-05 border-orange-400 pt-0 pb-0"
+                    >
+                      <span
+                        class="pi pi-exclamation-triangle heading-text font-orange"
+                      ></span>
+                    </div>
+                    <div class="d-flex flex-column flex-grow-1">
+                      <div
+                        class="d-flex flex-row justify-content-between align-items-center"
+                      >
+                        <span class="heading-text">High severity</span>
+                        <div class="large-text">
+                          1<span class="value-text">vulnerabilities</span>
+                        </div>
+                      </div>
+                      <p-progressBar
+                        [value]="1"
+                        [showValue]="false"
+                        [style]="{
+                          position: 'relative',
+                          height: '0.6vh',
+                          'border-radius': '3rem',
+                        }"
+                        tooltipStyleClass="custom-tooltip"
+                        unit=""
+                        [ngClass]="{
+                          'progress-blue': 55 * 100 > 0 && 55 * 100 <= 20,
+                          'progress-green': 55 * 100 > 20 && 55 * 100 <= 40,
+                          'progress-orange': 55 * 100 > 40 && 55 * 100 <= 80,
+                          'progress-red': 55 * 100 > 80 && 55 * 100 <= 100,
+                        }"
+                      ></p-progressBar>
+                    </div>
+                  </div>
+                  <div class="d-flex flex-row gap-2 align-items-center w-100">
+                    <div class="tag bg-green-900-05 border-green-500 pt-0 pb-0">
+                      <span
+                        class="pi pi-info-circle heading-text font-green"
+                      ></span>
+                    </div>
+                    <div class="d-flex flex-column flex-grow-1">
+                      <div
+                        class="d-flex flex-row justify-content-between align-items-center"
+                      >
+                        <span class="heading-text">Medium severity</span>
+                        <div class="large-text">
+                          1<span class="value-text">vulnerabilities</span>
+                        </div>
+                      </div>
+                      <p-progressBar
+                        [value]="1"
+                        [showValue]="false"
+                        [style]="{
+                          position: 'relative',
+                          height: '0.6vh',
+                          'border-radius': '3rem',
+                        }"
+                        tooltipStyleClass="custom-tooltip"
+                        unit=""
+                        [ngClass]="{
+                          'progress-blue': 55 * 100 > 0 && 55 * 100 <= 20,
+                          'progress-green': 55 * 100 > 20 && 55 * 100 <= 40,
+                          'progress-orange': 55 * 100 > 40 && 55 * 100 <= 80,
+                          'progress-red': 55 * 100 > 80 && 55 * 100 <= 100,
+                        }"
+                      ></p-progressBar>
+                    </div>
+                  </div>
+                  <div class="d-flex flex-row gap-2 align-items-center w-100">
+                    <div class="tag bg-blue-900-05 border-blue-500 pt-0 pb-0">
+                      <span
+                        class="pi pi-check-circle heading-text font-blue"
+                      ></span>
+                    </div>
+                    <div class="d-flex flex-column flex-grow-1">
+                      <div
+                        class="d-flex flex-row justify-content-between align-items-center"
+                      >
+                        <span class="heading-text">Low severity</span>
+                        <div class="large-text">
+                          1<span class="value-text">vulnerabilities</span>
+                        </div>
+                      </div>
+                      <p-progressBar
+                        [value]="1"
+                        [showValue]="false"
+                        [style]="{
+                          position: 'relative',
+                          height: '0.6vh',
+                          'border-radius': '3rem',
+                        }"
+                        tooltipStyleClass="custom-tooltip"
+                        unit=""
+                        [ngClass]="{
+                          'progress-blue': 55 * 100 > 0 && 55 * 100 <= 20,
+                          'progress-green': 55 * 100 > 20 && 55 * 100 <= 40,
+                          'progress-orange': 55 * 100 > 40 && 55 * 100 <= 80,
+                          'progress-red': 55 * 100 > 80 && 55 * 100 <= 100,
+                        }"
+                      ></p-progressBar>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-5 col-lg-5 d-flex flex-column">
+      <span class="heading-text">Sub - domain</span>
+      <div class="card-transparent flex-grow-1 p-3">
+        <div class="card-primary">
+          <span class="heading-text"
+            >sbx-testtaxaidfiling.securetaxfilings</span
+          >
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,421 @@
+<!-- <div class="matrix-wrapper overflow-auto">
+  <div class="row flex-nowrap gx-3">
+    <div class="col-auto" *ngFor="let column of matrix">
+      <div class="card-secondary min-width-card shadow-sm rounded-3">
+        <div class="card-neutral-50 text-center fw-bold">
+          <div>{{ column.category }}</div>
+          <div class="value-text small">{{ column.techniqueCount }} techniques</div>
+        </div>
+        <div class="card-body p-2 d-flex flex-column gap-2">
+          <div
+            *ngFor="let tech of column.techniques"
+            class="technique-cell value-text text-center p-2 rounded-2 fw-semibold"
+            [ngStyle]="{ 'background-color': getColor(tech.level) }"
+             [pTooltip]="tech.name + (tech.value ? ' - ' + tech.value : '')"
+            placement="top"
+          >
+            <div *ngIf="tech.value; else labelOnly">
+              <div>{{ tech.name }}</div>
+              <div class="small">{{ tech.value }}</div>
+            </div>
+            <ng-template #labelOnly>
+              <div class="value-text small">{{ tech.name }}</div>
+            </ng-template>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+ -->
+<div class="tab-overflow">
+  <ng-container *ngIf="chartData?.length">
+    <div class="sc-card flex flex-row">
+      <div style="display: flex; align-items: center; justify-content: center">
+        <div style="text-align: center">
+          <button
+            pButton
+            type="button"
+            class="ey-primary-button"
+            (click)="expand()"
+          >
+            {{ isExpanded ? "Hide SubTechniques" : "Show SubTechniques" }}
+          </button>
+          <!-- <p-button label="download" icon="pi pi-arrow-down" badgeSeverity="contrast" styleClass="m-0" [outlined]="true" (click)="downloadpage()"/> -->
+        </div>
+      </div>
+
+      <div class="ml-1 flex flex-row gdownload-container gap-1">
+        <div class="gdownload-holder">
+          <i
+            class="pi pi-download gdownload-btn"
+            (click)="mitreattack.toggle($event)"
+            tabindex="0"
+            (keydown.enter)="mitreattack.toggle($event)"
+            aria-label="Export Report"
+            role="button"
+          ></i>
+          <p-tieredMenu
+            #mitreattack
+            [model]="downloadItems"
+            [popup]="true"
+            appendTo="body"
+          ></p-tieredMenu>
+        </div>
+
+        <div class="flex justify-content-center font-medium"></div>
+      </div>
+    </div>
+
+    <div id="mitreattack" class="grid">
+      <div id="mitreattack1" class="col">
+        <div class="grid">
+          <div class="col col-margin">
+            <div class="card-primary d-flex justify-content-center align-items-center text-center">
+              <div class="heading-text">Reconnaissance</div>
+            </div>
+            <div *ngIf="chartData?.length" class="flex mt-2">
+              <div class="col" display="inline-block">
+                <ng-container *ngFor="let data of chartData; let i = index">
+                  <ng-container *ngIf="data['tacticName'] === 'Reconnaissance'">
+                    <app-crq-mitre-node
+                      *ngIf="data"
+                      [expanded]="isExpanded"
+                      [data]="data"
+                      [chartData]="chartData"
+                    ></app-crq-mitre-node>
+                  </ng-container>
+                </ng-container>
+              </div>
+            </div>
+          </div>
+
+          <div class="col col-margin">
+            <div class="card-primary d-flex justify-content-center align-items-center text-center">
+              <div class="heading-text">Resource Development</div>
+            </div>
+            <div *ngIf="chartData?.length" class="flex mt-2">
+              <div class="col" display="inline-block">
+                <ng-container *ngFor="let data of chartData">
+                  <ng-container
+                    *ngIf="data['tacticName'] === 'Resource Development'"
+                  >
+                    <app-crq-mitre-node
+                      *ngIf="data"
+                      [data]="data"
+                      [expanded]="isExpanded"
+                      [chartData]="chartData"
+                    ></app-crq-mitre-node>
+                  </ng-container>
+                </ng-container>
+              </div>
+            </div>
+          </div>
+
+          <div class="col col-margin">
+            <div class="card-primary d-flex justify-content-center align-items-center text-center">
+              <div class="heading-text">Initial Access</div>
+            </div>
+            <div *ngIf="chartData?.length" class="flex mt-2">
+              <div class="col" display="inline-block">
+                <ng-container *ngFor="let data of chartData">
+                  <ng-container *ngIf="data['tacticName'] === 'Initial Access'">
+                    <app-crq-mitre-node
+                      *ngIf="data"
+                      [data]="data"
+                      [expanded]="isExpanded"
+                      [chartData]="chartData"
+                    ></app-crq-mitre-node>
+                  </ng-container>
+                </ng-container>
+              </div>
+            </div>
+          </div>
+          <div class="col col-margin">
+            <div class="card-primary d-flex justify-content-center align-items-center text-center">
+              <div class="heading-text">Execution</div>
+            </div>
+            <div *ngIf="chartData?.length" class="flex mt-2">
+              <div class="col" display="inline-block">
+                <ng-container *ngFor="let data of chartData">
+                  <ng-container *ngIf="data['tacticName'] === 'Execution'">
+                    <app-crq-mitre-node
+                      *ngIf="data"
+                      [expanded]="isExpanded"
+                      [data]="data"
+                      [chartData]="chartData"
+                    ></app-crq-mitre-node>
+                  </ng-container>
+                </ng-container>
+              </div>
+            </div>
+          </div>
+
+          <div class="col col-margin">
+            <div class="card-primary d-flex justify-content-center align-items-center text-center">
+              <div class="heading-text">Persistence</div>
+            </div>
+            <div *ngIf="chartData?.length" class="flex mt-2">
+              <div class="col" display="inline-block">
+                <ng-container *ngFor="let data of chartData; let i = index">
+                  <ng-container *ngIf="data['tacticName'] === 'Persistence'">
+                    <app-crq-mitre-node
+                      *ngIf="data"
+                      [data]="data"
+                      [expanded]="isExpanded"
+                      [chartData]="chartData"
+                    ></app-crq-mitre-node>
+                  </ng-container>
+                </ng-container>
+              </div>
+            </div>
+          </div>
+          <div class="col col-margin">
+            <div class="card-primary d-flex justify-content-center align-items-center text-center">
+              <div class="heading-text">Privilege Escalation</div>
+            </div>
+            <div *ngIf="chartData?.length" class="flex mt-2">
+              <div class="col" display="inline-block">
+                <ng-container *ngFor="let data of chartData; let i = index">
+                  <ng-container
+                    *ngIf="data['tacticName'] === 'Privilege Escalation'"
+                  >
+                    <app-crq-mitre-node
+                      *ngIf="data"
+                      [data]="data"
+                      [expanded]="isExpanded"
+                      [chartData]="chartData"
+                    ></app-crq-mitre-node>
+                  </ng-container>
+                </ng-container>
+              </div>
+            </div>
+          </div>
+          <div class="col col-margin">
+            <div class="card-primary d-flex justify-content-center align-items-center text-center">
+              <div class="heading-text">Defense Evasion</div>
+            </div>
+            <div *ngIf="chartData?.length" class="flex mt-2">
+              <div class="col" display="inline-block">
+                <ng-container *ngFor="let data of chartData; let i = index">
+                  <ng-container
+                    *ngIf="data['tacticName'] === 'Defense Evasion'"
+                  >
+                    <app-crq-mitre-node
+                      *ngIf="data"
+                      [expanded]="isExpanded"
+                      [data]="data"
+                      [chartData]="chartData"
+                    ></app-crq-mitre-node>
+                  </ng-container>
+                </ng-container>
+              </div>
+            </div>
+          </div>
+          <div class="col col-margin">
+            <div class="card-primary d-flex justify-content-center align-items-center text-center">
+              <div class="heading-text">Credential Access</div>
+            </div>
+            <div *ngIf="chartData?.length" class="flex mt-2">
+              <div class="col" display="inline-block">
+                <ng-container *ngFor="let data of chartData; let i = index">
+                  <ng-container
+                    *ngIf="data['tacticName'] === 'Credential Access'"
+                  >
+                    <app-crq-mitre-node
+                      *ngIf="data"
+                      [expanded]="isExpanded"
+                      [data]="data"
+                      [chartData]="chartData"
+                    ></app-crq-mitre-node>
+                  </ng-container>
+                </ng-container>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col col-margin">
+        <div class="card-primary d-flex justify-content-center align-items-center text-center">
+          <div class="heading-text">Discovery</div>
+        </div>
+        <div *ngIf="chartData?.length" class="flex mt-2">
+          <div class="col" display="inline-block">
+            <ng-container *ngFor="let data of chartData; let i = index">
+              <ng-container *ngIf="data['tacticName'] === 'Discovery'">
+                <app-crq-mitre-node
+                  *ngIf="data"
+                  [data]="data"
+                  [expanded]="isExpanded"
+                  [chartData]="chartData"
+                ></app-crq-mitre-node>
+              </ng-container>
+            </ng-container>
+          </div>
+        </div>
+      </div>
+      <div id="mitreattack2" class="col">
+        <div class="grid">
+          <div class="col col-margin">
+            <div class="card-primary d-flex justify-content-center align-items-center text-center">
+              <div class="heading-text">Lateral Movement</div>
+            </div>
+            <div *ngIf="chartData?.length" class="flex mt-2">
+              <div class="col" display="inline-block">
+                <ng-container *ngFor="let data of chartData; let i = index">
+                  <ng-container
+                    *ngIf="data['tacticName'] === 'Lateral Movement'"
+                  >
+                    <app-crq-mitre-node
+                      *ngIf="data"
+                      [data]="data"
+                      [expanded]="isExpanded"
+                      [chartData]="chartData"
+                    ></app-crq-mitre-node>
+                  </ng-container>
+                </ng-container>
+              </div>
+            </div>
+          </div>
+
+          <div class="col col-margin">
+            <div class="card-primary d-flex justify-content-center align-items-center text-center">
+              <div class="heading-text">Collection</div>
+            </div>
+            <div *ngIf="chartData?.length" class="flex mt-2">
+              <div class="col" display="inline-block">
+                <ng-container *ngFor="let data of chartData; let i = index">
+                  <ng-container *ngIf="data['tacticName'] === 'Collection'">
+                    <app-crq-mitre-node
+                      *ngIf="data"
+                      [data]="data"
+                      [expanded]="isExpanded"
+                      [chartData]="chartData"
+                    ></app-crq-mitre-node>
+                  </ng-container>
+                </ng-container>
+              </div>
+            </div>
+          </div>
+          <div class="col col-margin">
+            <div class="card-primary d-flex justify-content-center align-items-center text-center">
+              <div class="heading-text">Command and Control</div>
+            </div>
+            <div *ngIf="chartData?.length" class="flex mt-2">
+              <div class="col" display="inline-block">
+                <ng-container *ngFor="let data of chartData; let i = index">
+                  <ng-container
+                    *ngIf="data['tacticName'] === 'Command and Control'"
+                  >
+                    <app-crq-mitre-node
+                      *ngIf="data"
+                      [data]="data"
+                      [expanded]="isExpanded"
+                      [chartData]="chartData"
+                    ></app-crq-mitre-node>
+                  </ng-container>
+                </ng-container>
+              </div>
+            </div>
+          </div>
+          <div class="col col-margin">
+            <div class="card-primary d-flex justify-content-center align-items-center text-center">
+              <div class="heading-text">Exfiltration</div>
+            </div>
+            <div *ngIf="chartData?.length" class="flex mt-2">
+              <div class="col" display="inline-block">
+                <ng-container *ngFor="let data of chartData; let i = index">
+                  <ng-container *ngIf="data['tacticName'] === 'Exfiltration'">
+                    <app-crq-mitre-node
+                      *ngIf="data"
+                      [data]="data"
+                      [expanded]="isExpanded"
+                      [chartData]="chartData"
+                    ></app-crq-mitre-node>
+                  </ng-container>
+                </ng-container>
+              </div>
+            </div>
+          </div>
+          <div class="col col-margin">
+            <div class="card-primary d-flex justify-content-center align-items-center text-center">
+              <div class="heading-text">Impact</div>
+            </div>
+            <div *ngIf="chartData?.length" class="flex mt-2">
+              <div class="col" display="inline-block">
+                <ng-container *ngFor="let data of chartData; let i = index">
+                  <ng-container *ngIf="data['tacticName'] === 'Impact'">
+                    <app-crq-mitre-node
+                      *ngIf="data"
+                      [data]="data"
+                      [expanded]="isExpanded"
+                      [chartData]="chartData"
+                    ></app-crq-mitre-node>
+                  </ng-container>
+                </ng-container>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+
+  <div *ngIf="display">
+    <div id="contentToExport">
+      <div class="tactic-container">
+        <div *ngFor="let tactic of tactics" class="tactic">
+          <div class="tactic-heading">
+            <span>{{ tactic.tacticName }}</span>
+          </div>
+          <div
+            *ngFor="
+              let technique of tactic.child.length > 0 ? [tactic] : tactic.child
+            "
+            class="technique"
+          >
+            <div class="technique-heading">
+              <span>{{ technique.techniqueName }}</span>
+            </div>
+            <div *ngFor="let ip of technique.ipData" class="ip-address">
+              <span class="ip-heading">{{ ip.ipAddress }}</span>
+              <div class="cve-list">
+                <span class="cve-heading">
+                  CVEs:
+                  <ng-container *ngFor="let cve of ip.cveIds; let last = last">
+                    {{ cve }}<span *ngIf="!last">, </span>
+                  </ng-container>
+                </span>
+              </div>
+            </div>
+            <div
+              *ngFor="let childTechnique of technique.child"
+              class="child-technique"
+            >
+              <div class="child-technique-heading">
+                <span>{{ childTechnique.techniqueName }}</span>
+              </div>
+              <div
+                *ngFor="let childIp of childTechnique.ipData"
+                class="child-ip-address"
+              >
+                <span class="ip-heading">{{ childIp.ipAddress }}</span>
+                <div class="cve-list">
+                  <span class="cve-heading">
+                    CVEs:
+                    <ng-container
+                      *ngFor="let childCve of childIp.cveIds; let last = last"
+                    >
+                      {{ childCve }}<span *ngIf="!last">, </span>
+                    </ng-container>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<p-toast key="downloadToast" position="top-right"></p-toast>

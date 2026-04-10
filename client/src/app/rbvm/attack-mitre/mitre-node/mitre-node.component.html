@@ -1,0 +1,122 @@
+<div [ngClass]="{ parent: isExpanded() }">
+  <div class="">
+    <div
+      class="flex"
+      style="justify-content: center"
+      [ngClass]="
+        getIPAssociatedCount(data['techniqueID']) ? 'countcard' : 'subcard'
+      "
+    >
+      <span
+        class="arrow"
+        *ngIf="isChildAvailable(data['child']) && !isExpanded()"
+        (click)="expandCompress(data)"
+        >&#9660;</span
+      >
+      <span
+        class="arrow"
+        *ngIf="isChildAvailable(data['child']) && isExpanded()"
+        (click)="expandCompress(data)"
+        >&#9650;</span
+      >
+      <div class="label2">
+        <span
+          class="pointer underlineOnHover"
+          (click)="getMitreDetails(data['techniqueName'])"
+        >
+          {{ data["techniqueName"] }}
+          {{
+            isChildAvailable(data["child"])
+              ? "(" + getAvailableChilds(data["child"]) + ")"
+              : ""
+          }}
+        </span>
+        <span
+          tooltipPosition="top"
+          class="badge pointer"
+          (click)="
+            getAttackTtpDetails(data['techniqueName'], data['techniqueID'])
+          "
+          *ngIf="getIPAssociatedCount(data['techniqueID'])"
+        >
+          {{ getIPAssociatedCount(data["techniqueID"]) }}</span
+        >
+
+        <ng-template #tooltipContent>
+          <i
+            class="pi pi-spin pi-spinner"
+            id="spin"
+            style="font-size: 1.5rem"
+            *ngIf="!toolTipData"
+          ></i>
+          <ng-container *ngIf="scanner == 'tenable'">
+            <div class="align-items-center">
+              <div *ngFor="let data of toolTipData">{{ data.IpAddress }}</div>
+            </div>
+          </ng-container>
+          <ng-container *ngIf="scanner == 'grype'">
+            <div class="align-items-center">
+              <div *ngFor="let data of toolTipData">{{ data.hostIP }}</div>
+            </div>
+          </ng-container>
+        </ng-template>
+      </div>
+    </div>
+  </div>
+
+  <ng-container *ngIf="isChildAvailable(data['child'])">
+    <div [ngClass]="{ hidden: !isExpanded() }">
+      <ng-container *ngFor="let childData of data['child']">
+        <div
+          (click)="getMitreDetails(childData['techniqueName'])"
+          class="pointer"
+          [ngClass]="
+            getIPAssociatedCount(data['techniqueID'])
+              ? 'red-child'
+              : 'childcard'
+          "
+          style="justify-content: center"
+        >
+          <!-- add click event here -->
+          <div class="childlabel">
+            <span class="pointer underlineOnHover">
+              {{ childData["techniqueName"] }}
+            </span>
+            <!-- <span
+              [pTooltip]="tooltipContent"
+              tooltipPosition="top"
+              class="badge"
+              *ngIf="getIPAssociatedCount(data['techniqueID'])"
+              (mouseover)="getAssociatedIPs(data['techniqueID'])"
+            >
+              {{ getIPAssociatedCount(data["techniqueID"]) }}</span
+            > -->
+
+            <ng-template #tooltipContent>
+              <i
+                class="pi pi-spin pi-spinner"
+                id="spin"
+                style="font-size: 1.5rem"
+                *ngIf="!toolTipData"
+              ></i>
+              <ng-container *ngIf="scanner == 'tenable'">
+                <div class="align-items-center">
+                  <div *ngFor="let data of toolTipData">
+                    {{ data.IpAddress }}
+                  </div>
+                </div>
+              </ng-container>
+              <ng-container *ngIf="scanner == 'grype'">
+                <div class="align-items-center">
+                  <div *ngFor="let data of toolTipData">
+                    {{ data.hostIP }}
+                  </div>
+                </div>
+              </ng-container>
+            </ng-template>
+          </div>
+        </div>
+      </ng-container>
+    </div>
+  </ng-container>
+</div>

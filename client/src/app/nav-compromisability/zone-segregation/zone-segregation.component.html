@@ -1,0 +1,27 @@
+<!-- 
+
+   <div class="heatmap-container">
+    <div class="sidebar-wrapper">
+      <div class="sidebar" [class.collapsed]="!isSidebarOpen">
+        <p-accordion>
+          <p-accordionTab *ngFor="let zone of sidebarData" [header]="zone.zone">
+            <ul>
+              <li *ngFor="let ip of zone.ips">
+                <a (click)="focusOnIP(ip)">{{ ip }}</a>
+              </li>
+            </ul>
+          </p-accordionTab>
+        </p-accordion>
+      </div>
+  
+      <div class="toggle-arrow" (click)="toggleSidebar()">
+        <span [ngClass]="isSidebarOpen ? 'arrow-left' : 'arrow-right'"></span>
+      </div>
+    </div>
+  
+    <div class="main-graph">
+      <div #heatmapContainer class="heatmap"></div>
+    </div>
+  </div>
+   -->
+   <div #container class="chart-container"></div>

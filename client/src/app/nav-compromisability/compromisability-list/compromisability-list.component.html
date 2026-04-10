@@ -1,0 +1,481 @@
+<div class="container-fluid">
+  <div class="row gx-2 gy-2">
+    <div class="col-md-3 col-lg-3">
+      <div
+        class="card-transparent h-100 p-3 d-flex flex-column justify-content-between rounded-3"
+      >
+        <div class="d-flex flex-row gap-2 align-items-center">
+          <div
+            class="mttc-card pi pi-stopwatch heading-text font-green p-2"
+          ></div>
+          <div class="heading-text">MTTC</div>
+        </div>
+        <div class="d-flex flex-column gap-2">
+          <div class="extra-large-text">{{ globalMttc }}</div>
+          <div class="value-text font-grey">Mean time to compromise</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3 col-lg-3">
+      <div
+        class="card-transparent h-100 p-3 d-flex flex-column justify-content-between rounded-3"
+      >
+        <div class="d-flex flex-row gap-2 align-items-center">
+          <div class="mttr-card pi pi-clock heading-text font-blue p-2"></div>
+          <div class="heading-text">MTTR</div>
+        </div>
+        <div class="d-flex flex-column gap-1">
+          <div class="extra-large-text">00:43:23*</div>
+          <div class="value-text font-grey">Mean time to respond</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3 col-lg-3">
+      <div
+        class="card-transparent h-100 p-3 d-flex flex-column justify-content-between rounded-3"
+      >
+        <div class="d-flex flex-row gap-2 align-items-center">
+          <div
+            class="assets-card pi pi-shield heading-text font-yellow p-2"
+          ></div>
+          <div class="heading-text">Total Assets by Severity</div>
+        </div>
+        <div class="extra-large-text font-yellow">
+          28<span class="large-text">/48*</span>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3 col-lg-3">
+      <div
+        class="card-transparent h-100 p-3 d-flex flex-column justify-content-between rounded-3"
+      >
+        <div class="d-flex flex-row gap-2 align-items-center">
+          <div
+            class="crown-card fa fa-solid fa-crown heading-text font-pink p-2"
+          ></div>
+          <div class="heading-text">Crown Jewels</div>
+        </div>
+        <div class="d-flex flex-column gap-2">
+          <div class="extra-large-text font-yellow">
+            3<span class="large-text">/22*</span>
+          </div>
+          <div class="value-text">By Severity</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="contentToExport" class="container-fluid">
+  <div class="large-text font-bold mt-1 mb-1">
+    Asset-wise Compromisability Prediction
+  </div>
+  <div
+    *ngIf="loading"
+    class="d-flex justify-content-center align-items-center mt-5 mb-5"
+  >
+    <div class="ey-loader">
+      <div class="ey-box"></div>
+      <div class="ey-box"></div>
+      <div class="ey-box"></div>
+    </div>
+  </div>
+  <div class="table-container" *ngIf="!loading" (scroll)="onScroll($event)">
+    <p-table [value]="attackList">
+      <ng-template pTemplate="header">
+        <tr>
+          <th class="sticky-header">IP Address</th>
+          <th class="sticky-header ID-column">Attack Technique ID</th>
+          <th class="sticky-header">Defend Technique ID</th>
+          <th class="sticky-header">CVEID's</th>
+          <th class="sticky-header">Severity</th>
+          <th class="sticky-header">MTTC</th>
+          <th class="sticky-header">MTTR</th>
+          <th class="sticky-header">Compromisability Score</th>
+          <th class="sticky-header">Hops</th>
+          <th class="sticky-header">Graph</th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-row let-i="rowIndex">
+        <tr>
+          <td>{{ row.IpAddress }}</td>
+          <td>
+            <div class="technique-container attack-technique-container">
+              <div class="chip-container margin-top-sm">
+                <span
+                  *ngFor="
+                    let asset of row.attackTechniqueID?.split(',')
+                      | slice : 0 : 4
+                  "
+                  class="chip-box"
+                  (click)="getAttackIdDetails(asset)"
+                >
+                  {{ asset }}
+                </span>
+              </div>
+              <div class="chip-container margin-top-sm">
+                <span
+                  *ngFor="
+                    let asset of row.attackTechniqueID?.split(',')
+                      | slice : 4 : 8
+                  "
+                  class="chip-box"
+                  (click)="getAttackIdDetails(asset)"
+                >
+                  {{ asset }}
+                </span>
+                <button
+                  *ngIf="row.attackTechniqueID?.split(',').length > 8"
+                  (click)="toggleShowAllAttack(row)"
+                  class="info-icon-button"
+                >
+                  <i
+                    class="fas"
+                    [ngClass]="
+                      row.showAllAttack ? 'fa-chevron-up' : 'fa-chevron-down'
+                    "
+                  ></i>
+                </button>
+              </div>
+              <div
+                *ngIf="row.showAllAttack"
+                [ngClass]="row.showAllAttackClass"
+                class="see-more-box"
+              >
+                <div class="chip-container-inside margin-top-sm">
+                  <span
+                    *ngFor="
+                      let asset of row.attackTechniqueID?.split(',').slice(8)
+                    "
+                    class="chip-box-inside"
+                    (click)="getAttackIdDetails(asset)"
+                  >
+                    {{ asset }}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </td>
+          <td>
+            <div class="technique-container defend-technique-container">
+              <div class="chip-container margin-top-sm">
+                <span
+                  *ngFor="
+                    let asset of row.defendTechniqueID?.split(',')
+                      | slice : 0 : 4
+                  "
+                  class="chip-box"
+                  (click)="getDefendIdDetails(asset)"
+                >
+                  {{ asset }}
+                </span>
+              </div>
+              <div class="chip-container margin-top-sm">
+                <span
+                  *ngFor="
+                    let asset of row.defendTechniqueID?.split(',')
+                      | slice : 4 : 8
+                  "
+                  class="chip-box"
+                  (click)="getDefendIdDetails(asset)"
+                >
+                  {{ asset }}
+                </span>
+                <button
+                  *ngIf="row.defendTechniqueID?.split(',').length > 8"
+                  (click)="toggleShowAllDefend(row)"
+                  class="info-icon-button"
+                >
+                  <i
+                    class="fas"
+                    [ngClass]="
+                      row.showAllDefend ? 'fa-chevron-up' : 'fa-chevron-down'
+                    "
+                  ></i>
+                </button>
+              </div>
+              <div *ngIf="row.showAllDefend" class="see-more-box">
+                <div class="chip-container-inside margin-top-sm">
+                  <span
+                    *ngFor="
+                      let asset of row.defendTechniqueID?.split(',').slice(8)
+                    "
+                    class="chip-box-inside"
+                    (click)="getDefendIdDetails(asset)"
+                  >
+                    {{ asset }}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </td>
+          <td>
+            <div class="technique-container cve-container">
+              <div class="chip-container margin-top-sm">
+                <span
+                  *ngFor="let asset of row.cveIDs?.split(',') | slice : 0 : 3"
+                  class="chip-box"
+                >
+                  {{ asset }}
+                </span>
+              </div>
+              <div class="chip-container margin-top-sm">
+                <span
+                  *ngFor="let asset of row.cveIDs?.split(',') | slice : 3 : 6"
+                  class="chip-box"
+                >
+                  {{ asset }}
+                </span>
+                <button
+                  *ngIf="row.cveIDs?.split(',').length > 6"
+                  (click)="toggleShowAllCve(row)"
+                  class="info-icon-button"
+                >
+                  <i
+                    class="fas"
+                    [ngClass]="
+                      row.showAllCve ? 'fa-chevron-up' : 'fa-chevron-down'
+                    "
+                  ></i>
+                </button>
+              </div>
+              <div *ngIf="row.showAllCve" class="see-more-box">
+                <div class="chip-container-inside margin-top-sm">
+                  <span
+                    *ngFor="let asset of row.cveIDs?.split(',').slice(6)"
+                    class="chip-box-inside"
+                  >
+                    {{ asset }}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </td>
+          <td>{{ row.severity }}</td>
+          <td>{{ row.MTTCDays }}</td>
+          <td>{{ row.MTTR }}</td>
+          <td>{{ row.compromisibilityProbabilityScore }}</td>
+          <td>{{ row.hops }}</td>
+          <td>
+            <div [id]="'graph-' + i"></div>
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+</div>
+
+<p-sidebar
+  *ngIf="showAttackSidebar"
+  [(visible)]="showAttackSidebar"
+  position="right"
+  [modal]="false"
+>
+  <ng-template pTemplate="header">
+    <div class="d-flex flex-row gap-2 align-items-center p-2">
+      <span class="large-text"><i class="fa-solid fa-eye font-red"></i></span>
+      <div class="heading-text">Attack Technique Details</div>
+    </div>
+  </ng-template>
+  <div
+    *ngIf="attackTechniqueDetails && attackTechniqueDetails.length"
+    class="p-3"
+  >
+    <div
+      class="d-flex flex-column gap-2"
+      *ngFor="let technique of attackTechniqueDetails"
+    >
+      <div class="d-flex flex-row justify-content-between align-items-center">
+        <div class="d-flex flex-row gap-2 align-items-center">
+          <i class="fa-solid fa-hashtag font-yellow"></i>
+          <div class="heading-text">Technique ID</div>
+        </div>
+        <div class="heading-text">:{{ technique.techniqueID }}</div>
+      </div>
+      <div class="d-flex flex-row justify-content-between align-items-center">
+        <div class="d-flex flex-row gap-2 align-items-center">
+          <i class="fa-solid fa-hashtag font-yellow"></i>
+          <div class="heading-text">Tactic ID</div>
+        </div>
+        <div class="heading-text">:{{ technique.tacticID }}</div>
+      </div>
+      <div class="card-neutral-25 p-3">
+        <div class="d-flex flex-column gap-2">
+          <div class="d-flex flex-column gap-2">
+            <div class="d-flex flex-row gap-2 align-items-center">
+              <i class="fa fa-solid fa-bug"></i>
+              <div class="heading-text">Technique Name :</div>
+            </div>
+            <div class="heading-text">{{ technique.techniqueName }}</div>
+          </div>
+          <div class="d-flex flex-column gap-2">
+            <div class="d-flex flex-row gap-2 align-items-center">
+              <i class="fa fa-solid fa-bug"></i>
+              <div class="heading-text">Technique Reference URL :</div>
+            </div>
+            <div class="heading-text">
+              <a
+                [href]="technique.techniqueRefURL"
+                target="_blank"
+                class="font-blue"
+                >{{ technique.techniqueRefURL }}</a
+              >
+            </div>
+          </div>
+          <div class="d-flex flex-column gap-2">
+            <div class="d-flex flex-row gap-2 align-items-center">
+              <i class="fa fa-solid fa-bug"></i>
+              <div class="heading-text">Technique Description :</div>
+            </div>
+            <div class="card-neutral-00">
+              <div
+                class="value-text multi-line-text-ellipsis lines-4"
+                pTooltip="{{ technique.techniqueDescription }}"
+                tooltipPosition="left"
+              >
+                {{ technique.techniqueDescription }}
+              </div>
+            </div>
+          </div>
+          <div class="d-flex flex-column gap-2">
+            <div class="d-flex flex-row gap-2 align-items-center">
+              <i class="fa fa-solid fa-bug"></i>
+              <div class="heading-text">Version :</div>
+            </div>
+            <div class="heading-text">{{ technique.techniqueVersion }}</div>
+          </div>
+          <div class="d-flex flex-column gap-2">
+            <div class="d-flex flex-row gap-2 align-items-center">
+              <i class="fa fa-solid fa-bug"></i>
+              <div class="heading-text">Parent Technique ID :</div>
+            </div>
+            <div class="heading-text">{{ technique.parentTechniqueID }}</div>
+          </div>
+        </div>
+        <div class="line"></div>
+        <div class="d-flex flex-column gap-2">
+          <div class="d-flex flex-column gap-2">
+            <div class="d-flex flex-row gap-2 align-items-center">
+              <i class="fa fa-solid fa-bug"></i>
+              <div class="heading-text">Tactic Name :</div>
+            </div>
+            <div class="heading-text">{{ technique.tacticName }}</div>
+          </div>
+          <div class="d-flex flex-column gap-2">
+            <div class="d-flex flex-row gap-2 align-items-center">
+              <i class="fa fa-solid fa-bug"></i>
+              <div class="heading-text">Tactic Reference URL :</div>
+            </div>
+            <div class="heading-text">
+              <a
+                [href]="technique.tacticRefURL"
+                target="_blank"
+                class="font-blue"
+                >{{ technique.tacticRefURL }}</a
+              >
+            </div>
+          </div>
+          <div class="d-flex flex-column gap-2">
+            <div class="d-flex flex-row gap-2 align-items-center">
+              <i class="fa fa-solid fa-bug"></i>
+              <div class="heading-text">Tactic Version :</div>
+            </div>
+            <div class="heading-text">{{ technique.tacticVersion }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</p-sidebar>
+
+<p-sidebar
+  *ngIf="showDefendSidebar"
+  [(visible)]="showDefendSidebar"
+  position="right"
+  [modal]="false"
+>
+  <ng-template pTemplate="header">
+    <div class="d-flex flex-row gap-2 align-items-center p-2">
+      <span class="large-text"><i class="fa-solid fa-eye font-green"></i></span>
+      <div class="heading-text">Defend Technique Details</div>
+    </div>
+  </ng-template>
+  <div
+    *ngIf="defendTechniqueDetails && defendTechniqueDetails.length"
+    class="p-3"
+  >
+    <div
+      class="d-flex flex-column gap-2"
+      *ngFor="let technique of defendTechniqueDetails"
+    >
+      <div class="d-flex flex-row justify-content-between align-items-center">
+        <div class="d-flex flex-row gap-2 align-items-center">
+          <i class="fa-solid fa-hashtag font-yellow"></i>
+          <div class="heading-text">Defend ID</div>
+        </div>
+        <div class="heading-text">:{{ technique.defendTechniqueID }}</div>
+      </div>
+      <div class="card-neutral-25 p-3">
+        <div class="d-flex flex-column gap-2">
+          <div class="d-flex flex-column gap-2">
+            <div class="d-flex flex-row gap-2 align-items-center">
+              <i class="fa fa-solid fa-bug"></i>
+              <div class="heading-text">Defend Tactic Name :</div>
+            </div>
+            <div class="heading-text">{{ technique.defendTacticName }}</div>
+          </div>
+          <div class="d-flex flex-column gap-2">
+            <div class="d-flex flex-row gap-2 align-items-center">
+              <i class="fa fa-solid fa-bug"></i>
+              <div class="heading-text">Defend Technique Name :</div>
+            </div>
+            <div class="heading-text">{{ technique.defendTechniqueName }}</div>
+          </div>
+          <div class="d-flex flex-column gap-2">
+            <div class="d-flex flex-row gap-2 align-items-center">
+              <i class="fa fa-solid fa-bug"></i>
+              <div class="heading-text">Technique Description :</div>
+            </div>
+            <div class="card-neutral-00">
+              <div
+                class="value-text multi-line-text-ellipsis lines-4"
+                pTooltip="{{ technique.defendTechniqueDescription }}"
+                tooltipPosition="left"
+              >
+                {{ technique.defendTechniqueDescription || "No Description" }}
+              </div>
+            </div>
+          </div>
+          <div class="d-flex flex-column gap-2">
+            <div class="d-flex flex-row gap-2 align-items-center">
+              <i class="fa fa-solid fa-bug"></i>
+              <div class="heading-text">Defend Artifact Relationship :</div>
+            </div>
+            <div class="d-flex flex-wrap gap-2 mt-1">
+              <span
+                *ngFor="let rel of technique.defendArtifactRelationship"
+                class="tactic-chip px-2 py-1 rounded-3 value-text"
+              >
+                {{ rel }}
+              </span>
+            </div>
+          </div>
+          <div class="d-flex flex-column gap-2">
+            <div class="d-flex flex-row gap-2 align-items-center">
+              <i class="fa fa-solid fa-bug"></i>
+              <div class="heading-text">Defend Artifact Name :</div>
+            </div>
+            <div class="d-flex flex-wrap gap-2 mt-1">
+              <span
+                *ngFor="let rel of technique.defendArtifactName"
+                class="tactic-chip px-2 py-1 rounded-3 value-text"
+              >
+                {{ rel }}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</p-sidebar>

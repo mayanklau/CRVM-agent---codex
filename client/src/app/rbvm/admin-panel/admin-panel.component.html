@@ -1,0 +1,693 @@
+<p-toast></p-toast>
+<p-tabView (onChange)="onTabChange($event)">
+  <p-tabPanel header="Incident List">
+    <div class="container-fluid">
+      <div class="row gy-2">
+        <div class="col-md-6 col-lg-7 col-sm-9">
+          <p-dropdown
+            [options]="departments"
+            [(ngModel)]="selectedDepartmentId"
+            placeholder="Select Department"
+            optionLabel="label"
+            optionValue="value"
+            (onChange)="onDepartmentDropdownChange($event)"
+          ></p-dropdown>
+        </div>
+        <div class="col-md-6 col-lg-5 col-sm-3">
+          <div
+            class="d-flex flex-row gap-2 align-items-end justify-content-end"
+          >
+            <button
+              pButton
+              type="button"
+              label="Approve Incident"
+              icon="ticket pi pi-check-square"
+              class="ey-primary-button"
+              (click)="onAccept()"
+              [disabled]="!selectedIncident || selectedIncident.length === 0"
+            ></button>
+            <button
+              pButton
+              type="button"
+              label="Reject Incident"
+              icon="ticket pi pi-times-circle"
+              class="ey-primary-button"
+              (click)="onReject()"
+              [disabled]="!selectedIncident || selectedIncident.length === 0"
+            ></button>
+            <button
+              pButton
+              type="button"
+              severity="secondary"
+              class="ey-primary-button justify-content-end"
+              (click)="showTechnicianDialog()"
+            >
+              Create Analyst
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div
+      class="container-fluid mt-2 w-100"
+      *ngIf="incidentData && incidentData.length > 0"
+    >
+      <p-table
+        [value]="pagedIncidentData"
+        [first]="firstIncident"
+        [paginator]="true"
+        [(selection)]="selectedIncident"
+        [scrollable]="true"
+        scrollHeight="63vh"
+        [totalRecords]="totalRecordsIncident"
+        [showCurrentPageReport]="true"
+        currentPageReportTemplate="{first} - {last} of {totalRecords}"
+        [showPageLinks]="false"
+        [showFirstLastIcon]="false"
+        [(rows)]="pageSizeIncident"
+        (onLazyLoad)="onPageChange($event, 'incident')"
+        [lazy]="true"
+      >
+        <ng-template pTemplate="header">
+          <tr>
+            <th>
+              <div
+                pTooltip="Select a department to approve or reject the incident."
+                tooltipPosition="top"
+              >
+                <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
+              </div>
+            </th>
+            <th>Id</th>
+            <th>Host IP</th>
+            <th>Subject</th>
+            <th>Department</th>
+            <th>Priority</th>
+            <th>Requester Email</th>
+            <th>Analyst Email</th>
+            <th>Resolution</th>
+            <th>Comment</th>
+            <th>Created Date</th>
+            <th>Due Date</th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-incident>
+          <tr>
+            <td>
+              <div
+                pTooltip="Select a department to approve or reject the incident."
+                tooltipPosition="top"
+              >
+                <p-tableCheckbox [value]="incident"></p-tableCheckbox>
+              </div>
+            </td>
+            <td>{{ incident.Id }}</td>
+            <td>{{ incident.IpAddress }}</td>
+            <td>
+              <div
+                class="multi-line-text-ellipsis lines-1"
+                [pTooltip]="incident.Subject"
+              >
+                {{ incident.Subject }}
+              </div>
+            </td>
+            <td>{{ incident.DepartmentName }}</td>
+            <td pEditableColumn>
+              <p-cellEditor>
+                <ng-template pTemplate="input">
+                  <p-dropdown
+                    [options]="priorities"
+                    [(ngModel)]="incident.Priority"
+                    placeholder="Select Priority"
+                    appendTo="body"
+                  ></p-dropdown>
+                </ng-template>
+                <ng-template pTemplate="output">{{
+                  incident.Priority
+                }}</ng-template>
+              </p-cellEditor>
+            </td>
+            <td>{{ incident.RequesterEmailId }}</td>
+            <td pEditableColumn>
+              <p-cellEditor>
+                <ng-template pTemplate="input">
+                  <p-dropdown
+                    [options]="incident.technicians"
+                    [(ngModel)]="incident.TechnicianEmailId"
+                    placeholder="Select Technician"
+                    optionLabel="label"
+                    optionValue="value"
+                    appendTo="body"
+                  ></p-dropdown>
+                </ng-template>
+                <ng-template pTemplate="output">{{
+                  incident.TechnicianEmailId || "Not provided"
+                }}</ng-template>
+              </p-cellEditor>
+            </td>
+            <td pEditableColumn>
+              <p-cellEditor>
+                <ng-template pTemplate="input">
+                  <input
+                    pInputText
+                    [(ngModel)]="incident.Resolution"
+                    placeholder=""
+                  />
+                </ng-template>
+                <ng-template pTemplate="output">
+                  <span
+                    *ngIf="!incident.Resolution"
+                    class="pi pi-pencil ticket approve-ticket-btn"
+                  ></span>
+                  {{ incident.Resolution || "" }}
+                </ng-template>
+              </p-cellEditor>
+            </td>
+            <td pEditableColumn>
+              <p-cellEditor>
+                <ng-template pTemplate="input">
+                  <input pInputText [(ngModel)]="incident.Comment" />
+                </ng-template>
+                <ng-template pTemplate="output">
+                  <span
+                    *ngIf="!incident.Comment"
+                    class="pi pi-pencil ticket approve-ticket-btn"
+                  ></span>
+                  {{ incident.Comment }}
+                </ng-template>
+              </p-cellEditor>
+            </td>
+            <td>{{ incident.CreatedDate | date: "yyyy-MM-dd" }}</td>
+            <td pEditableColumn>
+              <p-cellEditor>
+                <ng-template pTemplate="input">
+                  <p-calendar
+                    [(ngModel)]="incident.DueDate"
+                    dateFormat="yy-mm-dd"
+                    showIcon="true"
+                    appendTo="body"
+                  ></p-calendar>
+                </ng-template>
+                <ng-template pTemplate="output">
+                  <span
+                    *ngIf="!incident.DueDate"
+                    class="pi pi-calendar-plus ticket approve-ticket-btn"
+                  ></span>
+                  {{ incident.DueDate | date: "yyyy-MM-dd" }}</ng-template
+                >
+              </p-cellEditor>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </div>
+  </p-tabPanel>
+
+  <p-tabPanel header="Tickets">
+    <div class="container-fluid">
+      <div class="d-flex justify-content-start">
+        <button
+          *ngIf="showDetails"
+          pButton
+          type="button"
+          (click)="backToList()"
+          class="ey-primary-button mb-2"
+          label="Back to List"
+        ></button>
+      </div>
+    </div>
+    <div class="container-fluid" *ngIf="!showDetails">
+      <div class="ml-1 flex flex-row gdownload-container gap-1 sc-card">
+        <div class="gdownload-holder">
+          <i
+            class="pi pi-download gdownload-btn"
+            (click)="ticketdownload.toggle($event)"
+            tabindex="0"
+            (keydown.enter)="ticketdownload.toggle($event)"
+            aria-label="Export Report"
+            role="button"
+          ></i>
+          <p-tieredMenu
+            class="reportmenuitem"
+            #ticketdownload
+            [model]="downloadItems"
+            [popup]="true"
+            appendTo="body"
+          ></p-tieredMenu>
+        </div>
+      </div>
+      <p-table
+        [value]="ticketList"
+        [first]="firstTicket"
+        [paginator]="true"
+        [scrollable]="true"
+        scrollHeight="69.3vh"
+        [totalRecords]="totalRecordsTicket"
+        [showCurrentPageReport]="true"
+        currentPageReportTemplate="{first} - {last} of {totalRecords}"
+        [showPageLinks]="false"
+        [showFirstLastIcon]="false"
+        [(rows)]="pageSizeTicket"
+        (onLazyLoad)="onPageChange($event, 'ticket')"
+        [lazy]="true"
+      >
+        <ng-template pTemplate="header">
+          <tr>
+            <th>Ticket Id</th>
+            <th style="width: 20%">Subject</th>
+            <th>Priority</th>
+            <th>Department</th>
+            <th>Status</th>
+            <th>Technician Email</th>
+            <th>Due Date</th>
+            <th>Created Date</th>
+            <th>Evidence</th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-ticket>
+          <tr>
+            <td
+              class="pointer underline"
+              (click)="viewTicketDetails(ticket?.Id)"
+            >
+              {{ ticket.Id }}
+            </td>
+            <td
+              class="pointer underline"
+              (click)="viewTicketDetails(ticket?.Id)"
+            >
+              <div
+                class="multi-line-text-ellipsis lines-1"
+                [pTooltip]="ticket.Subject"
+              >
+                {{ ticket.Subject }}
+              </div>
+            </td>
+            <td>
+              <span
+                class="tag"
+                [ngClass]="getPriorityTagClass(ticket.Priority)"
+              >
+                {{ ticket.Priority }}
+              </span>
+            </td>
+            <td>{{ ticket.DepartmentName }}</td>
+            <td>
+              <span
+                class="tag"
+                [ngClass]="getStatusTagClass(ticket.StatusName)"
+              >
+                {{ ticket.StatusName }}
+              </span>
+            </td>
+            <td>{{ ticket.TechnicianEmailId || "Not provided" }}</td>
+            <td>{{ ticket.DueDate | date: "yyyy-MM-dd" }}</td>
+            <td>{{ ticket.CreatedDate | date: "yyyy-MM-dd" }}</td>
+            <td>
+              <div class="d-flex gap-2 align-items-center">
+                <app-custom-button
+                  *ngIf="ticket.HasEvidence === 1"
+                  icon="pi pi-eye"
+                  class="primary"
+                  (btnClick)="viewEvidence(ticket.Id)"
+                ></app-custom-button>
+                <span *ngIf="ticket.HasEvidence === 0" class="">
+                  No Evidence
+                </span>
+              </div>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </div>
+    <ng-container *ngIf="showDetails">
+      <app-subject-detail [ticketId]="ticketId"></app-subject-detail>
+    </ng-container>
+  </p-tabPanel>
+
+  <p-tabPanel header="Closure Review">
+    <div class="container-fluid">
+      <div class="d-flex justify-content-start">
+        <button
+          *ngIf="showDetails"
+          pButton
+          type="button"
+          (click)="backToList()"
+          class="ey-primary-button mb-2"
+          label="Back to List"
+        ></button>
+      </div>
+    </div>
+    <div class="container-fluid" *ngIf="!showDetails">
+      <p-table
+        [value]="allTickets"
+        [paginator]="true"
+        [rows]="pageSize"
+        [totalRecords]="totalRecords"
+        [lazy]="true"
+        [scrollable]="true"
+        [responsiveLayout]="'scroll'"
+        scrollHeight="70vh"
+        (onLazyLoad)="onPageTicketChange($event)"
+      >
+        <ng-template pTemplate="header">
+          <tr>
+            <th>Id</th>
+            <th>Subject</th>
+            <th>Priority</th>
+            <th>Analyst Status</th>
+            <th>Technician Email</th>
+            <th>Requester Email</th>
+            <th>Resolution</th>
+            <th>Due Date</th>
+            <th>Evidence</th>
+            <th>Actions</th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-ticket>
+          <tr>
+            <td
+              class="pointer underline"
+              (click)="viewTicketDetails(ticket?.Id)"
+            >
+              {{ ticket.Id }}
+            </td>
+            <td
+              class="pointer underline"
+              (click)="viewTicketDetails(ticket?.Id)"
+            >
+              {{ ticket.Subject }}
+            </td>
+            <td>
+              <span
+                class="tag"
+                [ngClass]="getPriorityTagClass(ticket.Priority)"
+              >
+                {{ ticket.Priority }}
+              </span>
+            </td>
+            <td>
+              <span
+                class="tag"
+                [ngClass]="getStatusTagClass(ticket.AnalystStatus)"
+              >
+                {{ ticket.StatusName }}
+              </span>
+            </td>
+            <td>{{ ticket.TechnicianEmailId }}</td>
+            <td>{{ ticket.RequesterEmailId }}</td>
+            <td>{{ ticket.Resolution }}</td>
+            <td>{{ ticket.DueDate | date: "dd/MM/yyyy" }}</td>
+            <td>
+              <div class="d-flex gap-2 align-items-center">
+                <app-custom-button
+                  *ngIf="ticket.HasEvidence === 1"
+                  icon="pi pi-eye"
+                  class="primary"
+                  (btnClick)="viewEvidence(ticket.Id)"
+                ></app-custom-button>
+                <span *ngIf="ticket.HasEvidence === 0" class="">
+                  No Evidence
+                </span>
+              </div>
+            </td>
+            <td class="gap-1">
+              <app-custom-button
+                (btnClick)="editRequests(ticket)"
+                type="primary"
+                icon="pi pi-pencil"
+              ></app-custom-button>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </div>
+    <ng-container *ngIf="showDetails">
+      <app-subject-detail [ticketId]="ticketId"></app-subject-detail>
+    </ng-container>
+  </p-tabPanel>
+
+  <p-tabPanel header="Technicians">
+    <div class="col-md-12">
+      <div
+        class="d-flex flex-row gap-2 align-items-center justify-content-end mb-2"
+      >
+        <p-dropdown
+          [options]="departments"
+          [(ngModel)]="selectedTechDepartment"
+          optionLabel="label"
+          optionValue="value"
+          appendTo="body"
+          styleClass="w-100"
+          [showClear]="false"
+          (onChange)="filterTechniciansByDepartment()"
+        ></p-dropdown>
+        <button
+          pButton
+          type="button"
+          severity="secondary"
+          class="ey-primary-button justify-content-end"
+          (click)="showTechnicianDialog()"
+        >
+          Add Analyst
+        </button>
+      </div>
+      <p-table
+        [value]="filteredTechnicians"
+        responsiveLayout="scroll"
+        [responsive]="true"
+        [resizableColumns]="true"
+        [scrollable]="true"
+        scrollHeight="67vh"
+        selectionMode="multiple"
+        [tableStyle]="{ 'min-width': '6vw' }"
+      >
+        <ng-template pTemplate="header">
+          <tr class="customtr">
+            <th class="customtr" pResizableColumn>First Name</th>
+            <th class="customtr" pResizableColumn>Last Name</th>
+            <th class="customtr" pResizableColumn>Email ID</th>
+            <th class="customtr" pResizableColumn>Department</th>
+            <th class="customtr" pResizableColumn>Created On</th>
+            <th class="customtr" pResizableColumn>Action</th>
+          </tr>
+        </ng-template>
+
+        <ng-template pTemplate="body" let-technician>
+          <tr class="customtr">
+            <td class="customtr">{{ technician.firstName }}</td>
+            <td class="customtr">{{ technician.lastName }}</td>
+            <td class="customtr">{{ technician.email }}</td>
+            <td class="customtr">{{ technician.departmentName }}</td>
+            <td class="customtr">
+              {{ technician.createdDate | date: "dd/MM/yyyy hh:mm a" }}
+            </td>
+
+            <td class="customtr flex flex-row gap-2">
+              <div
+                class="change-password-box bgray flex flex-row"
+                (click)="openEditTechnicianDeptPopup(technician)"
+                pTooltip="Edit"
+              >
+                <p-button
+                  icon="pi pi-pencil"
+                  styleClass="p-button-sm p-button-outlined p-button-secondary mr-2"
+                ></p-button>
+              </div>
+            </td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+          <tr>
+            <td colspan="7" class="text-center">No Technicians Found</td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </div>
+  </p-tabPanel>
+</p-tabView>
+
+<p-dialog
+  header="Evidence Preview"
+  [(visible)]="showEvidenceDialog"
+  [modal]="true"
+  [draggable]="false"
+  [closable]="true"
+  [style]="{ width: '70vw', height: '80vh' }"
+  (onHide)="closeEvidenceDialog()"
+>
+  <div class="evidence-preview-container">
+    <div
+      *ngIf="!isLoadingEvidence && evidenceType === 'image'"
+      class="text-center"
+    >
+      <img
+        [src]="evidencePreviewUrl"
+        [alt]="evidenceName"
+        style="max-width: 100%; max-height: 60vh; object-fit: contain"
+      />
+    </div>
+    <div
+      *ngIf="!isLoadingEvidence && evidenceType === 'pdf'"
+      style="height: 60vh"
+    >
+      <iframe
+        [src]="evidencePreviewUrl"
+        class="h-100 w-100"
+        type="application/pdf"
+      ></iframe>
+    </div>
+  </div>
+  <ng-template pTemplate="footer">
+    <app-custom-button
+      label="Close"
+      class="primary"
+      (btnClick)="closeEvidenceDialog()"
+    ></app-custom-button>
+  </ng-template>
+</p-dialog>
+
+<p-dialog
+  [draggable]="false"
+  header="Add Analyst"
+  [modal]="true"
+  [(visible)]="showTechnicianPopup"
+>
+  <form *ngIf="technicianForm" [formGroup]="technicianForm">
+    <div class="d-flex flex-wrap align-items-start gap-4">
+      <div class="d-flex flex-column flex-grow-1">
+        <label>Analyst Name<span class="required">*</span>:</label>
+        <p-dropdown
+          [options]="techieList"
+          placeholder="Select Analyst Name"
+          formControlName="userId"
+          optionLabel="label"
+          optionValue="value"
+          appendTo="body"
+          styleClass="w-100"
+        ></p-dropdown>
+        <div
+          *ngIf="
+            submitted && technicianForm.get('userId')?.hasError('required')
+          "
+          class="sub-value-text font-red"
+        >
+          Analyst Name is Required
+        </div>
+      </div>
+      <div class="d-flex flex-column flex-grow-1">
+        <label>Department<span class="required">*</span>:</label>
+        <p-dropdown
+          [options]="departments"
+          placeholder="--Select Department--"
+          formControlName="deptId"
+          optionLabel="label"
+          optionValue="value"
+          appendTo="body"
+          styleClass="w-100"
+        ></p-dropdown>
+        <div
+          *ngIf="
+            submitted && technicianForm.get('deptId')?.hasError('required')
+          "
+          class="sub-value-text font-red"
+        >
+          Department is Required
+        </div>
+      </div>
+    </div>
+    <div class="d-flex justify-content-between mt-3">
+      <div>
+        <button
+          pButton
+          class="ey-primary-button"
+          (click)="showAddDepartmentPopup = true"
+        >
+          Add Dept
+        </button>
+      </div>
+      <button pButton class="ey-primary-button" (click)="onTechnicianSubmit()">
+        Submit
+      </button>
+    </div>
+  </form>
+</p-dialog>
+
+<p-dialog
+  header="Add Department"
+  [(visible)]="showAddDepartmentPopup"
+  [modal]="true"
+  [closable]="false"
+>
+  <div class="p-fluid">
+    <label>Department Name<span class="required">*</span>:</label>
+    <input
+      pInputText
+      [(ngModel)]="newDepartmentName"
+      name="newDepartmentName"
+      placeholder="Enter department"
+    />
+  </div>
+
+  <p-footer>
+    <div class="d-flex justify-content-end gap-2">
+      <button
+        pButton
+        class="ey-secondary-button"
+        (click)="showAddDepartmentPopup = false"
+      >
+        Cancel
+      </button>
+      <button pButton class="ey-primary-button" (click)="addDepartment()">
+        Add
+      </button>
+    </div>
+  </p-footer>
+</p-dialog>
+
+<p-dialog
+  [draggable]="false"
+  header="Edit Analyst Department"
+  [modal]="true"
+  [(visible)]="showEditTechnicianDeptPopup"
+>
+  <form *ngIf="editTechnicianForm" [formGroup]="editTechnicianForm">
+    <div class="d-flex flex-wrap align-items-start gap-4">
+      <div class="d-flex flex-column flex-grow-1">
+        <label>Analyst Name:</label>
+        <input
+          pInputText
+          [value]="
+            (selectedTechnician?.firstName || '') +
+            ' ' +
+            (selectedTechnician?.lastName || '')
+          "
+          [disabled]="true"
+          styleClass="w-100"
+        />
+      </div>
+      <div class="d-flex flex-column flex-grow-1">
+        <label>Department<span class="required">*</span>:</label>
+        <p-dropdown
+          [options]="departmentsWithNone"
+          placeholder="--Select Department--"
+          formControlName="deptId"
+          optionLabel="label"
+          optionValue="value"
+          appendTo="body"
+          styleClass="w-100"
+        ></p-dropdown>
+      </div>
+    </div>
+    <div class="d-flex justify-content-end mt-3">
+      <button
+        pButton
+        class="ey-primary-button"
+        (click)="onUpdateTechnicianDept()"
+      >
+        Submit
+      </button>
+    </div>
+  </form>
+</p-dialog>
+<p-toast key="technicianToast"></p-toast>

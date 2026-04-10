@@ -1,0 +1,95 @@
+.iframe-container {
+    height: 78vh;
+    width: 62vh;
+    position: absolute;
+    bottom: 5vh;
+    right: -4vh;
+    margin: 0 4vh -3vh 0;
+}
+  
+.chatbot-iframe {
+    height: 96%;
+    width: 100%;
+    border: none;
+}
+
+.closeHolder { 
+    padding: 1vh 0vh 0vh 54vh;
+    z-index: 1;
+    position: absolute;
+}
+
+.button-outer { 
+    height: 9vh;
+    width: 9vh;
+    border-radius: 7vh;
+    background-color: #ffe600;
+    padding: 3vh;
+}
+.chatBot-button { 
+    position: absolute;
+    bottom: 13vh;
+    right: 1vh;
+    margin: 0 4vh -3vh 0;
+}
+
+.iframe-overlay {
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    background-color: transparent; /* Make the overlay transparent */
+    pointer-events: auto; /* Allow mouse events on the overlay */
+}
+
+.ng-content-show {
+    margin-left: 9.5vw;
+    margin-top: 7.5vh;
+    width: calc(100% - 9.5vw);
+    background-color: var(--dcontent);
+    overflow: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #727272 var(--neutral-25);
+    transition: flex 0.3s ease;
+    position: relative;
+    height: calc(100% - 13vh);
+    padding: 1vh;
+}
+
+.ng-content-hide {
+    margin-top: 7.5vh;
+    width: calc(100% - 0vw);
+    background-color: var(--dcontent);
+    overflow: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #727272 var(--neutral-25);
+    transition: flex 0.3s ease;
+    position: relative;
+    height: calc(100% - 13vh);
+    padding: 1vh;
+}
+
+.ng-header-show {
+    color: var(--text-color);
+    position: fixed;
+    height: 7.5vh;
+    background-color:  var(--neutral-00);
+    z-index: 10;
+    left: 0;
+    top: 0;
+    width: 100%;
+    border-bottom: 1px solid var(--neutral-200);
+    transition: left 0.2s;
+}
+
+.ng-footer-show {
+    color: var(--text-color);
+    height: 100%;
+    left: 0;
+    width: 100%;
+    padding: 0 2rem;
+    background-color: var(--neutral-00);
+    transition: left 0.2s;
+    z-index: 1105;
+    border-top: 0.1vh solid var(--neutral-100);
+    position: fixed;
+}

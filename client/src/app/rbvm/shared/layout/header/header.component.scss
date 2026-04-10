@@ -1,0 +1,417 @@
+.heading {
+  display: flex;
+  color: var(--text-color);
+  align-items: center;
+  font-size: 2vh;
+  padding-left: 1vh;
+  padding-top: 0.5vh;
+  font-weight: 100;
+}
+
+.heading1 {
+  color: white;
+  font-size: 3vh;
+  font-weight: bold;
+  padding: 2vh;
+}
+
+/* search-page.component.scss */
+.search-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+
+  input {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+  }
+
+  button {
+    padding: 10px 20px;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+    background-color: #007bff;
+    color: white;
+
+    &:hover {
+      background-color: #0056b3;
+    }
+  }
+}
+/* header.component.scss */
+.ng-header-right-item .fa-search {
+  font-size: 20px;
+  cursor: pointer;
+}
+
+::ng-deep .reportmenuitem .p-menu .p-menuitem-link {
+  padding: 1vh;
+  font-size: var(--text-md);
+  color: var(--text-color);
+}
+
+::ng-deep .reportmenuitem .p-menuitem-link {
+  background-image: none !important;
+  background-color: var(--neutral-25) !important;
+}
+
+::ng-deep .reportmenuitem .p-menuitem-link:hover {
+  background-image: none !important;
+  background-color: var(--neutral-25) !important;
+  border: 0.2vh solid var(--neutral-100);
+}
+
+::ng-deep .reportmenuitem .p-menu.p-menu-overlay {
+  background: var(--neutral-25);
+  border: 0.1vh solid var(--neutral-100);
+}
+
+::ng-deep .reportmenuitem .p-menu .p-menuitem-text {
+  line-height: 1;
+  color: var(--text-color);
+}
+
+::ng-deep .custom-button .p-inputswitch {
+  height: 4vh;
+}
+
+::ng-deep .custom-slider .p-inputswitch-slider {
+  height: 2vh;
+}
+
+::ng-deep .p-menuitem .custom-check-icon {
+  font-size: 1.5vh;
+  color: green;
+}
+
+::ng-deep .searchinput .p-inputtext {
+  font-family: var(--font-family);
+  font-feature-settings: var(--font-feature-settings, normal);
+  font-size: 0.8rem;
+  color: var(--black);
+  padding: 0.75rem 0.75rem;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s,
+    box-shadow 0.2s;
+  appearance: none;
+  border-radius: 6px;
+  height: 2vh;
+}
+
+::ng-deep .md-drppicker {
+  .btn {
+    background-color: var(--neutral-50) !important;
+  }
+}
+
+::ng-deep .md-drppicker {
+  position: absolute;
+  font-family: Roboto, sans-serif;
+  color: inherit;
+  border-radius: 4px;
+  width: 278px;
+  padding: 4px;
+  margin-top: -10px;
+  overflow: hidden;
+  z-index: 1000;
+  font-size: 14px;
+  background-color: var(--neutral-50) !important;
+  color: #fff !important;
+  box-shadow: 0 2px 4px #00000029, 0 2px 8px #0000001f;
+}
+
+::ng-deep .md-drppicker .calendar-table {
+  border: 1px solid #fff;
+  padding: 4px;
+  border-radius: 4px;
+  background-color: var(--neutral-50) !important;
+}
+
+::ng-deep .md-drppicker .ranges ul li button {
+  padding: 8px 12px;
+  width: 100%;
+  background: none;
+  color: white !important;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+::ng-deep .md-drppicker .ranges ul li button:hover {
+  background-color: rgb(185, 185, 185);
+}
+
+::ng-deep .md-drppicker .ranges ul li button.active {
+  background-color: #6d6e74 !important;
+  color: #fff;
+}
+
+.zone-icon {
+  font-size: var(--text-md1);
+}
+
+.calendar-popup {
+  position: absolute;
+  top: 40px; /* Adjust according to your layout */
+  right: 0;
+  z-index: 1000;
+  background: white;
+  padding: 1em;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.ng-header-right-item {
+  position: relative;
+
+  .form-control {
+    width: 250px;
+    z-index: 1000;
+  }
+}
+
+.date-holder {
+  display: flex;
+  flex-direction: row;
+}
+
+.date-input {
+  color: #ccc;
+}
+
+.date-icon {
+  padding: 0.2vh 0vh 0vh 1vh;
+}
+
+.date-range-input {
+  width: 3vh;
+  border-radius: 1.25vh 1.25vh 1.25vh 1.25vh;
+  margin: 0;
+}
+
+.date-left-container {
+  display: flex;
+  padding: 1.2vh 2vh 2vh 9vh;
+  align-items: center;
+  font-size: 4vh;
+  width: 20vw;
+}
+
+.body {
+  font-size: 1.75vh;
+  color: var(--text-color);
+  padding-left: 2vh;
+}
+
+.heading2 {
+  display: flex;
+  color: var(--text-color);
+  text-align: center;
+  font-size: 3vh;
+  padding-left: 2vh;
+}
+
+::ng-deep .p-tieredmenu.p-tieredmenu-overlay {
+  background: var(--neutral-50);
+  border: 0 none;
+}
+
+::ng-deep .p-tieredmenu .p-submenu-list {
+  padding: 0rem;
+  background: transparent;
+  border: 0 none;
+  // box-shadow: 0px 0px 0.6vh 0px var(--neutral-100);
+  border-radius: 6px;
+}
+
+::ng-deep
+  .p-tieredmenu
+  .p-menuitem:not(.p-highlight):not(.p-disabled)
+  > .p-menuitem-content:hover
+  .p-menuitem-link
+  .p-menuitem-text {
+  color: white;
+}
+
+::ng-deep
+  .p-tieredmenu
+  .p-menuitem.p-highlight
+  > .p-menuitem-content
+  .p-menuitem-link
+  .p-menuitem-text {
+  color: grey;
+}
+
+::ng-deep
+  .p-tieredmenu
+  .p-menuitem:not(.p-highlight):not(.p-disabled)
+  > .p-menuitem-content
+  .p-menuitem-link
+  .p-menuitem-text {
+  color: var(--text-color);
+}
+
+::ng-deep .reportmenuitem .p-menuitem-link {
+  background-image: none !important;
+  background-color: var(--neutral-50) !important;
+  color: var(--text-color);
+  padding: 1vh;
+}
+
+.p-tieredmenu .p-submenu-list .p-submenu-list-overlay {
+  background: var(--neutral-50);
+  border: 0 none;
+}
+
+.not-allowed {
+  font-size: 2vh;
+  cursor: not-allowed;
+  padding: 1.2vh;
+  margin-right: 0.4vh;
+  text-align: center;
+  display: flex;
+}
+
+.ng-header-show {
+  color: var(--text-color);
+  position: fixed;
+  height: 7vh;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: calc(100% - 8vw);
+  background-color: var(--neutral-25);
+  transition: left 0.2s;
+  margin-left: 8vw;
+  box-shadow: 0 0vh 0.9vh 0vh rgb(0, 0, 0, 0.4);
+}
+
+.ng-header-hide {
+  color: var(--text-color);
+  position: fixed;
+  height: 7vh;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: calc(100% - 0vw);
+  background-color: var(--neutral-25);
+  transition: left 0.2s;
+  // margin-left: 8vw;
+  box-shadow: 0 0vh 0.9vh 0vh rgb(0, 0, 0, 0.4);
+}
+
+::ng-deep .p-inputtext:enabled:hover {
+  border: white solid 1px;
+}
+
+::ng-deep .p-component {
+  font-family: var(--font-family);
+  font-feature-settings: var(--font-feature-settings, normal);
+  font-size: 1.95vh;
+  font-weight: normal;
+}
+
+::ng-deep .p-inputtext {
+  font-family: var(--font-family);
+  font-feature-settings: var(--font-feature-settings, normal);
+  font-size: var(--text-md);
+  border-radius: 0.5vh;
+}
+
+::ng-deep .p-menuitem-link {
+  background-color: var(--neutral-25);
+  color: var(--text-color);
+}
+
+::ng-deep .p-tabmenu {
+  background: #ffffff;
+  border: none;
+  border-width: 0 0 2px 0;
+}
+
+::ng-deep .p-tabmenuitem {
+  background-color: var(--neutral-25);
+  /* width: 15vw; */
+}
+
+::ng-deep .p-tabmenu {
+  border-top-right-radius: 0vh;
+  border-top-left-radius: 0vh;
+  border-color: var(--neutral-25);
+}
+
+.cancel {
+  padding: 1.5vh;
+  border: 0.2vh solid var(--ey-yellow);
+  border-radius: 0.5vh;
+  width: 6vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logout {
+  padding: 1.5vh;
+  background-color: var(--ey-yellow);
+  color: black;
+  border-radius: 0.5vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+::ng-deep .p-overlaypanel {
+  background-color: var(--neutral-50);
+  border-radius: 0.5vh;
+  padding: 0.1vh;
+}
+
+::ng-deep .p-overlaypanel .p-overlaypanel-content {
+  padding: 2vh;
+  background-color: var(--neutral-25);
+  border-radius: 0.5vh;
+}
+
+.line {
+  height: 0.2vh;
+  background-color: var(--neutral-100);
+}
+
+.settings {
+  background-color: var(--neutral-25);
+  padding: 2vh;
+  border-radius: 0.5vh;
+}
+
+.logout-popup {
+  background-color: var(--ey-yellow);
+  border-radius: 0.5vh;
+  padding: 1.5vh;
+  color: var(--black);
+  display: flex;
+  align-items: center;
+  width: 6vw;
+  justify-content: center;
+}
+
+.logout {
+  background-color: #ffe6001f;
+  border-radius: 0.5vh;
+}
+
+.logo-box {
+  background-color: var(--neutral-00);
+  border: 1px solid var(--neutral-100);
+  padding: 0.2vh;
+  margin: 0.9vh;
+  display: flex;
+  margin-left: 1vw;
+  justify-content: center;
+  align-items: center;
+  border-radius: 0.3vw;
+}
+
+.avatar-bg{
+  background-color: #724bc3;
+}

@@ -1,0 +1,228 @@
+.image-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 25vh;
+}
+
+#back {
+  margin: 1.5vh 0 0 0;
+}
+
+.image-container img {
+  width: 30vh;
+  height: 30vh;
+}
+
+.label {
+  color: var(--text-color);
+  font-size: var(--text-md);
+  font-weight: bold;
+  padding-top: 130px;
+}
+
+.heading {
+  color: var(--text-color);
+  font-size: var(--text-xxl);
+  font-weight: bold;
+  padding-top: 130px;
+}
+
+.centered-tab-menu {
+  margin-bottom: 3vh;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  background-color: transparent;
+}
+
+.p-inputtext .p-highlight{
+  font-family: var(--font-family);
+  font-feature-settings: var(--font-feature-settings, normal);
+  font-size: var(--text-md);
+  color: var(--text-color);
+  background: transparent;
+  padding: 0.5rem 0.5rem;
+  border: 0.4vh solid var(--neutral-50);
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s,
+    box-shadow 0.2s;
+  appearance: none;
+  border-radius: 10px;
+  width: 30vw;
+  height: 6.5vh;
+}
+
+::ng-deep .customInput .p-inputtext {
+  font-family: var(--font-family);
+  font-feature-settings: var(--font-feature-settings, normal);
+  font-size: var(--text-md);
+  color:  var(--text-color);
+  background: transparent;
+  padding: 0.5rem 0.5rem;
+  border: 0.4vh solid var(--neutral-50);
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s,
+    box-shadow 0.2s;
+  appearance: none;
+  border-radius: 10px;
+  width: 30vw;
+  height: 6.5vh;
+}
+
+
+::ng-deep .customInput .p-inputtext.ng-dirty.ng-invalid {
+  border-color: #f44336;
+}
+
+::ng-deep .p-inputtext.ng-dirty.ng-invalid {
+  border-color: #f44336;
+}
+
+.p-search-button {
+  height: 60px;
+}
+
+.search-page-container {
+  margin-top: 2vh;
+}
+
+::ng-deep .custombutton .p-button{
+  background-color: var(--neutral-25);
+  border-color: var(--neutral-100);
+  margin-right: 1vh;
+  height: 7vh;
+  margin-left: 1vh;
+}
+
+.icon{
+  color: var(--text-color); 
+  font-size: var(--text-md);
+}
+
+input {
+  background: var(--neutral-00);
+  color: white;
+  border: none;
+  width: 100%;
+
+}
+.input-container {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 10px;
+  border: 0vh;
+  border-radius: 3vh;
+  background: var(--neutral-25);
+  border: 0.2vh solid var(--neutral-100);
+  color: white;
+  display: flex;
+  justify-content: center;
+  width: 64%;
+}
+
+button {
+  border: none;
+  cursor: pointer;
+  background-color: transparent;
+  outline: none;
+}
+
+nav.amazing-tabs {
+  background-color: var(--white);
+  border-radius: 2.5rem;
+  user-select: none;
+  padding-top: 1rem;
+}
+
+.main-tabs-container {
+  padding: 0 1rem 1rem 1rem;
+}
+
+.main-tabs-wrapper {
+  position: relative;
+}
+
+ul.main-tabs,
+ul.filter-tabs {
+  list-style-type: none;
+  display: flex;
+}
+
+ul.main-tabs li {
+  display: inline-flex;
+  position: relative;
+  padding: 1.5rem;
+  z-index: 1;
+}
+
+
+.filters-container {
+  overflow: hidden;
+  padding: 0 3rem;
+  transition: max-height 0.4s ease-in-out;
+  display: flex  ;
+      justify-content: center;
+}
+
+.filters-wrapper {
+  width:40vw;
+  position: relative;
+  transition: opacity 0.2s ease-in-out;
+
+}
+
+.filter-tabs {
+  border-radius: 1rem;
+  padding: 0.3rem;
+  overflow: hidden;
+  background-color: var(--neutral-50);
+}
+
+.filter-tabs li {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1 0 33.33%;
+}
+
+.filter-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.8rem;
+  flex-grow: 1;
+  padding: 2vh;
+  color: var(--text-color);
+  font-family: "Open Sans", sans-serif;
+  font-weight: 400;
+  font-size: var(--text-md);
+}
+
+.filter-button.filter-active {
+  transition: color 0.4s ease-in-out;
+
+      background-color:var(--neutral-25);
+}
+
+.filter-slider-rect {
+  height: 3rem;
+  width: 33.33%;
+  border-radius: 0.8rem;
+  background-color: var(--white);
+  box-shadow: 0 0.1rem 1rem -0.4rem rgba(0, 0, 0, 0.12);
+  transition: transform 0.4s ease-in-out;
+  transform: translateX(var(--translate-filters-slider));
+}
+
+.visually-hidden {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+
+
+

@@ -1,0 +1,382 @@
+/* Main Container */
+.financial-metrics-container {
+  background-color: #1a1d29;
+  min-height: 100vh;
+  padding: 30px 20px;
+  color: #e0e0e0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Header Section */
+.header-section {
+  margin-bottom: 30px;
+}
+
+.page-title {
+  color: #ffffff;
+  font-size: 28px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.page-subtitle {
+  color: #8b92a7;
+  font-size: 14px;
+  margin-bottom: 0;
+}
+
+/* Form Card */
+.form-card {
+  background: linear-gradient(135deg, #252936 0%, #2a2f3f 100%);
+  border-radius: 12px;
+  padding: 35px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  border: 1px solid #33374a;
+}
+
+/* Form Field Group */
+.form-field-group {
+  margin-bottom: 0;
+}
+
+.field-label {
+  display: block;
+  color: #b8bfce;
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 10px;
+  letter-spacing: 0.3px;
+}
+
+.range-hint {
+  color: #6c7484;
+  font-size: 12px;
+  font-weight: 400;
+  margin-left: 4px;
+}
+
+/* Custom Input Styles */
+.custom-input {
+  background-color: #1e2330 !important;
+  border: 1px solid #3a3f52 !important;
+  color: #e0e0e0 !important;
+  border-radius: 6px;
+  padding: 10px 14px;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.custom-input:focus {
+  background-color: #252a3a !important;
+  border-color: #4f80ff !important;
+  box-shadow: 0 0 0 0.2rem rgba(79, 128, 255, 0.15) !important;
+  color: #ffffff !important;
+  outline: none;
+}
+
+.custom-input::placeholder {
+  color: #5a6070;
+  opacity: 1;
+}
+
+/* Input Group Styles */
+.input-group-text {
+  background-color: #2a2f40;
+  border: 1px solid #3a3f52;
+  color: #8b92a7;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 10px 14px;
+}
+
+.dollar-sign {
+  border-right: none;
+  border-top-left-radius: 6px;
+  border-bottom-left-radius: 6px;
+}
+
+.years-text {
+  border-left: none;
+  border-top-right-radius: 6px;
+  border-bottom-right-radius: 6px;
+}
+
+.input-group .custom-input {
+  border-left: none;
+  border-right: none;
+  border-radius: 0;
+}
+
+.input-group .custom-input:first-child {
+  border-left: 1px solid #3a3f52 !important;
+}
+
+.input-group:focus-within .input-group-text {
+  border-color: #4f80ff;
+}
+
+/* Buttons */
+.btn-simulate {
+  background: linear-gradient(135deg, #4f80ff 0%, #3d65cc 100%);
+  color: #ffffff;
+  border: none;
+  padding: 12px 40px;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(79, 128, 255, 0.3);
+  letter-spacing: 0.5px;
+}
+
+.btn-simulate:hover {
+  background: linear-gradient(135deg, #5a8aff 0%, #4770dd 100%);
+  box-shadow: 0 6px 16px rgba(79, 128, 255, 0.4);
+  transform: translateY(-2px);
+}
+
+.btn-simulate:active {
+  transform: translateY(0);
+}
+
+.btn-reset {
+  background-color: #3a3f52;
+  color: #e0e0e0;
+  border: 1px solid #4a5066;
+  padding: 12px 40px;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-reset:hover {
+  background-color: #454a5f;
+  border-color: #5a6070;
+  color: #ffffff;
+}
+
+.btn-back {
+  background: linear-gradient(135deg, #3a3f52 0%, #2a2f40 100%);
+  color: #e0e0e0;
+  border: 1px solid #4a5066;
+  padding: 12px 40px;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-back:hover {
+  background: linear-gradient(135deg, #454a5f 0%, #33384a 100%);
+  border-color: #5a6070;
+  color: #ffffff;
+}
+
+/* Results Section */
+.results-section {
+  animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.results-header {
+  margin-bottom: 35px;
+  text-align: center;
+}
+
+.results-main-title {
+  color: #ffffff;
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  letter-spacing: 0.5px;
+}
+
+.results-main-subtitle {
+  color: #8b92a7;
+  font-size: 15px;
+  margin-bottom: 0;
+}
+
+/* Metric Cards */
+.metric-card {
+  background: linear-gradient(135deg, #252936 0%, #2a2f3f 100%);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  border: 1px solid #33374a;
+  transition: all 0.3s ease;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+.metric-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #4f80ff 0%, #3d65cc 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.metric-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+  border-color: #4a5066;
+}
+
+.metric-card:hover::before {
+  opacity: 1;
+}
+
+.highlight-card {
+  border: 1px solid #4f80ff;
+  background: linear-gradient(135deg, #2a2f45 0%, #2f3550 100%);
+}
+
+.highlight-card::before {
+  opacity: 1;
+  height: 4px;
+}
+
+.metric-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 16px;
+  gap: 10px;
+}
+
+.metric-title {
+  color: #e0e0e0;
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0;
+  line-height: 1.4;
+  flex: 1;
+  letter-spacing: 0.3px;
+}
+
+.metric-badge {
+  background-color: #3a3f52;
+  color: #b8bfce;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.metric-badge.positive {
+  background-color: #1a4d2e;
+  color: #4ade80;
+}
+
+.metric-badge.financial {
+  background-color: #2d3a5e;
+  color: #6b9fff;
+}
+
+.metric-badge.roi {
+  background-color: #4a2d5e;
+  color: #c084fc;
+}
+
+.metric-value {
+  color: #ffffff;
+  font-size: 28px;
+  font-weight: 700;
+  margin: 12px 0;
+  line-height: 1;
+  letter-spacing: -0.5px;
+}
+
+.metric-value.currency {
+  color: #4ade80;
+}
+
+.metric-value.percentage {
+  color: #6b9fff;
+}
+
+.metric-value.negative {
+  color: #f87171 !important;
+}
+
+.metric-description {
+  color: #8b92a7;
+  font-size: 12px;
+  margin: 0;
+  margin-top: auto;
+  line-height: 1.4;
+}
+
+/* Responsive Metric Cards */
+@media (max-width: 768px) {
+  .metric-card {
+    padding: 20px;
+  }
+
+  .metric-value {
+    font-size: 24px;
+  }
+
+  .results-main-title {
+    font-size: 26px;
+  }
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .form-card {
+    padding: 25px 20px;
+  }
+
+  .page-title {
+    font-size: 24px;
+  }
+
+  .btn-simulate,
+  .btn-reset,
+  .btn-back {
+    width: 100%;
+    margin-top: 10px;
+  }
+
+  .btn-reset {
+    margin-left: 0 !important;
+  }
+}
+
+/* Remove default number input spinners for cleaner look */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  opacity: 1;
+}
+
+/* Spacing adjustment for Bootstrap grid */
+.g-4 {
+  --bs-gutter-x: 1.5rem;
+  --bs-gutter-y: 1.5rem;
+}

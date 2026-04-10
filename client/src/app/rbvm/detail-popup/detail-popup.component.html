@@ -1,0 +1,95 @@
+<div class="flex justify-content-end mb-1">
+  <div class="flex flex-row gap-1">
+    <div class="flex flex-row download-container gap-1 mt-2">
+      <div class="download-holder pointer" (click)="toggleDownloadMenu($event)">
+        <i class="pi pi-download download-btn"></i>
+        <span>Download</span>
+      </div>
+      <!-- Dropdown Menu -->
+      <p-tieredMenu
+        #downloadMenu
+        [model]="menuItems"
+        [popup]="true"
+        appendTo="body"
+      ></p-tieredMenu>
+    </div>
+    <div *ngIf="!showCheckBoxes">
+      <button
+        pButton
+        type="button"
+        severity="secondary"
+        class="custom-button1"
+        (click)="showCheckBox()"
+      >
+        Create Incident
+      </button>
+    </div>
+    <div *ngIf="showCheckBoxes">
+      <button
+        pButton
+        type="button"
+        severity="secondary"
+        class="custom-button1"
+        (click)="showPopup()"
+      >
+        Create Ticket
+      </button>
+    </div>
+  </div>
+</div>
+<p-table
+  [value]="popupData"
+  [(selection)]="selectedPatches"
+  selectionMode="multiple"
+  responsiveLayout="scroll"
+  [rows]="5"
+  [responsive]="true"
+  [paginator]="true"
+  [(rows)]="pageSize"
+  (onLazyLoad)="onPageChange($event)"
+  [scrollable]="true"
+  scrollHeight="70vh"
+  [lazy]="type === 'prioritized' ? false : true"
+  [totalRecords]="totalRecords"
+  [showCurrentPageReport]="true"
+  currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
+>
+  <ng-template pTemplate="header">
+    <tr>
+      <th style="width: 1%">
+        <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
+      </th>
+      <th *ngFor="let header of model[config.data.type].tableHeaders">
+        {{ header.tableHeader }}
+      </th>
+    </tr>
+  </ng-template>
+  <ng-template pTemplate="body" let-product>
+    <tr pSelectableRow>
+      <td>
+        <p-tableCheckbox [value]="product" pSelectableRowCheckbox></p-tableCheckbox>
+      </td>
+      <td
+        *ngFor="let data of model[config.data.type].tableDetails"
+        [ngClass]="{ 'truncate-description': data.tableDetail === 'description' }"
+      >
+        <span *ngIf="data.icon" [ngClass]="getClass(product[data.tableDetail])">
+          <i class="fa-solid fa-gauge"></i>
+          {{ product[data.tableDetail] }}
+        </span>
+        <ng-container *ngIf="!data.icon">
+          <ng-container
+            *ngIf="data.tableDetail !== 'description' && !data.icon; else tooltipColumn"
+          >
+            {{ product[data.tableDetail] }}
+          </ng-container>
+          <ng-template #tooltipColumn>
+            <span [pTooltip]="product.description" tooltipPosition="top">
+              {{ product.description }}
+            </span>
+          </ng-template>
+        </ng-container>
+      </td>
+    </tr>
+  </ng-template>
+</p-table>

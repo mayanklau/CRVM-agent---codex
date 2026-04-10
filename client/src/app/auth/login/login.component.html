@@ -1,0 +1,269 @@
+<div *ngIf="loginPage" class="container-fluid login-panel d-flex align-items-center justify-content-center">
+  <div class="row w-100 gx-2 gy-2">
+    <div class="col-12 col-sm-8 col-md-6 col-lg-5 col-xl-4 mx-auto">
+      <p-panel>
+        <ng-template pTemplate="header">
+          <div class="d-flex flex-row align-items-center justify-content-center gap-2 mb-2 w-100 text-center">
+            <div class="text-center mb-1">
+              <img src="assets/images/ey-logo-white-1.png" class="logo img-fluid" alt="Logo" />
+            </div>
+            <div class="line" aria-hidden="true"></div>
+            <div class="d-flex flex-column gap-1 align-items-start">
+              <span class="value-text" role="heading" aria-level="1">
+                Cybersecurity Performance Management</span>
+              <span class="sub-value-text" aria-hidden="true">Visualise | Analyse | Govern</span>
+            </div>
+          </div>
+        </ng-template>
+        <ng-template pTemplate="content">
+          <div class="d-flex flex-column align-items-center gap-2">
+            <div class="mb-2">
+              <p-inputGroup>
+                <p-inputGroupAddon>
+                  <i class="pi pi-user login-icon"></i>
+                </p-inputGroupAddon>
+                <input
+                  id="input-username"
+                  type="text"
+                  size="30"
+                  pInputText
+                  [(ngModel)]="emailId"
+                  placeholder="Enter Email"
+                  autocomplete="off"
+                  (keydown.enter)="goToADLogin()"
+                />
+              </p-inputGroup>
+            </div>
+            <div class="login-button pointer" (click)="goToADLogin()">
+              Login
+            </div>  
+            <!-- <form [formGroup]="loginForm" (ngSubmit)="onClickLogin()" class="w-100 p-2">
+              <div *ngIf="!showOtpPage" class="px-4">
+                <div class="mb-3">
+                  <p-inputGroup>
+                    <p-inputGroupAddon>
+                      <i class="pi pi-user login-icon"></i>
+                    </p-inputGroupAddon>
+                    <input
+                      id="input-username"
+                      type="text"
+                      size="30"
+                      pInputText
+                      formControlName="email_id"
+                      placeholder="Enter Email"
+                      autocomplete="off"
+                    />
+                  </p-inputGroup>
+                </div>
+                <div class="mb-3" *ngIf="showPwd">
+                  <p-inputGroup>
+                    <p-inputGroupAddon>
+                      <i class="pi pi-key login-icon"></i>
+                    </p-inputGroupAddon>
+                    <input
+                      id="input-password"
+                      type="password"
+                      size="30"
+                      pInputText
+                      formControlName="initialPswd"
+                      placeholder="Enter Password"  
+                      autocomplete="off"
+                    />
+                  </p-inputGroup>
+                </div>
+              </div>
+              <div *ngIf="showOtpPage">
+                <div class="text-center mb-3">
+                  <div class="mb-2 value-text">Enter 6 digits OTP</div>
+                  <div class="d-flex justify-content-center">
+                    <p-inputOtp
+                      [(ngModel)]="otpValue"
+                      [integerOnly]="true"
+                      type="password"
+                      [length]="6"
+                      [ngModelOptions]="{ standalone: true }"
+                      (keydown.enter)="otpSubmit()"
+                    ></p-inputOtp>
+                  </div>
+                </div>
+              </div>
+              <div class="text-center">
+                <div *ngIf="!showOtpPage" class="d-flex flex-row align-items-center justify-content-center gap-3">
+                  <button
+                    pButton
+                    type="submit" 
+                    label="{{ 'Login' }}"
+                    [disabled]="!loginForm.valid"
+                    class="ui-button-raised login-button"
+                  ></button>
+                </div>
+                <div *ngIf="showOtpPage" class="d-flex flex-column align-items-center">
+                  <button
+                    [disabled]="!otpValue || otpValue.length < 6"
+                    pButton
+                    label="Submit"
+                    class="ui-button-raised login-button"
+                    (click)="otpSubmit()"
+                  ></button>
+                  <div class="d-flex justify-content-center align-items-center">
+                    <p-button
+                      label="Resend OTP"
+                      [link]="true"
+                      (click)="resend()"
+                      class="p-0"
+                      [disabled]="timeLeft > 0"
+                    ></p-button>
+                    <span *ngIf="timeLeft" class="ms-2 value-text">in {{ timeLeft }}</span>
+                  </div>
+                </div>
+              </div>
+            </form> -->
+            <div class="sub-value-text">
+              <div>Version 3.0</div>
+            </div>
+          </div>
+        </ng-template>
+      </p-panel>
+    </div>
+  </div>
+</div>
+<div *ngIf="changePassword" class="container-fluid login-panel d-flex align-items-center justify-content-center">
+  <p-confirmDialog></p-confirmDialog>
+  <div class="row w-100 gx-2 gy-2">
+    <div class="col-md-5 col-lg-5 col-xl-5 mx-auto">
+      <div class="card-neutral-25">
+        <div class="card-body p-2">
+          <p-panel class="w-100">
+            <ng-template pTemplate="content">
+              <div class="d-flex flex-column align-items-center justify-content">
+                <div class="text-center mb-4">
+                  <img src="assets/images/ey-logo-white-1.png" class="logo img-fluid" alt="Logo" />
+                </div>
+                <div class="value-text text-center text-bold mb-1">Change Password</div>
+                <form [formGroup]="changeForm" (ngSubmit)="submit()" class="w-100 p-2">
+                  <div class="row gx-2 gy-2">
+                    <div class="d-flex flex-row justify-content-between align-items-center">
+                      <label class="value-text"
+                        ><span class="required mr-1">*</span>Current Password</label
+                      >
+                      <div class="d-flex flex-column gap-1">
+                        <p-password
+                          formControlName="currentPswd"
+                          [feedback]="false"
+                          class="pwdinputtext"
+                        ></p-password>
+                        <div
+                          *ngIf="
+                            changeForm.controls['currentPswd'].invalid &&
+                            changeForm.controls['currentPswd'].touched
+                          "
+                          class="font-red sub-value-text"
+                        >
+                          Current password is required
+                        </div>
+                      </div>
+                    </div>
+                    <div class="d-flex flex-row justify-content-between align-items-center">
+                      <label class="value-text"
+                        ><span class="required mr-1">*</span>New Password</label
+                      >
+                      <div class="d-flex flex-column gap-1">
+                        <p-password
+                          formControlName="initialPswd"
+                          class="pwdinputtext"
+                        ></p-password>
+                        <div
+                          *ngIf="
+                            changeForm.controls['initialPswd'].invalid &&
+                            changeForm.controls['initialPswd'].touched
+                          "
+                          class="font-red sub-value-text"
+                        >
+                          New password is required
+                        </div>
+                      </div>
+                    </div>
+                    <div class="d-flex flex-row justify-content-between align-items-center">
+                      <label class="value-text"
+                        ><span class="required mr-1">*</span>Confirm Password</label
+                      >
+                      <div class="d-flex flex-column gap-1">
+                        <p-password
+                          formControlName="confirmPswd"
+                          [feedback]="false"
+                          class="pwdinputtext"
+                        ></p-password>
+                        <div
+                          *ngIf="
+                            changeForm.hasError('notSame') &&
+                            changeForm.controls['confirmPswd'].touched
+                          "
+                          class="font-red sub-value-text"
+                        >
+                          Passwords do not match
+                        </div>
+                      </div>
+                    </div>
+                    <div
+                      class="login-button ch-ml d-flex pointer mt-5 justify-content-center"
+                      [class.disabled]="changeForm.invalid"
+                      (click)="submit()"
+                    >
+                      <i *ngIf="submitLoad" class="pi pi-spin pi-spinner spinner-size"></i>
+                      <div>Submit</div>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </ng-template>
+          </p-panel>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div
+  class="toast-container position-fixed top-0 end-0 p-3"
+>
+  <div
+    class="toast align-items-center text-white bg-danger border-0"
+    role="alert"
+    [ngClass]="{ 'show': showErrorToast }"
+    aria-live="assertive"
+    aria-atomic="true"
+    *ngIf="errorMessage"
+  >
+    <div class="d-flex">
+      <div class="toast-body">
+        {{ errorMessage }}
+      </div>
+      <button
+        type="button"
+        class="btn-close btn-close-white me-2 m-auto"
+        aria-label="Close"
+        (click)="showErrorToast = false"
+      ></button>
+    </div>
+  </div>
+
+  <div
+    class="toast align-items-center text-white bg-success border-0"
+    role="alert"
+    [ngClass]="{ 'show': showSuccessToast }"
+    aria-live="assertive"
+    aria-atomic="true"
+    *ngIf="successMessage"
+  >
+    <div class="d-flex">
+      <div class="toast-body">
+        {{ successMessage }}
+      </div>
+      <button
+        type="button"
+        class="btn-close btn-close-white me-2 m-auto"
+        aria-label="Close"
+        (click)="showSuccessToast = false"
+      ></button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,61 @@
+<div class="tab-overflow">
+  <div class="container-fluid">
+    <div class="text-center py-3">
+        <span class="main-heading">Cyber Risk Heat Map by Business Function</span>
+      </div>
+    <div class="row">
+      <!-- Sidebar filter -->
+      <div class="col-md-1 mb-3">
+        <div class="list-group custom-range-list">
+          <button
+            class="list-group-item no-border"
+            [ngClass]="{ 'custom-active': !activeRange }"
+            (click)="clearRange()">
+             All
+          </button>  
+          <button
+            *ngFor="let range of rangeFilters"
+            class="list-group-item no-border"
+            [ngClass]="{ 'custom-active': activeRange?.label === range.label }"
+            (click)="filterRange(range)"
+          >
+            {{ range.label }}
+          </button>
+        </div>
+      </div>
+  
+      <!-- Heatmap Table -->
+      <div class="col-md-11 overflow-auto">
+        <table class="table table-bordered text-center heatmap-table">
+          <tbody>
+            <tr *ngFor="let row of data; let i = index">
+              <!-- Y-Axis Labels -->
+              <th class="w-10 y-label">{{ yAxisLabels[i] }}</th>
+              <td class="opacity-70"
+              *ngFor="let value of row"
+              [ngClass]="shouldShowCell(value) ? getHeatClass(value!) : 'hidden-cell'"
+            >
+              <span *ngIf="shouldShowCell(value)">
+                {{ value }}
+              </span>
+            </td>
+            </tr>
+  
+            <!-- X-Axis Labels at Bottom -->
+            <tr>
+              <td class="removeBg"></td>
+              <td *ngFor="let label of xAxisLabels" class="x-label">{{ label }}</td>
+            </tr>
+          </tbody>
+        </table>    
+    
+        <div class="text-center pb-2 main-heading">
+            <strong>Risk Dimensions</strong>
+        </div>
+        <div class="yaxis-heading main-heading">
+            <strong>Business Units</strong>
+        </div>
+      </div>
+    </div>
+</div>
+</div>

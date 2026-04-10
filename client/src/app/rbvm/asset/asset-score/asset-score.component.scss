@@ -1,0 +1,117 @@
+.sc-card {
+  right: 0.6vh;
+  position: absolute;
+  z-index: 1;
+}
+
+.asset-count-badge {
+  width: 22%;
+  display: flex;
+  justify-content: center;
+}
+
+.card {
+  border-radius: 0.6vh;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  padding: 1vh;
+  background-color: var(--neutral-00);
+  border: 0.2vh solid var(--neutral-100);
+
+  .card-body {
+    padding: 1vh;
+  }
+}
+
+.sub-card {
+  background-color: var(--neutral-25);
+}
+
+.category-card {
+  background-color: var(--neutral-25);
+  padding: 2vh;
+  border-radius: 0.4vh;
+}
+
+.gauge {
+  height: 26vh;
+  min-width: 21vw;
+  justify-content: center;
+  display: flex;
+}
+
+.tablecard {
+  border-collapse: collapse;
+  color: var(--text-color);
+  font-size: var(--text-md);
+  background-color: var(--neutral-00);
+}
+
+.tablecard th {
+  padding: 1vh;
+  width: 100%;
+  text-align: left;
+  border-bottom: 0.16vh solid var(--neutral-100);
+  font-weight: 100;
+}
+
+.tablecard td {
+  padding: 1vh;
+  text-align: left;
+  border-bottom: 0.16vh solid var(--neutral-200);
+  background-color: var(--neutral-00);
+  font-size: var(--text-md1);
+}
+
+.tablecard th {
+  background-color: var(--neutral-00);
+  font-size: var(--text-md1);
+}
+
+.tablecard td:hover {
+  background-color: var(--neutral-00);
+}
+
+.max-height-card {
+  max-height: 40vh;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-arrow-color: var(--neutral-25);
+  scrollbar-base-color: var(--neutral-25);
+  scrollbar-color: var(--neutral-100) var(--neutral-25);
+}
+
+.status-circle {
+  display: inline-block;
+  width: 1vh;
+  height: 1vh;
+  border-radius: 50%;
+}
+.status-blue {
+  background-color: var(--blue-400);
+}
+.status-green {
+  background-color: var(--green-400);
+}
+.status-yellow {
+  background-color: var(--ey-yellow);
+}
+.status-orange {
+  background-color: var(--orange-400);
+}
+.status-red {
+  background-color: var(--red-400);
+}
+
+.heading-text.position-absolute {
+  top: 83%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+@media (max-width: 576px) {
+  .gauge {
+    min-width: 40vw;
+  }
+}

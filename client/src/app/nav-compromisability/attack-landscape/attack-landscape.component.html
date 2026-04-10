@@ -1,0 +1,118 @@
+<div class="sc-card">
+  <div class="flex flex-row gdownload-container gap-1" (click)="downloadPDF()">
+    <div class="gdownload-holder">
+      <i class="pi pi-download gdownload-btn"></i>
+    </div>
+    <div class="flex justify-content-center font-medium"></div>
+  </div>
+</div>
+<div id="contentToExport">
+  <div class="flex flex-row">
+    <div class="flex flex-column flex-wrap">
+      <div class="flex flex-row">
+        <div class="active-threat-card">
+          <div class="dashboard-heading pointer">
+            <strong>Risk Score</strong>
+          </div>
+          <div class="dashboard-card-body">
+            <p-chart
+              type="doughnut"
+              [data]="riskData"
+              height="25vh"
+              width="23vw"
+              [options]="pieoptions"
+            ></p-chart>
+          </div>
+        </div>
+        <div class="active-threat-card1">
+            <div class="dashboard-heading pointer">
+              <strong>Active Threats</strong>
+            </div>
+            <div class="dashboard-card-body">
+              <div class="flex flex-column gap-1">
+                <div class="flex flex-row justify-content-between sticky-header">
+                  <div class="active-threat-text">Threat</div>
+                  <div class="active-threat-text">Numbers</div>
+                </div>
+                <div
+                  class="flex flex-row justify-content-between"
+                  *ngFor="let threat of threat"
+                >
+                  <div class="value">{{ threat.ThreatName }}</div>
+                  <div class="value1">{{ threat.Numbers }}</div>
+                </div>
+              </div>
+            </div>
+        </div>
+      </div>
+      <div class="flex flex-row">
+        <div class="dashboard-card">
+          <div class="dashboard-heading pointer">
+            <strong>Open Port Discovery</strong>
+          </div>
+          <div class="dashboard-card-body">
+            <div class="flex flex-column gap-1">
+              <div class="flex flex-row justify-content-between sticky-header">
+                <div class="text">Assets</div>
+                <div class="text">Services</div>
+                <div class="text">Port</div>
+              </div>
+              <div
+                class="flex flex-row justify-content-between attack-surface"
+                *ngFor="let attack of attackSurf"
+              >
+                <div class="value">{{ attack.IpAddress }}</div>
+                <div class="value">{{ attack.Services }}</div>
+                <div class="value">{{ attack.PortNumber }}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="dashboard-card1">
+      <div class="dashboard-heading pointer">
+        <strong>Assets with Trending Threats [24 Hours]</strong>
+      </div>
+      <div class="dashboard-card-body">
+        <div class="flex flex-column gap-1">
+          <div class="flex flex-row sticky-header">
+            <div class="text">Assets</div>
+            <div class="text">Vulnerabilities</div>
+          </div>
+          <div
+            class="flex flex-row"
+            *ngFor="let asset of assetVuln"
+          >
+            <div class="value">
+              <div class="circle"></div>{{ asset.IpAddress }}</div>
+            <div class="value" [pTooltip]="asset.description" tooltipPosition="top">{{ asset.cveId }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="dashboard-card1">
+      <div class="dashboard-heading pointer">
+        <strong>Assets with Trending Threats [30 Days]</strong>
+      </div>
+      <div class="dashboard-card-body">
+        <div class="flex flex-column gap-1">
+          <div class="flex flex-row justify-content-between sticky-header">
+            <div class="text">Assets</div>
+            <div class="text">Threat</div>
+          </div>
+          <div
+            class="flex flex-row justify-content-between"
+            *ngFor="let assetThreat of threatAsset"
+          >
+            <div class="circle">
+              <!-- <i class="pi pi-map-marker location-icon"></i> -->
+            </div>
+            <div class="value">{{ assetThreat.IpAddress }}</div>
+            <div class="value">{{ assetThreat.ThreatName }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

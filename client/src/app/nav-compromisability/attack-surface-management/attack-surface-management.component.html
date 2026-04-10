@@ -1,0 +1,284 @@
+<div class="flex flex-row gap-2 mt-4 justify-content-between">
+  <div class="flex flex-column gap-2">
+    <div
+      class="flex flex-row low-wid1 justify-content-between col-12 p-3 border-round-lg"
+    >
+      <div class="flex flex-column justify-content-center">
+        <div class="low-text">
+          {{ globalMttc }}
+        </div>
+        <div class="text-md">MTTC</div>
+      </div>
+      <div class="flex align-self-center">
+        <img src="assets/images/compromise.png" width="45" height="45" />
+      </div>
+    </div>
+    <div
+      class="flex flex-row low-wid1 justify-content-between col-12 p-3 border-round-lg"
+    >
+      <div class="flex flex-column justify-content-center">
+        <div class="low-text">00:43:23</div>
+        <div class="text-md">MTTD</div>
+      </div>
+      <div class="flex align-self-center">
+        <img src="assets/images/detect.png" width="45" height="45" />
+      </div>
+    </div>
+    <div
+      class="flex flex-row low-wid1 justify-content-between col-12 border-round-lg"
+    >
+      <div class="flex flex-column justify-content-center">
+        <div class="low-text">00:43:23</div>
+        <div class="text-md">MTTR</div>
+      </div>
+      <div class="flex align-self-center">
+        <img src="assets/images/response.png" width="45" height="45" />
+      </div>
+    </div>
+    <div class="issues h-5rem">
+      <div class="flex flex-column gap-1">
+        <div class="text">Total Assets by Severity</div>
+        <div class="flex flex-row gap-7">
+          <div class="card-data flex flex-row align-items-center mt-1">
+            <div class="circle mr-1">
+              <div class="text">28</div>
+            </div>
+            <div class="text1">/ 48</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="issues-resolved">
+      <div class="flex flex-column gap-2">
+        <div class="text">Crown Jewels By Severity</div>
+        <div class="flex flex-row gap-7">
+          <div class="card-data flex flex-row align-items-center mt-1">
+            <div class="circle mr-1">
+              <div class="text">3</div>
+            </div>
+            <div class="text1">/ 22</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="flex flex-column score-card gap-2">
+    <div class="flex flex-row custom-gap">
+      <div class="text-md">Score</div>
+      <div class="flex mb-1 ml-3">
+        <input
+          pInputText
+          type="text"
+          placeholder="Enter Domain Name"
+          class="search-input"
+          (keyup.enter)="fetchDomainInfo(domainInput.value)"
+          #domainInput
+        />
+        <button
+          pButton
+          type="button"
+          icon="pi pi-search"
+          class="search-button"
+          (click)="fetchDomainInfo(domainInput.value)"
+        ></button>
+      </div>
+    </div>
+    <div class="grid flex flex-row cgap mt-4">
+      <div
+        class="flex col-2 critical-wid pointer"
+        (click)="selectWidget('pin')"
+      >
+        <div class="flex flex-column gap-4">
+          <div class="flex flex-column gap-1 ml-2 mb-6">
+            <div class="medium-text">{{ pinCount }}</div>
+            <div class="sm-text">Leaked Credentials</div>
+          </div>
+        </div>
+      </div>
+      <div
+        class="flex col-2 critical-wid pointer"
+        (click)="selectWidget('grep')"
+      >
+        <div class="flex flex-column gap-4">
+          <div class="flex flex-column gap-1 ml-2 mb-6">
+            <div class="medium-text">{{ grepCount }}</div>
+            <div class="sm-text">CodeBase Findings</div>
+          </div>
+        </div>
+      </div>
+      <div
+        class="flex col-2 high-wid pointer"
+        (click)="selectWidget('domain')"
+      >
+        <div class="flex flex-column gap-4">
+          <div class="flex flex-column gap-1 ml-2 mb-6">
+            <div class="medium-text">{{ domainCount }}</div>
+            <div class="sm-text">SSL/TLS Security</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="grid flex flex-row gap-3 mt-2">
+      <div class="flex col-2 high-wid">
+        <div class="flex flex-column gap-4">
+          <div class="flex flex-column gap-1 ml-2 mb-6">
+            <div class="high-text">{{ owaspCount }}</div>
+            <div class="sm-text">OWASP vulnerabilites</div>
+          </div>
+        </div>
+      </div>
+      <div
+        class="flex col-2 med-wid pointer"
+        (click)="selectWidget('port')"
+      >
+        <div class="flex flex-column gap-4">
+          <div class="flex flex-column gap-1 mb-6">
+            <div class="high-text">{{ portCount }}</div>
+            <div class="sm-text">Port Info</div>
+          </div>
+        </div>
+      </div>
+      <div class="flex col-2 med-wid">
+        <div
+          class="flex col-2 med-wid pointer"
+          (click)="selectWidget('ns')"
+        >
+          <div class="flex flex-column gap-4">
+            <div class="flex flex-column gap-1 ml-1 mb-6">
+              <div class="critical-text">{{ nsCount }}</div>
+              <div class="sm-text">DNS LookUp</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="flex flex-column gap-1 ml-2">
+    <div class="text-md">Discovered Assets</div>
+    <div class="grid flex flex-column gap-3 mt-4">
+      <div class="flex col-2 discovered-assets1 low-wid pointer">
+        <div class="flex flex-column gap-1 ml-2 mb-6">
+          <div class="flex flex-row gap-8 mt-2">
+            <div class="flex flex-column">
+              <div class="low-text">
+                {{ pinCount }}
+              </div>
+              <div class="text-md">SSL</div>
+            </div>
+            <div class="fa-solid fa-fingerprint u"></div>
+          </div>
+        </div>
+      </div>
+      <div class="flex col-2 discovered-assets1 low-wid">
+        <div class="flex flex-column gap-1 ml-2 mb-6">
+          <div class="flex flex-row gap-7 mt-2">
+            <div class="flex flex-column">
+              <div class="low-text">
+                {{ domainCount }}
+              </div>
+              <div class="text-md">Domain</div>
+            </div>
+            <div class="fa-solid fa-globe u"></div>
+          </div>
+        </div>
+      </div>
+      <div class="flex col-2 discovered-assets1 low-wid">
+        <div class="flex flex-column gap-1 ml-2 mb-6">
+          <div class="flex flex-row gap-8 mt-2">
+            <div class="flex flex-column">
+              <div class="low-text">
+                {{ grepCount }}
+              </div>
+              <div class="text-md">IP</div>
+            </div>
+            <div class="pi pi-map-marker u"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="flex flex-column ml-1">
+    <div>
+      <div class="flex mb-5">
+        <input
+          pInputText
+          type="text"
+          placeholder="Enter Domain Name"
+          class="search-input"
+          #domainInput
+        />
+        <button
+          pButton
+          type="button"
+          icon="pi pi-search"
+          class="search-button"
+          (click)="fetchDomainInfo(domainInput.value)"
+        ></button>
+      </div>
+      <div class="asset-with-cve">
+        <div class="flex flex-column">
+          <div class="text-md">Assets With CVES</div>
+          <div class="asset-with-cve1">
+            <div class="flex flex-column gap-2">
+              <div class="flex flex-row justify-content-between">
+                <div class="flex flex-column gap-1">
+                  <div class="sm-text">Assets with CVEs</div>
+                  <div class="text-md">519</div>
+                </div>
+                <div class="line"></div>
+                <div class="flex flex-column gap-1">
+                  <div class="sm-text">Total</div>
+                  <div class="text-md">85,576</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="flex align-items-center justify-content-center mt-2">
+            <p-knob
+              [(ngModel)]="value"
+              valueTemplate="{value}%"
+              [strokeWidth]="5"
+              valueColor="MediumTurquoise"
+              rangeColor=" SlateGray"
+            />
+          </div>
+        </div>
+      </div>
+      <div class="rdp-assets">
+        <div class="flex flex-row gap-5">
+          <div class="pi pi-chart-line"></div>
+          <div class="flex flex-column gap-2">
+            <div class="text-lg">91</div>
+            <div class="text-md">RDP Assets</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div>
+  <div *ngIf="showTable">
+    <div (click)="goBack()" class="value flex flex-start pointer">Back</div>
+    <p-table
+      [value]="tableData"
+      responsiveLayout="scroll"
+      [resizableColumns]="true"
+      [responsive]="true"
+    >
+      <ng-template pTemplate="header">
+        <tr>
+          <th *ngFor="let header of tableHeaders" pResizableColumn class="sticky-header">
+            {{ header.tableHeader }}
+          </th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-item>
+        <tr>
+          <td *ngFor="let detail of tableDetails">
+            {{ detail.type === 'array' ? item[detail.tableDetail]?.[0] : item[detail.tableDetail] }}
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+</div>

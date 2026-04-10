@@ -1,0 +1,448 @@
+<div class="tab-overflow">
+  <div class="container-fluid">
+    <div class="row gx-2 gy-2">
+      <div class="col-md-12 col-xl-12 col-sm-12 col-lg-12">
+        <div class="d-flex flex-row justify-content-between">
+          <span class="large-text font-bold">
+            {{
+              isIpFiltered
+                ? "Cyber Risk Overview for IP: " + ipAddress
+                : "Cyber Risk Overview (Global View)"
+            }}
+          </span>
+          <div class="d-flex align-items-center">
+            <div
+              class="ey-search-container global-search"
+              [ngClass]="{ focused: isFocused, hovered: isHovered }"
+              (mouseenter)="isHovered = true"
+              (mouseleave)="isHovered = false"
+            >
+              <i class="pi pi-search ey-search-icon" (click)="onSearch()"></i>
+              <input
+                type="text"
+                [(ngModel)]="ipAddress"
+                (keyup.enter)="onSearch()"
+                (focus)="isFocused = true"
+                (blur)="isFocused = false"
+                placeholder="Enter IP Address"
+                class="ey-search-input"
+                style="padding-right: 1.8rem"
+              />
+              <i
+              class="pi pi-times ey-clear-icon"
+              (click)="clearSearch()"
+              pTooltip="Clear and reset to global"
+              style="
+                cursor: pointer;
+                color: #aaa;
+              "
+            >
+            </i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="container-fluid mt-2">
+    <div class="row gx-2 gy-2">
+      <div class="col-sm-6 col-md-4 col-lg-2">
+        <div class="card-primary h-100">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center">
+              <div class="d-flex gap-2 align-items-center">
+                <div class="dashboard-icon pi pi-bolt"></div>
+                <div class="heading-text">{{ totalAssets.label }}</div>
+              </div>
+              <i
+                *ngIf="totalAssets.tooltip"
+                pTooltip="{{ totalAssets.tooltip }}"
+                class="pi pi-info-circle heading-text"
+              >
+              </i>
+            </div>
+            <div class="d-flex flex-column gap-2 ml-2 mt-2 mb-2">
+              <div class="main-count-text">
+                {{ totalAssets.value }}
+              </div>
+              <div class="value-text">Count</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-md-4 col-lg-2">
+        <div class="card-primary h-100">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center">
+              <div class="d-flex gap-2 align-items-center">
+                <div class="dashboard-icon pi pi-bolt"></div>
+                <div class="heading-text">{{ totalYear.label }}</div>
+              </div>
+              <i
+                *ngIf="totalYear.tooltip"
+                pTooltip="{{ totalYear.tooltip }}"
+                class="pi pi-info-circle heading-text"
+              >
+              </i>
+            </div>
+            <div class="d-flex flex-column gap-2 ml-2 mt-2 mb-2">
+              <div class="main-count-text">
+                {{ totalYear.value }}
+              </div>
+              <div class="value-text">Years</div>
+            </div>
+            <div
+              *ngIf="totalYear.recommendation"
+              class="recommendation-tooltip"
+              [pTooltip]="totalYear.recommendation"
+            >
+              Recommendation
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-md-4 col-lg-2">
+        <div class="card-primary h-100">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center">
+              <div class="d-flex gap-2 align-items-center">
+                <div class="heading-text">
+                  {{ totalObservedPeriod.label }}
+                </div>
+              </div>
+              <i
+                *ngIf="totalObservedPeriod.tooltip"
+                pTooltip="{{ totalObservedPeriod.tooltip }}"
+                class="pi pi-info-circle heading-text"
+              >
+              </i>
+            </div>
+            <div class="d-flex flex-column gap-2 mt-2 mb-2">
+              <div class="main-count-text">
+                {{ totalObservedPeriod.value }}
+              </div>
+              <div class="value-text mb-1">
+                {{
+                  totalObservedPeriod.label === "Total Assets"
+                    ? "Count"
+                    : totalObservedPeriod.label === "CPRE" ||
+                      totalObservedPeriod.label === "TER"
+                    ? ""
+                    : "Years"
+                }}
+              </div>
+            </div>
+            <div class="d-flex flex-row gap-2 align-items-stretch">
+              <div class="recommendation"></div>
+              <div
+                class="d-flex flex-column"
+                *ngIf="totalObservedPeriod.recommendation"
+              >
+                <span class="sub-value-text">Recommendation :</span>
+                <div
+                  class="text-truncate multi-line-text-ellipsis lines-2 sub-value-text"
+                  [pTooltip]="totalObservedPeriod.recommendation"
+                >
+                  {{
+                    getRecommendationTail(totalObservedPeriod.recommendation)
+                  }}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-7 col-md-6 col-lg-3">
+        <div class="card-primary h-100">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="heading-text">{{ cpre.label }}</span>
+              <i
+                *ngIf="cpre.tooltip"
+                pTooltip="{{ cpre.tooltip }}"
+                class="pi pi-info-circle heading-text"
+              >
+              </i>
+            </div>
+            <div class="d-flex flex-row gap-2 align-items-end mt-2 mb-2">
+              <div class="main-count-text">{{ cpre.value }}</div>
+            </div>
+            <div class="d-flex flex-row gap-2 align-items-stretch">
+              <div class="recommendation"></div>
+              <div class="d-flex flex-column" *ngIf="cpre.recommendation">
+                <span class="sub-value-text">Recommendation :</span>
+                <div
+                  class="text-truncate multi-line-text-ellipsis lines-2 sub-value-text"
+                  [pTooltip]="cpre.recommendation"
+                >
+                  {{ getRecommendationTail(cpre.recommendation) }}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-7 col-md-6 col-lg-3">
+        <div class="card-primary h-100">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center">
+              <div class="heading-text">{{ breach.label }}</div>
+              <i
+                *ngIf="breach.tooltip"
+                pTooltip="{{ breach.tooltip }}"
+                class="pi pi-info-circle heading-text"
+              >
+              </i>
+            </div>
+            <div class="d-flex flex-row gap-2 align-items-end mt-2 mb-2">
+              <div class="main-count-text">{{ breach.value }}</div>
+            </div>
+            <div class="d-flex flex-row gap-2 align-items-stretch">
+              <div class="recommendation"></div>
+              <div class="d-flex flex-column" *ngIf="breach.recommendation">
+                <span class="sub-value-text">Recommendation :</span>
+                <div
+                  class="text-truncate multi-line-text-ellipsis lines-2 sub-value-text"
+                  [pTooltip]="breach.recommendation"
+                >
+                  {{ getRecommendationTail(breach.recommendation) }}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="container-fluid mt-2">
+    <div class="row gx-2 gy-2 align-items-stretch">
+      <div class="col-lg-2 d-flex flex-column gap-2">
+        <div class="card-primary flex-fill d-flex flex-column">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center">
+              <div class="d-flex gap-2 align-items-center">
+                <div class="heading-text">{{totalAssetValue.label}}</div>
+              </div>
+              <i
+                *ngIf="totalAssetValue.tooltip"
+                pTooltip="{{ totalAssetValue.tooltip }}"
+                class="pi pi-info-circle heading-text"
+              >
+              </i>
+            </div>
+            <div class="d-flex flex-column gap-2 mt-2 mb-2">
+              <div class="main-count-text">{{totalAssetValue.value}}</div>
+            </div>
+            <div class="d-flex flex-row gap-2 align-items-stretch">
+              <div class="recommendation"></div>
+              <div
+                class="d-flex flex-column"
+                *ngIf="totalObservedPeriod.recommendation"
+              >
+                <span class="sub-value-text">Recommendation :</span>
+                <div
+                  class="text-truncate multi-line-text-ellipsis lines-2 sub-value-text"
+                  [pTooltip]="totalObservedPeriod.recommendation"
+                >
+                  {{
+                    getRecommendationTail(totalObservedPeriod.recommendation)
+                  }}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card-primary flex-fill d-flex flex-column">
+          <div class="card-body d-flex flex-column justify-content-between">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="heading-text">{{ opImpact.label }}</span>
+                <i
+                  *ngIf="opImpact.tooltip"
+                  pTooltip="{{ opImpact.tooltip }}"
+                  class="pi pi-info-circle heading-text"
+                >
+                </i>
+              </div>
+              <div class="d-flex flex-row gap-2 align-items-end mt-2 mb-2">
+                <div class="main-count-text">{{ opImpact.value }}</div>
+              </div>
+              <div class="d-flex flex-row gap-2 align-items-stretch">
+                <div class="recommendation"></div>
+                <div class="d-flex flex-column" *ngIf="opImpact.recommendation">
+                  <span class="sub-value-text">Recommendation :</span>
+                  <div
+                    class="text-truncate multi-line-text-ellipsis lines-2 sub-value-text"
+                    [pTooltip]="opImpact.recommendation"
+                  >
+                    {{ getRecommendationTail(opImpact.recommendation) }}
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <!-- <div class="heading-text">{{opImpact.label}}</div> -->
+              <!-- <i class="pi pi-info-circle heading-text"></i> -->
+            </div>
+            <!-- <span class="main-count-text">{{opImpact.value}}</span> -->
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6 d-flex flex-column gap-2">
+        <div class="card-primary flex-fill d-flex flex-column">
+          <div class="card-body d-flex flex-column">
+            <span class="heading-text mb-2"
+              >Before Implementing Compensatory Measures</span
+            >
+            <div class="row gx-2 gy-2 flex-grow-1">
+              <div class="col-6 col-sm-3">
+                <div
+                  class="card-low-risk h-100 d-flex flex-column align-items-center p-2"
+                >
+                  <span class="main-count-text">{{controlsBefore.low}}</span>
+                  <span class="heading-text text-center">Low Risk</span>
+                </div>
+              </div>
+              <div class="col-6 col-sm-3">
+                <div
+                  class="card-medium-risk h-100 d-flex flex-column align-items-center p-2"
+                >
+                  <span class="main-count-text">{{controlsBefore.medium}}</span>
+                  <span class="heading-text text-center">Medium Risk</span>
+                </div>
+              </div>
+              <div class="col-6 col-sm-3">
+                <div
+                  class="card-high-risk h-100 d-flex flex-column align-items-center p-2"
+                >
+                  <span class="main-count-text">{{controlsBefore.high}}</span>
+                  <span class="heading-text text-center">High Risk</span>
+                </div>
+              </div>
+              <div class="col-6 col-sm-3">
+                <div
+                  class="card-critical-risk h-100 d-flex flex-column align-items-center p-2"
+                >
+                  <span class="main-count-text">{{controlsBefore.critical}}</span>
+                  <span class="heading-text text-center">Critical Risk</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card-primary flex-fill d-flex flex-column">
+          <div class="card-body d-flex flex-column">
+            <span class="heading-text mb-2"
+              >After Implementing Compensatory Measures</span
+            >
+            <div class="row gx-2 gy-2 flex-grow-1">
+              <div class="col-6 col-sm-3">
+                <div
+                  class="card-low-risk h-100 d-flex flex-column align-items-center"
+                >
+                  <span class="main-count-text">{{controlsAfter.low}}</span>
+                  <span class="heading-text text-center">Low Risk</span>
+                </div>
+              </div>
+              <div class="col-6 col-sm-3">
+                <div
+                  class="card-medium-risk h-100 d-flex flex-column align-items-center"
+                >
+                  <span class="main-count-text">{{controlsAfter.medium}}</span>
+                  <span class="heading-text text-center">Medium Risk</span>
+                </div>
+              </div>
+              <div class="col-6 col-sm-3">
+                <div
+                  class="card-high-risk h-100 d-flex flex-column align-items-center"
+                >
+                  <span class="main-count-text">{{controlsAfter.high}}</span>
+                  <span class="heading-text text-center">High Risk</span>
+                </div>
+              </div>
+              <div class="col-6 col-sm-3">
+                <div
+                  class="card-critical-risk h-100 d-flex flex-column align-items-center"
+                >
+                  <span class="main-count-text">{{controlsAfter.critical}}</span>
+                  <span class="heading-text text-center">Critical Risk</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 d-flex flex-column">
+        <div class="card-primary flex-fill d-flex flex-column">
+          <div class="card-body d-flex flex-column">
+            <span class="heading-text mb-2">Incidents Over Time</span>
+            <div
+              class="d-flex justify-content-center align-items-center flex-grow-1"
+            >
+              <p-chart
+                type="line"
+                [data]="incidentTrendData"
+                [options]="lineChartOptions"
+                style="width: 100%"
+                height="25vh"
+              ></p-chart>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="container-fluid mt-2">
+    <div class="row gx-2 gy-2">
+      <div class="col-lg-4 col-xl-4 col-sm-4 col-md-6">
+        <div class="card-transparent h-100">
+          <span class="heading-text mb-2">Probability-Impact Mapping</span>
+          <div
+            class="card-body d-flex flex-row justify-content-between align-items-center"
+          >
+            <p-chart
+              type="bubble"
+              [data]="probabilityImpactData"
+              [options]="bubbleChartOptions"
+              style="width: 100%; height: 100%"
+              height="35vh"
+            >
+            </p-chart>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-xl-4 col-sm-4 col-md-6">
+        <div class="card-transparent h-100">
+          <span class="heading-text mb-2">Assets by Weighted Risk</span>
+          <div
+            class="card-body d-flex flex-row justify-content-between align-items-center"
+          >
+            <p-chart
+              type="bar"
+              [data]="weightedRiskChartData"
+              [options]="weightedRiskChartOptions"
+              style="width: 100%"
+            ></p-chart>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-xl-4 col-sm-4 col-md-12">
+        <div class="card-transparent h-100">
+          <span class="heading-text mb-2">Threat-Control Effectiveness</span>
+          <div
+            class="card-body d-flex flex-row justify-content-between align-items-center"
+          >
+            <p-chart
+              type="radar"
+              [data]="threatMetrics"
+              [options]="radarChartOptions"
+              style="width: 100%; height: 100%"
+              height="30vh"
+            >
+            </p-chart>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

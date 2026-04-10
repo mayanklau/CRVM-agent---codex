@@ -1,0 +1,238 @@
+.widget-card-body {
+  border-bottom-left-radius: 1vh;
+  border-bottom-right-radius: 1vh;
+  background-color: var(--neutral-25);
+  // border: 0.1vh solid rgb(210, 209, 209);
+  // padding-left: 2vh;
+  border-top: none;
+  height: 67vh;
+  // width: 89vw;
+}
+.widget-card {
+  // border: 0.33vh solid #393939;
+  box-shadow: 0vh 0vh 1vh 0vh var(--box-shadow);
+  border-bottom-left-radius: 1vh;
+  border-bottom-right-radius: 1vh;
+  height: 57vh;
+  display: inline-block;
+}
+
+.card {
+  box-shadow: 0vh 0vh 1vh 0vh var(--box-shadow);
+  border-radius: 0.5vh;
+  background-color: var(--neutral-50);
+  margin: 3vh;
+  margin-top: 2vh;
+  width: 30vw;
+  height: 49vh;
+  display: inline-block;
+}
+
+.square {
+  border-radius: 1vh;
+  background-color: var(--neutral-25);
+  width: 7vh;
+  height: 7vh;
+  border: 0.1vh solid var(--neutral-100);
+}
+
+.square1 {
+  border-radius: 2vh;
+  background-color: var(--neutral-00);
+  width: 3.6vh;
+  height: 3.6vh;
+  margin-top: 2vh;
+  margin-left: 0.6vh;
+}
+
+.exceptionButton {
+  border-color: var(--neutral-100);
+  background-color: var(--neutral-25);
+  color: var(--text-color);
+  font-size: var(--text-md);
+  height: 7vh;
+  border: 0vh;
+  padding: 2vh;
+  margin-bottom: 1vh;
+  margin-right: 0.5vh;
+}
+
+.download-button {
+  background-color: var(--neutral-25);
+  color: var(--text-color);
+}
+
+::ng-deep .p-fileupload-choose:not(.p-disabled):hover {
+  background: var(--neutral-50);
+  color: var(--text-color);
+  border-color: var(--neutral-100);
+}
+
+::ng-deep .upload .p-button {
+  color: var(--text-color);
+  background: var(--neutral-50);
+  border: 1px solid var(--neutral-100);
+  padding: 2vh;
+  font-size: var(--text-md);
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s,
+    box-shadow 0.2s;
+  border-radius: 6px;
+  outline-color: transparent;
+}
+
+.label {
+  font-size: var(--text-md);
+  color: var(--text-color);
+  text-align: center;
+  padding-top: 2vh;
+}
+
+.label1 {
+  font-size: var(--text-md);
+  color: var(--text-color);
+  text-align: center;
+  text-decoration: underline;
+  margin-top: 5vh;
+  padding-left: 7.5vh;
+  padding-right: 2vh;
+}
+
+.value {
+  font-size: 4vh;
+  color: var(--text-color);
+  text-align: center;
+  padding-top: 2vh;
+}
+
+.table-widget-card {
+  height: 47vh;
+  margin-top: 2vh;
+  box-shadow: 0vh 0vh 1vh 0vh var(--box-shadow);
+  border-radius: 0.4vh;
+  background-color: var(--dark-widget2);
+  margin: 2vh;
+  margin-left: 2vw;
+}
+
+
+.table-widget-card1 {
+  height: 40vh;
+  margin-top: 2vh;
+  box-shadow: 0vh 0vh 1vh 0vh var(--box-shadow);
+  border-radius: 0.4vh;
+  background-color: var(--dark-widget2);
+  margin: 2vh;
+}
+
+.table-widget-card-body {
+  justify-items: center;
+  height: 40vh;
+  overflow-y: auto;
+  padding-top: 3vh;
+  padding-bottom: 0px;
+  padding-right: 0px;
+  padding-left: 0vh;
+  border-bottom-left-radius: 1vh;
+  border-bottom-right-radius: 1vh;
+  background-color: var(--neutral-25);
+  border-top: none;
+}
+
+.static-vulnerability-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.static-vulnerability-list li {
+  margin-bottom: 10px;
+  font-size: var(--text-md);
+}
+
+.static-vulnerability-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--text-color);
+  height: 27vh;
+  font-size: var(--text-md);
+}
+
+.static-vulnerability-table th {
+  padding: 1vh 0vh; /* Adjust based on preference */
+  text-align: center;
+  border-bottom: 0.16vh solid #444;
+}
+.static-vulnerability-table td {
+  text-align: center;
+  background-color: var(--dark-widget2);
+  border-bottom: 0.16vh solid #444; /* Lighter border for row separation */
+}
+
+.static-vulnerability-table th {
+  background-color: var(
+    --dark-widget2
+  ); /* Slightly darker background for headers */
+}
+
+.static-vulnerability-table tbody tr:hover {
+  background-color: var(--neutral-25); /* Hover effect for rows */
+}
+
+.header-icon {
+  margin: 2.3vh;
+}
+
+.icon1 {
+  font-size: 1.6vh;
+  margin-left: 1vh;
+  margin-top: 1vh;
+}
+// .line {
+//   background-color: var(--button-color);
+//   width: 0.5vh;
+//   height: 25vh;
+//   align-self: center;
+//   display: inline-block;
+// }
+
+.tab {
+  display: inline-block;
+  
+}
+
+.checkbox{
+  margin-left: 3vh;
+  margin-right: 3vh;
+  margin-bottom: 0vh;
+  margin-top: 3vh;
+}
+
+.wid-line-rrrs {
+  background-color: var(--text-color);
+  width: 0.1vh;
+  height: 45vh;
+  // position: relative;
+  align-self: center;
+  display: inline-flex;
+  margin-left: 15px;
+}
+
+::ng-deep .p-checkbox-label {
+  margin-left: 0.5vh;
+}
+
+.lg\:col-11 {
+  flex: 0 0 auto;
+  padding: 0.5rem;
+  width: 99%;
+}
+.selected-radio label {
+  color: black !important;
+  font-weight: bold;
+}
+::ng-deep .custom-table-height .p-datatable-scrollable-body {
+  max-height: 70vh !important;
+}
+::ng-deep .p-datatable .p-datatable-thead > tr > th:first-child {
+  border-top-left-radius: 0vh !important;
+}

@@ -1,0 +1,62 @@
+<div class="container-fluid">
+  <div class="row gx-1">
+    <div class="col-md-3 col-lg-2 col-sm-2">
+      <div class="card-settings">
+        <div class="row gx-2 gy-2 align-items-center">
+          <div class="col-md-2 col-lg-2 col-sm-2">
+            <div
+              class="user-avatar d-flex align-items-center justify-content-center font-black"
+            >
+              {{ data?.Name.charAt(0).toUpperCase() }}
+            </div>
+          </div>
+          <div class="col-md-8 col-lg-8 col-sm-8">
+            <div class="heading-text">{{ data?.Name }}</div>
+            <div class="heading-text">{{ data?.RoleName }}</div>
+          </div>
+          <div class="col-md-2 col-lg-2 col-sm-2">
+            <div
+              class="theme-change d-flex align-items-center justify-content-center h-100"
+              pTooltip="Change Theme"
+            >
+              <div
+                [ngClass]="themeIcon"
+                (click)="toggleTheme()"
+                (keydown.enter)="toggleTheme()"
+                aria-label="Change Theme"
+                role="button"
+              ></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card-overlay-content-bg-border mt-1 min-height-card">
+        <div class="col-md-12 col-lg-12 col-xl-12 col-sm-12">
+          <div
+            *ngFor="let menu of dynamicMenus"
+            class="users d-flex flex-row align-items-center gap-1 pointer"
+            [ngClass]="{ 'selected-option': activeTab === menu.MenuUrl }"
+            (click)="onTabChange(menu.MenuUrl)"
+            (keydown.enter)="onTabChange(menu.MenuUrl)"
+            [attr.aria-label]="menu.MenuName"
+            role="button"
+          >
+            <div
+              class="pi pi-lock heading-text"
+            ></div>
+            <div
+              class="heading-text"
+            >
+              {{ menu.MenuName }}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-9 col-lg-10 col-sm-10">
+      <div class="card-overlay-content-bg">
+        <router-outlet></router-outlet>
+      </div>
+    </div>
+  </div>
+</div>

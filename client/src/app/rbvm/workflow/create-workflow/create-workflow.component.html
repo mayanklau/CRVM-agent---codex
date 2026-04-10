@@ -1,0 +1,364 @@
+<div *ngIf="RequestsForm">
+  <form [formGroup]="RequestsForm">
+    <p-panel class="custmp-panel" header="New Incident">
+      <div class="grid" style="justify-content: space-around">
+        <div class="field col-4 label-col">
+          <label>Request Type</label>
+          <p-dropdown
+            [options]="RequestType"
+            optionLabel="name"
+            [style]="{ width: '100%' }"
+            placeholder="--Select Request Type--"
+            formControlName="request_type"
+            dataKey="code"
+            optionValue="code"
+            autoWidth="false"
+          ></p-dropdown>
+        </div>
+        <div class="field col-4 label-col">
+          <label>Impact</label>
+          <p-dropdown
+            [options]="impactd"
+            optionLabel="name"
+            [style]="{ width: '100%' }"
+            placeholder="--Select Impact--"
+            formControlName="impact"
+            dataKey="code"
+            optionValue="code"
+            autoWidth="false"
+          ></p-dropdown>
+        </div>
+      </div>
+      <div class="grid" style="justify-content: space-around">
+        <div class="field col-4 label-col">
+          <label>Status</label>
+          <p-dropdown
+            [options]="statusd"
+            optionLabel="name"
+            [style]="{ width: '100%' }"
+            placeholder="--Select Status--"
+            formControlName="status"
+            dataKey="code"
+            optionValue="code"
+            autoWidth="false"
+          ></p-dropdown>
+        </div>
+        <div class="field col-4 label-col">
+          <label>Impact Details</label>
+          <textarea
+            type="text"
+            maxlength="230"
+            rows="7"
+            class="text-base text-color surface-overlay p-2 border-1 border-solid surface-border border-round appearance-none outline-none focus:border-primary w-full"
+            formControlName="impact_details"
+            placeholder="Max limit:230"
+          >
+          </textarea>
+        </div>
+      </div>
+      <div class="grid" style="justify-content: space-around">
+        <div class="field col-4 label-col">
+          <label>Mode</label>
+          <p-dropdown
+            [options]="moded"
+            optionLabel="name"
+            [style]="{ width: '100%' }"
+            placeholder="--Select Mode--"
+            formControlName="mode"
+            dataKey="code"
+            optionValue="code"
+          ></p-dropdown>
+        </div>
+        <div class="field col-4 label-col">
+          <label>Urgency</label>
+          <p-dropdown
+            [options]="urgencyd"
+            optionLabel="name"
+            [style]="{ width: '100%' }"
+            placeholder="--Select Urgency--"
+            formControlName="urgency"
+            dataKey="code"
+            optionValue="code"
+          ></p-dropdown>
+        </div>
+      </div>
+      <div class="grid" style="justify-content: space-around">
+        <div class="field col-4 label-col">
+          <label>Level</label>
+          <p-dropdown
+            [options]="leveld"
+            optionLabel="name"
+            [style]="{ width: '100%' }"
+            placeholder="--Select Level--"
+            formControlName="level"
+            dataKey="code"
+            optionValue="code"
+          ></p-dropdown>
+        </div>
+        <div class="field col-4 label-col">
+          <label>Priority</label>
+          <p-dropdown
+            [options]="priorityd"
+            optionLabel="name"
+            [style]="{ width: '100%' }"
+            placeholder="--Select Priority--"
+            formControlName="priority"
+            dataKey="code"
+            optionValue="code"
+          ></p-dropdown>
+        </div>
+      </div>
+      <p-divider></p-divider>
+      <div style="font-size: 2.5vh">Requester Details Section</div>
+      <br /><br />
+      <div class="grid" style="justify-content: space-around">
+        <div class="field col-4 label-col">
+          <label>Requester Email<span class="required">*</span>:</label>
+          <p-inputGroup>
+            <p-inputGroupAddon>
+              <i class="pi pi-user"></i>
+            </p-inputGroupAddon>
+            <input
+              pInputText
+              placeholder="--Select Requester Email--"
+              [style]="{ width: '100%' }"
+              formControlName="requester"
+              [disabled]=true
+              pattern="^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$"
+              [ngClass]="{
+                'is-invalid':
+                  submitted &&
+                  (RequestsForm.get('requester')?.hasError('required') ||
+                    RequestsForm.get('requester')?.hasError('pattern'))
+              }"
+              required
+            />
+          </p-inputGroup>
+          <div
+            *ngIf="
+              submitted && RequestsForm.get('requester')?.hasError('required')
+            "
+            class="error-message"
+          >
+            Requester Email is required
+          </div>
+          <div
+            *ngIf="
+              submitted && RequestsForm.get('requester')?.hasError('pattern')
+            "
+            class="error-message"
+          >
+            Please enter a valid Email address.
+          </div>
+        </div>
+        <!-- <div class="field col-4 label-col">
+                <label>Asset</label>
+                <p-dropdown
+                    [options]="assetd"
+                    optionLabel="name"
+                    [style]="{ width: '100%'}"
+                    placeholder="--Select Asset--"
+                    formControlName="assetName"
+                    dataKey="code"
+                    optionValue="code"
+                    autoWidth="false"
+                ></p-dropdown>
+                </div> -->
+      <!-- <div class="field col-4 label-col">
+        <label>Requester Email<span class="required">*</span>:</label>
+        <p-dropdown
+          [options]="requesterEmail"
+          optionLabel="requesterEmailId"
+          optionvalue="email_id"
+          [style]="{ width: '100%' }"
+          placeholder="--Select Requester Email--"
+          formControlName="requester"
+          required
+        ></p-dropdown>
+        <div *ngIf="submitted && RequestsForm.get('requester')?.hasError('required')" class="error-message">
+          Requester Email is Required
+        </div>
+      </div> -->
+      </div>
+      <p-divider></p-divider>
+      <div class="grid" style="justify-content: space-around">
+        <div class="field col-4 label-col">
+          <label>Site<span class="required">*</span>:</label>
+          <p-dropdown
+            [options]="sited"
+            optionLabel="siteName"
+            [style]="{ width: '100%' }"
+            placeholder="--Select Site--"
+            formControlName="site"
+            (onChange)="onSiteChange($event.value)"
+            autoWidth="false"
+            [ngClass]="{
+              'is-invalid':
+                submitted &&
+                (RequestsForm.get('site')?.hasError('required'))
+            }"
+            required
+          ></p-dropdown>
+          <div *ngIf="submitted && RequestsForm.get('site')?.hasError('required')" class="error-message">
+            Site Name is Required
+          </div>
+        </div>
+        <div class="field col-4 label-col">
+          <label>Category</label>
+          <p-dropdown
+            [options]="categoryd"
+            optionLabel="name"
+            [style]="{ width: '100%' }"
+            placeholder="--Select Category--"
+            formControlName="category"
+            dataKey="code"
+            optionValue="code"
+            autoWidth="false"
+            [ngClass]="{
+              'is-invalid':
+                submitted &&
+                (RequestsForm.get('category')?.hasError('required'))
+            }"
+            required
+          ></p-dropdown>
+          <div *ngIf="submitted && RequestsForm.get('category')?.hasError('required')" class="error-message">
+            Category is Required
+          </div>
+        </div>
+      </div>
+      <div class="grid" style="justify-content: space-around">
+        <div class="field col-4 label-col">
+          <label>Group<span class="required">*</span>:</label>
+          <p-dropdown
+            [options]="groupd"
+            optionLabel="name"
+            [style]="{ width: '100%' }"
+            placeholder="--Select Group--"
+            formControlName="group"
+            (onChange)="onGroupChange($event.value)"
+            autoWidth="false"
+            [ngClass]="{
+              'is-invalid':
+                submitted &&
+                (RequestsForm.get('group')?.hasError('required'))
+            }"
+            required
+          ></p-dropdown>
+          <div *ngIf="submitted && RequestsForm.get('group')?.hasError('required')" class="error-message">
+            Group is Required
+          </div>
+        </div>
+        <div class="field col-4 label-col">
+          <label>Technician<span class="required">*</span>:</label>
+          <p-dropdown
+            [options]="techniciand"
+            optionLabel="technicianName"
+            [style]="{ width: '100%' }"
+            placeholder="--Select Technician--"
+            formControlName="technician"
+            dataKey="technicianEmail"
+            optionValue="technicianEmail"
+            autoWidth="false"
+            [ngClass]="{
+              'is-invalid':
+                submitted &&
+                (RequestsForm.get('technician')?.hasError('required'))
+            }"
+            required
+          ></p-dropdown>
+          <div *ngIf="submitted && RequestsForm.get('technician')?.hasError('required')" class="error-message">
+            Technician is Required
+          </div>
+        </div>
+      </div>
+      <div class="grid" style="justify-content: space-around">
+        <div class="field col-10 label-col">
+          <label>Subject<span class="required">*</span>:</label>
+          <input
+            maxlength="230"
+            type="textbox"
+            placeholder=""
+            pTooltip=""
+            tooltipEvent="focus"
+            formControlName="subject"
+            pInputText
+            placeholder="Max Limit:230"
+            [ngClass]="{
+              'is-invalid':
+                submitted &&
+                (RequestsForm.get('subject')?.hasError('required'))
+            }"
+            required
+          />
+          <div *ngIf="submitted && RequestsForm.get('subject')?.hasError('required')" class="error-message">
+            Subject is Required
+          </div>
+        </div>
+      </div>
+      <div class="grid" style="justify-content: space-around">
+        <div class="field col-10 label-col">
+          <label>Description</label>
+          <textarea
+            type="text"
+            rows="7"
+            maxlength="230"
+            class="text-base text-color surface-overlay p-2 border-1 border-solid surface-border border-round appearance-none outline-none focus:border-primary w-full"
+            formControlName="description"
+            placeholder="Max limit:230"
+          >
+          </textarea>
+        </div>
+      </div>
+      <div class="grid" style="justify-content: space-around">
+        <div class="field col-10 label-col">
+          <label>Emails To Notify</label>
+          <input
+            type="textbox"
+            placeholder=""
+            pTooltip=""
+            tooltipEvent="focus"
+            formControlName="email_ids_to_notify"
+            placeholder="--Select Emails To Notify--"
+            pInputText
+          />
+        </div>
+      </div>
+      <p-divider></p-divider>
+      <div style="font-size: 2.5vh">Resolution</div>
+      <br /><br />
+      <div class="grid" style="justify-content: space-around">
+        <div class="field col-10 label-col">
+          <label>Resolution</label>
+          <textarea
+            type="text"
+            rows="7"
+            class="text-base text-color surface-overlay p-2 border-1 border-solid surface-border border-round appearance-none outline-none focus:border-primary w-full"
+            formControlName="resolution"
+          >
+          </textarea>
+        </div>
+      </div>
+      <div class="grid col-btn">
+        <div class="margin-sm">
+          <button
+            pButton
+            type="button"
+            (click)="onSubmit()"
+            label="Submit"
+            class="custombutton"
+          ></button>
+        </div>
+        <div class="margin-sm">
+          <button
+            pButton
+            (click)="cancel()"
+            type="button"
+            severity="secondary"
+            label="Cancel"
+            class="custombutton"
+          ></button>
+        </div>
+      </div>
+    </p-panel>
+  </form>
+</div>

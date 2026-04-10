@@ -1,0 +1,5 @@
+:host ::ng-deep .p-table-wrapper {
+  flex-grow: 1; /* Allow the table to grow and fill available space */
+  overflow: auto; /* Enable scrolling within the table wrapper */
+  max-height: 60vh; /* Set a maximum height for the table */
+}

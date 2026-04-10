@@ -1,0 +1,21 @@
+<div class="container">
+    <div class="card-neutral-00" *ngFor="let item of popupData">
+      <div id="header" class="card-header">
+        Tactic Name: {{ item.tacticName }}
+      </div>
+      <div id="card" class="card-neutral-25 card-body">
+        <p><strong>Tactic ID:</strong> {{ item.tacticID }}</p>
+        <p><strong>Technique ID:</strong> {{ item.techniqueID }}</p>
+        <p>
+          <strong>Technique Description:</strong>
+          {{ item.techniqueDescription }}
+        </p>
+        <p>
+          <strong>Tactic Description:</strong>
+          {{ item.tacticDescription }}
+        </p>
+        
+      </div>
+    </div>
+  </div>
+  

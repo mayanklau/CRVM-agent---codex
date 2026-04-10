@@ -1,0 +1,170 @@
+.widget-card {
+  box-sizing: border-box;
+  border-radius: 0.3vh;
+  background-color: var(--neutral-25);
+  height: 55vh;
+}
+
+.user {
+  margin: 5vh;
+}
+
+.label {
+  font-size: var(--text-md);
+  color: var(--text-color);
+  margin: auto;
+}
+
+.circle {
+  width: 5vw;
+  height: 10vh;
+  background-color: var(--button-color);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.text {
+  color: var(--text-color);
+  font-size: (--text-lg);
+}
+
+.change-password {
+  border: 0.2vh solid #3b3b3b;
+  border-radius: 0.4vh;
+  color: var(--text-color);
+  font-size: var(--text-md);
+  padding: 0.5vh !important;
+}
+
+.change-password:hover {
+  box-shadow: 0 0 0.5vh 0.25vh #0619eb;
+  border: 0.1vh solid #404cd6;
+}
+
+.main-card{
+  height: 50vh;
+  // width: 40vw;
+  background-color: #171717;
+  box-shadow: 0 0.33vh 0.67vh 0 rgba(0, 0, 0, 0.1);
+  border-radius: 0.5vh;
+  align-content: center;
+  justify-content: center;
+}
+
+.text-passwd {
+  color: var(--text-color);
+  font-size: 3vh;
+  font-weight: 600;
+}
+
+::ng-deep .pwdinputtext .p-inputtext {
+  min-width: 23vw;
+  padding: 2vh;
+  background-color: var(--neutral-50);
+  color: var(--text-color);
+}
+
+.submit-border {
+  width: 17vh;
+  border: 0.25vh solid var(--ey-yellow);
+  border-radius: 3vh;
+  padding: 1.5vh;
+  background: var(--neutral-00);
+}
+
+.submit-text {
+  color: var(--ey-yellow);
+  padding: 0.2vh;
+  font-size: var(--text-md);
+}
+
+.spinner-size{
+  color: var(--ey-yellow) !important;
+  font-size: 1rem !important;
+}
+
+.custom-col1{
+  flex: 0 0 auto;
+  // padding: 0.5rem;
+  // width: 8.3333%;
+}
+
+.user-circle1{
+  width: 4vw;
+  height: 8vh;
+  border-radius: 50%;
+  background-color: rgb(206, 119, 206);
+  color: black;
+  font-size: 4vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: 600;
+}
+
+.col-10 {
+  flex: 0 0 auto;
+  padding: 0.5rem;
+  width: 82.3333%;
+}
+
+.line{
+  height: 0.2vh;
+  background-color: var(--neutral-100);
+  width: -webkit-fill-available;
+  margin: 1vh;
+}
+
+.users{
+    padding: 2vh;
+    border-radius: 3vh;
+}
+
+.theme-change {
+  border-radius: 0.5vh;
+  padding: 1vh;
+  background-image: linear-gradient(30deg, var(--neutral-50), var(--neutral-25));
+}
+
+.selected-option {
+  background-color: rgba(255, 213, 0, 0.21);
+  padding: 2vh;
+  border-radius: 3vh;
+}
+
+.padding-1{
+  padding: 2vh !important;
+}
+
+.line-pwd{
+  width: 63vw;
+  height: 0.2vh;
+  background-color: var(--neutral-100);
+  margin: 1vh;
+}
+
+.text-width{
+  width: 15vw;
+}
+
+::ng-deep .p-password-meter{
+  background-color: var(--neutral-50);
+  border: 0.1vh solid var(--neutral-100);
+}
+
+::ng-deep .p-password-meter-text{
+  font-size: var(--text-md);
+  color: var(--text-color);
+}
+
+::ng-deep .p-password-meter-label{
+  font-size: var(--text-md);
+  color: var(--text-color);
+}
+
+::ng-deep .p-password-overlay{
+  background-color: var(--neutral-50);
+  border: 0.1vh solid var(--neutral-100);
+}

@@ -1,0 +1,141 @@
+<ng-container *ngIf="!showDetails">
+  <div class="container-fluid">
+    <div class="d-flex flex-row gap-2 align-items-center justify-content-between">
+      <div class="large-text font-bold"> {{ type | titleFormat }}</div>
+        <button
+          pButton
+          (click)="goBack()"
+          (keydown.enter)="goBack()"
+          role="button"
+          tabindex="0"
+          class="ey-secondary-button"
+          aria-label="Close and go back"
+        >Close</button>
+    </div>
+  </div>
+  <div class="container-fluid">
+    <div
+      *ngIf="!popupData?.length; else table"
+      class="d-flex flex-column gap-1 justify-content-center align-items-center card-neutral-00"
+      aria-live="polite"
+      role="alert"
+    >
+      <i class="fa fa-exclamation-triangle heading-text" aria-hidden="true"></i>
+      <div class="heading-text">Data not available. Check input Sources</div>
+    </div>
+  </div>
+  <ng-template #table>
+    <div class="container-fluid mt-1">
+      <p-table
+        [value]="popupData"
+        responsiveLayout="scroll"
+        [responsive]="true"
+        [paginator]="true"
+        [rows]="50"
+        [scrollable]="true"
+        scrollHeight="68vh"
+        [totalRecords]="totalRecords"
+        [paginator]="true"
+        (onLazyLoad)="onPageChange($event)"
+        [lazy]="true"
+        [totalRecords]="totalRecords"
+        selectionMode="multiple"
+        [(selection)]="selectedRows"
+        [showCurrentPageReport]="true"
+        currentPageReportTemplate="{first} - {last} of {totalRecords}"
+        [showPageLinks]="false" 
+        [showFirstLastIcon]="false"
+        aria-label="Data table displaying compliance information"
+      >
+        <ng-template pTemplate="header">
+          <tr>
+            <th
+              *ngFor="let header of model[type].tableHeaders"
+              pSortableColumn="{{ header.tableHeader | removeWhitespace }}"
+              [attr.aria-label]="'Sort by ' + header.tableHeader"
+            >
+              {{ header.tableHeader }}
+            </th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-product let-i="rowIndex">
+          <tr>
+            <td *ngFor="let data of model[type].tableDetails">
+            <span
+                *ngIf="data.icon"
+                [attr.aria-label]="
+                  data.tableDetail + ':' + product[data.tableDetail]
+                "
+              >
+              <i class="sub-value-text fa-solid fa-gauge mr-1" aria-hidden="true" [ngClass]="getClass(product[data.tableDetail])"></i>
+              {{ product[data.tableDetail] }}
+            </span>
+              <span *ngIf="!data.icon">
+                {{
+                  data.type != "tag" &&
+                  data.type != "tag1" &&
+                  data.type != "date" &&
+                  data.type != "cost"
+                    ? product[data.tableDetail]
+                    : ""
+                }}
+              </span>
+              <span *ngIf="data.type == 'cost'">
+                {{ "$ " + product[data.tableDetail] }}
+              </span>
+
+              <span *ngIf="data.type == 'tag1'">
+                <div
+                  class=""
+                  [attr.aria-label]="'Tag:' + product[data.tableDetail]"
+                >
+                  {{ product[data.tableDetail] }}
+                </div>
+              </span>
+              <div class="pointer" *ngIf="data.type == 'tag'">
+                <div
+                  class="link pointer"
+                  (click)="getAssetDetailedData(product)"
+                  (keydown.enter)="getAssetDetailedData(product)"
+                  role="button"
+                  tabindex="0"
+                  [attr.aria-label]="
+                    'View details for asset ' + product[data.tableDetail]
+                  "
+                >
+                  {{ product[data.tableDetail] }}
+                </div>
+              </div>
+              <span *ngIf="data.type == 'bar'">
+                <ngx-barcode6
+                  [bc-format]="'CODE128'"
+                  [bc-value]="product[data.tableDetail]"
+                  bc-text-align="center"
+                  bc-text-position="bottom"
+                  [bc-width]="1"
+                  [bc-height]="30"
+                  [attr.aria-label]="'Barcode for' + product[data.tableDetail]"
+                >
+                </ngx-barcode6
+              ></span>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </div>
+  </ng-template>
+</ng-container>
+<ng-container *ngIf="showDetails">
+  <div class="container-fluid">
+    <i
+      class="pi pi-undo pointer ey-primary-button"
+      (click)="goBack()"
+      style="font-size: 2vh; color: rgb(255, 255, 255); margin-bottom: 1rem"
+      role="button"
+      tabindex="0"
+      aria-label="Go back"
+      (keydown.enter)="goBack()"
+      >Back</i>
+  </div>
+  <app-riskscore-landing [pathParam]="pathParam"> ></app-riskscore-landing>
+</ng-container>

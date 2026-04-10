@@ -1,0 +1,339 @@
+<div class="card-transparent p-3">
+  <h6 class="heading-lg mb-3">Passive Discovery</h6>
+  <div class="row g-3">
+
+    <!------------DOMAIN SERVICE ACCOUNT CARD ------------>
+    <!-- <div class="col-md-12 col-lg-12">
+      <div class="card-primary p-3 h-100">
+        <div class="d-flex flex-row justify-content-between align-items-center mb-3">
+          <div class="d-flex flex-row gap-2 align-items-center">
+            <span class="tag tag-blue"><i class="pi pi-lock font-blue"></i></span>
+            <span class="heading-lg">Domain Service Account</span>
+          </div>
+          <p-inputSwitch [(ngModel)]="domainServiceSwitch"></p-inputSwitch>
+        </div>
+
+        <p-divider></p-divider>
+
+        <div class="mode-toggle card-primary" *ngIf="domainServiceSwitch">
+          <p-table
+            [value]="domainCreds"
+            dataKey="user"
+            [tableStyle]="{ 'min-width': '800px' }"
+            styleClass="p-datatable-sm"
+          >
+            <ng-template pTemplate="header">
+              <tr>
+                <th>#</th>
+                <th>Username</th>
+                <th>Password</th>
+                <th>Domain Name</th>
+                <th>DC Names / IPs</th>
+                <th>Auth</th>
+                <th>Del</th>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-row let-rowIndex="rowIndex">
+              <tr>
+                <td class="text-muted">
+                  {{ rowIndex + 1 < 10 ? '0' + (rowIndex + 1) : rowIndex + 1 }}
+                </td>
+                <td>
+                  <input type="text" pInputText class="p-inputtext-sm w-100"
+                    [(ngModel)]="row.user" name="user_{{ rowIndex }}" />
+                </td>
+                <td>
+                  <p-password [(ngModel)]="row.pass" name="pass_{{ rowIndex }}"
+                    [feedback]="false" [toggleMask]="true"
+                    [inputStyle]="{ width: '100%' }" styleClass="p-inputtext-sm">
+                  </p-password>
+                </td>
+                <td>
+                  <input type="text" pInputText class="w-100"
+                    [(ngModel)]="row.domain" name="domain_{{ rowIndex }}" />
+                </td>
+                <td>
+                  <input type="text" pInputText class="w-100"
+                    [(ngModel)]="row.dcs" name="dcs_{{ rowIndex }}"
+                    placeholder="dc1, dc2 or 10.0.0.1" />
+                </td>
+                <td>
+                  <p-dropdown [options]="authOptions" optionLabel="label" optionValue="value"
+                    [(ngModel)]="row.auth" name="auth_{{ rowIndex }}"
+                    [showClear]="false" styleClass="w-100">
+                  </p-dropdown>
+                </td>
+                <td class="text-center">
+                  <button pButton type="button" icon="pi pi-times"
+                    class="ey-secondary-button" (click)="removeRow(rowIndex)">
+                  </button>
+                </td>
+              </tr>
+            </ng-template>
+          </p-table>
+
+          <button pButton class="ey-primary-button mt-2 mb-3" (click)="addDomainCreds()">
+            Add Domain Account
+          </button>
+
+          <div class="row g-3 mb-3">
+            <div class="col-12 col-md-6 d-flex flex-column gap-1">
+              <span class="value-text font-muted field-label">LDAP Base DN</span>
+              <input pInputText value="DC=corp,DC=local" />
+            </div>
+            <div class="col-12 col-md-6 d-flex flex-column gap-1">
+              <span class="value-text font-muted field-label">LDAP Port</span>
+              <input pInputText type="number" value="389" />
+            </div>
+          </div>
+
+          <app-custom-button
+            type="primary"
+            label="EXECUTE"
+            icon="pi pi-play"
+            (btnClick)="(null)"
+            class="mb-3 d-block"
+          ></app-custom-button>
+
+          <div class="terminal-window">
+            <div class="terminal-bar">
+              <span class="terminal-dot red"></span>
+              <span class="terminal-dot yellow"></span>
+              <span class="terminal-dot green"></span>
+              <span class="flex-grow-1 text-center sub-value-text font-muted terminal-title">
+                DOMAIN_ENUM_OUTPUT.LOG
+              </span>
+              <div class="d-flex gap-1">
+                <app-custom-button type="tertiary" label="Clear" (btnClick)="(null)"></app-custom-button>
+                <app-custom-button type="secondary" icon="pi pi-copy" label="" (btnClick)="(null)"></app-custom-button>
+              </div>
+            </div>
+            <div class="terminal-body">
+              <span class="terminal-placeholder">Awaiting execution…</span>
+              <span class="terminal-cursor"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div> -->
+
+    <!--------HOSTNAME RESOLVER CARD -------------------->
+    <!-- <div class="col-md-12 col-lg-12">
+      <div class="card-primary p-3 h-100">
+        <div class="d-flex flex-row justify-content-between align-items-center mb-3">
+          <div class="d-flex flex-row gap-2 align-items-center">
+            <span class="tag tag-blue"><i class="pi pi-globe font-blue"></i></span>
+            <span class="heading-lg">Hostname Resolver</span>
+          </div>
+          <p-inputSwitch [(ngModel)]="hostNameResolverSwitch"></p-inputSwitch>
+        </div>
+
+        <p-divider></p-divider>
+
+        <div class="mode-toggle card-primary" *ngIf="hostNameResolverSwitch">
+          <div class="row g-3 mb-3">
+            <div class="col-12 col-md-6">
+              <span class="value-text font-muted d-block mb-1 field-label">Target IP / Subnet</span>
+              <input pInputText class="w-100" placeholder="10.20.40.0/24" [(ngModel)]="targetIp" />
+            </div>
+            <div class="col-12 col-md-6">
+              <span class="value-text font-muted d-block mb-1 field-label">DNS Server IP</span>
+              <input pInputText class="w-100" placeholder="10.20.40.190" [(ngModel)]="dnsServerIp" />
+            </div>
+          </div>
+
+          <div class="text-center text-muted fw-semibold my-3">OR</div>
+
+
+          <div class="mb-3">
+            <span class="value-text font-muted d-block mb-1 field-label">Browse DNS Server List File</span>
+            <div
+              class="card-secondary p-3 text-center"
+              (click)="dnsFileInput.click()"
+              tabindex="0"
+              (keydown.enter)="dnsFileInput.click()"
+              (keydown.space)="dnsFileInput.click()"
+              role="button"
+              aria-label="Click to browse .txt or .csv — one DNS server IP per line"
+            >
+              <i class="pi pi-folder-open font-yellow mb-2"></i>
+              <ng-container *ngIf="lastSelectedFileName; else noFile">
+                <span class="heading-text fw-semibold d-block">{{ lastSelectedFileName }}</span>
+                <span class="sub-value-text font-muted">
+                  {{ (lastSelectedFileSize! / 1024).toFixed(1) }} KB —
+                  {{ dnsServersFromFile.length }} server(s) loaded
+                </span>
+              </ng-container>
+              <ng-template #noFile>
+                <span class="heading-text fw-semibold d-block">Click to browse</span>
+                <span class="sub-value-text font-muted">.txt or .csv — one DNS server IP per line</span>
+              </ng-template>
+              <input #dnsFileInput type="file" accept=".txt,.csv" (change)="onDnsFileSelected($event)" />
+            </div>
+          </div>
+
+          <app-custom-button
+            type="primary"
+            [label]="isResolverLoading ? 'RESOLVING…' : 'EXECUTE'"
+            [icon]="isResolverLoading ? 'pi pi-spin pi-spinner' : 'pi pi-play'"
+            [disabled]="isResolverLoading"
+            (btnClick)="executeHostnameResolver()"
+            class="mb-3 d-block"
+          ></app-custom-button>
+
+
+          <div *ngIf="resolverSummary" class="d-flex flex-row gap-3 mb-3 flex-wrap">
+            <div class="card-secondary p-2 px-3 d-flex flex-column align-items-center">
+              <span class="sub-value-text font-muted">Total</span>
+              <span class="heading-lg">{{ resolverSummary.total }}</span>
+            </div>
+            <div class="card-secondary p-2 px-3 d-flex flex-column align-items-center">
+              <span class="sub-value-text font-muted">Resolved</span>
+              <span class="heading-lg font-green">{{ resolverSummary.resolved }}</span>
+            </div>
+            <div class="card-secondary p-2 px-3 d-flex flex-column align-items-center">
+              <span class="sub-value-text font-muted">Unresolved</span>
+              <span class="heading-lg font-orange-400">{{ resolverSummary.unresolved }}</span>
+            </div>
+          </div>
+
+          <div class="terminal-window">
+            <div class="terminal-bar">
+              <span class="terminal-dot red"></span>
+              <span class="terminal-dot yellow"></span>
+              <span class="terminal-dot green"></span>
+              <span class="flex-grow-1 text-center sub-value-text font-muted terminal-title">
+                HOSTNAME_RESOLVER_OUTPUT.LOG
+              </span>
+              <div class="d-flex gap-1">
+                <app-custom-button type="tertiary" label="Clear" (btnClick)="clearResolverLog()"></app-custom-button>
+                <app-custom-button type="secondary" icon="pi pi-copy" label="" (btnClick)="copyResolverLog()"></app-custom-button>
+              </div>
+            </div>
+
+            <div class="terminal-body" #resolverTerminalBody>
+
+
+              <ng-container *ngIf="resolverLog.length === 0 && !isResolverLoading">
+                <span class="terminal-placeholder">Awaiting execution…</span>
+                <span class="terminal-cursor"></span>
+              </ng-container>
+
+
+              <div *ngFor="let line of resolverLog" class="log-line">
+                <span class="log-ts">{{ line.ts }}</span>
+                <span
+                  [ngClass]="{
+                    'badge-ok':    line.badge === '[OK]' || line.badge === '✓' || line.badge === '▶',
+                    'badge-warn':  line.badge === '[WARN]',
+                    'badge-error': line.badge === '[ERROR]'
+                  }"
+                >{{ line.badge }}</span>
+                <span class="log-msg">{{ line.msg }}</span>
+              </div>
+
+              <ng-container *ngIf="isResolverLoading">
+                <div class="log-line">
+                  <span class="log-ts">{{ '' }}</span>
+                  <span class="log-msg font-muted">
+                    <i class="pi pi-spin pi-spinner me-1"></i>
+                  </span>
+                </div>
+              </ng-container>
+
+              <ng-container *ngIf="resolverLog.length > 0">
+                <span class="terminal-cursor"></span>
+              </ng-container>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div> -->
+
+    <div class="col-md-12 col-lg-12">
+      <div class="card-primary p-3 h-100">
+        <div class="d-flex flex-row justify-content-between align-items-center mb-3">
+          <!-- <div class="d-flex flex-row gap-2 align-items-center">
+            <span class="tag tag-blue"><i class="pi pi-globe font-blue"></i></span>
+            <span class="heading-lg">TAP / SPAN</span>
+          </div> -->
+          <!-- <p-inputSwitch [(ngModel)]="tapSpanSwitch"></p-inputSwitch> -->
+        </div>
+
+        <!-- <p-divider></p-divider> -->
+
+        <div class="mode-toggle card-primary">
+          <div class="p-3 mb-3 d-flex flex-row gap-2 align-items-center warning-banner">
+            <span class="pi pi-exclamation-triangle font-orange-400"></span>
+            <span class="sub-value-text">
+              OT Safe: Passive capture only — no packets injected. Connect
+              capture interface to SPAN/mirror port on target switch.
+            </span>
+          </div>
+
+          <div class="row g-3 mb-3">
+            <div class="col-12 col-md-6 d-flex flex-column gap-1">
+              <span class="value-text font-muted field-label">Physical Port Name</span>
+              <input pInputText value="eth 1 / ens3 / enp2s0" />
+              <span class="sub-value-text font-muted">NIC connected to SPAN/TAP hardware</span>
+            </div>
+            <div class="col-12 col-md-6 d-flex flex-column gap-1">
+              <span class="value-text font-muted field-label">Virtual Port Name</span>
+              <input pInputText value="tap0 / veth0 / br-mirror" />
+              <span class="sub-value-text font-muted">Virtual/bridge interface (if applicable)</span>
+            </div>
+          </div>
+
+          <div class="row g-3 mb-3">
+            <div class="col-12 col-md-6 d-flex flex-column gap-1">
+              <span class="value-text font-muted field-label">Capture Duration (sec, 0=continuous)</span>
+              <input pInputText type="number" value="300" />
+            </div>
+            <div class="col-12 col-md-6 d-flex flex-column gap-1">
+              <span class="value-text font-muted field-label">Save PCAP File</span>
+              <input pInputText value="capture_ot.pcap" />
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <span class="value-text font-muted d-block mb-1 field-label">BPF Filter (optional)</span>
+            <input pInputText class="w-100"
+              placeholder="arp or (udp port 67) or (tcp port 502 or 44818 or 102)" />
+            <span class="sub-value-text font-muted mt-1 d-block">
+              Leave blank to capture all. ARP + DHCP recommended for basic discovery.
+            </span>
+          </div>
+
+          <app-custom-button
+            type="primary"
+            label="EXECUTE"
+            icon="pi pi-play"
+            (btnClick)="(null)"
+            class="mb-3 d-block"
+          ></app-custom-button>
+
+          <div class="terminal-window">
+            <div class="terminal-bar">
+              <span class="terminal-dot red"></span>
+              <span class="terminal-dot yellow"></span>
+              <span class="terminal-dot green"></span>
+              <span class="flex-grow-1 text-center sub-value-text font-muted terminal-title">
+                TAP_SPAN_OUTPUT.LOG
+              </span>
+              <div class="d-flex gap-1">
+                <app-custom-button type="tertiary" label="Clear" (btnClick)="(null)"></app-custom-button>
+                <app-custom-button type="secondary" icon="pi pi-copy" label="" (btnClick)="(null)"></app-custom-button>
+              </div>
+            </div>
+            <div class="terminal-body">
+              <span class="terminal-placeholder">Awaiting execution…</span>
+              <span class="terminal-cursor"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

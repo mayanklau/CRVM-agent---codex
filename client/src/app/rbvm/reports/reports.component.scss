@@ -1,0 +1,190 @@
+.card-neutral-50 {
+  border-radius: 0.6vh;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  padding: 1vh;
+  background-color: var(--neutral-50);
+  border: 0.2vh solid var(--neutral-100);
+
+  .card-body {
+    padding: 1vh;
+  }
+}
+
+.widget-card{
+  position: absolute;
+    top: 3vh;
+    right: 40vh;
+}
+
+
+.card-neutral-00-no-border {
+  border-radius: 0.6vh;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  padding: 1vh;
+  background-color: var(--neutral-00);
+
+  .card-body {
+    padding: 1vh;
+  }
+}
+
+.card-transparent {
+  border-radius: 0.6vh;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  padding: 1vh;
+  background-color: var(--overlay-content-bg);
+  border: 0.2vh solid var(--neutral-100);
+
+  .card-body {
+    padding: 1vh;
+  }
+}
+
+.card-transparent-no-border {
+  border-radius: 0.6vh;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  padding: 1vh;
+  background-color: var(--overlay-content-bg);
+  border: 0.2vh solid var(--neutral-100);
+
+  .card-body {
+    padding: 1vh;
+  }
+}
+
+.card-neutral-25 {
+  border-radius: 0.6vh;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  padding: 1vh;
+  background-color: var(--neutral-25);
+  border: 0.2vh solid var(--neutral-100);
+
+  .card-body {
+    padding: 1vh;
+  }
+}
+
+::ng-deep .autocomplete-button .p-button {
+  color: var(--text-color);
+  background: var(--overlay-content-bg);
+  border: 0vh;
+  padding: 0vh;
+  font-size: var(--text-md);
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s,
+  box-shadow 0.2s;
+  border-radius: 0px;
+  box-shadow: none;
+  outline-color: transparent;
+}
+
+::ng-deep .p-autocomplete-dd .p-autocomplete-input,
+.p-autocomplete-dd .p-autocomplete-multiple-container {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+  box-shadow: none;
+  background: var(--overlay-content-bg);
+  padding: 1vh !important;
+  color: var(--text-color) !important;
+}
+
+::ng-deep .autocomplete-inline .p-autocomplete-input {
+  padding: 0.8vh 1vh !important;
+  background: var(--overlay-content-bg);
+  color: var(--text-color);
+  border: 0.2vh solid var(--neutral-100);
+  border-radius: 0.4vh;
+}
+
+.sub-cat-active {
+  color: var(--ey-yellow);
+  font-size: var(--text-md);
+}
+
+.border-severity {
+  border: 0.2vh solid var(--ey-yellow) !important;
+}
+
+.severity-dot {
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+}
+
+.pill-card{
+  padding: 0.5vh;
+  border-radius: 1vh;
+  border: 0.2vh solid var(--neutral-200);
+  padding-right:0.9vh;
+  padding-left: 0.9vh;
+}
+
+.pill-default {
+  border: 0.2vh solid var(--neutral-200);
+  background-color: var(--neutral-00);
+}
+
+.pill-card:focus {
+  outline: none;
+}
+
+.pill-card.severity-none {
+  border: 0.2vh solid var(--neutral-200);
+  background-color: var(--neutral-100);
+}
+
+
+.pill-card.severity-critical {
+  border: 0.2vh solid var(--red-400);
+  background-color: rgba(255, 64, 54, 0.208);
+}
+
+.pill-card.severity-high {
+  border: 0.2vh solid var(--orange-300);
+  background-color: rgba(238, 131, 0, 0.208);
+}
+
+.pill-card.severity-medium {
+  border: 0.2vh solid var(--green-400);
+  background-color: rgba(38, 160, 74, 0.208);
+}
+
+.pill-card.severity-low{
+  border: 0.2vh solid var(--blue-500);
+  background-color: rgba(18, 117, 193, 0.208);
+}
+
+
+::ng-deep .p-dropdown .p-dropdown-clear-icon {
+  right: 1.5rem;
+  padding-right: 1vh;
+}
+
+::ng-deep .p-dropdown .p-dropdown-label{
+  padding-right: 3vh;
+}
+
+.max-height-card{
+  max-height: 69vh;
+  overflow-y: auto;
+}
+
+.line {
+  width: 0.1vh;
+  background-color: var(--neutral-200);
+}
+
+.truncate-2-lines {
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.5;
+  max-height: 2.25rem;
+}

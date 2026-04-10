@@ -1,0 +1,162 @@
+
+
+.location-filter-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: var(--neutral-00);
+  border: 0.1rem solid var(--neutral-200);
+  border-radius: 0.375rem;
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+  z-index: 100;
+  min-width: 150px;
+  overflow: hidden;
+}
+
+.filter-option {
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+  font-size: var(--text-sm);
+  color: var(--text-color);
+  white-space: nowrap;
+  transition: background-color 0.15s ease;
+  border-bottom: 0.05rem solid var(--neutral-100);
+
+  &:hover {
+    background-color: var(--neutral-50);
+  }
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  &.border-top {
+    border-top: 0.05rem solid var(--neutral-100);
+    color: #f44336;
+    font-weight: 500;
+  }
+}
+
+.form-control {
+  border: 0.1vh solid var(--neutral-100) !important;
+  border-radius: 0.4vh !important;
+  font-size: var(--text-sm) !important;
+  padding: 0.6vh 0.8vh !important;
+  
+  &:focus {
+    border-color: var(--primary-color) !important;
+    box-shadow: 0 0 0 0.1vh rgba(0, 0, 0, 0.05) !important;
+  }
+
+  &::placeholder {
+    color: var(--text-muted);
+  }
+}
+
+.ey-search-container {
+  border-radius: 0.3rem;
+  background-color: var(--neutral-00);
+  border: 1px solid var(--neutral-200);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  padding: 0.3rem;
+
+  &.hovered {
+    border-color: var(--neutral-100);
+    background-color: var(--neutral-25);
+
+    .ey-search-icon {
+      color: var(--text-color);
+      font-size: var(--text-md1);
+    }
+
+    .ey-search-input::placeholder {
+      color: var(--text-color);
+    }
+  }
+
+  &.focused {
+    border-color: var(--primary-color, var(--neutral-100));
+    background-color: var(--neutral-25);
+  }
+}
+
+.ey-search-icon {
+  color: var(--text-color);
+  font-size: var(--text-md1);
+  cursor: pointer;
+  transition: color 0.25s ease;
+  margin: 0.4rem;
+}
+
+.ey-search-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: var(--text-color);
+  font-size: var(--text-md1);
+  outline: none;
+
+  &::placeholder {
+    color: var(--text-color);
+    opacity: 0.7;
+    transition: color 0.25s ease;
+  }
+}
+
+.ey-clear-icon {
+  color: #aaa;
+  transition: color 0.2s ease-in-out;
+  margin-right: 0.4rem;
+  &:hover {
+    color: #f44336;
+  }
+}
+
+.scroll-div {
+  height: 60vh;
+  overflow-y: auto;
+  border: 0.2vh solid var(--neutral-100);
+  border-radius: 0.6vh;
+}
+
+::ng-deep .scroll-div .p-datatable .p-datatable-wrapper {
+  overflow: visible !important;
+}
+
+::ng-deep .scroll-div .p-datatable-scrollable-body {
+  height: auto !important;
+}
+
+::ng-deep .scroll-div .p-datatable-thead > tr > th {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 10 !important;
+  background-color: var(--neutral-50) !important;
+}
+
+.default-sort-icons {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  line-height: 0.8;
+  
+  i {
+    font-size: 0.75rem;
+  }
+}
+
+.filter-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  opacity: 0.7;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+
+  
+  &:hover {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+
+ 

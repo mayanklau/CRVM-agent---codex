@@ -1,0 +1,255 @@
+.see-more-box {
+  padding: 0.5vh;
+  border: 0.3vh solid #ccc;
+  border-radius: 1vh;
+  position: absolute;
+  z-index: 1000;
+  background-color: black;
+}
+
+.chip-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.35vh;
+  margin: 0vh 0.25vh;
+  border-radius: var(--border-radius);
+  border: 0.2vh solid var(--neutral-100);
+  font-size: 1.35vh;
+  color: var(--text-color);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  border: 0.2vh solid rgb(55, 100, 136);
+  cursor: pointer;
+}
+
+.chip-container {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.chip-container-inside {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-gap: 1vh 0.2vh;
+}
+
+.chip-box-inside {
+  font-size: 1.35vh;
+  color: var(--text-color);
+  border-radius: var(--border-radius);
+  border: 0.2vh solid var(--neutral-100);
+  align-items: center;
+  justify-content: center;
+  padding: 0.35vh;
+  margin: 0vh 0.25vh;
+  display: inline-flex;
+  border: 0.2vh solid rgb(55, 100, 136);
+  background-color: black;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+
+.sc-card {
+  top: 9vh;
+  position: fixed;
+  right: 4.6vh;
+}
+
+.sticky-header {
+  position: sticky;
+  top: 0;
+  background-color: var(--neutral-00);
+  z-index: 10;
+}
+
+.table-container {
+  max-height: 67vh;
+  overflow: auto;
+}
+
+.technique-container {
+  position: relative;
+}
+
+.info-icon-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 1vh;
+  height: 1vh;
+  border-radius: 50%;
+  background-color: var(--neutral-100);
+  color: white;
+  font-size: var(--text-lg);
+  border: 0.1vh solid white;
+  cursor: pointer;
+  padding: 0.8vh;
+  margin-left: 1vh;
+}
+
+.info-icon-button i {
+  font-size: var(--text-sm);
+  color: white;
+}
+
+.sidebar-title-attack {
+  font-size: var(--text-lg);
+  color: #a32e22;
+}
+
+.sidebar-title-defend {
+  font-size: var(--text-lg);
+  color: #2c8746;
+}
+
+.defend-details-container {
+  padding: 2vh;
+  overflow-y: auto;
+  background-color: #232323;
+}
+
+.card {
+  border: 0.2vh solid #645f5f;
+  padding: 2vh;
+}
+
+.card-header {
+  font-size: var(--text-md1);
+  font-weight: bold;
+  color: white;
+  padding-bottom: 1.5vh;
+  border-bottom: 0.5vh solid #ddd;
+}
+
+.card-body {
+  padding: 0.1vh;
+  color: white;
+  text-align: justify;
+  align-items: flex-start;
+  font-size: var(--text-md1);
+}
+
+.green-eye-icon {
+  color: #2c8746;
+  ;
+}
+
+.card-body p span.heading-text {
+  color: #9b9a99;
+  font-weight: bold;
+  font-size: var(--text-md1);
+}
+
+.fa-shield-halved {
+  margin-right: 1vh;
+}
+
+.fa-bug {
+  margin-right: 1vh;
+}
+
+.mttc-card{
+  background-image: linear-gradient(45deg, var(--green-700), var(--blue-900));
+  border-radius: 1vh;
+}
+
+.mttr-card{
+  background-image: linear-gradient(45deg, var(--purple-700), var(--blue-900));
+  border-radius: 1vh;
+}
+
+.assets-card{
+  background-image: linear-gradient(45deg, var(--orange-400), var(--orange-700));
+  border-radius: 1vh;
+}
+
+.crown-card{
+  background-image: linear-gradient(45deg, var(--maroon-400), var(--maroon-700));
+  border-radius: 1vh;
+}
+
+.card-transparent {
+  border-radius: 0.6vh;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  padding: 1vh;
+  background-color: transparent;
+  border: 0.2vh solid var(--neutral-100);
+
+  .card-body {
+    padding: 1vh;
+  }
+}
+
+.ey-loader {
+  position: relative;
+  width: 30vh;
+  height: 5vh;
+  overflow: hidden;
+}
+
+.ey-box {
+  width: 3vh;
+  height: 3vh;
+  background-color: #ffe600;
+  opacity: 0;
+  position: absolute;
+  top: 1vh;
+  left: 0;
+  animation: slide-box 1.5s infinite ease-in-out;
+}
+
+.ey-box:nth-child(1) {
+  animation-delay: 0s;
+}
+.ey-box:nth-child(2) {
+  animation-delay: 0.3s;
+}
+.ey-box:nth-child(3) {
+  animation-delay: 0.6s;
+}
+
+@keyframes slide-box {
+  0% {
+    opacity: 0;
+    transform: translateX(0vh);
+  }
+  20% {
+    opacity: 1;
+    transform: translateX(5vh);
+  }
+  50% {
+    opacity: 1;
+    transform: translateX(12vh);
+  }
+  80% {
+    opacity: 0;
+    transform: translateX(20vh);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(20vh);
+  }
+}
+
+.card-neutral-25 {
+  border-radius: 0.6vh;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  padding: 1vh;
+  background-color: var(--neutral-25);
+  border: 0.2vh solid var(--neutral-100);
+
+  .card-body {
+    padding: 1vh;
+  }
+}
+
+.tactic-chip{
+  background-color: var(--neutral-50);
+  border: 0.1vh solid var(--blue-500);
+}

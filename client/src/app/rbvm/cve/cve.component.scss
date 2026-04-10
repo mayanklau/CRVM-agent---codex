@@ -1,0 +1,17 @@
+.max-height-card{
+  max-height: 20vh;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.max-height-code{
+  max-height: 25vh;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.code-content{
+  background-color: var(--black);
+  border-radius: 1vh;
+  padding: 2vh;
+}

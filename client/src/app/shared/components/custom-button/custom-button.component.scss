@@ -1,0 +1,32 @@
+.btn {
+  box-shadow: none;
+  border-radius: 0.5vh;
+  padding: 2vh;
+  font-size: var(--text-md1);
+  padding-top: 1vh;
+  padding-bottom: 1vh;
+  font-weight: 700 !important;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.primary {
+  background-color: var(--neutral-1000);
+  color: var(--neutral-00) !important;
+  border: none !important;
+}
+
+.secondary {
+  background-color: var(--overlay-content-bg);
+  color: var(--text-color) !important;
+  border: 0.2vh solid var(--neutral-1000) !important;
+}
+
+.tertiary {
+  background-color: var(--overlay-content-bg);
+  color: var(--text-color) !important;
+  border: none !important;
+}

@@ -1,0 +1,169 @@
+// .matrix-wrapper {
+//   max-width: 100%;
+//   padding: 1rem;
+//   overflow-x: auto;
+// }
+
+// .min-width-card{
+//     min-width: 250px;
+// }
+
+// .technique-cell {
+//   color: var(--neutral-25);
+//   border: 1px solid var(--neutral-100);
+//   cursor: default;
+//   transition: transform 0.2s ease;
+// }
+
+// .technique-cell:hover {
+//   transform: scale(1.03);
+//   box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+// }
+.grid {
+  display: flex;
+  flex-wrap: nowrap;
+}
+
+.headingcard {
+  border-radius: 0.3vh;
+  background-color: var(--neutral-25);
+  border: 0.1vh solid var(--neutral-100);
+  display: flex;
+  padding: 0.4vh;
+  justify-content: center;
+  width: 10vw;
+}
+
+.headinglabel {
+  font-size: var(--text-md);
+  color: var(--text-color);
+  font-weight: bold;
+  margin: 0.65vh;
+}
+
+.col,
+.col-3,
+.col-2,
+.col-4,
+.col-7,
+.col-6,
+.col-5,
+.col-8,
+.col-9,
+.col-10,
+.col-11,
+.col-12 {
+  padding: 0vh;
+}
+
+.col-margin {
+  margin: 0.5vh;
+}
+
+.tactic-container {
+  background-color: var(--neutral-25);
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.tactic {
+  margin-bottom: 10px;
+  padding: 8px;
+  border: 1px solid var(--neutral-100);
+  border-radius: 6px;
+  background-color: var(--neutral-25);
+}
+
+.tactic-heading {
+  font-size: var(--text-md);
+  font-weight: bold;
+  color: var(--yellow-text);
+  margin-bottom: 5px;
+}
+
+.technique {
+  margin-left: 15px;
+  padding: 6px;
+  border: 1px solid var(--neutral-100);
+  border-radius: 6px;
+  background-color: var(--neutral-50);
+}
+
+.technique-heading {
+  font-size: var(--text-sm);
+  font-weight: bold;
+  color: var(--ey-yellow);
+  margin-bottom: 4px;
+}
+
+.ip-address {
+  margin-left: 20px;
+  padding: 4px 6px;
+  border-left: 2px solid var(--blue);
+  background-color: var(--table-body);
+}
+
+.ip-heading {
+  font-size: var(--text-sm);
+  color: var(--link);
+  font-weight: bold;
+}
+
+.cve {
+  margin-left: 10px;
+  padding: 4px;
+  background-color: var(--table-color);
+  border-left: 2px solid var(--ey-critical-severity);
+}
+
+.cve-heading {
+  font-size: var(--text-sm);
+  color: var(--ey-critical-severity);
+}
+
+.child-technique {
+  margin-left: 15px;
+  padding: 6px;
+  border: 1px solid var(--neutral-100);
+  border-radius: 6px;
+  background-color: var(--subcard);
+}
+
+.child-technique-heading {
+  font-size: var(--text-sm);
+  font-weight: bold;
+  color: var(--yellow-text);
+  margin-bottom: 4px;
+}
+
+.child-ip-address {
+  margin-left: 20px;
+  padding: 4px 6px;
+  border-left: 2px solid var(--blue);
+  background-color: var(--table-body);
+}
+
+.child-ip-heading {
+  font-size: var(--text-sm);
+  color: var(--link);
+  font-weight: bold;
+}
+
+.child-cve {
+  margin-left: 10px;
+  padding: 4px;
+  background-color: var(--table-color);
+  border-left: 2px solid var(--ey-critical-severity);
+}
+
+.child-cve-heading {
+  font-size: var(--text-sm);
+  color: var(--ey-critical-severity);
+}
+
+.sc-card {
+  top: 8vh;
+  position: fixed;
+  right: 4.6vh;
+}

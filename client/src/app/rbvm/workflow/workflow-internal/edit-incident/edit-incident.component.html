@@ -1,0 +1,43 @@
+<form [formGroup]="requestForm">
+  <div class="container-fluid">
+    <div class="row gx-2 gy-2">
+      <div class="col-sm-6 col-md-6 col-lg-6 col-xl-6">
+        <div class="d-flex flex-row justify-content-between align-items-center">
+          <div class="heading-text">Status</div>
+          <p-dropdown
+            [options]="statusOptions"
+            optionLabel="name"
+            optionValue="code"
+            placeholder="Update Status"
+            formControlName="StatusId"
+            appendTo="body"
+          ></p-dropdown>
+        </div>
+      </div>
+      <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+        <div class="d-flex flex-column justify-content-between gap-1">
+          <div class="heading-text">Closure Remarks</div>
+            <textarea
+              maxlength="230"
+              rows="4"
+              placeholder="Write Remarks"
+              formControlName="adminRemarks"
+              pInputTextarea
+              class="w-100"
+            ></textarea>
+        </div>
+      </div>
+      <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+        <div class="d-flex justify-content-center align-items-center">
+          <button
+            pButton
+            type="button"
+            label="Update"
+            class="ey-primary-button"
+            (click)="updateRequest()"
+          ></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</form>

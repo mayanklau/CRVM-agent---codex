@@ -1,0 +1,67 @@
+:root {
+  --btn-primary-bg: #3b82f6;
+  --btn-primary-hover: #0ea5e9;
+  --btn-accent: #00c4ff;
+  --btn-warning-bg: #ff9800;
+  --btn-warning-hover: #f57c00;
+  --btn-outline: #6c757d;
+  --bg-neutral-dark: #272424;
+  --bg-black: var(--neutral-00);
+  --heading-text: var(--neutral-25);
+  --pattern-bg: #d32f2f;
+  --heading-text-color: #858a94;
+
+  --table-bg: #1a202c;
+  --table-row-alt: #2d3748;
+
+
+  --code-block-bg: #161b22;
+  --code-block-border: #30363d;
+
+
+  --status-success: #28a745;
+  --status-warning: #ee8300;
+  --status-error: #dc3545;
+  --status-info: #17a2b8;
+  --status-info-hover: #138496;
+
+
+  --input-bg: #1e2b3c;
+  --section-title: #b8c7e0;
+  --tab-border: #1d1f25;
+
+  --input: var(--blue-300);
+  --section-title: var(--blue-50);
+  --value: var(--blue-25);
+  --tabs-color: #333;
+  --btn-border: var(--green-300);
+  --btn-2: var(--orange-300);
+
+  --dialog-color: #17a2b8;
+
+  .dark-theme {
+    --form-bg: #0c121c;
+    --multiselect-bg: var(--neutral-25);
+    --multiselect-text-color: var(--text-color);
+    --multiselect-icon-color: #6b7280;
+    --multiselect-border-bg: #0643722e;
+    --bg-dark: #0d1117;
+    --table-bg: #121a25;
+    --payload-dark: #161b22;
+    --payload-border: #30363d;
+  }
+
+  .light-theme {
+    --form-bg: #0c121c;
+    --form-bg-color: var(--neutral-800);
+    --multiselect-bg: var(--neutral-25);
+    --multiselect-text-color: var(--text-color);
+    --multiselect-icon-color: #6b7280;
+    --form-header: var(--neutral-1000);
+    --icon-color: var(--purple-600);
+    --tab: #aaa;
+    --tab-1: #ccc;
+    --tab-active: var(--blue-500);
+    --trigger-container: #00bfff;
+  }
+}

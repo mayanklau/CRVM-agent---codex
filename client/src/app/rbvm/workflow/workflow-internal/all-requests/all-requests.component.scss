@@ -1,0 +1,35 @@
+.text {
+  color: var(--text-color);
+  font-size: var(--text-md);
+}
+
+.card {
+  background-color: var(--neutral-50);
+  padding: 2vh;
+  border-radius: 0.5vh;
+  margin: 1vh;
+}
+
+.id {
+  width: 5% !important;
+}
+
+.requester-name {
+  width: 12% !important;
+}
+
+.technician {
+  width: 13% !important;
+}
+
+.department-name {
+  width: 9% !important;
+}
+
+.status {
+  width: 7% !important;
+}
+
+.created-date {
+  width: 3% !important;
+}

@@ -1,0 +1,282 @@
+<div class="container-fluid">
+  <div class="row gx-2 gy-2">
+    <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+      <div class="d-flex justify-content-between align-items-center">
+        <div class="main-count-text">
+          Users List
+        </div>
+        <div class="d-flex flex-row gap-2 align-items-center">
+          <p-dropdown
+            [options]="statusOptions"
+            [(ngModel)]="selectedStatus"
+            (onChange)="filterUsersByStatus()"
+            [checkmark]="true"
+            optionLabel="label"
+            [showClear]="false"
+            placeholder=""
+          />
+          <input
+            pInputText
+            type="text"
+            placeholder="Search User E-mail"
+            [(ngModel)]="searchTerm"
+            (input)="filterUsers()"
+            name="searchTerm"
+          />
+          <button
+            pButton
+            type="button"
+            severity="secondary"
+            class="ey-primary-button justify-content-end"
+            (click)="showUserDialog(false)"
+          >
+            Create
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="col-12">
+  <div class="justify-content-center flex">
+    <div class="col-12 searchcontainer">
+      <p-table
+        [value]="filteredUsers"
+        responsiveLayout="scroll"
+        [responsive]="true"
+        [resizableColumns]="true"
+        [scrollable]="true"
+        scrollHeight="67vh"
+        selectionMode="multiple"
+        [tableStyle]="{ 'min-width': '6vw' }"
+      >
+        <ng-template pTemplate="header">
+          <tr class="customtr">
+            <th class="customtr" pResizableColumn>First Name</th>
+            <th class="customtr" pResizableColumn>Last Name</th>
+            <th class="customtr" pResizableColumn>Email ID</th>
+            <th class="customtr" pResizableColumn>Role</th>
+            <th class="customtr" pResizableColumn>Created On</th>
+            <th
+              class="customtr"
+              pResizableColumn
+              *ngIf="selectedStatus?.value === 'Active'"
+            >
+              Action
+            </th>
+            <th class="customtr" *ngIf="selectedStatus?.value === 'Inactive'">
+              Status
+            </th>
+          </tr>
+        </ng-template>
+
+        <ng-template pTemplate="body" let-user>
+          <tr class="customtr">
+            <td class="customtr">{{ user.FirstName }}</td>
+            <td class="customtr">{{ user.LastName }}</td>
+            <td class="customtr">{{ user.EmailId }}</td>
+            <td class="customtr">{{ user.RoleName }}</td>
+            <td class="customtr">
+              {{ user.CreatedDate | date : "dd/MM/yyyy hh:mm a" }}
+            </td>
+
+            <td class="customtr" *ngIf="selectedStatus?.value === 'Inactive'">
+              {{ getStatus(user) }}
+            </td>
+
+            <td
+              *ngIf="selectedStatus?.value === 'Active'"
+              class="customtr flex flex-row gap-2"
+            >
+              <div
+                class="change-password-box bgray flex flex-row"
+                (click)="showUserDialog(true, user)"
+                pTooltip="Edit"
+              >
+                <p-button
+                  icon="pi pi-pencil"
+                  styleClass="p-button-sm p-button-outlined p-button-secondary mr-2"
+                ></p-button>
+              </div>
+              <div
+                class="change-password-box bred flex flex-row"
+                (click)="confirmDeleteUser(user)"
+                pTooltip="Delete"
+              >
+                <p-button
+                  icon="pi pi-trash"
+                  styleClass="p-button-sm p-button-outlined p-button-danger"
+                ></p-button>
+              </div>
+            </td>
+          </tr>
+        </ng-template>
+
+        <ng-template pTemplate="emptymessage">
+          <tr>
+            <td colspan="7" class="text-center">No Users Found</td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </div>
+  </div>
+</div>
+
+<!-- USER LIST -->
+<p-dialog
+  [draggable]="false"
+  header="{{ isEdit ? 'Edit User' : 'Add User' }}"
+  [modal]="true"
+  [(visible)]="showPopup"
+  class="add-user-dialog"
+>
+  <form [formGroup]="userForm" class="col-12">
+    <div class="col-12 flex flex-row">
+      <div class="grid custmp-panel col-6">
+        <div class="field label-col">
+          <label>First Name<span class="required">*</span>:</label>
+          <div class="p-1 search-form pt-0">
+            <input
+              class="search-input"
+              type="text"
+              formControlName="first_name"
+              placeholder="Enter First Name"
+            />
+          </div>
+          <div
+            *ngIf="
+              submitted && userForm.get('first_name')?.hasError('required')
+            "
+            class="error-message"
+          >
+            First Name is Required
+          </div>
+        </div>
+      </div>
+
+      <div class="grid custmp-panel col-6">
+        <div class="field label-col">
+          <label>Last Name<span class="required">*</span>:</label>
+          <div class="p-1 search-form pt-0">
+            <input
+              class="search-input"
+              type="text"
+              formControlName="last_name"
+              placeholder="Enter Last Name"
+            />
+          </div>
+          <div
+            *ngIf="submitted && userForm.get('last_name')?.hasError('required')"
+            class="error-message"
+          >
+            Last Name is Required
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 flex flex-row">
+      <div class="grid custmp-panel col-6 mt-2">
+        <div class="grid custmp-panel">
+          <div class="field label-col">
+            <label class="pl-2">Role<span class="required">*</span>:</label>
+            <div class="wid">
+              <p-dropdown
+                [options]="roles"
+                optionLabel="RoleName"
+                optionValue="Id"
+                [style]="{ width: '24vw' }"
+                placeholder="--Select Roles--"
+                formControlName="roleId"
+                dataKey="Id"
+                appendTo="body"
+              ></p-dropdown>
+              <div
+                *ngIf="
+                  submitted && userForm.get('roleId')?.hasError('required')
+                "
+                class="error-message"
+              >
+                Role is Required
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="grid custmp-panel col-6">
+        <div class="field label-col">
+          <label>Email ID<span class="required">*</span>:</label>
+          <div class="p-1 search-form pt-0">
+            <input
+              class="search-input"
+              type="email"
+              formControlName="email_id"
+              placeholder="Enter Email ID"
+              [readonly]="isEdit"
+            />
+          </div>
+          <div
+            *ngIf="submitted && userForm.get('email_id')?.hasError('required')"
+            class="error-message"
+          >
+            Email ID is Required
+          </div>
+          <div
+            *ngIf="submitted && userForm.get('email_id')?.hasError('email')"
+            class="error-message"
+          >
+            Please enter a valid Email ID
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="flex flex-row">
+      <div *ngIf="!isEdit" class="col-6 flex flex-row">
+        <div class="grid custmp-panel col-6 pt-0">
+          <div class="field label-col">
+            <label>Role Expiration Date <span class="required">*</span>:</label>
+            <div class="p-1 search-form pt-0">
+              <p-calendar
+                formControlName="roleExpirationDate"
+                placeholder="Select Expiration Date"
+                [showIcon]="true"
+                inputId="buttondisplay"
+                [showOnFocus]="false"
+                appendTo="body"
+                class="search-input p-0 py-2 adduser"
+                [readonlyInput]="true"
+                [minDate]="today"
+              />
+            </div>
+            <div
+              *ngIf="
+                submitted &&
+                userForm.get('roleExpirationDate')?.hasError('required')
+              "
+              class="error-message"
+            >
+              Role Expiration Date is Required
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex justify-content-end mr-10">
+      <div
+        class="submitbx flex flex-row"
+        [ngClass]="{ disabled: isEdit && !userForm.dirty }"
+        [style.pointer-events]="isEdit && !userForm.dirty ? 'none' : 'auto'"
+        [style.opacity]="isEdit && !userForm.dirty ? '0.5' : '1'"
+        (click)="onAddSubmit()"
+        pTooltip="Submit"
+      >
+        SUBMIT
+      </div>
+    </div>
+  </form>
+</p-dialog>
+
+<p-toast key="userToast"></p-toast>
+<p-confirmDialog></p-confirmDialog>

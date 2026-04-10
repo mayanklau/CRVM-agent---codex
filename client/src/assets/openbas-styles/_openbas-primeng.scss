@@ -1,0 +1,373 @@
+//multiselect
+.p-multiselect {
+  border: 0px;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s,
+    box-shadow 0.2s;
+  border-radius: 6px;
+}
+
+.p-multiselect .p-multiselect-label {
+  padding: 1.2vh;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s,
+    box-shadow 0.2s;
+  font-size: var(--text-md);
+  color: var(--multiselect-text-color);
+  background-color: var(--multiselect-bg);
+  border-color: none;
+  box-shadow: none;
+  max-width: 30vh;
+}
+
+.p-multiselect-clearable .p-multiselect-label-container {
+  padding-right: 1.75rem;
+  background-color: var(--multiselect-bg);
+}
+
+.p-multiselect .p-multiselect-trigger {
+  background: var(--multiselect-bg);
+  color: var(--multiselect-icon-color);
+  width: 3rem;
+  border-top-right-radius: 0vh;
+  border-bottom-right-radius: 0vh;
+}
+
+.p-menu.small-menu {
+  min-width: 160px !important;
+  padding: 4px 0 !important;
+  border-radius: 10px;
+  background: #1e1f25 !important; /* dark bg */
+  box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+/* Menu Label */
+.p-menu.small-menu {
+  color: #cfd2dc !important;
+  font-size: 12px !important;
+}
+
+.slim-start-btn {
+  padding: 3px 8px !important;
+  font-size: 11px !important;
+  height: 26px;
+}
+
+.small-ellipsis-btn {
+  width: 26px !important;
+  height: 26px !important;
+  font-size: 13px !important;
+}
+
+.custom-p-dialog .p-dialog-content {
+  padding: 2rem 1.5rem !important;
+  background: #0d1117 !important;
+  color: #ccc !important;
+  border-radius: 10px;
+}
+
+.p-calendar .p-inputtext {
+  flex: 1 1 auto;
+  width: 9vw;
+  height: 5vh;
+  text-overflow: ellipsis;
+  box-shadow: none;
+  background-color: var(--neutral-600);
+  color: var(--black);
+}
+
+.p-calendar .p-button {
+  background-color: var(--neutral-900) !important;
+  border: 0vh;
+  height: 5vh;
+  border-top-right-radius: 0.5vh !important;
+  border-bottom-right-radius: 0.5vh !important;
+  color: black;
+}
+
+.p-datepicker {
+    padding: 0.5rem;
+    background: #ffffff;
+    color: var(--text-color) !important;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+}
+
+.p-datepicker .p-datepicker-header {
+  padding: 0.5rem;
+  color: var(--text-color);
+  font-weight: 600;
+  margin: 0;
+  border-bottom: 1px solid transparent;
+  border-top-right-radius: 6px;
+  border-top-left-radius: 6px;
+}
+
+.p-datepicker:not(.p-datepicker-inline) .p-datepicker-header {
+    background: var(--neutral-25);
+}
+
+.p-datepicker .p-datepicker-header .p-datepicker-title .p-datepicker-month {
+  margin-right: 0.5rem;
+  font-size: var(--text-md1);
+}
+
+.p-datepicker table th {
+  padding: 0.4vh;
+  font-size: var(--text-md1);
+  text-align: center;
+  color: var(--neutral-900);
+}
+
+.p-datepicker .p-monthpicker .p-monthpicker-month {
+  padding: 0.4vh;
+  font-size: var(--text-md1);
+  color: var(--text-color);
+  box-shadow: none;
+}
+
+.p-datepicker:not(.p-disabled) .p-monthpicker .p-monthpicker-month:not(.p-disabled):not(.p-highlight):hover {
+  background: var(--neutral-50);
+}
+
+.p-datepicker .p-datepicker-header .p-datepicker-prev:enabled:hover, .p-datepicker .p-datepicker-header .p-datepicker-next:enabled:hover {
+  color: var(--text-color);
+  border-color: transparent;
+  background: var(--neutral-400);
+}
+
+.p-datepicker .p-datepicker-header .p-datepicker-next:enabled:hover, .p-datepicker .p-datepicker-header .p-datepicker-prev:enabled:hover {
+  color: var(--text-color);
+  border-color: transparent;
+  background: var(--neutral-400);
+}
+
+.p-datepicker table td.p-datepicker-today > span {
+  background: var(--neutral-50);
+  color: var(--text-color);
+}
+
+.p-datepicker table td > span {
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 50%;
+  transition: box-shadow 0.2s;
+  border: 1px solid transparent;
+  color: var(--text-color);
+}
+
+
+.p-datepicker .p-yearpicker .p-yearpicker-year {
+  padding: 0.4vh;
+  font-size: var(--text-md1);
+  color: var(--text-color);
+  box-shadow: none;
+}
+
+.p-datepicker:not(.p-disabled) .p-yearpicker .p-yearpicker-year:not(.p-disabled):not(.p-highlight):hover {
+  background: var(--neutral-50);
+}
+
+.p-datepicker .p-datepicker-header .p-datepicker-title {
+  line-height: 2rem;
+  padding: 0.4vh;
+  font-size: var(--text-md1);
+}
+
+.p-datepicker .p-datepicker-header .p-datepicker-title .p-datepicker-year:enabled:hover, .p-datepicker .p-datepicker-header .p-datepicker-title .p-datepicker-month:enabled:hover {
+  color: var(--ey-yellow) ;
+}
+
+.p-datepicker .p-datepicker-header .p-datepicker-title .p-datepicker-month:enabled:hover, .p-datepicker .p-datepicker-header .p-datepicker-title .p-datepicker-year:enabled:hover {
+  color: var(--ey-yellow) ;
+}
+
+.p-datepicker .p-datepicker-header .p-datepicker-title .p-datepicker-year, .p-datepicker .p-datepicker-header .p-datepicker-title .p-datepicker-month {
+  color: var(--text-color);
+  transition: background-color 0.2s, color 0.2s, box-shadow 0.2s;
+  font-weight: 600;
+  padding: 0.5rem;
+}
+
+.p-datepicker table td {
+  padding: 0.4vh;
+  font-size: var(--text-md1);
+}
+
+.p-datepicker .p-datepicker-header .p-datepicker-prev,.p-datepicker .p-datepicker-header .p-datepicker-next {
+  width: 2rem;
+  height: 2rem;
+  color: var(--text-color);
+  border: 0 none;
+  background: transparent;
+  border-radius: 50%;
+  transition: background-color 0.2s, color 0.2s, box-shadow 0.2s;
+  }
+
+.p-datepicker .p-datepicker-header .p-datepicker-next,.p-datepicker .p-datepicker-header .p-datepicker-prev{
+  width: 2rem;
+  height: 2rem;
+  color: var(--text-color);
+  border: 0 none;
+  background: transparent;
+  border-radius: 50%;
+  transition: background-color 0.2s, color 0.2s, box-shadow 0.2s;
+}
+
+
+.p-datepicker table td {
+  padding: 0vh;
+  font-size: var(--text-md1);
+  color: var(--text-color);
+}
+
+.p-datepicker:not(.p-datepicker-inline) {
+  background: var(--neutral-300);
+  border: 0.2vh solid var(--neutral-400);
+  box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
+  padding: 0.5vh;
+}
+
+.p-datepicker table td > span.p-highlight {
+  color: var(--black);
+  background: var(--ey-yellow);
+}
+
+.p-datepicker table td > span:hover {
+  color: var(--black);
+  background: var(--ey-yellow);
+}
+
+.message {
+  font-size: 1.1rem;
+  margin-bottom: 2rem;
+}
+
+.cancel-btn {
+  color: #00c6ff !important;
+  font-weight: 600;
+}
+
+.confirm-btn {
+  color: #00f6a4 !important;
+  font-weight: 600;
+}
+
+.custom-p-dialog .p-dialog-content {
+  padding: 1.25rem 1.5rem !important;
+  background-color: #0d1117 !important;
+  color: #ccc !important;
+  font-size: 0.85rem;
+  border-radius: 8px;
+}
+
+.custom-p-dialog .p-dialog {
+  border-radius: 10px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.7);
+}
+
+.custom-p-dialog .p-button {
+  font-size: 0.75rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 6px;
+}
+
+.custom-tab-menu .p-menuitem-link {
+  padding: 0.4rem 0.7rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #d1d1d1;
+}
+
+.custom-tab-menu .p-menuitem-link.p-menuitem-link-active {
+  color: #00bcd4;
+  border-bottom: 2px solid #00bcd4;
+}
+
+// --------assetPopupcomponent-------------
+
+.modify-assets-dialog .p-dialog {
+  background-color: #1a202c;
+  border: 1px solid #4a5568;
+}
+
+.modify-assets-dialog .p-dialog-header {
+  background-color: #2d3748;
+  border-bottom: 1px solid #4a5568;
+  color: white;
+}
+
+.modify-assets-dialog .p-dialog-footer {
+      background-color: #2d3748;
+      border-top: 1px solid #4a5568;
+    }
+
+    .p-chips .p-chips-multiple-container {
+  background-color: var(--neutral-00);
+  border-color: var(--neutral-00)
+}
+
+.p-chips .p-chips-token {
+  background-color: #4a5568 !important;
+  color: white !important;
+}
+
+// ------atomicTestingOverviewComponent-------
+
+.custom-breadcrumb {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+}
+
+.custom-breadcrumb .p-breadcrumb-list {
+  background: transparent !important;
+}
+
+.custom-breadcrumb .p-menuitem-link {
+  color: #64b5f6 !important;
+  text-decoration: none;
+}
+
+.custom-breadcrumb .p-menuitem-link:hover {
+  color: #90caf9 !important;
+}
+
+.custom-breadcrumb .p-menuitem-separator {
+  color: #666 !important;
+}
+
+.custom-tabview .p-tabview-nav {
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid #333 !important;
+}
+
+.custom-tabview .p-tabview-nav li {
+  margin-right: 2rem;
+}
+
+.custom-tabview .p-tabview-nav li .p-tabview-nav-link {
+  background: transparent !important;
+  border: none !important;
+  color: #888 !important;
+  font-weight: 500;
+  font-size: 0.875rem;
+  padding: 1rem 0 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.custom-tabview .p-tabview-nav li .p-tabview-nav-link:hover {
+  color: #fff !important;
+}
+
+.custom-tabview .p-tabview-nav li.p-highlight .p-tabview-nav-link {
+  color: #64b5f6 !important;
+  border-bottom: 2px solid #64b5f6 !important;
+}
+
+.custom-tabview .p-tabview-panels {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+}
+

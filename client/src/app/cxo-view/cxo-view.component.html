@@ -1,0 +1,746 @@
+<div class="container-fluid">
+  <div class="d-flex justify-content-between align-items-center">
+    <h6 class="mb-0">Dashboard</h6>
+    <div
+      class="ey-tertiary-button"
+      role="button"
+      aria-label="Preview PDF"
+      tabindex="0"
+      (click)="previewPDF(); showPreview = true"
+      (keydown.enter)="previewPDF()"
+    >
+      <div class="d-flex flex-row gap-2 align-items-center">
+        <i class="pi pi-download value-text" aria-hidden="true"></i>
+        <span class="value-text">Export</span>
+      </div>
+    </div>
+  </div>
+  <p-dialog
+    [(visible)]="showPreview"
+    [draggable]="false"
+    modal="true"
+    header="Dashboard Preview"
+    aria-modal="true"
+    aria-labelledby="pdf-preview-header"
+    class="pdf-preview-dialog"
+  >
+    <div class="pdf-preview-container">
+      <div *ngIf="previewImage">
+        <img
+          [src]="previewImage"
+          alt="Canvas Preview"
+          class="preview-img w-100 rounded shadow"
+        />
+      </div>
+    </div>
+    <p-footer class="preview-footer d-flex justify-content-end">
+      <button
+        pButton
+        type="button"
+        label="Download PDF"
+        class="ey-primary-button"
+        (click)="downloadPDF()"
+        tabindex="0"
+        aria-label="Download PDF"
+      ></button>
+    </p-footer>
+  </p-dialog>
+</div>
+
+<div id="cxo" #captureElement>
+  <div *ngIf="!IPpage">
+    <div class="container-fluid mt-2">
+      <div class="row gx-2">
+        <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+          <div class="card-gradient p-4">
+            <div class="row gx-1 align-items-center">
+              <div class="col-sm-3 col-md-3 col-lg-3 col-xl-3">
+                <div class="card-height h-100">
+                  <div class="row align-items-center">
+                    <div class="col-sm-10 col-md-10 col-lg-10 col-xl-10">
+                      <div class="card-blue-gradient p-3">
+                        <div class="row gy-2">
+                          <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                            <div
+                              class="d-flex flex-row justify-content-center align-items-center"
+                            >
+                              <div class="w-20 d-flex align-items-center">
+                                <div
+                                  class="fas fa fa-window-maximize heading-text font-blue-500"
+                                ></div>
+                              </div>
+                              <div class="w-80">
+                                <div class="line-blue w-100"></div>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                            <div
+                              class="d-flex justify-content-between flex-row"
+                            >
+                              <div
+                                class="d-flex flex-column justify-content-start gap-2"
+                              >
+                                <div class="main-count-text">
+                                  <span
+                                    class="pointer"
+                                    tabindex="0"
+                                    aria-label="Mapped Asset List"
+                                    role="button"
+                                    (keydown.enter)="routeToMappedAssetList()"
+                                    (click)="routeToMappedAssetList()"
+                                  >
+                                    {{ mappedAssetCount }} /
+                                  </span>
+                                  <span
+                                    class="pointer"
+                                    tabindex="0"
+                                    aria-label="Unmapped Asset List"
+                                    (keydown.enter)="routeToAssetList()"
+                                    role="button"
+                                    (click)="routeToAssetList()"
+                                  >
+                                    {{ totalAssetCount }}
+                                  </span>
+                                </div>
+                                <div class="heading-text font-neutral-600">
+                                  Assets
+                                </div>
+                              </div>
+                              <div
+                                class="d-flex align-items-end justify-content-end"
+                              >
+                                <div
+                                  class="value-text-hover font-blue-500 pointer"
+                                  tabindex="0"
+                                  aria-label="Asset List"
+                                  (keydown.enter)="routeToAssetList()"
+                                  (click)="routeToAssetList()"
+                                >
+                                  View all →
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <!-- <div
+                            class="col-sm-12 col-md-12 col-lg-12 col-xl-12"
+                            *ngIf="osCountData.length === 0"
+                          >
+                            <div class="card-asset">
+                              <div class="text-center p-2">
+                                <div class="heading-text font-neutral-600">
+                                  No data available
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div
+                            class="col-sm-12 col-md-12 col-lg-12 col-xl-12"
+                            *ngFor="let os of osCountData"
+                          >
+                            <div class="card-asset">
+                              <div
+                                class="d-flex flex-row justify-content-between"
+                              >
+                                <div class="value-text font-neutral-600">
+                                  {{ os.key }}
+                                </div>
+                                <div class="value-text font-neutral-600">
+                                  {{ os.count }}
+                                </div>
+                              </div>
+                            </div>
+                          </div> -->
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-sm-2 col-md-2 col-lg-2 col-xl-2">
+                      <div
+                        class="card-height h-100 d-flex align-items-center justify-content-center"
+                      >
+                        <div class="arrow-line w-100"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-3 col-md-3 col-lg-3 col-xl-3">
+                <div class="card-height h-100">
+                  <div class="row gx-1 gy-1 h-100">
+                    <div class="col-sm-7 col-md-7 col-lg-7 col-xl-7">
+                      <div
+                        class="card-height h-100 d-flex flex-column gap-4 justify-content-center align-items-center"
+                      >
+                        <div class="card-transparent-border-200 p-3">
+                          <div
+                            class="d-flex flex-column text-center gap-2 align-items-center justify-content-center"
+                          >
+                            <div class="heading-text font-neutral-600">
+                              Inherent Risk
+                            </div>
+                            <div class="d-flex flex-row align-items-end">
+                              <div class="main-count-text">
+                                {{ EnvScore }}
+                              </div>
+                              <div class="value-text mb-1">/10</div>
+                            </div>
+                            <div class="flex-grow-1 width-progress">
+                              <p-progressBar
+                                [value]="EnvScore * 10"
+                                [showValue]="false"
+                                [style]="{
+                                  position: 'relative',
+                                  height: '1.2vh',
+                                  'border-radius': '3rem',
+                                }"
+                                tooltipStyleClass="custom-tooltip"
+                                unit=""
+                                ngClass="progress-res"
+                              >
+                              </p-progressBar>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="card-transparent-border-200 p-3">
+                          <div
+                            class="d-flex flex-column text-center gap-2 align-items-center justify-content-center"
+                          >
+                            <div class="heading-text font-neutral-600">
+                              Adversarial Risk
+                            </div>
+                            <div class="d-flex flex-row align-items-end">
+                              <div class="main-count-text">
+                                {{ globalVulnDiscScore }}
+                              </div>
+                              <div class="value-text mb-1">/10</div>
+                            </div>
+                            <div class="flex-grow-1 width-progress">
+                              <p-progressBar
+                                [value]="globalVulnDiscScore * 10"
+                                [showValue]="false"
+                                [style]="{
+                                  position: 'relative',
+                                  height: '1.2vh',
+                                  'border-radius': '3rem',
+                                }"
+                                tooltipStyleClass="custom-tooltip"
+                                unit=""
+                                ngClass="progress-res"
+                              >
+                              </p-progressBar>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-sm-5 col-md-5 col-lg-5 col-xl-5">
+                      <div
+                        class="card-height h-100 d-flex flex-column gap-2 justify-content-center align-items-center"
+                      >
+                        <div
+                          class="card-transparent-no-border pt-3 pb-3 pl-3 w-100"
+                        >
+                          <div
+                            class="d-flex flex-column gap-1 justify-content-start"
+                          >
+                            <div class="heading-text font-neutral-600">
+                              Exploitability
+                            </div>
+                            <div
+                              class="main-count-text-hover pointer"
+                              (click)="routeToExploit()"
+                            >
+                              {{ totalExpolitCode }}
+                            </div>
+                          </div>
+                        </div>
+                        <div class="d-flex align-items-end w-75 ms-auto">
+                          <div class="arrow-line w-100"></div>
+                        </div>
+                        <div
+                          class="card-transparent-no-border pt-3 pb-3 pl-3 w-100"
+                        >
+                          <div
+                            class="d-flex flex-column gap-1 justify-content-start"
+                          >
+                            <div class="heading-text font-neutral-600">
+                              Compromisability
+                            </div>
+                            <div class="d-flex align-items-end flex-row gap-1">
+                              <div class="main-count-text">0</div>
+                              <div class="value-text mb-1">days</div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-6 col-md-6 col-lg-6 col-xl-6">
+                <div class="card-height h-100">
+                  <div class="row gx-2 gy-2 h-100">
+                    <div class="col-sm-3 col-md-3 col-lg-3 col-xl-3">
+                      <div
+                        class="card-height h-100 d-flex flex-column gap-4 justify-content-center align-items-center"
+                      >
+                        <div class="card-neutral-25 w-80 p-3">
+                          <div
+                            class="d-flex flex-column text-center gap-2 align-items-center justify-content-center"
+                          >
+                            <div class="heading-text font-neutral-600">
+                              Threats
+                            </div>
+                            <div
+                              class="main-count-text pointer"
+                              (click)="routeToThreatControl()"
+                            >
+                              {{ allThreats }}
+                            </div>
+                          </div>
+                        </div>
+                        <div class="card-neutral-25 w-80 p-3">
+                          <div
+                            class="d-flex flex-column text-center gap-2 align-items-center justify-content-center"
+                          >
+                            <div class="heading-text font-neutral-600">
+                              Controls
+                            </div>
+                            <div
+                              class="main-count-text pointer"
+                              (click)="routeToThreatControl()"
+                            >
+                              {{ allControls }}
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-sm-1 col-md-1 col-lg-1 col-xl-1">
+                      <div
+                        class="card-height h-100 d-flex align-items-center justify-content-center"
+                      >
+                        <div class="arrow-line w-100"></div>
+                      </div>
+                    </div>
+                    <div class="col-sm-3 col-md-3 col-lg-3 col-xl-3">
+                      <div
+                        class="card-height h-100 d-flex flex-column justify-content-center align-items-center"
+                      >
+                        <div class="d-flex text-center heading-text">
+                          CPM Prioritized Risk
+                        </div>
+                        <div
+                          class="d-flex text-center large-text align-items-center"
+                        >
+                          {{ globalCpmScore || 0 }}
+                          <span class="heading-text">/10</span>
+                        </div>
+                        <div
+                          echarts
+                          [options]="cytwinGuageOption"
+                          class="gauge"
+                        ></div>
+                      </div>
+                    </div>
+                    <div class="col-sm-1 col-md-1 col-lg-1 col-xl-1">
+                      <div
+                        class="card-height h-100 d-flex align-items-center justify-content-center"
+                      >
+                        <div class="arrow-line w-100"></div>
+                      </div>
+                    </div>
+                    <div class="col-sm-4 col-md-4 col-lg-4 col-xl-4">
+                      <div
+                        class="card-height h-100 d-flex flex-column justify-content-center align-items-center"
+                      >
+                        <div class="card-green-gradient p-4 pr-5 pl-5">
+                          <div
+                            class="d-flex flex-column gap-1 justify-content-start"
+                          >
+                            <div class="heading-text font-black">
+                              Vulnerabilities
+                            </div>
+                            <div
+                              class="main-count-text font-red-0 pointer"
+                              (click)="routeToAES()"
+                            >
+                              {{ aescount }}
+                            </div>
+                            <div class="line-white w-100 mt-1 mb-1"></div>
+                            <div class="heading-text font-black">Assets</div>
+                            <div
+                              class="main-count-text font-white pointer"
+                              (click)="routeToPrioritizedAsset()"
+                            >
+                              {{ prioritizedAssetCount }}
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="container-fluid mt-2">
+      <div class="row gx-2">
+        <div class="col-sm-2 col-md-2 col-lg-2 col-xl-2">
+          <div class="card-transparent-border-25 h-100 p-4">
+            <div
+              class="d-flex flex-column justify-content-center align-items-center text-center gap-2"
+            >
+              <div class="heading-text font-neutral-600">
+                Total Vulnerabilities
+              </div>
+              <div class="main-count-text pointer" (click)="routeToCVE()">
+                {{ vulnCountData }}
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-sm-2 col-md-2 col-lg-2 col-xl-2">
+          <div class="card-transparent-border-25 h-100 p-4">
+            <div
+              class="d-flex flex-column justify-content-center align-items-center text-center gap-2"
+            >
+              <div class="heading-text font-neutral-600">
+                Ransomware Strains
+              </div>
+              <div
+                class="main-count-text-hover pointer"
+                (click)="routeToRansom()"
+              >
+                {{ ransomData }}
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-sm-2 col-md-2 col-lg-2 col-xl-2">
+          <div class="card-transparent-border-25 h-100 p-4">
+            <div
+              class="d-flex flex-column justify-content-center align-items-center text-center gap-2"
+            >
+              <div class="heading-text font-neutral-600">Aggregated CyVaR</div>
+              <div class="main-count-text">$0M</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-sm-2 col-md-2 col-lg-2 col-xl-2">
+          <div class="card-transparent-border-25 h-100 p-4">
+            <div
+              class="d-flex flex-column justify-content-center align-items-center text-center gap-2"
+            >
+              <div class="heading-text font-neutral-600">Crown Jewels</div>
+              <div class="main-count-text">0</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-sm-2 col-md-2 col-lg-2 col-xl-2">
+          <div class="card-transparent-border-25 h-100 p-4">
+            <div
+              class="d-flex flex-column justify-content-center align-items-center text-center gap-2"
+            >
+              <div class="heading-text font-neutral-600">Critical Assets</div>
+              <div class="main-count-text">0</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-sm-2 col-md-2 col-lg-2 col-xl-2">
+          <div class="card-transparent-border-25 h-100 p-4">
+            <div
+              class="d-flex flex-column justify-content-center align-items-center text-center gap-2"
+            >
+              <div class="heading-text font-neutral-600">
+                Patch Availability
+              </div>
+              <div
+                class="main-count-text-hover pointer"
+                (click)="routeToPatch()"
+              >
+                {{ patchNetData }}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="container-fluid mt-2">
+      <div class="row gx-2">
+        <div class="col-sm-4 col-md-4 col-lg-4 col-xl-4">
+          <div class="card-transparent-border-25 h-100 p-4">
+            <div class="row gx-2 gy-3">
+              <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                <div class="heading-text font-neutral-600">Workflow Status</div>
+              </div>
+              <div class="col-sm-3 col-md-3 col-lg-3 col-xl-3">
+                <div
+                  class="d-flex flex-column gap-1 text-center align-items-center"
+                >
+                  <div
+                    class="card-open d-flex justify-content-center align-items-center fit-content"
+                  >
+                    <div class="pi pi-clock value-text font-blue-500"></div>
+                  </div>
+                  <div
+                    class="main-count-text-hover"
+                    (click)="routeToOpenTicket()"
+                  >
+                    {{ openTicketsCount }}
+                  </div>
+                  <div class="heading-text font-neutral-600">Open</div>
+                </div>
+              </div>
+              <div class="col-sm-3 col-md-3 col-lg-3 col-xl-3">
+                <div
+                  class="d-flex flex-column gap-1 text-center align-items-center"
+                >
+                  <div
+                    class="card-close d-flex justify-content-center align-items-center fit-content"
+                  >
+                    <div
+                      class="pi pi-check-circle value-text font-green-400"
+                    ></div>
+                  </div>
+                  <div
+                    class="main-count-text-hover"
+                    (click)="routeToCloseTicket()"
+                  >
+                    {{ closeTicketsCount }}
+                  </div>
+                  <div class="heading-text font-neutral-600">Closed</div>
+                </div>
+              </div>
+              <div class="col-sm-3 col-md-3 col-lg-3 col-xl-3">
+                <div
+                  class="d-flex flex-column gap-1 text-center align-items-center"
+                >
+                  <div
+                    class="card-wip d-flex justify-content-center align-items-center fit-content"
+                  >
+                    <div
+                      class="pi pi-spinner-dotted value-text font-orange-400"
+                    ></div>
+                  </div>
+                  <div
+                    class="main-count-text-hover"
+                    (click)="routeToResolvedTicket()"
+                  >
+                    {{ wipTicketsCount }}
+                  </div>
+                  <div class="heading-text font-neutral-600">Resolved</div>
+                </div>
+              </div>
+              <div class="col-sm-3 col-md-3 col-lg-3 col-xl-3">
+                <div
+                  class="d-flex flex-column gap-1 text-center align-items-center"
+                >
+                  <div
+                    class="card-sla d-flex justify-content-center align-items-center fit-content"
+                  >
+                    <div
+                      class="pi pi-exclamation-circle value-text font-red-0"
+                    ></div>
+                  </div>
+                  <div class="main-count-text">
+                    {{ totalMissedSla }}
+                  </div>
+                  <div class="heading-text font-neutral-600">SLA Breach</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-sm-3 col-md-3 col-lg-3 col-xl-3">
+          <div class="card-transparent-border-25 h-100 p-4">
+            <div class="row gy-2">
+              <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                <div class="heading-text font-neutral-600">Integrations</div>
+              </div>
+              <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12 mt-4">
+                <div class="d-flex flex-row align-items-center">
+                  <div
+                    class="d-flex flex-row w-75 justify-content-start gap-2 align-items-center"
+                  >
+                    <div
+                      class="card-api d-flex justify-content-center align-items-center fit-content pl-3 pr-3"
+                    >
+                      <div class="pi pi-link heading-text"></div>
+                    </div>
+                    <div class="heading-text font-neutral-600">API</div>
+                  </div>
+                  <div class="w-25 main-count-text">0</div>
+                </div>
+              </div>
+              <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                <div class="d-flex flex-row align-items-center">
+                  <div
+                    class="d-flex flex-row w-75 justify-content-start gap-2 align-items-center"
+                  >
+                    <div
+                      class="card-manual d-flex justify-content-center align-items-center fit-content pl-3 pr-3"
+                    >
+                      <div class="pi pi-file heading-text"></div>
+                    </div>
+                    <div class="heading-text font-neutral-600">Manual</div>
+                  </div>
+                  <div class="w-25 main-count-text">02</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-sm-5 col-md-5 col-lg-5 col-xl-5">
+          <div class="card-transparent-border-25 h-100 p-4">
+            <div class="row gx-2 gy-2">
+              <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                <div class="heading-text font-neutral-600">Threat Intel</div>
+              </div>
+              <div class="col-sm-7 col-md-7 col-lg-7 col-xl-7">
+                <div class="row gy-2">
+                  <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                    <div class="card-neutral-0-no-border">
+                      <div class="d-flex flex-row">
+                        <div class="w-75">
+                          <div class="value-text font-neutral-600">
+                            Malicious IP
+                          </div>
+                        </div>
+                        <div class="w-25 d-flex justify-content-start">
+                          <div class="heading-text text-bold">0</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                    <div class="card-neutral-0-no-border">
+                      <div class="d-flex flex-row">
+                        <div class="w-75">
+                          <div class="value-text font-neutral-600">
+                            Malware Signature
+                          </div>
+                        </div>
+                        <div class="w-25 d-flex justify-content-start">
+                          <div
+                            class="heading-text-hover text-bold pointer"
+                            (click)="routeToThreatIntel()"
+                          >
+                            {{ totalMalware }}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                    <div class="card-neutral-0-no-border">
+                      <div class="d-flex flex-row">
+                        <div class="w-75">
+                          <div class="value-text font-neutral-600">CVEs</div>
+                        </div>
+                        <div class="w-25 d-flex justify-content-start">
+                          <div class="heading-text text-bold">0</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-5 col-md-5 col-lg-5 col-xl-5">
+                <div class="d-flex justify-content-center align-items-center">
+                  <div
+                    class="circle-container d-flex flex-column align-items-center justify-content-center"
+                  >
+                    <div class="heading-text font-neutral-600">Total</div>
+                    <div class="large-text font-yellow">0</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="container-fluid mt-2">
+      <div class="row gx-2">
+        <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+          <div class="card-transparent-border-25 h-100 p-3">
+            <div class="row gx-2 gy-2">
+              <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                <div class="heading-text">Xtended Attack Surface</div>
+              </div>
+              <div class="col-sm-3 col-md-3 col-lg-3 col-xl-3">
+                <div class="card-neutral-0-no-border h-100 p-3">
+                  <div class="d-flex flex-column justify-content-start">
+                    <div class="heading-text font-neutral-600">
+                      Leaked Credentials
+                    </div>
+                    <div
+                      class="main-count-text-hover"
+                      (click)="routeToPassword()"
+                    >
+                      {{ leakedCredsCount }}
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-3 col-md-3 col-lg-3 col-xl-3">
+                <div class="card-neutral-0-no-border h-100 p-3">
+                  <div class="d-flex flex-column justify-content-start">
+                    <div class="heading-text font-neutral-600">
+                      SubDomain Count
+                    </div>
+                    <div
+                      class="main-count-text-hover"
+                      (click)="routeToSubDomains()"
+                    >
+                      {{ subDomainCount }}
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-3 col-md-3 col-lg-3 col-xl-3">
+                <div class="card-neutral-0-no-border h-100 p-3">
+                  <div class="d-flex flex-column justify-content-start">
+                    <div class="heading-text font-neutral-600">
+                      Email Security Score
+                    </div>
+                    <div
+                      class="card-blue-500 fit-content heading-text pr-3 pl-3"
+                    >
+                      Grade A
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-3 col-md-3 col-lg-3 col-xl-3">
+                <div class="card-neutral-0-no-border h-100 p-3">
+                  <div class="d-flex flex-column justify-content-start">
+                    <div class="heading-text font-neutral-600">
+                      OWASP Vulnerabilities
+                    </div>
+                    <div
+                      class="main-count-text-hover"
+                      (click)="routeToOwaspVuln()"
+                    >
+                      {{ owaspCount }}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div *ngIf="IPpage">
+    <div id="rslpage">
+      <app-riskscore-landing [pathParam]="pathParam"></app-riskscore-landing>
+    </div>
+  </div>
+</div>
+<p-toast key="downloadToast" position="top-right"></p-toast>

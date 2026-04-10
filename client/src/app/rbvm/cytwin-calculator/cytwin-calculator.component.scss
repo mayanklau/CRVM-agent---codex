@@ -1,0 +1,53 @@
+.chart-container-calc {
+  background-color: var(--overlay-content-bg);
+  padding: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  // overflow: hidden;
+  height: 50vh;
+}
+
+.cytwin-container-calc {
+  height: 30vh;
+}
+
+.cytwin-button-calc {
+  background-color: var(--ey-yellow);
+  color: var(--text-color);
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cytwin-button:hover {
+  background-color: #e6b800;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+}
+
+.cytwin-button:active {
+  background-color: #cca300;
+}
+
+.node circle {
+  fill: #ffcc00; /* Default node fill */
+  stroke: #282c34;
+  stroke-width: 3px;
+}
+
+.node text {
+  font-size: 14px;
+  fill: #e0e0e0;
+}
+
+.link {
+  stroke-width: 1.5px; /* Slightly thinner links */
+  fill: none;
+  filter: none;
+}
+
+.link-label {
+  fill: #e0e0e0;
+  font-size: 12px;
+  font-weight: 500;
+}

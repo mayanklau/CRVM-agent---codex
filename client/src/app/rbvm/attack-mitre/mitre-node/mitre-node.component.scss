@@ -1,0 +1,92 @@
+.parent {
+  margin: 0.5vh 0.2vh;
+}
+
+.badge {
+  display: inline-block;
+  min-width: 10px;
+  padding: 3px 7px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  color: #fff;
+  text-align: center;
+  white-space: nowrap;
+  vertical-align: middle;
+  background-color: var(--red-600);
+  border-radius: 10px;
+}
+
+.subcard {
+  border-radius: 0.6vh;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  border: 0.2vh solid var(--neutral-100);
+  background-color: var(--neutral-25);
+  display: flex;
+  padding: 0.4vh;
+  justify-content: center;
+  width: 10vw;
+  margin-bottom: 1vh;
+  font-size: var(--text-md1);
+}
+
+.countcard {
+  border-radius: 0.3vh;
+  background-color: var(--red-900);
+  border: 0.2vh solid var(--red-600);
+  display: flex;
+  padding: 0.4vh;
+  justify-content: center;
+  width: 10vw;
+  margin-bottom: 1vh;
+  font-size: var(--text-md1);
+}
+
+.label2 {
+  font-size: var(--text-md1);
+  color: white;
+  margin: 0.6vh;
+}
+
+.childlabel {
+  font-size: var(--text-sm);
+  color: white;
+  margin: 0.75vh;
+}
+
+.childcard {
+  border-radius: 0.3vh;
+  border-left: 0.5vh solid #545454;
+  margin: 0.3vh;
+  border-right: 0.1vh solid var(--neutral-100);
+  border-top: 0.1vh solid var(--neutral-100);
+  border-bottom: 0.1vh solid var(--neutral-100);
+  background-color: var(--neutral-25);
+
+}
+
+.red-child {
+  border-radius: 0.3vh;
+  border-left: 0.5vh solid #a32e22;
+  background-color: rgb(255 65 54 / 15%);
+  margin: 1vh;
+  width: 7.3vw;
+  padding: 0.1vh;
+}
+
+.arrow {
+  color: white;
+  left: 0;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.underlineOnHover {
+  color: var(--neutral-800);
+}
+
+.underlineOnHover:hover {
+  text-decoration: underline;
+}

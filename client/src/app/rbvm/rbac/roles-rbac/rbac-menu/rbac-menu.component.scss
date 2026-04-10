@@ -1,0 +1,55 @@
+
+::ng-deep .p-button .p-button-label {
+  font-size: var(--text-md1);
+  font-weight: 300;
+}
+
+::ng-deep .p-button.p-button-icon-only {
+  padding: 0vh;
+  border-radius: 0vh;
+  background-color: transparent;
+  border: none;
+}
+
+.ey-search-container {
+  border-radius: 0.3rem;
+  background-color: var(--neutral-00);
+  border: 1px solid var(--neutral-200);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  padding: 0.13rem;
+
+  &.hovered {
+    border-color: var(--neutral-100);
+    background-color: var(--neutral-25);
+
+    .ey-search-icon {
+      color: var(--text-color);
+      font-size: var(--text-md1);
+    }
+
+    .ey-search-input::placeholder {
+      color: var(--text-color);
+    }
+  }
+}
+
+.ey-search-icon {
+  color: var(--text-color);
+  font-size: var(--text-md1);
+  transition: color 0.25s ease;
+  margin: 0.4rem;
+}
+
+.ey-search-input {
+  background: transparent;
+  border: none;
+  color: var(--text-color);
+  font-size: var(--text-md1);
+  outline: none;
+
+  &::placeholder {
+    color: var(--text-color);
+    opacity: 0.7;
+    transition: color 0.25s ease;
+  }
+}

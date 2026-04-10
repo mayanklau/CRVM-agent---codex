@@ -1,0 +1,192 @@
+<p-tabView>
+  <p-tabPanel header="Overview" [selected]="activeTab === 0">
+    <div class="flex flex-row justify-content-center gap-2 mt-2 ml-1 mr-1">
+      <div class="entity-card col-5 flex flex-column gap-1">
+        <div class="entity-heading">BASIC INFORMATION</div>
+        <div class="entity-card-inner">
+          <div class="flex flex-row gap-3">
+            <div class="flex flex-column gap-3">
+              <div class="flex flex-column gap-2">
+                <div class="entity-heading">Marking</div>
+                <div class="marketing report">
+                  {{ marking ? marking : "-" }}
+                </div>
+              </div>
+              <div class="flex flex-column gap-2">
+                <div class="entity-heading">Author</div>
+                <div class="report">
+                  {{ (author ? author : "-") | uppercase }}
+                </div>
+              </div>
+              <div class="flex flex-row gap-2">
+                <div class="flex flex-column gap-2 mt-2">
+                  <div class="entity-heading">Reliability (of author)</div>
+                  <div class="reliability level-truncate">
+                    A - Completely reliableA - Completely reliableA - Completely
+                    reliable
+                  </div>
+                </div>
+                <div class="flex flex-column gap-2 mt-2">
+                  <div class="entity-heading">Confidence Level</div>
+                  <div class="confidence level-truncate">
+                    1 - Confirmed by other sources
+                  </div>
+                </div>
+              </div>
+              <div class="flex flex-column">
+                <!-- <div class="entity-heading">Distribution of opinions</div> -->
+                <!-- <div class="flex flex-row gap-2">
+                            <p-chart type="radar" [data]="distribution" [options]="options" width="20vw" height="30vh" />
+                        </div> -->
+                <div class="entity-heading mt-2">Original Created Date</div>
+                <div class="entity-value mt-2">
+                  {{ originalCreated ? originalCreated : "-" }}
+                </div>
+                <div class="entity-heading mt-4">Modification Date</div>
+                <div class="entity-value mt-2">
+                  {{ modificationDate ? modificationDate : "-" }}
+                </div>
+              </div>
+            </div>
+            <div class="flex flex-column gap-2">
+              <div class="flex flex-column gap-2">
+                <div class="entity-heading">Processing Status</div>
+                <div class="status">{{ status ? status : "-" }}</div>
+              </div>
+              <!-- <div class="flex flex-column gap-2">
+                        <div class="flex flex-row align-items-center">
+                            <div class="entity-heading mr-2">Assignees</div>
+                            <div class="pi pi-plus icon-asignee"></div>
+                        </div>
+                        <div class="entity-value">-</div>
+                    </div> -->
+              <!-- <div class="flex flex-column gap-2">
+                        <div class="flex flex-row align-items-center">
+                            <div class="entity-heading mr-2">Participants</div>
+                            <div class="pi pi-plus icon-asignee"></div>
+                        </div>
+                        <div class="entity-value">-</div>
+                    </div> -->
+              <div class="flex flex-column gap-2 mt-2">
+                <div class="entity-heading">Revoked</div>
+                <div class="revoked">{{ revoked ? revoked : "-" }}</div>
+              </div>
+              <div class="flex flex-column gap-2">
+                <div class="flex flex-row align-items-center">
+                  <div class="entity-heading mr-2">Labels</div>
+                </div>
+                <div class="grid flex flex-row">
+                  <div
+                    *ngFor="let label of label"
+                    [ngStyle]="getLabelStyle(label.color)"
+                    class="flex flex-row"
+                  >
+                    {{ label.value ? label.value : "no label" }}
+                  </div>
+                </div>
+              </div>
+              <div class="flex flex-column mt-2">
+                <div class="entity-heading">Platform creation date</div>
+                <div class="entity-value mt-2">
+                  {{ platformCreation ? platformCreation : "-" }}
+                </div>
+              </div>
+              <div class="flex flex-column gap-2 mt-2">
+                <div class="entity-heading">Creators</div>
+                <div class="report">
+                  {{ (createrName ? createrName : "-") | uppercase }}
+                </div>
+              </div>
+              <div class="flex flex-column gap-2 mt-2">
+                <div class="flex flex-row align-items-center gap-2">
+                  <div class="entity-heading">Standard STIX ID</div>
+                  <div class="pi pi-info-circle icon-asignee"></div>
+                </div>
+                <div class="code-content">
+                  {{ standardId ? standardId : "-" }}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="entity-card col-7 flex flex-column gap-1">
+        <div class="entity-heading">ENTITY DETAILS</div>
+        <div class="entity-card-inner">
+          <div class="flex flex-row justify-content-between">
+            <div class="flex flex-column gap-2 p-2">
+              <div class="entity-heading">Description</div>
+              <div class="entity-value description-truncate">
+                {{ description ? description : "-" }}
+              </div>
+              <div class="entity-heading">Report Types</div>
+              <div class="report">{{ reportTypes ? reportTypes : "-" }}</div>
+              <div class="entity-heading">Publication Date</div>
+              <div class="entity-value">
+                {{ publicationDate ? publicationDate : "-" }}
+              </div>
+            </div>
+            <div class="flex flex-column gap-2 p-2">
+              <div class="entity-heading">Entities Distribution</div>
+              <p-chart
+                type="bar"
+                [data]="entitiesDistribution"
+                [options]="barOptions"
+                width="26vw"
+                height="40vh"
+              />
+            </div>
+          </div>
+          <div class="entity-heading p-2">Co-related Reports</div>
+          <div
+            class="flex flex-column justify-content-center align-items-center"
+          >
+            <div
+              *ngFor="let report of correlatedReports"
+              class="flex flex-row table-bg gap-4 mb-1 align-items-center"
+            >
+              <div class="pi pi-file report"></div>
+              <div class="name description-truncate-table mr-1">
+                {{ report.name }}
+              </div>
+              <div class="name mr-1">{{ report.createdBy }}</div>
+              <div class="name mr-1">{{ report.published }}</div>
+              <div class="marking">{{ report.objectMarking }}</div>
+            </div>
+          </div>
+        </div>
+        <div class="entity-heading mt-3">EXTERNAL REFERENCES</div>
+        <div
+          *ngFor="let entity of entities"
+          class="flex flex-row gap-2 align-items-center entity-card-link"
+        >
+          <div class="pi pi-tag tag-icon"></div>
+          <div class="flex flex-column gap-1">
+            <div class="entity-heading">{{ entity.name }}</div>
+            <div class="link-value">{{ entity.link }}</div>
+          </div>
+          <div
+            class="pi pi-external-link link-icon pointer"
+            (click)="openDialogLink(entity.link)"
+          ></div>
+        </div>
+      </div>
+    </div>
+  </p-tabPanel>
+  <p-tabPanel header="Knowledge" [selected]="activeTab === 1">
+    <div #graphContainer1 class="graph-container"></div>
+  </p-tabPanel>
+</p-tabView>
+
+<p-dialog
+  [draggable]="false"
+  header="Are you sure you want to browse this link?"
+  [(visible)]="display"
+  [modal]="true"
+  [closable]="false"
+>
+  <div class="flex flex-row justify-content-center gap-5 p-3">
+    <div class="cancel pointer" (click)="closeDialogLink()">CANCEL</div>
+    <div class="browse pointer" (click)="goToLink()">BROWSE THE LINK</div>
+  </div>
+</p-dialog>

@@ -1,0 +1,77 @@
+<div class="node-graph-container">
+  <!-- Calculate Button -->
+  <button 
+    class="calculate-btn" 
+    (click)="calculateMetrics()">
+    Calculate Metrics
+  </button>
+
+  <!-- SVG Canvas -->
+  <svg #svgContainer class="svg-canvas"></svg>
+
+  <!-- Dialog -->
+  <p-dialog 
+    [(visible)]="showDialog" 
+    [modal]="true"
+    [style]="{width: '500px'}"
+    [draggable]="false"
+    [resizable]="false">
+    
+    <ng-template pTemplate="header">
+      <h2 class="dialog-title">{{ selectedNode?.label }}</h2>
+    </ng-template>
+
+    <div class="dialog-content">
+      <!-- Dropdown fields -->
+      <div *ngIf="selectedNode?.field === 'dropdown'" class="input-field">
+        <p-dropdown 
+          *ngIf="selectedNode?.id === 'probability'"
+          [options]="probabilityOptions" 
+          [(ngModel)]="formData.probability"
+          [placeholder]="'Select ' + selectedNode?.label"
+          [style]="{'width': '100%'}"
+          appendTo="body">
+        </p-dropdown>
+
+        <p-dropdown 
+          *ngIf="selectedNode?.id === 'impact'"
+          [options]="impactOptions" 
+          [(ngModel)]="formData.impact"
+          [placeholder]="'Select ' + selectedNode?.label"
+          [style]="{'width': '100%'}"
+          appendTo="body">
+        </p-dropdown>
+
+        <p-dropdown 
+          *ngIf="selectedNode?.id === 'threatProtectionLevel'"
+          [options]="threatProtectionLevelOptions" 
+          [(ngModel)]="formData.threatProtectionLevel"
+          [placeholder]="'Select ' + selectedNode?.label"
+          [style]="{'width': '100%'}"
+          appendTo="body">
+        </p-dropdown>
+      </div>
+
+      <!-- Number/Currency fields -->
+      <div *ngIf="selectedNode?.field !== 'dropdown'" class="input-field">
+        <div class="input-wrapper">
+          <span *ngIf="selectedNode?.field === 'currency'" class="currency-symbol">$</span>
+          <input 
+            type="number" 
+            class="custom-input"
+            [(ngModel)]="formData[selectedNode?.id]"
+            [placeholder]="'Enter ' + selectedNode?.label">
+          <span *ngIf="selectedNode?.unit" class="unit-text">{{ selectedNode?.unit }}</span>
+        </div>
+        <p *ngIf="selectedNode?.range" class="range-text">Range: {{ selectedNode?.range }}</p>
+      </div>
+    </div>
+
+    <ng-template pTemplate="footer">
+      <div class="dialog-footer">
+        <button class="btn-cancel" (click)="closeDialog()">Cancel</button>
+        <button class="btn-save" (click)="saveDialog()">Save</button>
+      </div>
+    </ng-template>
+  </p-dialog>
+</div>

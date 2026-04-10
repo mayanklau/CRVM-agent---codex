@@ -1,0 +1,110 @@
+<div class="d-flex justify-content-between align-items-center ml-2">
+  <div class="large-text font-bold">Inventory Editor</div>
+  <div>
+    <p-dropdown 
+      [options]="editTypes" 
+      [(ngModel)]="selectedEdit"
+      [checkmark]="true" 
+      optionLabel="name" 
+      [showClear]="true"
+      placeholder="Select the Type"
+      (onChange)="onEditTypeChange($event)">
+    </p-dropdown>
+  </div>
+</div>
+<div class="container-fluid mt-2">
+  <div class="row gx-2">
+    <div class="col-md-12 col-lg-12 col-xl-12 col-sm-12">
+    <p-table 
+      [value]="listData" 
+      responsiveLayout="scroll"
+      [resizableColumns]="true"
+      [paginator]="true" 
+      [(rows)]="pageSize"    
+      [scrollable]="true"		
+      [totalRecords]="totalRecords" 
+      [lazy]="true" 
+      scrollHeight="70vh"
+      (onLazyLoad)="onPageChange($event)"
+    >
+      <ng-template pTemplate="header">
+        <tr>
+          <th style="width: 80px;">Actions</th>
+          <th *ngFor="let header of model[type].tableHeaders">
+            {{ header.tableHeader }}
+          </th>
+        </tr>
+      </ng-template>
+      
+      <ng-template pTemplate="body" let-rowData let-ri="rowIndex">
+        <tr>
+          <td>
+            <div class="flex align-items-center gap-2">
+              <button *ngIf="editingRowIndex !== ri" 
+                pButton 
+                pRipple 
+                type="button" 
+                icon="pi pi-pencil" 
+                class="p-button-rounded p-button-text p-button-sm"
+                (click)="onRowEditInit(rowData, ri)"
+                title="Edit Row"
+              ></button>
+              <button *ngIf="editingRowIndex !== ri"
+                pButton 
+                pRipple 
+                type="button" 
+                icon="pi pi-trash" 
+                class="p-button-rounded p-button-text p-button-danger p-button-sm"
+                (click)="confirmDelete(rowData)"
+                title="Delete Asset"
+              ></button>
+              <div *ngIf="editingRowIndex === ri" class="flex gap-1">
+                <button 
+                  pButton 
+                  pRipple 
+                  type="button" 
+                  icon="pi pi-check" 
+                  class="p-button-rounded p-button-text p-button-success p-button-sm"
+                  (click)="onRowEditSave(rowData, ri)"
+                  title="Save Changes"
+                ></button>
+                <button 
+                  pButton 
+                  pRipple 
+                  type="button" 
+                  icon="pi pi-times" 
+                  class="p-button-rounded p-button-text p-button-danger p-button-sm"
+                  (click)="onRowEditCancel(rowData, ri)"
+                  title="Cancel Edit"
+                ></button>
+              </div>
+            </div>
+          </td>
+          <td *ngFor="let detail of model[type].tableDetails; let colIndex = index">
+            <ng-container *ngIf="!isFieldEditable(detail.tableDetail) || editingRowIndex !== ri">
+              {{ getFieldValue(rowData, detail.tableDetail) }}
+            </ng-container>
+            <ng-container *ngIf="isFieldEditable(detail.tableDetail) && editingRowIndex === ri">
+              <p-dropdown *ngIf="hasValidValues(detail.tableDetail)"
+                [options]="getValidValues(detail.tableDetail)"
+                [ngModel]="getFieldValue(rowData, detail.tableDetail)"
+                (ngModelChange)="onFieldChange(rowData, detail.tableDetail, $event)"
+                placeholder="Select {{ detail.tableDetail }}"
+                appendTo="body"
+                styleClass="w-full"
+              ></p-dropdown>
+              <input *ngIf="!hasValidValues(detail.tableDetail)"
+                pInputText
+                [ngModel]="getFieldValue(rowData, detail.tableDetail)"
+                (ngModelChange)="onFieldChange(rowData, detail.tableDetail, $event)"
+                placeholder="Enter {{ detail.tableDetail }}"
+                class="w-full" />
+            </ng-container>
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+    <p-confirmDialog [closable]="false"></p-confirmDialog>
+    </div>
+  </div>
+</div>

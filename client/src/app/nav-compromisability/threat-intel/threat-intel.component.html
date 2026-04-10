@@ -1,0 +1,537 @@
+<div class="tab-overflow">
+  <p-breadcrumb
+    *ngIf="items?.length"
+    [model]="items"
+    styleClass="header-breadcrumb"
+  ></p-breadcrumb>
+  <div *ngIf="showDashboard">
+    <div class="container-fluid mt-2">
+      <div class="row gx-2 gy-2">
+        <div class="col-md-6 col-xl-6 col-lg-6">
+          <div class="row gx-2 gy-2">
+            <div class="col-md-4 col-lg-4 col-xl-4">
+              <div
+                class="card-neutral-25 h-100 d-flex flex-column"
+                role="region"
+                aria-label="Malware Card"
+              >
+                <div class="d-flex flex-row gap-2 align-items-center">
+                  <div class="dashboard-icon">
+                    <img
+                      src="assets/images/malware.png"
+                      class="threat-icon"
+                      alt="Malware icon"
+                      aria-hidden="true"
+                    />
+                  </div>
+                  <div class="heading-text" aria-label="Malware">Malware</div>
+                </div>
+                <div
+                  class="card-body d-flex flex-row justify-content-between align-items-center pointer"
+                  (click)="showMalwareData()"
+                  (keydown.enter)="showMalwareData()"
+                  role="button"
+                  tabindex="0"
+                  aria-label="View malware list"
+                >
+                  <div class="heading-text" aria-label="Total Malware">
+                    {{ totalMalware }}
+                  </div>
+                  <div class="d-flex flex-row align-items-center gap-1">
+                    <div
+                      class="trend-container d-flex align-items-center pi pi-arrow-up sub-value-text gap-1"
+                      aria-label="Malware increase in last 24 hours"
+                    >
+                      {{ lastDayMalware }}
+                    </div>
+                    <div class="sub-value-text" aria-hidden="true">
+                      (24 hours)
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4 col-lg-4 col-xl-4">
+              <div
+                class="card-neutral-25 h-100 d-flex flex-column"
+                role="region"
+                aria-label="Reports Card"
+              >
+                <div class="d-flex flex-row gap-2 align-items-center">
+                  <div class="dashboard-icon">
+                    <img
+                      src="assets/images/report.png"
+                      class="threat-icon"
+                      alt="Report icon"
+                      aria-hidden="true"
+                    />
+                  </div>
+                  <div class="heading-text" aria-label="Reports">Reports</div>
+                </div>
+                <div
+                  class="card-body d-flex flex-row justify-content-between align-items-center pointer"
+                  (click)="showReportTable()"
+                  role="button"
+                  tabindex="0"
+                  (keydown.enter)="showReportTable()"
+                  aria-label="View reports table"
+                >
+                  <div class="heading-text" aria-label="Total Reports">
+                    {{ totalReport }}
+                  </div>
+                  <div class="d-flex flex-row align-items-center gap-1">
+                    <div
+                      class="trend-container d-flex align-items-center pi pi-arrow-up sub-value-text gap-1"
+                      aria-label="Reports in last 24 hours"
+                    >
+                      {{ lastDayReport }}
+                    </div>
+                    <div class="sub-value-text" aria-hidden="true">
+                      (24 hours)
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4 col-lg-4 col-xl-4">
+              <div
+                class="card-neutral-25 h-100 d-flex flex-column"
+                role="region"
+                aria-label="Indicators Card"
+              >
+                <div class="d-flex flex-row gap-2 align-items-center">
+                  <div class="dashboard-icon">
+                    <img
+                      src="assets/images/indicator.png"
+                      class="threat-icon"
+                      alt="indicators icon"
+                      aria-hidden="true"
+                    />
+                  </div>
+                  <div class="heading-text" aria-label="Indicators">
+                    Indicators
+                  </div>
+                </div>
+                <div
+                  class="card-body d-flex flex-row justify-content-between align-items-center pointer"
+                  (click)="showIndicatorData()"
+                  role="button"
+                  tabindex="0"
+                  (keydown.enter)="showIndicatorData()"
+                  aria-label="View Indicators table"
+                >
+                  <div class="heading-text" aria-label="Total Indicators">
+                    {{ totalIndicator }}
+                  </div>
+                  <div class="d-flex flex-row align-items-center gap-1">
+                    <div
+                      class="trend-container d-flex align-items-center pi pi-arrow-up sub-value-text gap-1"
+                      aria-label="Indicators in last 24 hours"
+                    >
+                      {{ lastDayIndicator }}
+                    </div>
+                    <div class="sub-value-text" aria-hidden="true">
+                      (24 hours)
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-12 col-lg-12 col-xl-12 mt-2">
+              <div
+                class="card-neutral-00 h-100 d-flex flex-column"
+                role="region"
+                aria-label="Most Active Threats Summary for Last 3 Months"
+              >
+                <div class="heading-text" id="most-active-threats-heading">
+                  Most Active Threats ( Last 3 Months )
+                </div>
+                <div
+                  class="card-body d-flex flex-row justify-content-between align-items-center"
+                  role="group"
+                  aria-labelledby="most-active-threats-heading"
+                >
+                  <p-chart
+                    type="bar"
+                    [data]="activeThreat"
+                    [options]="barOptions"
+                    (onDataSelect)="onBarClick($event)"
+                    style="width: 100%"
+                    height="40vh"
+                    aria-label="Bar chart displaying most active threats over the last 3 months"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3 col-xl-3 col-lg-3">
+          <div
+            class="card-neutral-00 h-100 d-flex flex-column"
+            role="region"
+            aria-label="Most Active Vulnerabilities in the Last 3 Months"
+          >
+            <div class="heading-text">
+              Most Active Vulnearabilities ( Last 3 Months )
+            </div>
+            <div
+              class="card-body d-flex flex-row justify-content-between align-items-center"
+              *ngFor="let vuln of activeVulnerabilities"
+              role="group"
+              [attr.aria-label]="
+                'Vulnerability: ' + vuln.name + ', Value: ' + vuln.value
+              "
+            >
+              <div class="value-text">{{ vuln.name }}</div>
+              <div
+                class="heading-text font-blue pointer"
+                (click)="navToVuln(vuln.name, vuln.id)"
+                tabindex="0"
+                role="button"
+                aria-label="View details"
+                (click)="navToVuln(vuln.name, vuln.id)"
+                (keydown.enter)="navToVuln(vuln.name, vuln.id)"
+                (keydown.space)="
+                  navToVuln(vuln.name, vuln.id); $event.preventDefault()
+                "
+              >
+                {{ vuln.value }}
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3 col-xl-3 col-lg-3">
+          <div class="card-neutral-00 h-100 d-flex flex-column">
+            <div class="heading-text">
+              Most Targeted Malware List ( Last 3 Months )
+            </div>
+            <div
+              class="card-body d-flex flex-row justify-content-between align-items-center"
+              *ngFor="let label of activeMalware?.labels; let i = index"
+            >
+              <div class="flex flex-row gap-1 align-items-center">
+                <div class="area-options-bar"></div>
+                <div class="value-text">{{ label }}</div>
+              </div>
+              <div class="heading-text font-blue">
+                {{ activeMalware?.datasets[0]?.data[i] }}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="container-fluid mt-2">
+      <div class="row gx-2 gy-2">
+        <div class="col-md-6 col-xl-6 col-lg-6">
+          <div class="card-neutral-00 h-100 d-flex flex-column">
+            <div class="heading-text">
+              Most Targeted Victims ( Last 3 Months )
+            </div>
+            <div
+              class="card-body d-flex flex-row justify-content-between align-items-center"
+            >
+              <p-chart
+                type="bar"
+                [data]="activeTargetVictim"
+                [options]="barOptions"
+                (onDataSelect)="onTargetBarClick($event)"
+                style="width: 100%"
+                height="40vh"
+              />
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-xl-6 col-lg-6">
+          <div class="card-neutral-00 h-100 d-flex flex-column">
+            <div class="heading-text">
+              Most Targeted Victims ( Last 3 Months )
+            </div>
+            <div
+              class="card-body d-flex flex-row justify-content-between align-items-center"
+            >
+              <div id="heatmap-container" class="map-container"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div *ngIf="showReportsTable">
+    <!-- <div (click)="goBack()" class="value flex flex-start pointer mb-1 mt-1">Back</div> -->
+    <div
+      (scroll)="onScroll($event)"
+      style="height: 70vh; overflow-y: auto"
+      class="mt-2"
+    >
+      <p-table
+        [value]="reportAllData"
+        [rows]="25"
+        currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
+        [showCurrentPageReport]="true"
+        responsiveLayout="scroll"
+        [responsive]="true"
+        [lazy]="true"
+      >
+        <ng-template pTemplate="header">
+          <tr>
+            <th>Name</th>
+            <th>Type</th>
+            <th>Author</th>
+            <th>Labels</th>
+            <th>Date</th>
+            <th>Status</th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-malware>
+          <tr (click)="NavtoReports(malware.name, malware.id)" class="pointer">
+            <td style="text-align: left; width: 40%">
+              {{ malware.name }}
+            </td>
+            <td style="width: 12%">
+              <div class="malwareType sub-value-text">
+                {{ malware.type }}
+              </div>
+            </td>
+            <td style="width: 13%">{{ malware.author }}</td>
+            <td style="max-width: 36vw; overflow-x: auto; overflow-y: hidden">
+              <div
+                class="d-flex flex-row flex-nowrap gap-1 align-items-center"
+                style="scrollbar-width: thin; scrollbar-color: #3f3f4c #2e2e38"
+              >
+                <div
+                  *ngFor="let label of malware.labels"
+                  class="label text-nowrap px-2 py-1 rounded sub-value-text"
+                  [ngStyle]="{
+                    'text-overflow': 'ellipsis',
+                    color: label.color,
+                    border: '1px solid ' + label.color,
+                    'white-space': 'nowrap'
+                  }"
+                >
+                  {{ label.value }}
+                </div>
+              </div>
+            </td>
+            <td style="width: 10%">{{ malware.date | date : "dd/MM/yyyy" }}</td>
+            <td style="width: 5%">
+              <div class="malwareStatus sub-value-text">
+                {{ malware.status }}
+              </div>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </div>
+  </div>
+  <div *ngIf="showMalData">
+    <!-- <div (click)="goBack()" class="value flex flex-start pointer mb-1 mt-1">Back</div> -->
+    <div
+      (scroll)="onScroll($event)"
+      class="mt-1"
+      style="
+        height: 70vh;
+        overflow-y: auto;
+        width: 100%;
+        scrollbar-width: thin;
+        scrollbar-color: #727272 var(--neutral-25);
+      "
+    >
+      <div class="container-fluid">
+        <div class="row gx-2 gy-2">
+          <div class="col-md-12 col-lg-12 col-xl-12">
+            <div class="row gx-2 gy-2">
+              <div
+                class="col-md-3 col-xl-3 col-lg-3"
+                *ngFor="let mal of malwareAllData"
+              >
+                <div
+                  class="card-neutral-00 h-100 pointer"
+                  (click)="openMalwareRep(mal.name, mal.id)"
+                >
+                  <div class="card-body d-flex flex-column gap-2">
+                    <div class="d-flex flex-row gap-2 overflow-hidden">
+                      <div class="dashboard-icon flex-shrink-0">
+                        <img
+                          src="assets/images/bioHazard.png"
+                          class="threat-icon"
+                          alt="Malware icon"
+                        />
+                      </div>
+                      <div class="d-flex flex-column">
+                        <div
+                          class="value-text text-truncate w-100 text-ellipsis"
+                        >
+                          {{ mal.name ? mal.name : "-" }}
+                        </div>
+                        <div
+                          class="value-text text-truncate w-100 text-ellipsis"
+                        >
+                          {{
+                            mal.date ? mal.date : ("-" | date : "dd/MM/yyyy")
+                          }}
+                        </div>
+                      </div>
+                    </div>
+                    <div
+                      class="value-text text-truncate w-100 multi-line-text-ellipsis lines-4"
+                    >
+                      {{ mal.description ? mal.description : "-" }}
+                    </div>
+                    <div
+                      class="d-flex flex-row justify-content-between align-items-center"
+                    >
+                      <div class="d-flex flex-column gap-1 w-50">
+                        <div class="value-text font-neutral-600">Known As</div>
+                        <div
+                          class="value-text text-truncate w-100 text-ellipsis"
+                        >
+                          {{ mal.knownUs.length ? mal.knownUs : "-" }}
+                        </div>
+                      </div>
+                      <div class="d-flex flex-column gap-1 w-50">
+                        <div class="value-text font-neutral-600">
+                          Correlated Intrusion Sets
+                        </div>
+                        <div
+                          class="value-text text-truncate w-100 text-ellipsis"
+                        >
+                          {{
+                            mal.intrusionSets.length ? mal.intrusionSets : "-"
+                          }}
+                        </div>
+                      </div>
+                    </div>
+                    <div
+                      class="d-flex flex-row justify-content-between align-items-center"
+                    >
+                      <div class="d-flex flex-column gap-1 w-50">
+                        <div class="value-text font-neutral-600">
+                          Targetted Countries
+                        </div>
+                        <div
+                          class="value-text text-truncate w-100 text-ellipsis"
+                        >
+                          {{
+                            mal.targetedCountries.length
+                              ? mal.targetedCountries
+                              : "-"
+                          }}
+                        </div>
+                      </div>
+                      <div class="d-flex flex-column gap-1 w-50">
+                        <div class="value-text font-neutral-600">
+                          Targetted Sectors
+                        </div>
+                        <div
+                          class="value-text text-truncate w-100 text-ellipsis"
+                        >
+                          {{
+                            mal.targetedSectors.length
+                              ? mal.targetedSectors
+                              : "-"
+                          }}
+                        </div>
+                      </div>
+                    </div>
+                    <div class="d-flex flex-row align-items-center flex-wrap">
+                      <div
+                        *ngFor="let label of mal.labels"
+                        [ngStyle]="getLabelStyle(label)"
+                      >
+                        {{ label.value }}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div *ngIf="showIndicatorTable">
+    <!-- <div (click)="goBack()" class="value flex flex-start pointer mb-1 mt-1">Back</div> -->
+    <div
+      (scroll)="onScroll($event)"
+      style="height: 70vh; overflow-y: auto"
+      class="mt-2"
+    >
+      <p-table
+        [value]="indicatorAllData"
+        [rows]="25"
+        currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
+        [showCurrentPageReport]="true"
+        responsiveLayout="scroll"
+        [responsive]="true"
+        [lazy]="true"
+        stripedRows
+      >
+        <ng-template pTemplate="header">
+          <tr>
+            <th style="width: 10%">Pattern Type</th>
+            <th style="width: 30%">Name</th>
+            <th style="width: 10%">Author</th>
+            <th style="width: 36vw">Labels</th>
+            <th style="width: 10%">Original Creation Date</th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-indicator>
+          <tr
+            (click)="openIndicatorRep(indicator.name, indicator.id)"
+            class="pointer"
+          >
+            <td>
+              <div class="malwareType sub-value-text" style="width: 6vw">
+                {{ indicator.patternType }}
+              </div>
+            </td>
+            <td>{{ indicator.name }}</td>
+            <td>{{ indicator.author }}</td>
+            <td style="max-width: 36vw; overflow-x: auto; overflow-y: hidden">
+              <div
+                class="d-flex flex-row flex-nowrap gap-1 align-items-center"
+                style="scrollbar-width: thin; scrollbar-color: #3f3f4c #2e2e38"
+              >
+                <div
+                  *ngFor="let label of indicator.labels"
+                  class="label text-nowrap px-2 py-1 rounded sub-value-text"
+                  [ngStyle]="{
+                    'text-overflow': 'ellipsis',
+                    color: label.color,
+                    border: '1px solid ' + label.color,
+                    'white-space': 'nowrap'
+                  }"
+                >
+                  {{ label.value }}
+                </div>
+              </div>
+            </td>
+            <td style="width: 10%">
+              {{ indicator.date | date : "dd/MM/yyyy" }}
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </div>
+  </div>
+  <div *ngIf="this.showThreatReport">
+    <app-threat-report></app-threat-report>
+  </div>
+  <div *ngIf="this.MalwareRep">
+    <app-threat-malware></app-threat-malware>
+  </div>
+  <div *ngIf="this.IndicatorRep">
+    <app-threat-indicators></app-threat-indicators>
+  </div>
+  <div *ngIf="this.ThreatVuln">
+    <app-threat-vuln></app-threat-vuln>
+  </div>
+  <div *ngIf="this.ActiveThreat">
+    <app-active-threats></app-active-threats>
+  </div>
+  <div *ngIf="this.TargetVictim">
+    <app-targetted-victims></app-targetted-victims>
+  </div>
+</div>

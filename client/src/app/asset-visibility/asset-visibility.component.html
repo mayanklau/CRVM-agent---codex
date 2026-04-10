@@ -1,0 +1,10 @@
+<p-tabView [(activeIndex)]="activeTab" (onChange)="onTabChange($event)">
+    <p-tabPanel *ngFor="let tab of dynamicTabs; let i = index" [header]="tab.MenuName">
+        <ng-container *ngIf="activeTab === i">
+            <app-sla-overview *ngIf="tab.MenuName === 'SLA'"></app-sla-overview>
+            <app-atd-mindmap *ngIf="tab.MenuName === 'Risk Based Life Cycle Management'"></app-atd-mindmap>
+            <app-risk-acceptance *ngIf="tab.MenuName === 'Acceptance'"></app-risk-acceptance>
+            <app-zones *ngIf="tab.MenuName === 'Zones'"></app-zones>
+        </ng-container>
+    </p-tabPanel>
+</p-tabView>

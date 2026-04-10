@@ -1,0 +1,19 @@
+@media (min-width: 768px) {
+  .col-md-2-5 {
+    flex: 0 0 21%;
+    max-width: 19.99%;
+  }
+}
+
+.gauge {
+  height: 31vh;
+  min-width: 21vw;
+  justify-content: center;
+  display: flex;
+}
+
+@media (max-width: 576px) {
+  .gauge {
+    min-width: 40vw;
+  }
+}

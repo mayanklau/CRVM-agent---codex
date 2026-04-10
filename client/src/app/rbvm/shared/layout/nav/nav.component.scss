@@ -1,0 +1,194 @@
+.icon-menu a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.3s;
+  color: transparent;
+}
+
+.icon-menu a.active {
+  border: none;
+  border-left: 0.5vh solid var(--ey-yellow);
+  color: transparent;
+}
+
+.home {
+  text-align: center;
+  justify-content: center;
+  display: flex;
+  border: none;
+  margin-left: 3vh;
+}
+
+.bg-color{
+  background: transparent;
+  padding: 2vh;
+}
+
+.text {
+  font-size: var(--text-sm);
+  color: var(--text-color);
+}
+
+::ng-deep
+  .p-panelmenu
+  .p-panelmenu-header
+  .p-panelmenu-header-content
+  .p-panelmenu-header-action {
+  color: var(--text-color);
+  padding: 1.3vh;
+  font-weight: 700;
+  border-radius: 0vh;
+  background-color: var(--neutral-25);
+  border: none;
+}
+
+::ng-deep .p-panelmenu .p-panelmenu-header .p-panelmenu-header-content {
+  border: none;
+  color: var(--text-color);
+  background: #f9fafb;
+  border-radius: 0vh;
+  transition: box-shadow 0.2s;
+}
+
+:ng-deep
+  .p-panelmenu
+  .p-panelmenu-header
+  .p-panelmenu-header-content
+  .p-panelmenu-header-action {
+  color: #6b7280;
+  font-weight: 100;
+}
+
+::ng-deep .p-panelmenu .p-panelmenu-content {
+  padding: 0 0;
+  border: none;
+  border-top: 0;
+  border-top-right-radius: 0;
+  border-top-left-radius: 0;
+}
+
+::ng-deep
+  .p-panelmenu
+  .p-panelmenu-content
+  .p-menuitem
+  > .p-menuitem-content
+  .p-menuitem-link {
+  color: var(--text-color);
+  padding: 1vh;
+  -webkit-user-select: none;
+  user-select: none;
+  margin-bottom: 0.5vh;
+  border-left: 0.3vh solid var(--ey-yellow);
+}
+
+::ng-deep
+  .p-panelmenu
+  .p-panelmenu-content
+  .p-menuitem:not(.p-highlight):not(.p-disabled)
+  > .p-menuitem-content:hover
+  .p-menuitem-link
+  .p-menuitem-icon,
+.p-panelmenu
+  .p-panelmenu-content
+  .p-menuitem:not(.p-highlight):not(.p-disabled)
+  > .p-menuitem-content:hover
+  .p-menuitem-link
+  .p-submenu-icon {
+  color: var(--ey-yellow);
+  font-size: 1.8vh;
+}
+
+::ng-deep
+  .p-panelmenu
+  .p-panelmenu-content
+  .p-menuitem
+  > .p-menuitem-content
+  .p-menuitem-link
+  .p-menuitem-icon {
+  color: #6b7280;
+  margin-right: 0.5rem;
+  font-size: 1.8vh;
+}
+
+::ng-deep .p-panelmenu .p-submenu-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background-color: var(--neutral-25);
+}
+
+::ng-deep
+  .p-panelmenu
+  .p-panelmenu-header
+  .p-panelmenu-header-content
+  .p-panelmenu-header-action
+  .p-submenu-icon {
+  margin-right: 1.2vh;
+  height: 2vh;
+}
+
+.sidebar {
+  font-size: var(--text-sm);
+  width: 9.5vw;
+  background: transparent;
+  color: var(--text-color);
+  padding: 0.75vh;
+
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .menu-item {
+    padding: 0.25rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background 0.3s;
+    font-size: var(--text-md1);
+
+    &:hover {
+      background: var(--neutral-50);
+    }
+
+    &.active {
+      background: var(--neutral-200);
+      color: var(--text-color);
+    }
+  }
+
+  .sub-menu {
+    padding-left: 2vh;
+
+    .sub-menu-item {
+      padding: 0.75vh;
+      cursor: pointer;
+      transition: background 0.3s;
+      font-size: var(--text-md1);
+
+      &:hover {
+        background: var(--neutral-300);
+      }
+
+      &.active {
+      background: var(--neutral-300);
+      color: var(--text-color);
+      }
+    }
+  }
+
+  .arrow {
+    font-size: 1.5vh;
+  }
+}
+
+::ng-deep .p-sidebar .p-sidebar-header{
+  padding: 0vh !important;
+}
+
+.icon-color{
+  color: white;
+}

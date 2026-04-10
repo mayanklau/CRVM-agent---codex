@@ -1,0 +1,318 @@
+.card-transparent {
+  background-color: var(--overlay-content-bg);
+  padding: 1vh;
+  border-radius: 0.8vh;
+  border: 0.2vh solid var(--neutral-100);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+
+  .card-body {
+    padding: 2vh;
+  }
+}
+
+.card-neutral-00 {
+  background-color: var(--neutral-00);
+  padding: 1vh;
+  border-radius: 0.8vh;
+  border: 0.2vh solid var(--neutral-100);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+
+  .card-body {
+    padding: 2vh;
+  }
+}
+
+.card-neutral-00-no-border {
+  background-color: var(--neutral-00);
+  padding: 1vh;
+  border-radius: 0.8vh;
+}
+
+.card-neutral-100 {
+  background-color: var(--neutral-100);
+  padding: 1vh;
+  border-radius: 0.8vh;
+  border: 0.2vh solid var(--neutral-100);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+
+  .card-body {
+    padding: 2vh;
+  }
+}
+
+.card-transparent-no-border {
+  background-color: var(--overlay-content-bg);
+  padding: 1vh;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+
+  .card-body {
+    padding: 2vh;
+  }
+}
+
+.card-transparent-height {
+  background-color: transparent;
+  padding: 1vh;
+}
+
+.bottom-border {
+  border-bottom: 0.2vh solid var(--neutral-300);
+}
+
+.left-border {
+  border-left: 0.2vh solid var(--neutral-300);
+}
+
+.top-border {
+  border-top: 0.2vh solid var(--neutral-300);
+}
+
+.text-bold {
+  font-weight: bold;
+}
+
+.border-radius {
+  border-radius: 50% !important;
+}
+
+.font-custom-green {
+  color: #14AE5C !important;
+}
+
+.card-green-400 {
+  background-color: var(--green-400);
+  padding: 0.5vh 3vh;
+  border-radius: 1vh;
+}
+
+.card-safe-table {
+  background-color: rgba(20, 174, 92, 0.5);
+  padding: 0.5vh 2vh;
+  border-radius: 1vh;
+}
+
+.card-exploit-red {
+  background-color: rgba(234, 1, 29, 0.5);
+  padding: 0.5vh 2vh;
+  border-radius: 1vh;
+}
+
+.card-vulnerabilit-yellow {
+  background-color: rgba(234, 156, 1, 0.5);
+  padding: 0.5vh 2vh;
+  border-radius: 1vh;
+}
+
+.image-size-sm {
+	height: 2.5vh !important;
+  width: 2.5vh !important;
+}
+
+.image-size-md {
+	height: 5vh !important;
+  width: 5vh !important;
+}
+
+.image-size-sm-1 {
+	height: 4vh !important;
+  width: 4vh !important;
+}
+
+.dot-red-400 {
+  background-color: var(--red-400);
+  height: 1vh;
+  width: 1vh;
+  border-radius: 50%;
+}
+
+.dot-blue-500 {
+  background-color: var(--blue-500);
+  height: 1vh;
+  width: 1vh;
+  border-radius: 50%;
+} 
+
+.dot-license {
+  height: 1vh;
+  width: 1vh;
+  border-radius: 50%;
+}
+
+.dot-blue-700 {
+  background-color: var(--blue-700);
+  height: 1vh;
+  width: 1vh;
+  border-radius: 50%;
+} 
+
+.dot-blue-800 {
+  background-color: var(--blue-800);
+  height: 1vh;
+  width: 1vh;
+  border-radius: 50%;
+}
+
+.font-color-800 {
+  color: var(--neutral-600) !important;
+}
+
+.static-table-scannedfile {
+  border-collapse: separate; 
+  border-spacing: 0;
+  border: 0.2vh solid var(--neutral-100); 
+  border-radius: 2vh;     
+  overflow: hidden;        
+}
+
+.static-table-scannedfile th,
+.static-table-scannedfile td {
+  border: 0.2vh solid var(--neutral-100);
+  padding: 0.5vh 2vh;
+  text-align: left;
+}
+
+.static-table-scannedfile thead tr:first-child th:first-child {
+  border-top-left-radius: 1.5vh;
+  font-weight: 300;
+}
+
+.static-table-scannedfile thead tr:first-child th:last-child {
+  border-top-right-radius: 1.5vh;
+  font-weight: 300;
+}
+
+.static-table-scannedfile tbody tr:last-child td:first-child {
+  border-bottom-left-radius: 1.5vh;
+}
+
+.static-table-scannedfile tbody tr:last-child td:last-child {
+  border-bottom-right-radius: 1.5vh;
+}
+
+.circle-container {
+  width: 17vh;
+  height: 17vh;
+  border: 1.3vh solid var(--neutral-200);
+  border-radius: 50%;
+  background-color: transparent;
+}
+
+.max-height-card {
+  max-height: 51vh;
+  overflow-y: hidden; 
+  scrollbar-width: none;
+  position: relative;
+}
+
+.max-height-card:hover {
+  overflow-y: auto;
+  scrollbar-width: thin; 
+}
+
+.max-height-card::-webkit-scrollbar {
+  width: 6px;
+}
+
+.max-height-card:hover::-webkit-scrollbar {
+  width: 6px;
+}
+
+.max-height-card::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 0, 0, 0.3);
+  border-radius: 4px;
+}
+
+.max-height-card::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.max-height-card::-webkit-scrollbar-button {
+  display: none;
+}
+
+.min-height-card {
+  min-height: auto;
+}
+
+.card-critical {
+  background-color: rgba(255, 65, 54, 0.1);
+  padding: 1vh;
+  border-bottom-left-radius: 0.8vh;
+  border-bottom-right-radius: 0.8vh;
+}
+
+.card-high {
+  background-color: rgba(208, 114, 0, 0.1);
+  padding: 1vh;
+  border-bottom-left-radius: 0.8vh;
+  border-bottom-right-radius: 0.8vh;
+}
+
+.card-medium {
+  background-color: rgba(38, 160, 75, 0.1);
+  padding: 1vh;
+  border-bottom-left-radius: 0.8vh;
+  border-bottom-right-radius: 0.8vh;
+}
+
+.card-low {
+  background-color: rgba(18, 117, 193, 0.1);
+  padding: 1vh;
+  border-bottom-left-radius: 0.8vh;
+  border-bottom-right-radius: 0.8vh;
+}
+
+.max-height-card-table {
+  max-height: 27vh;
+  overflow-y: hidden; 
+  scrollbar-width: none;
+  position: relative;
+}
+
+.max-height-card-table:hover {
+  overflow-y: auto;
+  scrollbar-width: thin; 
+}
+
+.max-height-card-table::-webkit-scrollbar {
+  width: 6px;
+}
+
+.max-height-card-table:hover::-webkit-scrollbar {
+  width: 6px;
+}
+
+.max-height-card-table::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 0, 0, 0.3);
+  border-radius: 4px;
+}
+
+.max-height-card-table::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.max-height-card-table::-webkit-scrollbar-button {
+  display: none;
+}
+
+.min-height-card-table {
+  min-height: auto;
+}
+
+::ng-deep .custom-dropdown .p-dropdown .p-dropdown-label {
+    background: var(--overlay-content-bg);
+    border: 2px solid var(--border);
+    color: var(--text-color);
+    font-size: var(--text-md);
+    border-radius: 0vh;
+    min-width: 10vw;
+}
+
+::ng-deep.custom-dropdown .p-dropdown .p-dropdown-trigger {
+    background: var(--overlay-content-bg);
+    color: var(--neutral-800);
+    width: 2vw;
+    border: 2px solid var(--border);
+    border-top-right-radius: 0vh;
+    border-bottom-right-radius: 0vh;
+}

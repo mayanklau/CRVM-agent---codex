@@ -1,0 +1,53 @@
+#sankeyChart {
+  background-color: transparent;
+  color: var(--text-color);
+  padding: 1vh;
+  // width: 13%;
+  width: 100% !important;
+  height: 23vh !important;
+}
+
+.errorTextHolder {
+  color: var(--text-color);
+  display: flex;
+  justify-content: center;
+}
+
+.download-button {
+  background-color: var(--neutral-25);
+  color: var(--text-color);
+  height: 2vh;
+  width: 5vh;
+}
+
+.button-container {
+  text-align: right;
+}
+
+.value {
+  color: white;
+}
+
+.close-icon {
+  color: #ec3939;
+  transition: all 0.3s ease;
+  font-size: 3vh;
+  margin: 1vh 0vh 1vh 0.5vh;
+}
+
+.close-icon:hover {
+  text-shadow: 0 0 0.5vh #be3838, 0 0 0.5vh #be3838, 0 0 2vh #be3837;
+}
+
+::ng-deep .excel-icon {
+  color: green !important;
+}
+
+.cve-id {
+  border: 0.2vh solid #3b3b3b;
+  color: #c6c7c7;
+  padding: 0.5vh;
+  font-size: 2vh;
+  border-radius: 0.5vh;
+  height: 4vh;
+}

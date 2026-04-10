@@ -1,0 +1,408 @@
+<div class="container-fluid mt-2">
+  <div class="row gx-2 gy-2 h-100">
+    <div class="col-md-2">
+      <div class="row gx-2 h-100">
+        <div class="col-md-12 col-lg-12 col-xl-12 col-sm-12">
+          <div class="card-border-left">
+            <div class="card-body">
+              <div class="d-flex flex-column">
+                <div class="col-md-12 col-lg-12 col-xl-12 col-sm-12 margin-line heading-text">
+                  Host Count 
+                </div>
+                <div class="col-md-12 col-lg-12 col-xl-12 col-sm-12 mt-2">
+                  <div class="row gx-2">
+                    <div class="col-md-6 col-lg-6 col-xl-6 col-sm-6 heading-lg">
+                      {{ autohostCount }}
+                    </div>
+                    <div class="col-md-6 col-lg-6 col-xl-6 col-sm-6">
+                      <div class="heading-text-hover d-flex justify-content-end align-items-end mt-1" (click)="autoHostList()">
+                        View List
+                      </div>  
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-12 col-lg-12 col-xl-12 col-sm-12">
+          <div class="card-border-left">
+            <div class="card-body">
+              <div class="d-flex flex-column">
+                <div class="col-md-12 col-lg-12 col-xl-12 col-sm-12 margin-line heading-text">
+                  Total Vulnerabilities Count
+                </div>
+                <div class="col-md-12 col-lg-12 col-xl-12 col-sm-12 mt-2">
+                  <div class="row gx-2">
+                    <div class="col-md-6 col-lg-6 col-xl-6 col-sm-6 heading-lg">
+                      {{ autoVulnerableCount }}
+                    </div>
+                    <div class="col-md-6 col-lg-6 col-xl-6 col-sm-6">
+                      <div class="heading-text-hover d-flex justify-content-end align-items-end mt-1" (click)="autoVulnerabilityList()">
+                        View List
+                      </div>  
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-12 col-lg-12 col-xl-12 col-sm-12">
+          <div class="card-border-left">
+            <div class="card-body">
+              <div class="d-flex flex-column">
+                <div class="col-md-12 col-lg-12 col-xl-12 col-sm-12 margin-line heading-text">
+                  Adversarial Code
+                </div>
+                <div class="col-md-12 col-lg-12 col-xl-12 col-sm-12 mt-2">
+                  <div class="row gx-2">
+                    <div class="col-md-6 col-lg-6 col-xl-6 col-sm-6 heading-lg">
+                      {{ autoExpoiltCount }}
+                    </div>
+                    <div class="col-md-6 col-lg-6 col-xl-6 col-sm-6">
+                      <div class="heading-text-hover d-flex justify-content-end align-items-end mt-1">
+                        View List
+                      </div>  
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-12 col-lg-12 col-xl-12 col-sm-12">
+          <div class="card-border-left">
+            <div class="card-body">
+              <div class="d-flex flex-column">
+                <div class="col-md-12 col-lg-12 col-xl-12 col-sm-12 margin-line heading-text">
+                  KEV Count
+                </div>
+                <div class="col-md-12 col-lg-12 col-xl-12 col-sm-12 mt-2">
+                  <div class="row gx-2">
+                    <div class="col-md-6 col-lg-6 col-xl-6 col-sm-6 heading-lg">
+                      {{ autoKevCount }}
+                    </div>
+                    <div class="col-md-6 col-lg-6 col-xl-6 col-sm-6">
+                      <div class="heading-text-hover d-flex justify-content-end align-items-end mt-1">
+                        View List
+                      </div>  
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-12 col-lg-12 col-xl-12 col-sm-12">
+          <div class="card-border-left">
+            <div class="card-body">
+              <div class="d-flex flex-column">
+                <div class="col-md-12 col-lg-12 col-xl-12 col-sm-12 margin-line heading-text">
+                  CWE Count
+                </div>
+                <div class="col-md-12 col-lg-12 col-xl-12 col-sm-12 mt-2">
+                  <div class="row gx-2">
+                    <div class="col-md-6 col-lg-6 col-xl-6 col-sm-6 heading-lg">
+                      {{ autoCweCount }}
+                    </div>
+                    <div class="col-md-6 col-lg-6 col-xl-6 col-sm-6">
+                      <div class="heading-text-hover d-flex justify-content-end align-items-end mt-1">
+                        View List
+                      </div>  
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-7 col-lg-7 col-xl-7 col-sm-7">
+      <div class="row gx-2 gy-2">
+        <div class="col-md-12 col-lg-12 col-xl-12 col-sm-12">
+          <div class="card-border-left">
+            <div class="card-body">
+              <div class="row gx-2">
+                <div class="col-md-12 col-lg-12 col-xl-12 col-sm-12">
+                  <div class="row gx-1 gy-1">
+                    <div class="col-md-6 col-lg-6 col-xl-6 col-sm-6 d-flex justify-content-start align-items-center">
+                      <div class="heading-text">Devices With Vulnerabilities</div>
+                    </div>
+                    <div class="col-md-6 col-lg-6 col-xl-6 col-sm-6 d-flex justify-content-end align-items-center">
+                      <div class="d-flex align-items-center">
+                        <div
+                          class="ey-search-container d-flex flex-row"
+                          [ngClass]="{ 'focused': isFocused, 'hovered': isHovered }"
+                          (mouseenter)="isHovered = true"
+                          (mouseleave)="isHovered = false"
+                        >
+                          <i class="pi pi-search ey-search-icon" ></i>
+                          <input
+                            type="text"
+                            [(ngModel)]="ipAddress"
+                            (focus)="isFocused = true"
+                            (blur)="isFocused = false"
+                            placeholder="Search Devices"
+                            class="ey-search-input"
+                            style="padding-right: 1.8rem;"
+                          />
+                          <i
+                          class="pi pi-times ey-clear-icon d-flex justify-content-end align-items-center mr-1"
+                          pTooltip="Clear"
+                          style="
+                            cursor: pointer;
+                            color: #aaa;
+                          "
+                          >
+                          </i>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-12 col-xl-12 col-lg-12 col-sm-12">
+                  <div class="row gx-1 gy-1">
+                    <div class="col-md-3 col-lg-3 col-xl-3 col-xl-3">
+                      <div class="col-md-12 col-lg-12 col-xl-12 col-sm-12 d-flex justify-content-center align-items-center">
+                        <div class="main-count-text font-red">{{ autoVulnerableCount }}</div>
+                      </div>
+                      <div class="col-md-12 col-lg-12 col-sm-12 col-xl-12">
+                        <div class="border-line-bottom p-1 d-flex flex-row align-items-center justify-content-between">
+                          <div class="d-flex flex-row gap-2 justify-content-start align-items-center">
+                            <div class="small-circle"></div>
+                            <div class="heading-text">Critical</div>
+                          </div>
+                          <div class="heading-text">{{ autoVulnSeverity.critical }}</div>
+                        </div>
+                      </div>
+                      <div class="col-md-12 col-lg-12 col-sm-12 col-xl-12">
+                        <div class="border-line-bottom p-1 d-flex flex-row align-items-center justify-content-between">
+                          <div class="d-flex flex-row gap-2 justify-content-start align-items-center">
+                            <div class="small-circle"></div>
+                            <div class="heading-text">High</div>
+                          </div>
+                          <div class="heading-text">{{ autoVulnSeverity.high }}</div>
+                        </div>
+                      </div>
+                      <div class="col-md-12 col-lg-12 col-sm-12 col-xl-12">
+                        <div class="border-line-bottom p-1 d-flex flex-row align-items-center justify-content-between">
+                          <div class="d-flex flex-row gap-2 justify-content-start align-items-center">
+                            <div class="small-circle"></div>
+                            <div class="heading-text">Medium</div>
+                          </div>
+                          <div class="heading-text">{{ autoVulnSeverity.medium }}</div>
+                        </div>
+                      </div>
+                      <div class="col-md-12 col-lg-12 col-sm-12 col-xl-12">
+                        <div class="border-line-bottom p-1 d-flex flex-row align-items-center justify-content-between">
+                          <div class="d-flex flex-row gap-2 justify-content-start align-items-center">
+                            <div class="small-circle"></div>
+                            <div class="heading-text">Low</div>
+                          </div>
+                          <div class="heading-text">{{ autoVulnSeverity.low }}</div>
+                        </div>
+                      </div>
+                      <div class="col-md-12 col-lg-12 col-sm-12 col-xl-12">
+                        <div class="p-1 d-flex flex-row align-items-center justify-content-between">
+                          <div class="d-flex flex-row gap-2 justify-content-start align-items-center">
+                            <div class="small-circle"></div>
+                            <div class="heading-text">None</div>
+                          </div>
+                          <div class="heading-text">{{ autoVulnSeverity.none }}</div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-md-9 col-lg-9 col-xl-9 col-sm-9 ">
+                      <div class="row gx-2 min-height-vuln max-height-vuln">
+                        <div class="col-md-4 col-lg-4 col-xl-4 col-sm-4" *ngFor="let os of vulnByDevice">
+                          <div class="card-neutral-00">
+                            <div class="card-body">
+                              <div class="row gx-1 gy-1">
+                                <div class="col-md-12 col-lg-12 col-xl-12 col-sm-12">
+                                  <div class="heading-text">{{ os.key }}</div>
+                                </div>
+                                <div class="col-md-12 col-lg-12 col-xl-12 col-sm-12 min-height-vuln-ip max-height-vuln-ip">
+                                  <div class="row gx-1 gap-1">
+                                    <div class="col-md-8 col-lg-8 col-xl-8 col-sm-8 card-vuln-ip" *ngFor="let ip of os.ipAddresses">
+                                      <div class="row gx-1 gy-1">
+                                        <div class="col-md-6 col-lg-6 col-xl-6 col-sm-6 sub-value-text d-flex justify-content-start">
+                                          {{ ip.key }}:
+                                        </div>
+                                        <div class="col-md-6 col-lg-6 col-xl-6 col-sm-6 sub-value-text d-flex justify-content-end">
+                                          {{ ip.count }}
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                                <div class="col-md-12 col-lg-12 col-xl-12 col-sm-12 mt-1">
+                                  <div class="row gx-1 gy-1">
+                                    <div class="col-md-6 col-lg-6 col-xl-6 col-sm-6 d-flex justify-content-start">
+                                      <div class="heading-text">{{ os.count }}</div>
+                                    </div>
+                                    <div class="col-md-6 col-lg-6 col-xl-6 col-sm-6 d-flex justify-content-end">
+                                      <div class="heading-text-hover"></div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-12 col-lg-12 col-xl-12 col-sm-12">
+          <div class="card-border-left">
+            <div class="card-body">
+              <div class="row gx-1 gy-1">
+                <div class="col-md-12 col-lg-12 col-xl-12 col-sm-12">
+                  <div class="row gx-1 gy-1">
+                    <div class="col-md-5 col-lg-5 col-xl-5 col-sm-5 d-flex justify-content-start align-items-center">
+                      <div class="heading-text">Devices With Patches</div>
+                    </div>
+                    <div class="col-md-7 col-lg-7 col-xl-7 col-sm-7 d-flex justify-content-end align-items-center">
+                      <div class="row gx-1 gy-1">
+                        <div class="col-md-4 col-lg-4 col-xl-4 col-sm-4 d-flex align-items-center">
+                          <div class="ey-dropdown d-flex flex-row">
+                            <select class="form-select ey-search-input" [(ngModel)]="patchStatus">
+                              <option value="">Select Status</option>
+                              <option value="available">Patch Available</option>
+                              <option value="not-available">Patch Not Available</option>
+                            </select>
+                            <i class="pi pi-chevron-down ey-dropdown-icon"></i>
+                          </div>
+                        </div>
+                        <div class="col-md-8 col-lg-8 col-xl-8 col-sm-8 d-flex align-items-center">
+                          <div
+                            class="ey-search-container d-flex flex-row"
+                            [ngClass]="{ 'focused': isFocused, 'hovered': isHovered }"
+                            (mouseenter)="isHovered = true"
+                            (mouseleave)="isHovered = false"
+                          >
+                            <i class="pi pi-search ey-search-icon" ></i>
+                            <input
+                              type="text"
+                              [(ngModel)]="ipAddress"
+                              (focus)="isFocused = true"
+                              (blur)="isFocused = false"
+                              placeholder="Search Devices"
+                              class="ey-search-input"
+                              style="padding-right: 1.8rem;"
+                            />
+                            <i
+                            class="pi pi-times ey-clear-icon d-flex justify-content-end align-items-center mr-1"
+                            pTooltip="Clear"
+                            style="
+                              cursor: pointer;
+                              color: #aaa;
+                            "
+                            >
+                            </i>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-12 col-lg-12 col-xl-12 col-sm-12 max-height-patch min-height-patch">
+                  <div class="row gx-1">
+                    <div class="col-md-3 col-sm-3 col-lg-3 col-xl-3" *ngFor="let device of patchByDevice">
+                      <div class="card-neutral-00">
+                        <div class="card-body">
+                          <div class="d-flex flex-column justify-content-center mt-2 gap-1">
+                            <div class="heading-text">
+                              {{ device.key }}
+                            </div>
+                            <div
+                              class="sub-value-text"
+                              [ngClass]="{
+                                'patch-available': device.count > 0,
+                                'patch-not-available': device.count === 0
+                              }"
+                            >
+                              {{ device.count > 0 ? 'Patch Available' : 'Not Available' }}
+                            </div>
+                            <div class="value-text">
+                              {{ device.count }}
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3 col-sm-3 col-lg-3 col-xl-3 h-100">
+      <div class="card-border-left h-100">
+        <div class="card-body h-100">
+          <div class="d-flex flex-column align-items-center justify-content-center">
+            <div class="circle-container d-flex flex-column align-items-center justify-content-center">
+              <div class="main-count-text">{{ autohostCount }}</div>
+              <div class="heading-text">Devices Identified</div>
+            </div>
+            <div class="col-md-12 col-lg-12 col-xl-12 col-sm-12">
+              <div class="row gx-2 min-height-device max-height-device">
+                <div class="col-md-12 col-lg-12 col-xl-12 col-sm-12 mt-2" *ngFor="let item of deviceCount">
+                  <div class="d-flex flex-column">
+                    <div class="d-flex flex-row justify-content-between">
+                      <div class="d-flex justify-content-start align-items-center gap-2">
+                        <div class="red-square"></div>
+                        <div class="heading-text">{{ item.key }}</div>
+                      </div>
+                      <div class="d-flex justify-content-end heading-text">
+                        {{ item.count }}
+                      </div>
+                    </div>
+                    <div class="mt-1 ml-2">
+                      <p-progressBar
+                        [value]="getProgressForDeviceCount(item.count)"
+                        [showValue]="false"
+                        [style]="{ position: 'relative', height: '1vh' }"
+                        tooltipStyleClass="custom-tooltip"
+                        unit=""
+                        [ngClass]="{
+                          'progress-blue': getProgressForDeviceCount(item.count) > 0 && getProgressForDeviceCount(item.count) <= 20,
+                          'progress-green': getProgressForDeviceCount(item.count) > 20 && getProgressForDeviceCount(item.count) <= 40,
+                          'progress-yellow': getProgressForDeviceCount(item.count) > 40 && getProgressForDeviceCount(item.count) <= 60,
+                          'progress-orange': getProgressForDeviceCount(item.count) > 60 && getProgressForDeviceCount(item.count) <= 80,
+                          'progress-red': getProgressForDeviceCount(item.count) > 80 && getProgressForDeviceCount(item.count) <= 100
+                        }"
+                      ></p-progressBar>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container-fluid">
+  <div class="row gx-2 gy-2">
+    <div class="col-md-12 col-sm-12 col-xl-12 col-lg-12">
+      <app-list
+        *ngIf="showList && selectedWidget === 'div1'"
+        [type]="type"
+        [pathParam]="pathParam"
+        [listTitle]="listTitle"
+        (closeList)="hideAssetList()"
+      ></app-list>
+    </div>
+  </div>
+</div>

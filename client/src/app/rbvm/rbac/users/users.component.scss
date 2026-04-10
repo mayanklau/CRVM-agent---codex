@@ -1,0 +1,94 @@
+.search {
+  grid-column: span 2;
+  order: 3;
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+  padding-block: 0.3rem;
+  margin-top: 0.2vw;
+
+  &-form {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: white;
+    font-size: var(--text-md1);
+    border: 1px solid var(--neutral-50);
+    background: hsla(0, 0%, 0%, 0.437);
+  }
+
+  &-input {
+    display: block;
+    font-family: inherit;
+    font-size: var(--text-md1);
+    color: var(--text-color);
+    font-weight: normal;
+    line-height: inherit;
+    width: 23vw;
+    height: 100%;
+    padding-block: 0.75rem;
+    border: none;
+    outline: none;
+    background: transparent;
+  }
+}
+.search {
+  display: flex;
+}
+
+::ng-deep .p-button.p-button-icon-only {
+  padding: 0vh;
+  border-radius: 0vh;
+  background-color: transparent;
+  border: none;
+}
+
+::ng-deep .field {
+  margin-bottom: 0rem;
+}
+.error-message {
+  color: red;
+  font-size: 12px;
+}
+
+.bred {
+  color: red;
+}
+
+.bgray {
+  color: gray;
+}
+
+.submitbx {
+  margin-right: 4vw;
+  border: 1px solid white;
+  padding: 0.6vw;
+  width: 8vw;
+  justify-content: center;
+  cursor: pointer;
+  color: white;
+  background: transparent;
+  transition: background 0.3s ease-in-out;
+}
+.submitbx:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.wid {
+  width: 24vw;
+}
+
+::ng-deep .adduser .p-calendar .p-inputtext {
+  background: transparent;
+  font-size: var(--text-md1);
+  color: var(--text-color);
+}
+
+::ng-deep .p-inputgroup-addon {
+  background: transparent;
+  border-top: 0vh;
+  border-left: 0vh;
+  border-bottom: 0vh;
+  padding: 0vh;
+  min-width: 2vw;
+}

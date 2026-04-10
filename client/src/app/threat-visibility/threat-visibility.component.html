@@ -1,0 +1,12 @@
+<p-tabView [(activeIndex)]="activeTab" (onChange)="onTabChange($event)">
+  <p-tabPanel *ngFor="let tab of dynamicTabs; let i = index" [header]="tab.MenuName">
+      <ng-container *ngIf="activeTab === i">
+          <app-threat-intel *ngIf="tab.MenuName === 'Threat Intelligence'"></app-threat-intel>
+          <app-security-control-mapping *ngIf="tab.MenuName === 'Threat vs Control'"></app-security-control-mapping>
+          <app-heat-map  *ngIf="tab.MenuName === 'Heat Map'"></app-heat-map >
+          <app-threat-impact *ngIf="tab.MenuName === 'Impact Due To Threats'"></app-threat-impact>
+      </ng-container>
+  </p-tabPanel>
+</p-tabView>
+
+  

@@ -1,0 +1,25 @@
+.card {
+    // width: 300px;
+    // padding: 20px;
+    border-radius: 10px;
+    // box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-top: 2vh;
+  }
+
+  #heading {
+    color: var(--attack-mitre-text-color);
+    // padding-top: 100px;
+  }
+
+  .scrollable-container {
+    overflow-x: auto;
+    padding-left: 1vh;
+    max-height:85vh;
+    scrollbar-width: thin;
+    scrollbar-color: rgb(114, 114, 114) var(--neutral-25);
+  }
+  

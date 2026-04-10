@@ -1,0 +1,281 @@
+<div class="container-fluid">
+  <div class="row gx-2 gy-2">
+    <div class="col-md-12 col-lg-12">
+      <div
+        class="card-transparent-no-border pl-3 pr-3 d-flex flex-row justify-content-between align-items-center"
+      >
+        <div class="d-flex flex-column gap-1 w-70">
+          <span class="large-text">{{ cveDetails?.CveId }}</span>
+          <span class="heading-text font-neutral-600">{{ cveDetails?.Description|| '-' }}</span>
+        </div>
+        <div class="d-flex flex-column gap-1 align-items-end w-30">
+          <span class="heading-text"
+            >CVSS Score : <span class="large-text"></span>{{ cveDetails?.CvssV2BaseScore|| '-' }}</span
+          >
+          <span class="tag tag-failure value-text">{{ cveDetails?.CvssV2BaseSeverity|| '-' }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row gx-2 mt-1">
+    <div class="col-md-12 col-lg-12">
+      <div class="card-transparent p-3 h-100">
+          <div class="heading-text">Affected IP Addresses</div>
+          <div class="heading-text font-neutral-600" *ngIf="affectedIps">
+            {{ affectedIps.length }} IP<span *ngIf="affectedIps.length !== 1">s</span> found
+          </div>
+          <div class="row gx-2 gy-2 flex-wrap max-height-card">
+            <div class="col-md-2" *ngFor="let ip of affectedIps">
+              <div class="card-primary border-left-blue-500">
+                <span class="heading-text">{{ ip }}</span>
+              </div>
+            </div>
+          </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row gx-2 mt-2">
+    <div class="col-md-3 col-lg-3">
+      <div class="card-transparent p-3 h-100">
+        <div class="d-flex flex-column gap-3">
+          <div class="d-flex flex-row align-items-center gap-3">
+            <span class="heading-text pi pi-shield"></span>
+            <span class="heading-text">Vulnerability Status</span>
+          </div>
+          <div class="d-flex flex-row align-items-center">
+            <span class="heading-text w-50">Status</span>
+            <span class="value-text tag tag-label">{{ cveDetails?.VulnStatus|| '-' }}</span>
+          </div>
+          <div class="d-flex flex-row align-items-center">
+            <span class="heading-text w-50">CWE</span>
+            <span class="heading-text">: {{ cveDetails?.CWEValues|| '-' }}</span>
+          </div>
+          <div class="d-flex flex-row align-items-center">
+            <span class="heading-text w-50">Port</span>
+            <span class="heading-text">: {{ cveDetails?.Port|| '-' }}</span>
+          </div>
+          <div class="d-flex flex-row align-items-center">
+            <span class="heading-text w-50">Patch Available</span>
+            <span class="value-text tag tag-label">{{ cveDetails?.PatchAvailable|| '-' }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3 col-lg-3">
+      <div class="card-transparent p-3 h-100">
+        <div class="d-flex flex-column gap-3">
+          <div class="d-flex flex-row align-items-center gap-3">
+            <span class="heading-text pi pi-exclamation-triangle"></span>
+            <span class="heading-text">Exploit Information</span>
+          </div>
+          <div class="d-flex flex-row align-items-center">
+            <span class="heading-text w-50">EPSS Value</span>
+            <span class="heading-text">: {{ cveDetails?.EPSSValue|| '-' }}</span>
+          </div>
+          <div class="d-flex flex-row align-items-center">
+            <span class="heading-text w-50">EPSS Percentile</span>
+            <span class="heading-text">: {{ cveDetails?.EPSSPercentile|| '-' }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- <div class="col-md-3 col-lg-3">
+      <div class="card-transparent p-3 h-100">
+        <div class="d-flex flex-column gap-3">
+          <div class="d-flex flex-row align-items-center gap-3">
+            <span class="heading-text pi pi-clock"></span>
+            <span class="heading-text">Scan Information</span>
+          </div>
+          <div class="d-flex flex-row align-items-center">
+            <span class="heading-text w-50">Days Since then</span>
+            <span class="heading-text">: {{ cveDetails?.DaysSinceScanned }}</span>
+          </div>
+          <div class="d-flex flex-row align-items-center">
+            <span class="heading-text w-50">Scan Required</span>
+            <span class="heading-text tag tag-label">{{ cveDetails?.scanRequired }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3 col-lg-3">
+      <div class="card-transparent p-3 h-100">
+        <div class="d-flex flex-column gap-3">
+          <div class="d-flex flex-row align-items-center gap-3">
+            <span class="heading-text pi pi-wave-pulse"></span>
+            <span class="heading-text">Threat Intelligence</span>
+          </div>
+          <div class="d-flex flex-row align-items-center">
+            <span class="heading-text w-50">Threat Level</span>
+            <span class="heading-text">: {{ cveDetails?.ThreatLevel }}</span>
+          </div>
+          <div class="d-flex flex-row align-items-center">
+            <span class="heading-text w-50">Threat Type</span>
+            <span class="heading-text">: {{ cveDetails?.ThreatType }}</span>
+          </div>
+          <div class="d-flex flex-row align-items-center">
+            <span class="heading-text w-50">Threat Category</span>
+            <span class="heading-text">: {{ cveDetails?.ThreatCategory }}</span>
+          </div>
+        </div>
+      </div>
+    </div> -->
+    <div class="col-md-6 col-lg-6">
+      <div class="card-transparent p-3 h-100">
+        <div class="row gx-2">
+          <div class="col-md-6">
+            <span class="heading-text">Exploit Details</span>
+            <div class="d-flex flex-column gap-2">
+              <div class="d-flex flex-column">
+                <span class="heading-text">URL</span>
+                <span class="heading-text font-blue">{{ cveDetails?.ExploitDBWebsiteURL|| '-' }}</span>
+              </div>
+              <div class="d-flex flex-row align-items-center justify-content-between">
+                <span class="heading-text">Platform</span>
+                <span class="heading-text">{{ cveDetails?.Platform|| '-' }}</span>
+              </div>
+              <div class="d-flex flex-row align-items-center justify-content-between">
+                <span class="heading-text">Exploit Type</span>
+                <span class="heading-text">{{ cveDetails?.ExploitType|| '-' }}</span>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <span class="heading-text">Exploit Code</span>
+            <pre class="code-content d-flex justify-content-center mt-2 max-height-code">
+              <code class="font-green sub-value-text">{{ cveDetails?.ExploitCode || 'No Code Available' }}</code>
+            </pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row gx-2 mt-2">
+    <div class="col-md-9 col-lg-9">
+      <div class="row gx-2">
+        <div class="col-md-6 col-lg-6">
+          <div class="card-transparent p-3 h-100">
+            <div class="d-flex flex-column gap-2">
+              <div class="d-flex flex-row gap-3 align-items-center">
+                <span class="heading-text">CVSS v3.1</span>
+              </div>
+              <div class="d-flex flex-row justify-content-between">
+                <span class="heading-text font-neutral-600">Vector String</span>
+                <span class="heading-text">{{ cveDetails?.CvssV3VectorString || '-' }}</span>
+              </div>
+              <p-divider></p-divider>
+              <div class="row gx-2 gy-2">
+                <div class="col">
+                  <div class="d-flex flex-column gap-3">
+                    <div class="d-flex flex-row align-items-center">
+                      <span class="heading-text w-60">Exploitability Score</span>
+                      <span class="heading-text">: {{ cveDetails?.CvssV3ExploitabilityScore|| '-' }}</span>
+                    </div>
+                    <div class="d-flex flex-row align-items-center">
+                      <span class="heading-text w-60">Impact Score</span>
+                      <span class="heading-text">: {{ cveDetails?.CvssV3ImpactScore|| '-' }}</span>
+                    </div>
+                    <div class="d-flex flex-row align-items-center">
+                      <span class="heading-text w-60">User Interaction</span>
+                      <span class="value-text tag tag-label">{{ cveDetails?.CvssV3UserInteraction|| '-' }}</span>
+                    </div>
+                  </div>
+                </div>
+                <p-divider layout="vertical" class=col-auto></p-divider>
+                <div class="col">
+                  <div class="d-flex flex-column gap-3">
+                    <div class="d-flex flex-row align-items-center">
+                      <span class="heading-text w-60">Attack Vector</span>
+                      <span class="heading-text">{{ cveDetails?.CvssV3VectorString|| '-' }}</span>
+                    </div>
+                    <div class="d-flex flex-row align-items-center">
+                      <span class="heading-text w-60">Attack Complexity</span>
+                      <span class="value-text tag tag-blue">{{ cveDetails?.CvssV3AttackComplexity|| '-' }}</span>
+                    </div>
+                    <div class="d-flex flex-row align-items-center">
+                      <span class="heading-text w-60">Privileges Required</span>
+                      <span class="heading-text">{{ cveDetails?.CvssV3PrivilegesRequired|| '-' }}</span>
+                    </div>
+                    <div class="d-flex flex-row align-items-center">
+                      <span class="heading-text w-60">Scope</span>
+                      <span class="heading-text">{{ cveDetails?.CvssV3Scope|| '-' }}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-6">
+          <div class="card-transparent p-3 h-100">
+            <div class="d-flex flex-column gap-2">
+              <div class="d-flex flex-row gap-3 align-items-center">
+                <span class="heading-text">CVSS v2.0</span>
+              </div>
+              <div class="d-flex flex-row justify-content-between">
+                <span class="heading-text font-neutral-6  00">Vector String</span>
+                <span class="heading-text">{{ cveDetails?.CvssV2VectorString|| '-' }}</span>
+              </div>
+              <p-divider></p-divider>
+              <div class="row gx-2 gy-2">
+                <div class="col">
+                  <div class="d-flex flex-column gap-3">
+                    <div class="d-flex flex-row align-items-center">
+                      <span class="heading-text w-60">Exploitability Score</span>
+                      <span class="heading-text">: {{ cveDetails?.CvssV2ExploitabilityScore|| '-' }}</span>
+                    </div>
+                    <div class="d-flex flex-row align-items-center">
+                      <span class="heading-text w-60">Impact Score</span>
+                      <span class="heading-text">: {{ cveDetails?.CvssV2ImpactScore|| '-' }}</span>
+                    </div>
+                  </div>
+                </div>
+                <p-divider layout="vertical" class=col-auto></p-divider>
+                <div class="col">
+                  <div class="d-flex flex-column gap-3">
+                    <div class="d-flex flex-row align-items-center">
+                      <span class="heading-text w-60">Access Vector</span>
+                      <span class="heading-text">{{ cveDetails?.CvssV2AccessVector|| '-' }}</span>
+                    </div>
+                    <div class="d-flex flex-row align-items-center">
+                      <span class="heading-text w-60">Access Complexity</span>
+                      <span class="value-text tag tag-blue">{{ cveDetails?.CvssV2AccessComplexity|| '-' }}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3 col-lg-3">
+      <div class="card-transparent p-3 h-100">
+        <div class="d-flex flex-column gap-3">
+          <div class="d-flex flex-row align-items-center gap-3">
+            <span class="heading-text pi pi-wrench"></span>
+            <span class="heading-text">Remediation & Patch Details</span>
+          </div>
+          <div class="d-flex flex-row align-items-center">
+            <span class="heading-text w-50">Patch Available</span>
+            <span class="heading-text">: {{ cveDetails?.PatchAvailable|| '-' }}</span>
+          </div>
+          <div class="d-flex flex-row align-items-center">
+            <span class="heading-text w-50">Patch Package</span>
+            <span class="heading-text">: {{ cveDetails?.PatchPackage|| '-' }}</span>
+          </div>
+          <div class="d-flex flex-row align-items-center">
+            <span class="heading-text w-50">Package Version</span>
+            <span class="heading-text">: {{ cveDetails?.PatchPackageVersion|| '-' }}</span>
+          </div>
+          <div class="d-flex flex-row align-items-center">
+            <span class="heading-text w-50">Vendor/Product</span>
+            <span class="heading-text">: {{ cveDetails?.VendorProduct|| '-' }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

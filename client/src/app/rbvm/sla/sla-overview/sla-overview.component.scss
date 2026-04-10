@@ -1,0 +1,352 @@
+.widget-card-body {
+  padding: 0.3vh;
+  background-color: var(--neutral-25);
+  // display: flex;
+  text-align: center;
+}
+
+.text {
+  font-size: var(--text-md);
+  text-align: center;
+  color: var(--text-color);
+  margin-bottom: 1vh;
+}
+
+.widget-card {
+  box-sizing: border-box;
+  box-shadow: 0vh 0vh 1vh 0vh var(--box-shadow);
+  background-color: var(--neutral-25);
+  border-radius: 0.2vh;
+  margin-right: 1vh;
+  margin-bottom: 1vh;
+}
+
+.neutral-25 {
+  font-size: 2.3vh;
+  color: var(--text-color);
+}
+
+.heading {
+  font-size: var(--text-md);
+  color: var(--text-color);
+  min-width: 7vw;
+}
+
+.rectangle {
+  text-align: center;
+  border-radius: 0.7vh;
+  padding: 0.4vh;
+  font-size: var(--text-md);
+  color: var(--text-color);
+  min-width: 8.1vw;
+  margin-right: 0.3vh;
+}
+
+.criticalsla {
+  background-color:#a32e22;
+}
+
+.highsla {
+  background-color: #FF6500;
+}
+
+.mediumsla {
+  background-color: #FF8A08;
+}
+
+.lowsla {
+  background-color: #2c8746;
+}
+
+.infosla {
+  background-color: #898989;
+}
+
+.idk {
+  max-width: 8vw;
+  background-color: rgb(46, 46, 46);
+  border: 0.1vh solid gray;
+  border-radius: 0.6vh;
+  margin-right: 0.5vh;
+  margin-bottom: 1vh;
+  padding: 1vh;
+}
+
+.inside {
+  min-width: 3vw;
+  min-height: 5vh;
+}
+
+.inside1 {
+  min-width: 3.6vw;
+  min-height: 5vh;
+  margin-right: 2vh;
+}
+
+.text1 {
+  font-size: 1.7vh;
+  text-align: center;
+  color: var(--text-color);
+  margin-bottom: 2vh;
+  min-height: 4vh;
+}
+
+.text2 {
+  font-size: 1.7vh;
+  text-align: center;
+  color: var(--red-400);
+  margin-bottom: 2vh;
+  min-height: 4vh;
+}
+
+.static-vulnerability-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--text-color);
+  font-size: var(--text-md);
+}
+
+.static-vulnerability-table th,
+.static-vulnerability-table td {
+  padding: 1.6vh;
+  /* Adjust based on preference */
+  text-align: left;
+  border-bottom: 1px solid #444;
+  padding-right: 7vh;
+}
+
+.static-vulnerability-table th {
+  background-color: var(--neutral-25);
+  /* Slightly darker background for headers */
+}
+
+.static-vulnerability-table tbody tr:hover {
+  background-color: #333;
+  /* Hover effect for rows */
+}
+
+.org-view {
+  margin: 3vh;
+  margin-left: 5vw;
+}
+
+.heading1 {
+  font-size: 3vh;
+  color: var(--text-color);
+  font-weight: 700;
+}
+
+.overdue {
+  font-size: var(--text-md);
+  text-align: center;
+  color: var(--text-color);
+  margin-bottom: 2vh;
+  padding: 0.5vh;
+  border-radius: 0.5vh;
+}
+
+.findings {
+  min-width: 14vw;
+  font-size: 2.2vh;
+  text-align: center;
+  color: var(--text-color);
+}
+
+.findings1 {
+  min-width: 5vw;
+  font-size: 2.2vh;
+  text-align: center;
+  color: var(--text-color);
+  margin-right: 3vh;
+}
+
+::ng-deep .progressbar .p-progressbar {
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  height: 2vh;
+  border-radius: 0.5vh;
+  background-color: var(--neutral-50);
+}
+
+.horizontal-line {
+  text-align: center;
+  background-color: var(--neutral-50);
+  height: 0.1vh;
+  margin: 2vh;
+}
+
+.rectangle1 {
+  text-align: center;
+  border-radius: 1vh;
+  padding: 0.5vh;
+  font-size: var(--text-md);
+  color: var(--text-color);
+  min-width: 10vw;
+  margin-left: 2vw;
+  margin-right: 2vw;
+}
+
+::ng-deep .customcheckbox .p-checkbox {
+  width: 3.5vh;
+  height: 3.5vh;
+  border-radius: 0.3vh;
+}
+
+::ng-deep .customcheckbox .p-checkbox .p-checkbox-box {
+  border: 0.2vh solid var(--text-color);
+  width: 3.5vh;
+  height: 3.5vh;
+  color: var(--text-color);
+  border-radius: 0.5vh;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s, box-shadow 0.2s;
+  outline-color: transparent;
+}
+
+::ng-deep .customcheckboxcritical .p-checkbox .p-checkbox-box {
+  background: #C40C0C;
+}
+
+::ng-deep .customcheckboxcritical .p-checkbox .p-checkbox-box.p-highlight {
+  border-color: #ae0404;
+  background: #ae0404;
+}
+
+::ng-deep .customcheckboxhigh .p-checkbox .p-checkbox-box {
+  background: #FF6500;
+}
+
+::ng-deep .customcheckboxhigh .p-checkbox .p-checkbox-box.p-highlight {
+  border-color: #FF6500;
+  background: #FF6500;
+}
+
+
+::ng-deep .customcheckboxmedium .p-checkbox .p-checkbox-box {
+  background: #FF8A08;
+}
+
+::ng-deep .customcheckboxmedium .p-checkbox .p-checkbox-box.p-highlight {
+  border-color: #FF8A08;
+  background: #FF8A08;
+}
+
+::ng-deep .customcheckboxlow .p-checkbox .p-checkbox-box {
+  background: #2c8746;
+}
+
+::ng-deep .customcheckboxlow .p-checkbox .p-checkbox-box.p-highlight {
+  border-color: #2c8746;
+  background: #2c8746;
+}
+
+::ng-deep .customcheckbox .p-checkbox:not(.p-checkbox-disabled) .p-checkbox-box.p-highlight:hover {
+  border-color: 0.1vh solid rgb(107, 2, 2);
+  background: rgb(107, 2, 2);
+  color: #ffffff;
+}
+
+::ng-deep .customcheckbox .p-checkbox .p-checkbox-box .p-icon {
+  width: 2vh;
+  height: 2vh;
+  color: white;
+}
+
+::ng-deep .customcheckbox .p-checkbox-label {
+  line-height: 1;
+  color: var(--text-color);
+  font-size: var(--text-md);
+}
+
+.calendar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1vh;
+}
+
+.month {
+  padding: 2vh;
+  color: var(--text-color);
+}
+
+.month-name {
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 4vh;
+}
+
+.days-header {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  margin-bottom: 1vh;
+}
+
+.day-header {
+  font-weight: bold;
+}
+
+.days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2vh;
+
+}
+
+.day {
+  text-align: center;
+  padding-right: 3vh;
+  padding-left: 3vh;
+  padding-bottom: 1vh;
+  border: 0.1vh solid rgb(69, 69, 69);
+}
+
+.nav-button {
+  padding: 2vh;
+  font-size: var(--text-md);
+  cursor: pointer;
+  background-color: var(--neutral-50);
+  color: var(--text-color);
+  border: none;
+  border-radius: 0.5vh;
+}
+
+.nav-button:hover {
+  background-color: var(--neutral-100);
+}
+
+.padding {
+  padding-bottom: 7vh;
+  padding-top: 8vh;
+}
+
+.badge {
+  display: inline-block;
+  min-width: 3vh;
+  min-height: 3vh;
+  padding: 3px 7px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  color: #fff;
+  text-align: center;
+  white-space: nowrap;
+  vertical-align: middle;
+  background-color: rgb(123, 123, 123);
+  border-radius: 10px;
+}
+
+.sc-card {
+  top: 9vh;
+  position: fixed;
+  right: 4.6vh;
+}
+
+
+
+.col-6 {
+  flex: 0 0 auto;
+  padding: 0.5rem;
+  width: 48%;
+}

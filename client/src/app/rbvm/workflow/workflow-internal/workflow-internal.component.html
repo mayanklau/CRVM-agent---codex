@@ -1,0 +1,610 @@
+<div *ngIf="!hideImg" class="ui-g dashboard-card">
+  <img src="assets/image.png" width="88%" />
+</div>
+
+
+<div class="d-flex justify-content-start align-items-center mb-2" *ngIf="showDetails">
+  <button
+    pButton 
+    type="button" 
+    (click)="backToList()" 
+    class="ey-primary-button mb-2" 
+    label="Back to List">
+  </button>
+</div>
+<div id="workflow-internal" *ngIf="!myTickets && !myIncidents && !showDetails">
+  <div class="container-fluid">
+    <div class="row gx-2 gy-2">
+      <div class="col-md-12 col-lg-12 col-sm-12 col-xl-12">
+        <div class="d-flex flex-row justify-content-between">
+          <span class="large-text font-bold"> Workflow Internal</span>
+          <div class="d-flex flex-row gap-1">
+            <button
+              class="ey-primary-button"
+              *rbacWrite="
+                buildCytwinPath(AppRoutes.CYTWIN.WORKFLOW_INTERNAL.BASE)
+              "
+              (click)="newticket()"
+            >
+              New Ticket
+            </button>
+            <button class="ey-secondary-button" (click)="ticketList()">
+              Tickets
+            </button>
+            <button class="ey-secondary-button" (click)="incidentList()">
+              Incidents
+            </button>
+            <div class="ey-tertiary-button" (click)="downloadpage()">
+              <div class="d-flex flex-row gap-2 align-items-center">
+                <i class="pi pi-download value-text" aria-hidden="true"></i>
+                <span class="value-text">Export</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="container-fluid mt-2">
+    <div class="row gx-2 gy-2">
+      <div class="col-md-12 col-lg-12 col-sm-12 col-xl-12">
+        <div class="row gx-2 gy-2">
+          <div
+            class="col-md-12 col-sm-8 col-lg-8 col-xl-8"
+            [ngClass]="{
+              'col-12': showTicketsTable,
+              'col-md-12 col-sm-8 col-lg-8 col-xl-8': !showTicketsTable
+            }"
+          >
+            <div class="row gx-2 gy-2">
+              <div class="col-md-12 col-lg-12 col-xl-12">
+                <div class="card-neutral-00 h-100">
+                  <div class="d-flex flex-row justify-content-evenly">
+                    <div class="d-flex flex-column gap-1" (click)="showTable()">
+                      <span
+                        class="main-count-text font-yellow pointer"
+                        (click)="showTickets('Resolved')"
+                        >{{ resolvedNetCount ? resolvedNetCount : 0 }}</span
+                      >
+                      <span class="heading-text">Tickets Resolved</span>
+                    </div>
+                    <div class="d-flex flex-column gap-1" (click)="showTable()">
+                      <span
+                        class="main-count-text font-yellow pointer"
+                        (click)="showTickets('Open')"
+                        >{{ openRequestCount ? openRequestCount : 0 }}</span
+                      >
+                      <span class="heading-text">Open Tickets</span>
+                    </div>
+                    <div class="d-flex flex-column gap-1" (click)="showTable()">
+                      <span
+                        class="main-count-text font-yellow pointer"
+                        (click)="showTickets('Closed')"
+                        >{{ closedNetCount ? closedNetCount : 0 }}</span
+                      >
+                      <span class="heading-text">Closed Tickets</span>
+                    </div>
+                    <div class="d-flex flex-column gap-1" (click)="showTable()">
+                      <span
+                        class="main-count-text font-yellow pointer"
+                        (click)="showTickets('Due')"
+                        >{{ dueTodayNetCount ? dueTodayNetCount : 0 }}</span
+                      >
+                      <span class="heading-text">Tickets Due today</span>
+                    </div>
+                    <div class="d-flex flex-column gap-1" (click)="showTable()">
+                      <span
+                        class="main-count-text font-yellow pointer"
+                        (click)="showTickets('On Hold')"
+                        >{{ onHoldNetCount ? onHoldNetCount : 0 }}</span
+                      >
+                      <span class="heading-text">Tickets on Hold</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div *ngIf="showTicketsTable">
+                <div class="col-md-12 col-lg-12 col-sm-12 col-xl-12">
+                  <div class="container-fluid mb-2">
+                    <div class="row gx-2 gy-2">
+                      <div class="col-md-3 col-sm-3 col-lg-3">
+                        <div class=" d-flex justify-content-start">
+                          <app-custom-button 
+                            type="primary"                          
+                            (btnClick)="goBack()" 
+                            label="Close"
+                          >
+                          </app-custom-button >
+                        </div>
+                      </div>
+                      <div class="col-md-8 col-lg-8"></div>
+                      <div class="col-md-1 col-lg-1 col-xl-1">
+                        <div
+                          class="gdownload-holder d-flex align-items-center gap-2"
+                          (click)="exportToExcel()"
+                        >
+                          <i
+                            class="pi pi-file-excel heading-text"
+                            aria-hidden="true"
+                          ></i>
+                          <span class="heading-text">Export</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <p-table
+                    *ngIf="selectedTicketsData.length > 0"
+                    [value]="selectedTicketsData"
+                    [scrollable]="true"
+                    scrollHeight="50vh"
+                    [paginator]="true"
+                    [rows]="20"
+                    class="w-100"
+                  >
+                    <ng-template pTemplate="header">
+                      <tr>
+                        <th style="width: 10%">Subject</th>
+                        <th>Priority</th>
+                        <th>Status</th>
+                        <th>Requester Email</th>
+                        <th>Department</th>
+                        <th>Technician Email</th>
+                        <th>Due Date</th>
+                        <th>Created Time</th>
+                      </tr>
+                    </ng-template>
+                    <ng-template pTemplate="body" let-request>
+                      <tr>
+                        <td>
+                          <div
+                            class="multi-line-text-ellipsis underline pointer"
+                            pTooltip="{{ request.Subject || 'Not Available' }}"
+                            tooltipPosition="top"
+                            (click)="viewTicketDetails(request?.Id)"
+                          >
+                            {{ request.Subject || "Not Available" }}
+                          </div>
+                        </td>
+                        <td>
+                          <span class="tag" [ngClass]="getPriorityTagClass(request.Priority)">
+                            {{ request.Priority }} 
+                          </span>
+                        </td>
+                        <td>
+                          <span class="tag" [ngClass]="getStatusTagClass(request.StatusName)">
+                            {{ request.StatusName }}
+                          </span>
+                        </td>
+                        <td>
+                          {{ request.RequesterEmailId || "Not Available" }}
+                        </td>
+                        <td>{{ request.DepartmentName }}</td>
+                        <td>
+                          {{ request.TechnicianEmailId || "Not Available" }}
+                        </td>
+                        <td>{{ request.DueDate | date : "short" }}</td>
+                        <td>{{ request.CreatedDate | date : "short" }}</td>
+                      </tr>
+                    </ng-template>
+                  </p-table>
+                  <div
+                    style="color: var(--text-color)"
+                    *ngIf="selectedTicketsData.length === 0"
+                  >
+                    No tickets due today.
+                  </div>
+                </div>
+              </div>
+              <div *ngIf="!showTicketsTable">
+                <div class="row gx-2 gy-2">
+                  <div class="col-md-6 col-lg-6 col-sm-6 col-xl-6">
+                    <ng-container
+                      *ngTemplateOutlet="slaViolatedRequests"
+                    ></ng-container>
+                  </div>
+                  <div class="col-md-6 col-lg-6 col-sm-6 col-xl-6">
+                    <ng-container
+                      *ngTemplateOutlet="slaViolation"
+                    ></ng-container>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div
+            class="col-md-12 col-lg-4 col-sm-4 col-xl-4"
+            *ngIf="!showTicketsTable"
+          >
+            <ng-container *ngTemplateOutlet="ticketDetails"></ng-container>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="container-fluid mt-2" *ngIf="showTicketsTable">
+    <div class="row gx-2 gy-2">
+      <div class="col-md-4 col-lg-4 col-sm-12 col-xl-4">
+        <ng-container *ngTemplateOutlet="ticketDetails"></ng-container>
+      </div>
+      <div class="col-md-4 col-lg-4 col-sm-12 col-xl-4">
+        <ng-container *ngTemplateOutlet="slaViolatedRequests"></ng-container>
+      </div>
+      <div class="col-md-4 col-lg-4 col-sm-12 col-xl-4">
+        <ng-container *ngTemplateOutlet="slaViolation"></ng-container>
+      </div>
+    </div>
+  </div>
+  <div class="container-fluid mt-2">
+    <div class="row gx-2 gy-2">
+      <div class="col-md-12 col-xl-12 col-lg-12 col-sm-12">
+        <div class="row gx-2 gy-2">
+          <div class="col-md-6 col-lg-3 col-sm-3 col-xl-3">
+            <div class="card-neutral-00 h-100">
+              <span class="heading-text ml-2"
+                >Unresolved Tickets by Priority</span
+              >
+              <div
+                class="card-body d-flex justify-content-center align-items-center"
+              >
+                <p-chart
+                  type="doughnut"
+                  [data]="ticketdonutdata"
+                  [options]="doughnutOptions"
+                  style="width: 100%"
+                  height="37vh"
+                ></p-chart>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3 col-sm-3 col-xl-3">
+            <div class="card-neutral-00 h-100">
+              <span class="heading-text ml-2">Tickets by Status</span>
+              <div class="card-body d-flex flex-column min-height">
+                <div
+                  class="card-neutral-25 mb-2 h-100 pointer"
+                  *ngFor="let status of requestStatusData"
+                  (click)="showTicketsByStatus(status.StatusName)"
+                >
+                  <div
+                    class="d-flex flex-row align-items-center justify-content-between px-2 pb-1"
+                  >
+                    <div class="d-flex flex-column gap-1">
+                      <span class="value-text">
+                        {{ status.StatusName }}
+                      </span>
+                      <p-progressBar
+                        [value]="
+                          calculateVisibleWidth(
+                            status.Count,
+                            totalRequestsCount
+                          )
+                        "
+                        [showValue]="false"
+                        [style]="{
+                          height: '0.5vh',
+                          width: '10vw',
+                        }"
+                      >
+                      </p-progressBar>
+                    </div>
+                    <div class="heading-text">
+                      {{ status.Count }}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3 col-sm-3 col-xl-3">
+            <div class="card-neutral-00 h-100">
+              <span class="heading-text ml-2"
+                >Open & New Tickets By Department</span
+              >
+              <div class="card-body d-flex flex-column min-height">
+                <div
+                  class="card-neutral-25 mb-2 h-100 pointer"
+                  *ngFor="let department of requestDepartmentData"
+                  (click)="showTicketsByDepartment(department.DepartmentId)"
+                >
+                  <div
+                    class="d-flex flex-row align-items-center justify-content-between px-2 pb-1"
+                  >
+                    <div class="d-flex flex-column gap-1">
+                      <span class="value-text">
+                        {{ department.DepartmentName }}
+                      </span>
+                      <p-progressBar
+                        [value]="
+                          calculateVisibleWidth(
+                            department.Count,
+                            totalDepartmentCount
+                          )
+                        "
+                        [showValue]="false"
+                        [style]="{
+                          height: '0.5vh',
+                          width: '10vw',
+                        }"
+                      >
+                      </p-progressBar>
+                    </div>
+                    <div class="heading-text">
+                      {{ department.Count }}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3 col-sm-3 col-xl-3">
+            <div class="card-neutral-00 h-100">
+              <span class="heading-text ml-2"
+                >Tickets Created and Closed in the Last 5 Days</span
+              >
+              <div
+                class="card-body d-flex flex-row justify-content-between align-items-center"
+              >
+                <p-chart
+                  type="line"
+                  [data]="ticketCreatedLast5Days"
+                  [options]="lineChartOptions"
+                  style="width: 100%"
+                  height="37vh"
+                ></p-chart>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="container-fluid mt-2">
+    <div class="row gx-2 gy-2">
+      <div class="col-md-12 col-xl-12 col-lg-12 col-sm-12">
+        <div class="row gx-2 gy-2">
+          <div class="col-md-4 col-lg-4 col-sm-4 col-xl-4">
+            <div class="card-transparent-bg h-100">
+              <span class="heading-text ml-2"
+                >Average Resolution Time by Priority</span
+              >
+              <div
+                class="card-body d-flex flex-row justify-content-between align-items-center"
+              >
+                <p-chart
+                  type="line"
+                  [data]="averageLineChartData"
+                  [options]="lineChartOptions"
+                  style="width: 100%"
+                  height="30vh"
+                ></p-chart>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4 col-lg-4 col-sm-4 col-xl-4">
+            <div class="card-transparent-bg h-100">
+              <p-dropdown
+                [(ngModel)]="selectRecieveCompletedData"
+                [options]="selectedRecievedCompletedData"
+                optionLabel="name"
+                placeholder=""
+                dataKey="code"
+                optionValue="code"
+                autoWidth="false"
+                (onChange)="onRequestChangeByHistory()"
+              ></p-dropdown>
+              <div
+                class="card-body d-flex flex-column justify-content-between align-items-center"
+              >
+                <div class="d-flex flex-row gap-2">
+                  <div class="d-flex flex-row gap-2">
+                    <span class="violated"></span>
+                    <span class="value-text">Violated</span>
+                  </div>
+                  <div class="d-flex flex-row gap-2">
+                    <span class="non-violated"></span>
+                    <span class="value-text">Non Violated</span>
+                  </div>
+                </div>
+                <p-chart
+                  type="bar"
+                  [data]="requestHistory"
+                  [options]="horizontalBarOptions"
+                  style="width: 100%"
+                  height="30vh"
+                ></p-chart>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4 col-lg-4 col-sm-4 col-xl-4">
+            <div class="card-transparent-bg h-100">
+              <p-dropdown
+                [(ngModel)]="selectedRequestByTime"
+                [options]="requestByTimeDropdown"
+                optionLabel="name"
+                placeholder=""
+                dataKey="code"
+                optionValue="code"
+                autoWidth="false"
+                (onChange)="onRequestChangeByTime()"
+              ></p-dropdown>
+              <div
+                class="card-body d-flex flex-column justify-content-between align-items-center"
+              >
+                <div class="d-flex flex-row gap-2">
+                  <div class="d-flex flex-row gap-2">
+                    <span class="Opened"></span>
+                    <span class="value-text">Opened</span>
+                  </div>
+                  <div class="d-flex flex-row gap-2">
+                    <span class="Resolved"></span>
+                    <span class="value-text">Resolved</span>
+                  </div>
+                  <div class="d-flex flex-row gap-2">
+                    <span class="OverDue"></span>
+                    <span class="value-text">OverDue</span>
+                  </div>
+                </div>
+                <p-chart
+                  type="bar"
+                  [data]="requestByTimeDetails"
+                  [options]="horizontalBarOptions"
+                  style="width: 100%"
+                  height="30vh"
+                ></p-chart>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="container-fluid">
+  <p-breadcrumb
+    *ngIf="myTickets || myIncidents"
+    [model]="breadcrumbItems"
+    [home]="breadcrumbHome"
+    styleClass="mb-1"
+  />
+</div>
+<ng-template #slaViolatedRequests>
+  <div class="card-neutral-00 h-100">
+    <span class="heading-text ml-2"> SLA Violated Requests </span>
+    <div
+      class="card-body d-flex flex-column justify-content-center align-items-center"
+    >
+      <div echarts [options]="violatedRequest" class="gauge"></div>
+      <!-- <div class="sub-value-text text-truncate multi-line-text-ellipsis lines-2 px-2">Represents the count of workflow requests that have breached their defined Service Level Agreement (SLA) timelines for response or resolution</div> -->
+    </div>
+  </div>
+</ng-template>
+<ng-template #slaViolation>
+  <div class="card-transparent-bg h-100">
+    <p-dropdown
+      [(ngModel)]="selectedSla"
+      [options]="slaDropdown"
+      optionLabel="name"
+      placeholder=""
+      dataKey="code"
+      optionValue="code"
+      autoWidth="false"
+      (onChange)="onSlaChange()"
+    ></p-dropdown>
+    <div
+      class="card-body d-flex flex-row justify-content-between align-items-center"
+    >
+      <p-chart
+        type="bar"
+        [data]="slaDetails"
+        [options]="horizontalBarOptions"
+        style="width: 100%"
+        height="30vh"
+      ></p-chart>
+    </div>
+  </div>
+</ng-template>
+<ng-template #ticketDetails>
+  <div class="card-transparent-bg h-100">
+    <p-dropdown
+      [(ngModel)]="selectedRequest"
+      [options]="requestDropdown"
+      optionLabel="name"
+      placeholder=""
+      dataKey="code"
+      optionValue="code"
+      autoWidth="false"
+      (onChange)="onRequestChange()"
+    ></p-dropdown>
+    <div class="card-body max-height-card">
+      <div class="card-neutral-25 mb-1" *ngFor="let data of requestData">
+        <div class="d-flex flex-column justify-content-between gap-1">
+          <div class="value-text text-left ml-2">{{ data.attribute }}</div>
+          <div class="row gx-2 gy-2">
+            <div class="col-md-4 col-lg-4 col-sm-4 col-xl-4">
+              <div
+                class="card-neutral-00 d-flex flex-row align-items-center justify-content-between gap-2 px-2"
+              >
+                <div class="d-flex flex-row gap-2 align-items-center">
+                  <span class="open"></span>
+                  <span class="value-text">Open</span>
+                </div>
+                <span class="value-text">{{ data.openTickets }}</span>
+              </div>
+            </div>
+            <div class="col-md-4 col-lg-4 col-sm-4 col-xl-4">
+              <div
+                class="card-neutral-00 d-flex flex-row align-items-center justify-content-between gap-2 px-2"
+              >
+                <div class="d-flex flex-row gap-2 align-items-center">
+                  <div class="overDue"></div>
+                  <div class="value-text">Over Due</div>
+                </div>
+                <div class="value-text">{{ data.overdueTickets }}</div>
+              </div>
+            </div>
+            <div class="col-md-4 col-lg-4 col-sm-4 col-xl-4">
+              <div
+                class="card-neutral-00 d-flex flex-row align-items-center justify-content-between gap-2 px-2"
+              >
+                <div class="d-flex flex-row gap-2 align-items-center">
+                  <div class="onHold"></div>
+                  <div class="value-text">On Hold</div>
+                </div>
+                <div class="value-text">{{ data.onHoldTickets }}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</ng-template>
+<p-toast key="downloadToast" position="top-right"></p-toast>
+<div *ngIf="myTickets">
+  <app-my-tickets></app-my-tickets>
+</div>
+<div *ngIf="myIncidents">
+  <div class="container-fluid">
+    <span class="large-text font-bold">Incident List</span>
+    <p-table
+      *ngIf="myIncidentList.length > 0"
+      [value]="myIncidentList"
+      [paginator]="true"
+      [scrollable]="true"
+      scrollHeight="68vh"
+      [rows]="20"
+    >
+      <ng-template pTemplate="header">
+        <tr>
+          <th>Ticket ID</th>
+          <th>Subject</th>
+          <th>Priority</th>
+          <th>Requester Email</th>
+          <th>Department</th>
+          <th>Technician Email</th>
+          <th>Due Date</th>
+          <th>Created Time</th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-request>
+        <tr>
+          <td>{{ request.TicketId || "Not Available" }}</td>
+          <td>{{ request.Subject || "Not Available" }}</td>
+          <td>
+            <span class="tag" [ngClass]="getStatusTagClass(request.Priority)">
+              {{ request.Priority }}
+            </span>
+          </td>
+          <td>{{ request.RequesterEmailId || "Not Available" }}</td>
+          <td>{{ request.DepartmentName }}</td>
+          <td>{{ request.TechnicianEmailId || "Not Available" }}</td>
+          <td>{{ request.DueDate | date : "short" }}</td>
+          <td>{{ request.CreatedDate | date : "short" }}</td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+</div>
+<ng-container *ngIf="showDetails">
+  <app-subject-detail [ticketId]="ticketId"></app-subject-detail>
+</ng-container>

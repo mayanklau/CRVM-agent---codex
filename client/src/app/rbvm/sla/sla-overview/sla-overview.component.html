@@ -1,0 +1,502 @@
+<div class="tab-overflow">
+  <div class="sc-card">
+    <div class="flex flex-row gdownload-container gap-1 " (click)="downloadpage()">
+      <div class="gdownload-holder">
+        <i class="pi pi-download gdownload-btn"></i>
+      </div>
+      <div class="flex justify-content-center font-medium"></div>
+    </div>
+
+  </div>
+  <div id="sla" class="container-fluid">
+    <div class="row gx-2">
+      <div class="col-md-6">
+        <div class="card-transparent h-100">
+          <div class="text">Remediation SLA Overview</div>
+          <div class="flex flex-column">
+            <div class="flex flex-row gap-2">
+              <div class="heading">Distribution</div>
+              <div class="tag tag-failure value-text w-100">Critical</div>
+              <div class="tag tag-high value-text w-100">High</div>
+              <div class="tag tag-success value-text w-100">Medium</div>
+              <div class="tag tag-blue bg-blue-900 value-text w-100">Low</div>
+            </div>
+            <br />
+            <div class="flex flex-row gap-2">
+              <div class="heading">Closed</div>
+              <div class="card-primary h-100 w-100">
+                <div class="d-flex flex-row">
+                  <div class="flex flex-column inside1">
+                    <div class="text1">Met SLA</div>
+                    <div class="text pointer" (click)="metSlaList('Critical')">
+                      {{ metSlaData.critical }}
+                    </div>
+                  </div>
+                  <div class="flex flex-column inside">
+                    <div class="text2">Missed SLA</div>
+                    <div
+                      class="text pointer"
+                      (click)="missedSlaList('Critical')"
+                    >
+                      {{ missedSlaData.critical }}
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="card-primary h-100 w-100">
+                <div class="flex flex-row">
+                  <div class="flex flex-column inside1">
+                    <div class="text1">Met SLA</div>
+                    <div class="text pointer" (click)="metSlaList('High')">
+                      {{ metSlaData.high }}
+                    </div>
+                  </div>
+                  <div class="flex flex-column inside">
+                    <div class="text2">Missed SLA</div>
+                    <div class="text pointer" (click)="missedSlaList('High')">
+                      {{ missedSlaData.high }}
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="card-primary h-100 w-100">
+                <div class="flex flex-row">
+                  <div class="flex flex-column inside1">
+                    <div class="text1">Met SLA</div>
+                    <div class="text pointer" (click)="metSlaList('Medium')">
+                      {{ metSlaData.medium }}
+                    </div>
+                  </div>
+                  <div class="flex flex-column inside">
+                    <div class="text2">Missed SLA</div>
+                    <div class="text pointer" (click)="missedSlaList('Medium')">
+                      {{ missedSlaData.medium }}
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="card-primary h-100 w-100">
+                <div class="flex flex-row">
+                  <div class="flex flex-column inside1">
+                    <div class="text1">Met SLA</div>
+                    <div class="text pointer" (click)="metSlaList('Low')">
+                      {{ metSlaData.low }}
+                    </div>
+                  </div>
+                  <div class="flex flex-column inside">
+                    <div class="text2">Missed SLA</div>
+                    <div class="text pointer" (click)="missedSlaList('Low')">
+                      {{ missedSlaData.low }}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="flex flex-row gap-2">
+              <div class="heading">Overdue</div>
+              <div class="card-primary h-100 w-100">
+                <div class="flex flex-row">
+                  <div class="flex flex-column inside1">
+                    <div class="text1">&le; 30 days</div>
+                    <div
+                      class="text pointer"
+                      (click)="overDueSlaList('moreThan30Days', 'Critical')"
+                    >
+                      {{ overDueMoreData.critical }}
+                    </div>
+                  </div>
+                  <div class="flex flex-column inside">
+                    <div class="text1">> 30 days</div>
+                    <div
+                      class="text pointer"
+                      style="color: red"
+                      (click)="overDueSlaList('lessThan30Days', 'Critical')"
+                    >
+                      {{ overDueLessData.critical }}
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="card-primary h-100 w-100">
+                <div class="flex flex-row">
+                  <div class="flex flex-column inside1">
+                    <div class="text1">&le; 30 days</div>
+                    <div
+                      class="text pointer"
+                      (click)="overDueSlaList('moreThan30Days', 'High')"
+                    >
+                      {{ overDueMoreData.high }}
+                    </div>
+                  </div>
+                  <div class="flex flex-column inside">
+                    <div class="text1">> 30 days</div>
+                    <div
+                      class="text pointer"
+                      style="color: red"
+                      (click)="overDueSlaList('lessThan30Days', 'High')"
+                    >
+                      {{ overDueLessData.high }}
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="card-primary h-100 w-100">
+                <div class="flex flex-row">
+                  <div class="flex flex-column inside1">
+                    <div class="text1">&le; 30 days</div>
+                    <div
+                      class="text pointer"
+                      (click)="overDueSlaList('moreThan30Days', 'Medium')"
+                    >
+                      {{ overDueMoreData.medium }}
+                    </div>
+                  </div>
+                  <div class="flex flex-column inside">
+                    <div class="text1">> 30 days</div>
+                    <div
+                      class="text"
+                      style="color: red"
+                      (click)="overDueSlaList('lessThan30Days', 'Medium')"
+                    >
+                      {{ overDueLessData.medium }}
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="card-primary h-100 w-100">
+                <div class="flex flex-row">
+                  <div class="flex flex-column inside1">
+                    <div class="text1">&le; 30 days</div>
+                    <div
+                      class="text pointer"
+                      (click)="overDueSlaList('moreThan30Days', 'low')"
+                    >
+                      {{ overDueMoreData.low }}
+                    </div>
+                  </div>
+                  <div class="flex flex-column inside">
+                    <div class="text1">> 30 days</div>
+                    <div
+                      class="text pointer"
+                      style="color: red"
+                      (click)="overDueSlaList('lessThan30Days', 'low')"
+                    >
+                      {{ overDueLessData.low }}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="flex flex-row gap-2">
+              <div class="heading">Within SLA</div>
+              <div class="card-primary h-100 w-100">
+                <div class="flex flex-row">
+                  <div class="flex flex-column inside1">
+                    <div class="text1">&le; 30 days</div>
+                    <div
+                      class="text pointer"
+                      (click)="withinSlaList('moreThan30Days', 'Critical')"
+                    >
+                      {{ withinSlaMoreData.critical }}
+                    </div>
+                  </div>
+                  <div class="flex flex-column inside">
+                    <div class="text1">> 30 days</div>
+                    <div
+                      class="text pointer"
+                      (click)="withinSlaList('lessThan30Days', 'Critical')"
+                    >
+                      {{ withinSlaLessData.critical }}
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="card-primary h-100 w-100">
+                <div class="flex flex-row">
+                  <div class="flex flex-column inside1">
+                    <div class="text1">&le; 30 days</div>
+                    <div
+                      class="text pointer"
+                      (click)="withinSlaList('moreThan30Days', 'High')"
+                    >
+                      {{ withinSlaMoreData.high }}
+                    </div>
+                  </div>
+                  <div class="flex flex-column inside">
+                    <div class="text1">> 30 days</div>
+                    <div
+                      class="text pointer"
+                      (click)="withinSlaList('lessThan30Days', 'High')"
+                    >
+                      {{ withinSlaLessData.high }}
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="card-primary h-100 w-100">
+                <div class="flex flex-row">
+                  <div class="flex flex-column inside1">
+                    <div class="text1">&le; 30 days</div>
+                    <div
+                      class="text pointer"
+                      (click)="withinSlaList('moreThan30Days', 'Medium')"
+                    >
+                      {{ withinSlaMoreData.medium }}
+                    </div>
+                  </div>
+                  <div class="flex flex-column inside">
+                    <div class="text1">> 30 days</div>
+                    <div
+                      class="text pointer"
+                      (click)="withinSlaList('lessThan30Days', 'Medium')"
+                    >
+                      {{ withinSlaLessData.medium }}
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="card-primary h-100 w-100">
+                <div class="flex flex-row">
+                  <div class="flex flex-column inside1">
+                    <div class="text1">&le; 30 days</div>
+                    <div
+                      class="text pointer"
+                      (click)="withinSlaList('moreThan30Days', 'Low')"
+                    >
+                      {{ withinSlaMoreData.low }}
+                    </div>
+                  </div>
+                  <div class="flex flex-column inside">
+                    <div class="text1">> 30 days</div>
+                    <div
+                      class="text pointer"
+                      (click)="withinSlaList('lessThan30Days', 'low')"
+                    >
+                      {{ withinSlaLessData.low }}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <br />
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card-transparent h-100">
+          <div class="text">Organizational SLA Overview</div>
+          <br />
+          <div class="flex flex-row">
+            <div class="flex-column">
+              <p-chart
+                type="doughnut"
+                height="22vh"
+                width="15vw"
+                [data]="data"
+                [options]="options"
+              /><br />
+              <div class="text">Findings : {{ totalFindings }}</div>
+              <div class="criticalsla overdue">
+                Overdue : {{ totalOverdueCount }}
+              </div>
+            </div>
+            <div class="flex flex-column org-view">
+              <div class="heading1">Total Findings</div>
+              <br />
+              <table class="static-vulnerability-table">
+                <thead>
+                  <tr>
+                    <th>Overview</th>
+                    <th>Count</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Total Findings</td>
+                    <td>{{ totalFindings }}</td>
+                  </tr>
+                  <tr>
+                    <td>Findings Under SLA</td>
+                    <td>{{ findingUnderSla }}</td>
+                  </tr>
+                  <tr>
+                    <td>Findings not Under SLA</td>
+                    <td>{{ findingNotUnderSla }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row gx-2 mt-2">
+      <div class="col-md-6">
+        <div class="card-transparent h-100">
+          <div class="text">Organizational SLA Overview</div>
+          <br />
+          <div class="calendar">
+            <button (click)="previousMonth()" class="nav-button">&lt;</button>
+            <div class="month" style="margin: 0 10px; text-align: center">
+              <div class="month-name">{{ monthData.name }}</div>
+              <div class="days-header">
+                <div class="day-header">Mon</div>
+                <div class="day-header">Tue</div>
+                <div class="day-header">Wed</div>
+                <div class="day-header">Thu</div>
+                <div class="day-header">Fri</div>
+                <div class="day-header">Sat</div>
+                <div class="day-header">Sun</div>
+              </div>
+              <div class="days">
+                <div
+                  class="day"
+                  *ngFor="let day of monthData.days"
+                  (click)="selectDate(day)"
+                >
+                  {{ day }}
+                  <span
+                    *ngIf="getCountForDay(day) !== null"
+                    class="badge pointer"
+                  >
+                    {{ getCountForDay(day) }}
+                  </span>
+                </div>
+              </div>
+            </div>
+            <button (click)="nextMonth()" class="nav-button">></button>
+          </div>
+          <!-- <div class="card flex justify-content-end gap-3">
+            <div class="flex align-items-center">
+              <p-checkbox
+                label="Critical"
+                value="Critical"
+                ngClass="customcheckboxcritical customcheckbox"
+              />
+            </div>
+            <div class="flex align-items-center">
+              <p-checkbox
+                label="High"
+                value="High"
+                ngClass="customcheckboxhigh customcheckbox"
+              />
+            </div>
+            <div class="flex align-items-center">
+              <p-checkbox
+                label="Medium"
+                value="Medium"
+                ngClass="customcheckboxmedium customcheckbox"
+              />
+            </div>
+            <div class="flex align-items-center">
+              <p-checkbox
+                label="Low"
+                value="Low"
+                ngClass="customcheckboxlow customcheckbox"
+              />
+            </div>
+          </div> -->
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="card-transparent h-100">
+          <div class="text">Closed Findings</div>
+          <br />
+          <div class="flex flex-column">
+            <div class="flex flex-row">
+              <div class="findings">Total Findings</div>
+              <div class="findings1">{{ totalFindingsCount }}</div>
+            </div>
+            <div class="horizontal-line"></div>
+            <div class="d-flex flex-row justify-content-between align-items-center pl-3 pr-3">
+              <div class="tag tag-failure value-text w-30">Critical</div>
+              <div class="findings1">{{ totalPriorityData.critical }}</div>
+              <p-progressBar
+                [value]="totalPriorityData.critical"
+                [showValue]="false"
+                [style]="{ height: '3vh', width: '20vw' }"
+                class="progressbar"
+              ></p-progressBar>
+            </div>
+            <div class="horizontal-line"></div>
+            <div class="d-flex flex-row justify-content-between align-items-center pl-3 pr-3">
+              <div class="tag tag-high value-text w-30">High</div>
+              <div class="findings1">{{ totalPriorityData.high }}</div>
+              <p-progressBar
+                [value]="totalPriorityData.high"
+                [showValue]="false"
+                [style]="{ height: '3vh', width: '20vw' }"
+                class="progressbar"
+              ></p-progressBar>
+            </div>
+            <div class="horizontal-line"></div>
+            <div class="d-flex flex-row justify-content-between align-items-center pl-3 pr-3">
+              <div class="tag tag-success value-text w-30">Medium</div>
+              <div class="findings1">{{ totalPriorityData.medium }}</div>
+              <p-progressBar
+                [value]="totalPriorityData.medium"
+                [showValue]="false"
+                [style]="{ height: '3vh', width: '20vw' }"
+                class="progressbar"
+              ></p-progressBar>
+            </div>
+            <div class="horizontal-line"></div>
+            <div class="d-flex flex-row justify-content-between align-items-center pl-3 pr-3">
+              <div class="tag tag-blue bg-blue-900 value-text w-30">Low</div>
+              <div class="findings1">{{ totalPriorityData.low }}</div>
+              <p-progressBar
+                [value]="totalPriorityData.low"
+                [showValue]="false"
+                [style]="{ height: '3vh', width: '20vw' }"
+                class="progressbar"
+              ></p-progressBar>
+            </div>
+            <div class="horizontal-line"></div>
+            <div class="d-flex flex-row justify-content-between align-items-center pl-3 pr-3">
+              <div class="tag tag-label value-text w-30">Info</div>
+              <div class="findings1">0</div>
+              <p-progressBar
+                [value]="0"
+                [showValue]="false"
+                [style]="{ height: '3vh', width: '20vw' }"
+                class="progressbar"
+              ></p-progressBar>
+            </div>
+          </div>
+          <!-- <div class="card flex justify-content-end gap-3">
+                  <div class="flex align-items-center">
+                      <p-checkbox 
+                          label="Critical" 
+                          value="Critical"
+                          ngClass="customcheckboxcritical customcheckbox" 
+                          />
+                  </div>
+                  <div class="flex align-items-center">
+                      <p-checkbox 
+                          label="High"
+                          value="High" 
+                          ngClass="customcheckboxhigh customcheckbox" 
+                          />
+                  </div>
+                  <div class="flex align-items-center">
+                      <p-checkbox 
+                          label="Medium" 
+                          value="Medium" 
+                          ngClass="customcheckboxmedium customcheckbox" 
+                      />
+                  </div>
+                  <div class="flex align-items-center">
+                      <p-checkbox 
+                          label="Low" 
+                          value="Low" 
+                          ngClass="customcheckboxlow customcheckbox" 
+                      />
+                  </div>
+              </div> -->
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<p-toast key="downloadToast" position="top-right"></p-toast>

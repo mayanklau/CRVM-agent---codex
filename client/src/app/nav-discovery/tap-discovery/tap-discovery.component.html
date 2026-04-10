@@ -1,0 +1,254 @@
+<div class="tab-overflow">
+  <!-- <div class="container-fluid">
+    <div class="d-flex justify-content-end align-items-center">
+      <app-custom-button
+        type="primary"
+        label="Create Scan"
+        (btnClick)="showPopupForScan()"
+      ></app-custom-button>
+    </div> 
+  </div> -->
+  <div class="container-fluid mt-2">
+    <div class="row gx-2 align-items-stretch h-100">
+      <div class="col-md-7 col-lg-7 d-flex flex-column">
+        <div class="row gx-2 gy-2 flex-grow-1">
+          <div class="col-md-4 col-lg-4 d-flex">
+            <div
+              class="card-neutral-00 p-3 w-100"
+              [ngClass]="{ 'card-selected': type === 'autoHost' }"
+            >
+              <div class="d-flex flex-column justify-content-between">
+                <span class="heading-text font-muted font-bold">Assets</span>
+                <span class="main-count-text-hover" (click)="autoVulnList()">{{
+                  autohostCount
+                }}</span>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4 col-lg-4 d-flex">
+            <div
+              class="card-neutral-00 p-3 w-100"
+              [ngClass]="{ 'card-selected': type === 'host' }"
+            >
+              <div class="d-flex flex-column justify-content-between">
+                <span class="heading-text font-muted font-bold"
+                  >Inventorised</span
+                >
+                <span
+                  class="main-count-text-hover pointer"
+                  (click)="hostList()"
+                  >{{ totalAssetCount }}</span
+                >
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4 col-lg-4 d-flex">
+            <div
+              class="card-neutral-00 p-3 w-100"
+              [ngClass]="{ 'card-selected': type === 'sshActive' }"
+            >
+              <div class="d-flex flex-column justify-content-between">
+                <span class="heading-text font-muted font-bold"
+                  >SSH Active</span
+                >
+                <span class="main-count-text-hover" (click)="sshActiveList()">{{
+                  sshActiveCount
+                }}</span>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4 col-lg-4 d-flex">
+            <div
+              class="card-neutral-00 p-3 w-100"
+              [ngClass]="{ 'card-selected': type === 'tapMacList' }"
+            >
+              <div class="d-flex flex-column justify-content-between">
+                <span class="heading-text font-muted font-bold"
+                  >Unique Mac</span
+                >
+                <span class="main-count-text-hover" (click)="uniqueMacList()">{{
+                  autohostCount
+                }}</span>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4 col-lg-4 d-flex">
+            <div
+              class="card-neutral-00 p-3 w-100"
+              [ngClass]="{ 'card-selected': type === 'tapHostname' }"
+            >
+              <div class="d-flex flex-column justify-content-between">
+                <span class="heading-text font-muted font-bold"
+                  >Unique Hostname</span
+                >
+                <span
+                  class="main-count-text-hover"
+                  (click)="uniqueHostNameList()"
+                  >{{ uniqueHostCount }}</span
+                >
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4 col-lg-4 d-flex">
+            <div
+              class="card-neutral-00 p-3 w-100"
+              [ngClass]="{ 'card-selected': type === 'tapHostMacList' }"
+            >
+              <div class="d-flex flex-column justify-content-between">
+                <span class="heading-text font-muted font-bold"
+                  >Mac with Hostname</span
+                >
+                <span
+                  class="main-count-text-hover"
+                  (click)="uniqueHostMacList()"
+                  >{{ uniqueMacHostCount }}</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-5 col-lg-5 d-flex">
+        <div class="card-transparent h-100 pt-3 pb-3 w-100">
+          <span
+            class="heading-text text-center d-flex align-items-center justify-content-center"
+            >OS Category</span
+          >
+          <div class="d-flex flex-row justify-content-between">
+            <p-chart
+              *ngIf="
+                osCategory.datasets[0].data[0] ||
+                osCategory.datasets[0].data[1] ||
+                osCategory.datasets[0].data[2] ||
+                osCategory.datasets[0].data[3] ||
+                osCategory.datasets[0].data[4] ||
+                osCategory.datasets[0].data[5]
+              "
+              type="doughnut"
+              [data]="osCategory"
+              [options]="donughtOptions"
+              height="20vh"
+              width="20vh"
+            >
+            </p-chart>
+            <div class="row gx-2 gy-2">
+              <div
+                class="col-4"
+                *ngFor="let label of osCategory.labels; let i = index"
+              >
+                <div
+                  class="card-neutral-50-no-border d-flex align-items-center gap-2"
+                >
+                  <div
+                    class="circle-label"
+                    [ngStyle]="{
+                      'background-color':
+                        osCategory.datasets[0].backgroundColor[i],
+                    }"
+                  ></div>
+                  <div class="text-center">
+                    <div class="large-text">
+                      {{ osCategory.datasets[0].data[i] }}
+                    </div>
+                    <div class="heading-text">
+                      {{ label }}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="container-fluid mt-2">
+    <app-list
+      *ngIf="showList"
+      [type]="type"
+      [showClose]="showClose"
+      [pathParam]="pathParam"
+      [listTitle]="listTitle"
+    ></app-list>
+    <div *ngIf="showActiveList">
+      <!-- <div class="mb-2">
+        <span class="large-text font-bold">SSH Active List</span>
+      </div> -->
+      <div
+        class="mb-2 d-flex flex-row align-items-center justify-content-between"
+      >
+        <span class="large-text font-bold">SSH Active List</span>
+        <div class="d-flex align-items-center flex-row gap-2">
+          <input
+            type="text"
+            pInputText
+            [(ngModel)]="searchHostIp"
+            placeholder="Search by Host IP"
+            (input)="onSearchHostIp()"
+          />
+          <app-custom-button
+            *ngIf="searchHostIp"
+            type="primary"
+            icon="pi pi-times"
+            (btnClick)="clearSshSearch()"
+            pTooltip="Clear Search"
+          ></app-custom-button>
+        </div>
+      </div>
+      <p-toast key="menuToast"></p-toast>
+      <p-table
+        [value]="systemData"
+        [paginator]="true"
+        [rows]="10"
+        [responsiveLayout]="'scroll'"
+      >
+        <ng-template pTemplate="header">
+          <tr>
+            <th>IP Address</th>
+            <th>HostName</th>
+            <th>Operating System</th>
+            <th>CPR Score</th>
+            <th>Environment Score</th>
+            <th>Ransomware</th>
+            <th>Exploitability</th>
+            <th>Patch Availability</th>
+            <th>Patch Count</th>
+            <th>Action</th>
+          </tr>
+        </ng-template>
+
+        <ng-template pTemplate="body" let-item>
+          <tr>
+            <td class="pointer" (click)="openPopUp(item.IpAddress)">
+              {{ item.IpAddress }}
+            </td>
+            <td>{{ item.HostName }}</td>
+            <td>{{ item.OperatingSystem }}</td>
+            <td>{{ item.cytwinRiskScore }}</td>
+            <td>{{ item.environmentScore }}</td>
+            <td>{{ item.Ransomware }}</td>
+            <td>{{ item.Exploitability }}</td>
+            <td>{{ item.patchAvailability || "N/A" }}</td>
+            <td>{{ item.patchCount || 0 }}</td>
+            <td>
+              <app-custom-button
+                type="secondary"
+                label="Apply Patch"
+                [disabled]="isPatchButtonDisabled(item)"
+                (btnClick)="applyPatch(item.IpAddress)"
+              ></app-custom-button>
+            </td>
+          </tr>
+        </ng-template>
+
+        <ng-template pTemplate="emptymessage">
+          <tr>
+            <td colspan="10" class="text-center p-4">
+              <div class="value-text">No systems found</div>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </div>
+  </div>
+</div>

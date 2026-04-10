@@ -1,0 +1,578 @@
+<div *ngIf="!showRequesterHistory">
+  <div class="container-fluid mt-2">
+    <div class="row gx-1 gy-1">
+      <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+        <div class="d-flex justify-content-start align-items-center gap-2">
+          <div class="main-count-text text-bold">
+            {{ request?.Subject }}
+          </div>
+          <div class="card-transparent border-blue-800 bg-blue-005">
+            <div class="value-text">
+              Ticket ID : {{ ticketId }}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="container-fluid mt-2">
+    <div class="row gx-2 gy-2 align-items-stretch">
+      <div class="col-sm-5 col-md-5 col-lg-5 col-xl-5 d-flex flex-column">
+        <div class="row gx-2 gy-2 flex-fill">
+          <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+            <div class="card-neutral-00 h-100 p-2">
+              <div class="row gx-2 gy-2">
+                <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                  <div class="card-transparent-height border-bottom-neutral-25 p-2">
+                    <div class="d-flex flex-row align-items-center gap-2">
+                      <span class="heading-text pi pi-info-circle font-blue"></span>
+                      <span class="heading-text">Ticket Overview</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                  <div class="row gx-1 gy-1">
+                    <div class="col-sm-3 col-md-3 col-lg-3 col-xl-3">
+                      <div class="d-flex flex-row align-items-center justify-content-between">
+                        <div class="card-transparent-height w-98">
+                          <div class="d-flex flex-column justify-content-center align-items-center">
+                            <div class="value-text font-neutral-600">
+                              Status
+                            </div>
+                            <div class="d-flex flex-column align-items-center justify-content-center gap-2">
+                              <div class="d-flex justify-content-center align-items-center gap-2">
+                                <div class="heading-text">
+                                  {{ request?.status }}
+                                </div>
+                                <div class=""></div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="d-flex justify-content-end line-yellow-small"></div>
+                      </div>
+                    </div>
+                    <div class="col-sm-3 col-md-3 col-lg-3 col-xl-3">
+                      <div class="d-flex flex-row align-items-center justify-content-between">
+                        <div class="card-transparent-height w-98">
+                          <div class="d-flex flex-column justify-content-center align-items-center">
+                            <div class="value-text font-neutral-600">
+                              Department
+                            </div>
+                            <div class="heading-text">
+                              {{ request?.DepartmentName }}
+                            </div>
+                          </div>
+                        </div>
+                        <div class="d-flex justify-content-end line-yellow-small"></div>
+                      </div>
+                    </div>
+                    <div class="col-sm-3 col-md-3 col-lg-3 col-xl-3">
+                      <div class="d-flex flex-row align-items-center justify-content-between">
+                        <div class="card-transparent-height w-98">
+                          <div class="d-flex flex-column justify-content-center align-items-center">
+                            <div class="value-text font-neutral-600">
+                              Priority
+                            </div>
+                            <div class="heading-text">
+                              {{ request?.Priority }}
+                            </div>
+                          </div>
+                        </div>
+                        <div class="d-flex justify-content-end line-yellow-small"></div>
+                      </div>
+                    </div>
+                    <div class="col-sm-3 col-md-3 col-lg-3 col-xl-3">
+                      <div class="d-flex flex-row align-items-center justify-content-between">
+                        <div class="card-transparent-height w-98">
+                          <div class="d-flex flex-column justify-content-center align-items-center">
+                            <div class="value-text font-neutral-600">
+                              Technician
+                            </div>
+                            <div class="d-flex flex-row align-items-center justify-content-center gap-2">
+                              <div class="user-circle-worklfow d-flex justify-content-center align-items-center value-text" aria-label="User Details">
+                                {{ capitalizeFirstLetter(request?.technician) }}
+                              </div>
+                              <div class="heading-text">
+                                {{ request?.technician }}
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+            <div class="card-transparent-1 h-100">
+              <div class="row gx-2 gy-2">
+                <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                  <div class="d-flex justify-content-start heading-text">
+                    Vulnerability Intelligence
+                  </div>
+                </div>
+                <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                  <div class="card-vul-title">
+                    <div class="d-flex flex-column justify-content-start gap-2">
+                      <div class="heading-text">
+                        Vulnerability Name
+                      </div>
+                      <div class="heading-text">
+                        {{ request?.vulnerability }}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                  <div class="card-transparent-1">
+                    <div class="row gx-1 gy-1">
+                      <div class="col-sm-4 col-md-4 col-lg-4 col-xl-4">
+                        <div class="d-flex flex-row align-items-center justify-content-between">
+                          <div class="card-transparent-height w-98">
+                            <div class="d-flex flex-column justify-content-center align-items-center">
+                              <div class="value-text font-neutral-600">
+                                Environmental Discovery Score
+                              </div>
+                              <div
+                                [ngClass]="getScoreClass(request?.AssetScore)"
+                                class="d-flex flex-row align-items-center justify-content-center heading-text pr-3 pl-3 pt-1 pb-1"
+                              >
+                                {{ request?.AssetScore }}
+                              </div>
+                            </div>
+                          </div>
+                          <div class="d-flex justify-content-end line-neutral-100"></div>
+                        </div>
+                      </div>
+                      <div class="col-sm-4 col-md-4 col-lg-4 col-xl-4">
+                        <div class="d-flex flex-row align-items-center justify-content-between">
+                          <div class="card-transparent-height w-98">
+                            <div class="d-flex flex-column justify-content-center align-items-center">
+                              <div class="value-text font-neutral-600">
+                                Vulnerability Discovery Score
+                              </div>
+                              <div 
+                                [ngClass]="getScoreClass(request?.VulDiscoveryScore)"
+                                class="d-flex flex-row align-items-center justify-content-center heading-text pr-3 pl-3 pt-1 pb-1">
+                                {{ request?.VulDiscoveryScore }}
+                              </div>
+                            </div>
+                          </div>
+                          <div class="d-flex justify-content-end line-neutral-100"></div>
+                        </div>
+                      </div>
+                      <div class="col-sm-4 col-md-4 col-lg-4 col-xl-4">
+                        <div class="d-flex flex-row align-items-center justify-content-between">
+                          <div class="card-transparent-height w-98">
+                            <div class="d-flex flex-column justify-content-center align-items-center">
+                              <div class="value-text font-neutral-600">
+                                CPR Score
+                              </div>
+                              <div 
+                                [ngClass]="getScoreClass(request?.AssetRisk)"
+                                class="d-flex flex-row align-items-center justify-content-center heading-text pr-3 pl-3 pt-1 pb-1">
+                                {{ request?.AssetRisk }}
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-4 col-md-4 col-lg-4 col-xl-4 d-flex flex-column">
+        <div class="row gx-2 gy-2 flex-fill">
+          <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+            <div class="card-neutral-00 h-100 p-2">
+              <div class="row gx-2 gy-2">
+                <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                  <div class="card-transparent-height border-bottom-neutral-25 p-2 d-flex justify-content-between align-items-center">
+                    <div class="d-flex flex-row align-items-center gap-2">
+                      <span class="heading-text pi pi-user font-blue"></span>
+                      <span class="heading-text">Requester Info</span>
+                    </div>
+                    <button
+                      pButton 
+                      type="button" 
+                      (click)="showTable()" 
+                      class="ey-tertiary-button mb-2" 
+                      label="Previous Request">
+                    </button>
+                  </div>
+                </div>
+                <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                  <div class="d-flex justify-content-start align-items-center gap-2">
+                    <div class="user-circle-worklfow d-flex justify-content-center align-items-center value-text" aria-label="User Details">
+                      {{ capitalizeFirstLetter(request?.requesterName) }}
+                    </div>
+                    <div class="d-flex flex-column justify-content-start gap-1">
+                      <div class="heading-text">
+                        {{ request?.requesterName }}
+                      </div>
+                      <div class="heading-text font-neutral-500">
+                        {{ request?.RequesterEmailId }}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">                  
+                  <div class="row gx-1 gy-1">
+                    <div class="col-sm-6 col-md-6 col-lg-6 col-xl-6">
+                      <div class="d-flex flex-row align-items-center justify-content-between">
+                        <div class="card-transparent-height w-98">
+                          <div class="d-flex flex-row justify-content-between align-items-center">
+                            <div class="value-text">
+                              Request Type :
+                            </div>
+                            <div class="heading-text">
+                              {{ request?.RequestType }}
+                            </div>
+                          </div>
+                        </div>
+                        <div class="d-flex justify-content-end line-yellow-small"></div>
+                      </div>
+                    </div>
+                    <div class="col-sm-6 col-md-6 col-lg-6 col-xl-6">
+                      <div class="d-flex flex-row align-items-center justify-content-between">
+                        <div class="card-transparent-height w-98">
+                          <div class="d-flex flex-row justify-content-between align-items-center">
+                            <div class="value-text">
+                              Department Name :
+                            </div>
+                            <div class="heading-text">
+                              {{ request?.DepartmentName }}
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+            <div class="card-neutral-00 h-100 p-2">
+              <div class="row gx-2 gy-2">
+                <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                  <div class="card-transparent-height border-bottom-neutral-25 p-2">
+                    <div class="d-flex flex-row align-items-center justify-content-between">
+                      <span class="heading-text">Asset Information</span>
+                      <span class="heading-text">Ip Address : {{ request?.IpAddress }}</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                  <div class="card-transparent-height p-4">
+                    <div class="row gx-2 gy-2">
+                      <div class="col-sm-3 col-md-3 col-lg-3 col-xl-3">
+                        <div class="card-transparent-height d-flex justify-content-center align-items-center h-100">
+                          <div class="fa fa-solid fa-laptop main-count-text"></div>
+                        </div>
+                      </div>
+                      <div class="col-sm-9 col-md-9 col-lg-9 col-xl-9">
+                        <div class="card-vul-title p-2 h-100">
+                          <div class="row gx-2 gy-2">
+                            <div class="col-sm-4 col-md-4 col-lg-4 col-xl-4">
+                              <div class="d-flex flex-column justify-content-center align-items-center">
+                                <div class="heading-text">
+                                  System Type
+                                </div>
+                                <div class="heading-text">
+                                  {{ request?.SystemType }}
+                                </div>
+                              </div>
+                            </div>
+                            <div class="col-sm-4 col-md-4 col-lg-4 col-xl-4">
+                              <div class="d-flex flex-column justify-content-center align-items-center">
+                                <div class="heading-text">
+                                  Criticallity
+                                </div>
+                                <div class="heading-text">
+                                  {{ request?.AssetCriticality }}
+                                </div>
+                              </div>
+                            </div>
+                            <div class="col-sm-4 col-md-4 col-lg-4 col-xl-4">
+                              <div class="d-flex flex-column justify-content-center align-items-center">
+                                <div class="heading-text">
+                                  Location
+                                </div>
+                                <div class="heading-text">
+                                  {{ request?.AssetLocation }}
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-3 col-md-3 col-lg-3 col-xl-3 d-flex flex-column">
+        <div class="row gx-2 gy-2 flex-fill">
+          <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+            <div class="card-transparent-1 h-100 p-2">
+              <div class="d-flex flex-column gap-2">
+                <div class="heading-text">Remarks</div>
+                <ng-container *ngFor="let remark of chatRemarks">
+                  <ng-container *ngIf="remark.role === 'admin'">
+                    <div class="d-flex flex-column gap-1 justify-content-start w-100">
+                      <div class="d-flex flex-row gap-1 align-items-center">
+                        <div class="d-flex align-items-center justify-content-center user-avatar">
+                          <div class="pi pi-user value-text"></div>
+                        </div>
+                        <div class="heading-text font-bold font-neutral-500">
+                          {{ remark.role | titlecase }} Remarks
+                        </div>
+                        <div class="value-text font-neutral-500">
+                          {{ remark.timeStamp | date: 'MM-dd-yyyy h:mm a' }}
+                        </div>
+                      </div>
+                      <div class="value-text">
+                        {{ remark.comment ?? 'No comment provided' }}
+                      </div>
+                    </div>
+                  </ng-container>
+                  <ng-container *ngIf="remark.role !== 'admin'">
+                    <div class="d-flex flex-row gap-1 justify-content-end">
+                      <div class="w-100">
+                        <div class="d-flex flex-row gap-1 align-items-center justify-content-end">
+                          <div class="value-text font-neutral-500">
+                            {{ remark.timeStamp | date: 'MM-dd-yyyy h:mm a' }}
+                          </div>
+                          <div class="heading-text font-bold font-neutral-500">
+                            {{ remark.role | titlecase }} Remarks
+                          </div>
+                          <div class="d-flex align-items-center justify-content-center user-avatar">
+                            <div class="pi pi-user value-text"></div>
+                          </div>
+                        </div>
+                        <div class="d-flex justify-content-end value-text">
+                          {{ remark.comment ?? 'No comment provided' }}
+                        </div>
+                      </div>
+                    </div>
+                  </ng-container>
+                </ng-container>
+                <div *ngIf="!chatRemarks || chatRemarks.length === 0" class="value-text font-neutral-500">
+                  No remarks available.
+                </div>
+                <div *ngIf="showCommentBox" class="d-flex flex-column gap-2">
+                  <textarea
+                    pInputTextarea
+                    [(ngModel)]="newComment"
+                    rows="4"
+                    placeholder="Enter Remarks"
+                    class="w-100"
+                  ></textarea>
+                  <div class="d-flex gap-2 justify-content-end">
+                    <app-custom-button 
+                      type="secondary" 
+                      label="Cancel" 
+                      (btnClick)="toggleCommentBox()">
+                    </app-custom-button>
+                    <app-custom-button 
+                      type="primary" 
+                      label="Submit Comment" 
+                      [disabled]="!newComment.trim()"
+                      (btnClick)="addComment()">
+                    </app-custom-button>
+                  </div>
+                </div>
+                <div class="d-flex align-items-center justify-content-end">
+                  <app-custom-button 
+                    type="primary" 
+                    [label]="showCommentBox ? 'Close' : 'Add your comment'" 
+                    (btnClick)="toggleCommentBox()">
+                  </app-custom-button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="container-fluid mt-2">
+    <div class="card-transparent-height max-height-card mh-50">
+      <div class="row gx-2 gy-2">
+        <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+          <div class="heading-text d-flex justify-content-start">
+            Cve Id Details
+          </div>
+        </div>
+        <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12" *ngIf="!request?.cveDetails || request?.cveDetails.length === 0">
+          <div class="card-neutral-00 p-3 text-center">
+            <div class="value-text">No CVE details available</div>
+          </div>
+        </div>
+        <div class="col-sm-3 col-md-3 col-lg-3 col-xl-3" *ngFor="let cve of request?.cveDetails">
+          <div class="card-neutral-00 p-2 h-100">
+            <div class="d-flex flex-column gap-2">
+              <div class="d-flex flex-row justify-content-between align-items-center">
+                <div class="heading-text">
+                  CVE ID
+                </div>
+                <div class="heading-text">
+                  {{ cve.cveId }}
+                </div>
+              </div>
+              <div class="d-flex flex-row justify-content-between align-items-center" *ngIf="cve.exploitCode">
+                <div class="heading-text">
+                  Exploit Code
+                </div>
+                <div class="exploitable-card">
+                  <pre class="code-snippet pointer">{{ cve.exploitCode }}</pre>
+                </div>
+              </div>
+              <div class="d-flex flex-row justify-content-between align-items-center">
+                <div class="heading-text">
+                  Severity
+                </div>
+                <div class="heading-text">
+                  {{ cve.severity || 'N/A' }}
+                </div>
+              </div>
+              <div class="d-flex flex-row justify-content-between align-items-center">
+                <div class="heading-text">
+                  Ransomware
+                </div>
+                <div class="heading-text">
+                  {{ cve.ransomware || 'No' }}
+                </div>
+              </div>
+              <div class="d-flex flex-row justify-content-between align-items-center" *ngIf="cve.port">
+                <div class="heading-text">
+                  Port
+                </div>
+                <div class="heading-text">
+                  {{ cve.port }}
+                </div>
+              </div>
+              <div class="d-flex flex-row justify-content-between align-items-center">
+                <div class="heading-text">
+                  EPSS Percentile
+                </div>
+                <div class="heading-text">
+                  {{ cve.EPSSPercentile || 'N/A' }}
+                </div>
+              </div>
+              <div class="d-flex flex-column gap-1" *ngIf="cve.description">
+                <div class="heading-text">
+                  Description
+                </div>
+                <div class="heading-text multi-line-text-ellipsis lines-3" [pTooltip]="cve.description">
+                  {{ cve.description }}
+                </div>
+              </div>
+              <div class="heading-text p-3 mt-2">Suggestive recommendations</div>
+              <div class="card-transparent p-3 border-orange-400 bg-orange-05 d-flex flex-row gap-2 align-items-center">
+                <div class="value-text font-orange-400 pi pi-exclamation-triangle"></div>
+                <div class="value-text">As this approach is not endorsed by the OEM. Ey is not liable for any false recommendation</div>
+              </div>
+              <div class="d-flex flex-column gap-1">
+                <span class="value-text">Recommendation</span>
+                <span class="card-transparent p-2 bg-blue-900 value-text multi-line-text-ellipsis lines-2" [pTooltip]="cve.recommendation[0]">{{ cve.recommendation[0]}}</span>
+              </div>
+              <div class="d-flex flex-column gap-2" *ngIf="cve.references?.length > 0">
+                <div class="heading-text">Reference Url</div>
+                <!-- Deduplicate using a Set by iterating only unique refs -->
+                <ng-container *ngFor="let ref of getUniqueRefs(cve.references); let i = index">
+                  <div class="card-transparent d-flex flex-column gap-2">
+                    <div class="value-text font-blue">
+                      <span>{{ ref }}</span>
+                      <i
+                        class="pi pi-external-link value-text ml-2 pointer"
+                        (click)="openDialogLink(ref)"
+                      ></i>
+                    </div>
+                    
+                  </div>
+                </ng-container>
+                <div class="heading-text">NVD Url</div>
+                <ng-container *ngFor="let ref of getUniqueRefs(cve.nvdUrl); let i = index">
+                  <div class="card-transparent d-flex flex-column gap-2">
+                    <div class="value-text font-blue">
+                      <span>{{ ref }}</span>
+                      <i
+                        class="pi pi-external-link value-text ml-2 pointer"
+                        (click)="openDialogLink(ref)"
+                      ></i>
+                    </div>
+                  </div>
+                </ng-container>
+               
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="showRequesterHistory">
+  <div class="container-fluid">
+    <div class="row gx-2 gy-2">
+      <div class="col-md-12 col-sm-12 col-lg-12 col-xl-12">
+        <div class="d-flex justify-content-end">
+          <app-custom-button type="primary" (btnClick)="hideList()" label="Close List" ariaLabel="Show Requester List"></app-custom-button>
+        </div>
+      </div>
+      <div class="col-md-12 col-sm-12 col-lg-12 col-xl-12">
+          <p-table [value]="requesterDetails" responsiveLayout="scroll" [rows]="5" [responsive]="true" [paginator]="true"
+          [(rows)]="pageSize" (onLazyLoad)="onPageChange($event)" [scrollable]="true" scrollHeight="70vh" [lazy]=true
+          [totalRecords]="totalRecords" [showCurrentPageReport]="true"
+          currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries">
+          <ng-template pTemplate="header">
+            <tr>
+              <th class="id">ID</th>
+              <th>Subject</th>
+              <th class="requesterName">Requester Name</th>
+              <th class="technician">Technician</th>
+              <th class="departmentName">Group</th>
+              <th class="departmentName">Status</th>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="body" let-request>
+            <tr>
+              <td>{{ request?.Id }}</td>
+              <td>{{ request?.Subject }}</td>
+              <td>{{ request?.requesterName}}</td>
+              <td>{{ request?.technician }}</td>
+              <td>{{ request?.DepartmentName }}</td>
+              <td>{{ request?.status }}</td>
+            </tr>
+          </ng-template>
+        </p-table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<p-dialog
+  [draggable]="false"
+  header="Are you sure you want to browse this link?"
+  [(visible)]="display"
+  [modal]="true"
+  [closable]="false"
+>
+  <div class="flex flex-row justify-content-center gap-5 p-3">
+    <div class="cancel pointer" (click)="closeDialogLink()">CANCEL</div>
+    <div class="browse pointer" (click)="goToLink()">BROWSE THE LINK</div>
+  </div>
+</p-dialog>

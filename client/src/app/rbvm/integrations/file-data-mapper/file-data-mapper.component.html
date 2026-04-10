@@ -1,0 +1,93 @@
+<div class="page-container">
+  <div class="row">
+    <div class="col-md-5 mb-4">
+      <h5>CSV Fields</h5>
+      <div
+        cdkDropList
+        class="lhs-container list-group"
+        [cdkDropListData]="availableCSVFields"
+        [cdkDropListConnectedTo]="templateKeys"
+      >
+        <div
+          *ngFor="let field of availableCSVFields"
+          cdkDrag
+          [cdkDragData]="field"
+          class="list-group-item list-group-item-light heading-text"
+        >
+          {{ field }}
+        </div>
+        <div
+          *ngFor="let field of mappedCSVFields"
+          class="list-group-item list-group-item-secondary heading-text text-muted"
+          style="cursor: not-allowed"
+        >
+          {{ field }} (Mapped)
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-7">
+      <h5 class="mb-2">{{ uploadType | titleFormat }} Incidents</h5>
+      <ul class="list-group rhs-container">
+        <li
+          *ngFor="let key of templateKeys"
+          cdkDropList
+          [id]="key"
+          (cdkDropListDropped)="dropToTarget($event, key)"
+          class="list-group-item d-flex justify-content-between align-items-center drop-target flex-wrap heading-text"
+          [ngClass]="{
+            'border-danger':
+              uploadTemplate[key].mandatory &&
+              !uploadTemplate[key].sourceCSVCol,
+            'drop-zone-highlight': key === highlightedField
+          }"
+          (cdkDropListEntered)="currentDragOver = key"
+          (cdkDropListExited)="currentDragOver = null"
+        >
+          <div>
+            <strong>{{ key }}</strong>
+            <span *ngIf="uploadTemplate[key].mandatory" class="text-danger"
+              >*</span
+            >
+          </div>
+
+          <div *ngIf="uploadTemplate[key].sourceCSVCol" class="mt-2 mt-md-0">
+            ← {{ uploadTemplate[key].sourceCSVCol }}
+            <button
+              class="btn btn-sm btn-outline-danger ms-2"
+              (click)="unmapField(key)"
+              type="button"
+            >
+              ×
+            </button>
+          </div>
+
+          <div
+            *ngIf="!uploadTemplate[key].sourceCSVCol"
+            class="text-mute mt-2 mt-md-0"
+          >
+            [Drop here]
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="d-flex justify-content-center gap-3 flex-wrap">
+      <button
+        class="btn btn-primary ey-primary-button"
+        (click)="submitMappings()"
+        [disabled]="!isFormValid()"
+        type="button"
+      >
+        Submit
+      </button>
+      <button
+        class="btn btn-warning ey-primary-button"
+        (click)="resetAllMappings()"
+        type="button"
+      >
+        🔄 Reset All
+      </button>
+    </div>
+  </div>
+</div>

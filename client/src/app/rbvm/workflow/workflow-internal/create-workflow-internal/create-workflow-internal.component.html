@@ -1,0 +1,207 @@
+<p-toast position="top-right"></p-toast>
+<div class="container-fluid">
+  <div class="row gx-3">
+    <div class="col-md-10 col-lg-10 mx-auto">
+      <div *ngIf="RequestsForm">
+        <form [formGroup]="RequestsForm">
+          <p-panel class="custmp-panel" header="New Incident">
+            <!-- Combined Priority and Requester Details on the Same Line -->
+            <div class="grid">
+              <!-- Priority Field -->
+              <div class="field col-3 label-col">
+                <label>Priority <span class="required">*</span></label>
+                <p-dropdown
+                  [options]="priorityd"
+                  optionLabel="name"
+                  placeholder="--Select Priority--"
+                  formControlName="priority"
+                  dataKey="code"
+                  optionValue="code"
+                  [style]="{ width: '100%' }"
+                  panelStyleClass="dropdown-panel"
+                  [ngClass]="{ 'ng-invalid ng-dirty': isFieldInvalid('priority') }"
+                ></p-dropdown>
+                <small class="error-message" *ngIf="isFieldInvalid('priority')">
+                  Priority is required
+                </small>
+              </div>
+
+              <!-- Requester Field -->
+              <div class="field col-3 label-col">
+                <label>Requester Email<span class="required">*</span></label>
+                <p-inputGroup>
+                  <p-inputGroupAddon class="customaddon">
+                    <i class="pi pi-user"></i>
+                  </p-inputGroupAddon>
+                  <input
+                    pInputText
+                    placeholder="Requester Email"
+                    [style]="{ width: '100%' }"
+                    formControlName="requester"
+                    [value]="userEmail"
+                    [ngClass]="{ 'ng-invalid ng-dirty': isFieldInvalid('requester') }"
+                    readonly
+                  />
+                </p-inputGroup>
+                <small class="error-message" *ngIf="isFieldInvalid('requester')">
+                  {{ getEmailErrorMessage() }}
+                </small>
+              </div>
+            </div>
+
+            <!-- Asset, Vulnerability, Department, and Technician Fields -->
+            <div class="grid">
+              <!-- Asset Field -->
+              <div class="field col-3 label-col">
+                <label>Asset <span class="required">*</span></label>
+                <p-dropdown
+                  [options]="assetlist"
+                  optionLabel="Asset"
+                  placeholder="--Select Asset--"
+                  formControlName="asset"
+                  (onChange)="onAssetChange($event)"
+                  [filter]="true"
+                  filterBy="Asset"
+                  [virtualScroll]="true"
+                  [virtualScrollItemSize]="38"
+                  autoWidth="true"
+                  panelStyleClass="dropdown-panel"
+                  [style]="{ width: '100%' }"
+                  [ngClass]="{ 'ng-invalid ng-dirty': isFieldInvalid('asset') }"
+                ></p-dropdown>
+                <small class="error-message" *ngIf="isFieldInvalid('asset')">
+                  Asset is required
+                </small>
+              </div>
+
+              <!-- Vulnerability Field -->
+              <div class="field col-3 label-col">
+                <label>Vulnerability <span class="required">*</span></label>
+                <p-dropdown
+                  [options]="vulnerabilityList"
+                  optionLabel="vulnerability"
+                  placeholder="--Select Vulnerability--"
+                  formControlName="vulnerability"
+                  [filter]="true"
+                  filterBy="vulnerability"
+                  [virtualScroll]="true"
+                  [virtualScrollItemSize]="38"
+                  autoWidth="true"
+                  panelStyleClass="dropdown-panel"
+                  [style]="{ width: '100%' }"
+                  [disabled]="!vulnerabilityList.length"
+                  [ngClass]="{
+                    'ng-invalid ng-dirty': isFieldInvalid('vulnerability')
+                  }"
+                ></p-dropdown>
+                <small class="error-message" *ngIf="isFieldInvalid('vulnerability')">
+                  Vulnerability is required
+                </small>
+              </div>
+
+              <!-- Department Field -->
+              <div class="field col-3 label-col">
+                <label>Department <span class="required">*</span></label>
+                <p-dropdown
+                  [options]="departmentlist"
+                  optionLabel="DepartmentName"
+                  optionValue="Id"
+                  placeholder="--Select Department--"
+                  formControlName="department"
+                  (onChange)="onDepartmentChange($event)"
+                  [filter]="true"
+                  filterBy="DepartmentName"
+                  autoWidth="true"
+                  panelStyleClass="dropdown-panel"
+                  [style]="{ width: '100%' }"
+                  [ngClass]="{ 'ng-invalid ng-dirty': isFieldInvalid('department') }"
+                ></p-dropdown>
+                <small class="error-message" *ngIf="isFieldInvalid('department')">
+                  Department is required
+                </small>
+              </div>
+
+              <!-- Technician Field -->
+              <div class="field col-3 label-col">
+                <label>Technician <span class="required">*</span></label>
+                <p-dropdown
+                  [options]="technicianlist"
+                  optionLabel="Name"
+                  placeholder="--Select Technician--"
+                  formControlName="technician"
+                  [filter]="true"
+                  filterBy="Name"
+                  autoWidth="true"
+                  panelStyleClass="dropdown-panel"
+                  [style]="{ width: '100%' }"
+                  [disabled]="!technicianlist.length"
+                  [ngClass]="{ 'ng-invalid ng-dirty': isFieldInvalid('technician') }"
+                ></p-dropdown>
+                <small class="error-message" *ngIf="isFieldInvalid('technician')">
+                  Technician is required
+                </small>
+              </div>
+            </div>
+
+            <!-- Subject Field -->
+            <div class="grid">
+              <div class="field col-12 label-col">
+                <label>Subject <span class="required">*</span></label>
+                <input
+                  maxlength="230"
+                  type="text"
+                  pInputText
+                  formControlName="subject"
+                  placeholder="Enter Subject (Max Limit: 230)"
+                  [ngClass]="{ 'ng-invalid ng-dirty': isFieldInvalid('subject') }"
+                />
+                <small class="error-message" *ngIf="isFieldInvalid('subject')">
+                  Subject is required
+                </small>
+              </div>
+            </div>
+
+            <!-- Description Field -->
+            <div class="grid">
+              <div class="field col-12 label-col">
+                <label>Description <span class="required">*</span></label>
+                <textarea
+                  rows="7"
+                  maxlength="230"
+                  class="text-base text-color surface-overlay p-2 border-1 border-solid border-round appearance-none outline-none focus:border-primary w-full"
+                  formControlName="description"
+                  placeholder="Enter Description (Max limit: 230)"
+                  [ngClass]="{ 'ng-invalid ng-dirty': isFieldInvalid('description') }"
+                ></textarea>
+                <small class="error-message" *ngIf="isFieldInvalid('description')">
+                  Description is required
+                </small>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex justify-content-center gap-2">
+              <button
+                pButton
+                type="button"
+                (click)="onSubmit()"
+                label="Submit"
+                class="ey-primary-button"
+                [disabled]="isSubmitting"
+              ></button>
+              <button
+                pButton
+                (click)="cancel()"
+                type="button"
+                severity="secondary"
+                label="Cancel"
+                class="ey-secondary-button"
+                [disabled]="isSubmitting"
+              ></button>
+            </div>
+          </p-panel>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

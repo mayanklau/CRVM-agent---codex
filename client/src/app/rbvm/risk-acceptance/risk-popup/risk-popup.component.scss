@@ -1,0 +1,44 @@
+.col-4 {
+  flex: 0 0 auto;
+  padding: 0.3rem;
+  width: 24.3333%;
+}
+.sticky {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.header {
+  background-color: var(--neutral-50);
+}
+
+.col-2 {
+  flex: 0 0 auto;
+  padding: 0.3rem;
+  width: 10.6667%;
+}
+
+.col-3 {
+  flex: 0 0 auto;
+  padding: 0.3rem;
+  width: 21%;
+}
+
+.col2 {
+  flex: 0 0 auto;
+  padding: 0.3rem;
+  width: 15.6667%;
+}
+
+.col-5 {
+  flex: 0 0 auto;
+  padding: 0.3rem;
+  width: 36.6667%;
+}
+
+.full-width {
+  width: 100%;
+  flex: 0 0 auto;
+  padding: 0.3rem;
+}

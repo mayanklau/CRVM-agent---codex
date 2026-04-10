@@ -1,0 +1,530 @@
+[
+  {
+    "src_ip": "192.168.20.114",
+    "src_type": "cloud",
+    "dst_ip": "192.168.20.123",
+    "dst_type": "cloud"
+  },
+  {
+    "src_ip": "192.168.112.146",
+    "src_type": "firewall",
+    "dst_ip": "192.168.20.114",
+    "dst_type": "cloud"
+  },
+  {
+    "src_ip": "192.168.20.123",
+    "src_type": "cloud",
+    "dst_ip": "192.168.20.114",
+    "dst_type": "cloud"
+  },
+  {
+    "src_ip": "192.168.20.116",
+    "src_type": "firewall",
+    "dst_ip": "192.168.20.123",
+    "dst_type": "cloud"
+  },
+  {
+    "src_ip": "192.168.37.10",
+    "src_type": "server",
+    "dst_ip": "192.168.60.14",
+    "dst_type": "server"
+  },
+  {
+    "src_ip": "192.168.60.14",
+    "src_type": "server",
+    "dst_ip": "192.168.37.10",
+    "dst_type": "server"
+  },
+  {
+    "src_ip": "192.168.20.82",
+    "src_type": "laptop",
+    "dst_ip": "192.168.20.71",
+    "dst_type": "laptop"
+  },
+  {
+    "src_ip": "192.168.20.71",
+    "src_type": "laptop",
+    "dst_ip": "192.168.20.82",
+    "dst_type": "laptop"
+  },
+  {
+    "src_ip": "192.168.60.11",
+    "src_type": "mobile",
+    "dst_ip": "192.168.60.14",
+    "dst_type": "server"
+  },
+  {
+    "src_ip": "192.9.206.50",
+    "src_type": "mobile",
+    "dst_ip": "192.168.20.122",
+    "dst_type": "router"
+  },
+  {
+    "src_ip": "192.168.20.122",
+    "src_type": "router",
+    "dst_ip": "192.9.206.50",
+    "dst_type": "mobile"
+  },
+  {
+    "src_ip": "10.61.4.233",
+    "src_type": "switch",
+    "dst_ip": "192.168.20.114",
+    "dst_type": "cloud"
+  },
+  {
+    "src_ip": "192.168.20.15",
+    "src_type": "iot",
+    "dst_ip": "192.168.20.14",
+    "dst_type": "iot"
+  },
+  {
+    "src_ip": "192.168.20.14",
+    "src_type": "iot",
+    "dst_ip": "192.168.20.15",
+    "dst_type": "iot"
+  },
+  {
+    "src_ip": "192.168.20.148",
+    "src_type": "database",
+    "dst_ip": "192.168.20.14",
+    "dst_type": "iot"
+  },
+  {
+    "src_ip": "192.168.201.50",
+    "src_type": "database",
+    "dst_ip": "192.168.20.114",
+    "dst_type": "cloud"
+  },
+  {
+    "src_ip": "192.168.28.134",
+    "src_type": "web",
+    "dst_ip": "192.168.60.14",
+    "dst_type": "server"
+  },
+  {
+    "src_ip": "192.168.20.113",
+    "src_type": "web",
+    "dst_ip": "192.168.20.123",
+    "dst_type": "cloud"
+  },
+  {
+    "src_ip": "192.168.20.65",
+    "src_type": "mail",
+    "dst_ip": "192.168.20.82",
+    "dst_type": "laptop"
+  },
+  {
+    "src_ip": "172.16.201.101",
+    "src_type": "mail",
+    "dst_ip": "192.168.20.114",
+    "dst_type": "cloud"
+  },
+  {
+    "src_ip": "172.28.7.206",
+    "src_type": "backup",
+    "dst_ip": "192.168.20.114",
+    "dst_type": "cloud"
+  },
+  {
+    "src_ip": "192.168.20.143",
+    "src_type": "backup",
+    "dst_ip": "192.168.20.113",
+    "dst_type": "web"
+  },
+  {
+    "src_ip": "172.24.100.6",
+    "src_type": "unknown",
+    "dst_ip": "192.168.20.114",
+    "dst_type": "cloud"
+  },
+  {
+    "src_ip": "172.24.100.7",
+    "src_type": "unknown",
+    "dst_ip": "192.168.20.114",
+    "dst_type": "cloud"
+  },
+  {
+    "src_ip": "192.168.105.50",
+    "src_type": "unknown",
+    "dst_ip": "192.168.20.69",
+    "dst_type": "unknown"
+  },
+  {
+    "src_ip": "192.168.20.19",
+    "src_type": "unknown",
+    "dst_ip": "192.168.20.126",
+    "dst_type": "unknown"
+  },
+  {
+    "src_ip": "192.168.20.16",
+    "src_type": "unknown",
+    "dst_ip": "192.168.20.19",
+    "dst_type": "unknown"
+  },
+  {
+    "src_ip": "192.168.20.79",
+    "src_type": "unknown",
+    "dst_ip": "192.168.20.16",
+    "dst_type": "unknown"
+  },
+  {
+    "src_ip": "10.7.38.129",
+    "src_type": "unknown",
+    "dst_ip": "192.168.20.114",
+    "dst_type": "cloud"
+  },
+  {
+    "src_ip": "10.23.97.8",
+    "src_type": "unknown",
+    "dst_ip": "192.168.20.114",
+    "dst_type": "cloud"
+  },
+  {
+    "src_ip": "192.168.36.10",
+    "src_type": "unknown",
+    "dst_ip": "192.168.60.14",
+    "dst_type": "server"
+  },
+  {
+    "src_ip": "192.168.35.10",
+    "src_type": "unknown",
+    "dst_ip": "192.168.60.14",
+    "dst_type": "server"
+  },
+  {
+    "src_ip": "192.168.38.10",
+    "src_type": "unknown",
+    "dst_ip": "192.168.60.14",
+    "dst_type": "server"
+  },
+  {
+    "src_ip": "192.168.20.61",
+    "src_type": "unknown",
+    "dst_ip": "192.168.20.116",
+    "dst_type": "firewall"
+  },
+  {
+    "src_ip": "192.99.1.193",
+    "src_type": "unknown",
+    "dst_ip": "192.168.20.122",
+    "dst_type": "router"
+  },
+  {
+    "src_ip": "172.30.40.1",
+    "src_type": "unknown",
+    "dst_ip": "192.168.20.114",
+    "dst_type": "cloud"
+  },
+  {
+    "src_ip": "192.168.20.126",
+    "src_type": "unknown",
+    "dst_ip": "192.168.20.16",
+    "dst_type": "unknown"
+  },
+  {
+    "src_ip": "192.168.29.110",
+    "src_type": "unknown",
+    "dst_ip": "192.168.60.14",
+    "dst_type": "server"
+  },
+  {
+    "src_ip": "192.168.20.200",
+    "src_type": "unknown",
+    "dst_ip": "192.168.20.255",
+    "dst_type": "unknown"
+  },
+  {
+    "src_ip": "192.168.20.112",
+    "src_type": "unknown",
+    "dst_ip": "192.168.20.255",
+    "dst_type": "unknown"
+  },
+  {
+    "src_ip": "192.168.20.70",
+    "src_type": "unknown",
+    "dst_ip": "192.168.20.114",
+    "dst_type": "cloud"
+  },
+  {
+    "src_ip": "192.168.32.134",
+    "src_type": "unknown",
+    "dst_ip": "192.168.60.14",
+    "dst_type": "server"
+  },
+  {
+    "src_ip": "192.168.20.69",
+    "src_type": "unknown",
+    "dst_ip": "192.168.105.50",
+    "dst_type": "unknown"
+  },
+  {
+    "src_ip": "192.168.20.118",
+    "src_type": "unknown",
+    "dst_ip": "192.168.20.113",
+    "dst_type": "web"
+  },
+  {
+    "src_ip": "192.168.60.60",
+    "src_type": "unknown",
+    "dst_ip": "192.168.60.14",
+    "dst_type": "server"
+  },
+  {
+    "src_ip": "192.168.20.60",
+    "src_type": "unknown",
+    "dst_ip": "192.168.20.143",
+    "dst_type": "backup"
+  },
+  {
+    "src_ip": "192.168.20.62",
+    "src_type": "unknown",
+    "dst_ip": "192.168.20.143",
+    "dst_type": "backup"
+  },
+  {
+    "src_ip": "192.168.70.13",
+    "src_type": "unknown",
+    "dst_ip": "192.168.20.122",
+    "dst_type": "router"
+  },
+  {
+    "src_ip": "192.168.27.10",
+    "src_type": "unknown",
+    "dst_ip": "192.168.60.14",
+    "dst_type": "server"
+  },
+  {
+    "src_ip": "10.20.30.53",
+    "src_type": "unknown",
+    "dst_ip": "192.168.20.60",
+    "dst_type": "unknown"
+  },
+  {
+    "src_ip": "192.168.24.134",
+    "src_type": "unknown",
+    "dst_ip": "192.168.60.14",
+    "dst_type": "server"
+  },
+  {
+    "src_ip": "10.100.0.98",
+    "src_type": "unknown",
+    "dst_ip": "192.168.20.114",
+    "dst_type": "cloud"
+  },
+  {
+    "src_ip": "192.168.20.144",
+    "src_type": "unknown",
+    "dst_ip": "192.168.20.113",
+    "dst_type": "web"
+  },
+  {
+    "src_ip": "192.168.39.11",
+    "src_type": "unknown",
+    "dst_ip": "192.168.60.14",
+    "dst_type": "server"
+  },
+  {
+    "src_ip": "192.168.20.84",
+    "src_type": "unknown",
+    "dst_ip": "10.20.30.61",
+    "dst_type": "unknown"
+  },
+  {
+    "src_ip": "10.20.30.61",
+    "src_type": "unknown",
+    "dst_ip": "192.168.20.84",
+    "dst_type": "unknown"
+  },
+  {
+    "src_ip": "192.168.31.11",
+    "src_type": "unknown",
+    "dst_ip": "192.168.60.14",
+    "dst_type": "server"
+  },
+  {
+    "src_ip": "192.168.40.195",
+    "src_type": "unknown",
+    "dst_ip": "192.168.20.69",
+    "dst_type": "unknown"
+  },
+  {
+    "src_ip": "172.16.10.24",
+    "src_type": "unknown",
+    "dst_ip": "192.168.20.84",
+    "dst_type": "unknown"
+  },
+  {
+    "src_ip": "192.168.20.115",
+    "src_type": "unknown",
+    "dst_ip": "192.168.20.114",
+    "dst_type": "cloud"
+  },
+  {
+    "src_ip": "10.20.30.115",
+    "src_type": "unknown",
+    "dst_ip": "192.168.20.14",
+    "dst_type": "iot"
+  },
+  {
+    "src_ip": "10.1.11.20",
+    "src_type": "unknown",
+    "dst_ip": "192.168.20.69",
+    "dst_type": "unknown"
+  },
+  {
+    "src_ip": "10.1.11.21",
+    "src_type": "unknown",
+    "dst_ip": "192.168.20.69",
+    "dst_type": "unknown"
+  },
+  {
+    "src_ip": "10.18.40.70",
+    "src_type": "unknown",
+    "dst_ip": "192.168.20.69",
+    "dst_type": "unknown"
+  },
+  {
+    "src_ip": "10.7.38.209",
+    "src_type": "unknown",
+    "dst_ip": "192.168.20.114",
+    "dst_type": "cloud"
+  },
+  {
+    "src_ip": "10.20.30.120",
+    "src_type": "unknown",
+    "dst_ip": "192.168.20.16",
+    "dst_type": "unknown"
+  },
+  {
+    "src_ip": "192.168.20.205",
+    "src_type": "unknown",
+    "dst_ip": "192.168.20.221",
+    "dst_type": "unknown"
+  },
+  {
+    "src_ip": "192.168.20.221",
+    "src_type": "unknown",
+    "dst_ip": "192.168.20.205",
+    "dst_type": "unknown"
+  },
+  {
+    "src_ip": "192.168.20.18",
+    "src_type": "unknown",
+    "dst_ip": "192.168.20.221",
+    "dst_type": "unknown"
+  },
+  {
+    "src_ip": "10.1.11.37",
+    "src_type": "unknown",
+    "dst_ip": "192.168.20.69",
+    "dst_type": "unknown"
+  },
+  {
+    "src_ip": "10.20.30.149",
+    "src_type": "unknown",
+    "dst_ip": "192.168.20.221",
+    "dst_type": "unknown"
+  },
+  {
+    "src_ip": "10.20.30.109",
+    "src_type": "unknown",
+    "dst_ip": "192.168.20.116",
+    "dst_type": "firewall"
+  },
+  {
+    "src_ip": "192.168.20.212",
+    "src_type": "unknown",
+    "dst_ip": "192.168.20.221",
+    "dst_type": "unknown"
+  },
+  {
+    "src_ip": "192.168.20.121",
+    "src_type": "unknown",
+    "dst_ip": "192.168.20.122",
+    "dst_type": "router"
+  },
+  {
+    "src_ip": "208.91.0.89",
+    "src_type": "unknown",
+    "dst_ip": "192.168.20.221",
+    "dst_type": "unknown"
+  },
+  {
+    "src_ip": "20.190.145.142",
+    "src_type": "unknown",
+    "dst_ip": "192.168.60.14",
+    "dst_type": "server"
+  },
+  {
+    "src_ip": "192.168.20.241",
+    "src_type": "unknown",
+    "dst_ip": "10.20.30.99",
+    "dst_type": "unknown"
+  },
+  {
+    "src_ip": "10.20.30.99",
+    "src_type": "unknown",
+    "dst_ip": "192.168.20.241",
+    "dst_type": "unknown"
+  },
+  {
+    "src_ip": "10.20.30.11",
+    "src_type": "unknown",
+    "dst_ip": "192.168.20.165",
+    "dst_type": "unknown"
+  },
+  {
+    "src_ip": "192.168.20.165",
+    "src_type": "unknown",
+    "dst_ip": "10.20.30.11",
+    "dst_type": "unknown"
+  },
+  {
+    "src_ip": "20.190.145.171",
+    "src_type": "unknown",
+    "dst_ip": "192.168.60.14",
+    "dst_type": "server"
+  },
+  {
+    "src_ip": "8.8.8.8",
+    "src_type": "unknown",
+    "dst_ip": "192.168.20.114",
+    "dst_type": "cloud"
+  },
+  {
+    "src_ip": "18.67.161.89",
+    "src_type": "unknown",
+    "dst_ip": "192.168.20.114",
+    "dst_type": "cloud"
+  },
+  {
+    "src_ip": "192.168.20.141",
+    "src_type": "unknown",
+    "dst_ip": "192.168.20.118",
+    "dst_type": "unknown"
+  },
+  {
+    "src_ip": "67.220.244.223",
+    "src_type": "unknown",
+    "dst_ip": "192.168.20.122",
+    "dst_type": "router"
+  },
+  {
+    "src_ip": "52.219.160.109",
+    "src_type": "unknown",
+    "dst_ip": "192.168.20.122",
+    "dst_type": "router"
+  },
+  {
+    "src_ip": "3.236.94.177",
+    "src_type": "unknown",
+    "dst_ip": "192.168.60.14",
+    "dst_type": "server"
+  },
+  {
+    "src_ip": "10.20.30.128",
+    "src_type": "unknown",
+    "dst_ip": "192.168.20.113",
+    "dst_type": "web"
+  }
+]

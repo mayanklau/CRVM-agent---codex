@@ -1,0 +1,487 @@
+<div class="container-fluid">
+  <span class="large-text font-bold"
+    >**Click On the OEM to Create Integration</span
+  >
+</div>
+<div class="container-fluid mt-2 min-height">
+  <div class="row gx-2 gy-2 flex-nowrap">
+    <div class="col-md-2 col-lg-2 col-sm-2 col-xl-2">
+      <div class="card-neutral-00">
+        <span class="heading-text">File Uploads</span>
+        <div class="col-md-12 col-lg-12 col-sm-12">
+          <div class="card-overlay-content-bg pointer" (click)="popup('asset')">
+            <div class="d-flex flex-row gap-2 align-items-center">
+              <div
+                class="circle d-flex align-items-center justify-content-center"
+              >
+                <img
+                  src="assets/images/assetHardware.png"
+                  class="assetHardware"
+                />
+              </div>
+              <span class="heading-text">Asset</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-12 col-lg-12 col-sm-12 mt-2">
+          <div class="card-overlay-content-bg pointer" (click)="popup('vulnerability')">
+            <div class="d-flex flex-row gap-2 align-items-center">
+              <div
+                class="circle d-flex align-items-center justify-content-center"
+              >
+                <img
+                  src="assets/images/assetHardware.png"
+                  class="assetHardware"
+                />
+              </div>
+              <span class="heading-text">Vulnerability</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-12 col-lg-12 col-sm-12 mt-2">
+          <div class="card-overlay-content-bg pointer" (click)="popup('finance')">
+            <div class="d-flex flex-row gap-2 align-items-center">
+              <div
+                class="circle d-flex align-items-center justify-content-center"
+              >
+                <img
+                  src="assets/images/assetHardware.png"
+                  class="assetHardware"
+                />
+              </div>
+              <span class="heading-text">Finance</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-2 col-lg-2 col-sm-2 col-xl-2">
+      <div class="card-neutral-00">
+        <span class="heading-text">Infrastructure Scanning</span>
+        <div class="col-md-12 col-lg-12 col-sm-12">
+          <div
+            class="card-overlay-content-bg pointer"
+            (click)="popup('tenable')"
+            *ngIf="scannerId !== 2 && scannerId !== 3"
+          >
+            <div class="d-flex flex-row gap-2 align-items-center">
+              <div
+                class="circle d-flex align-items-center justify-content-center"
+              >
+                <img src="assets/images/tenable1.png" class="tenable" />
+              </div>
+              <span class="heading-text">Tenable</span>
+            </div>
+            <span class="heading-text">1 connection</span>
+          </div>
+          <div
+            class="card-overlay-content-bg mt-2 pointer"
+            (click)="popup('qualys')"
+            *ngIf="scannerId !== 1 && scannerId !== 2"
+          >
+            <div class="d-flex flex-row gap-2 align-items-center">
+              <div
+                class="circle d-flex align-items-center justify-content-center"
+              >
+                <img src="assets/images/qualys1.png" class="qualys" />
+              </div>
+              <span class="heading-text">Qualys</span>
+            </div>
+            <span class="heading-text">0 connection</span>
+          </div>
+          <div class="card-overlay-content-bg mt-2">
+            <div class="d-flex flex-row gap-2 align-items-center">
+              <div
+                class="circle d-flex align-items-center justify-content-center"
+              >
+                <img src="assets/images/tripwire.png" class="trip" />
+              </div>
+              <span class="heading-text">Tripwire</span>
+            </div>
+            <span class="heading-text">0 connection</span>
+          </div>
+          <div class="card-overlay-content-bg mt-2">
+            <div class="d-flex flex-row gap-2 align-items-center">
+              <div
+                class="circle d-flex align-items-center justify-content-center"
+              >
+                <img src="assets/images/gfi.png" class="gfi" />
+              </div>
+              <span class="heading-text">GFI Languard</span>
+            </div>
+            <span class="heading-text">0 connection</span>
+          </div>
+          <div class="card-overlay-content-bg mt-2">
+            <div class="d-flex flex-row gap-2 align-items-center">
+              <div
+                class="circle d-flex align-items-center justify-content-center"
+              >
+                <img src="assets/images/rapid71.png" class="rapid7" />
+              </div>
+              <span class="heading-text">Rapid7</span>
+            </div>
+            <span class="heading-text">0 connection</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-2 col-lg-2 col-sm-2 col-xl-2">
+      <div class="card-neutral-00">
+        <span class="heading-text">Website Scanning/ DAST</span>
+        <div class="col-md-12 col-lg-12 col-sm-12">
+          <div class="card-overlay-content-bg">
+            <div class="d-flex flex-row gap-2 align-items-center">
+              <div
+                class="circle d-flex align-items-center justify-content-center"
+              >
+                <img src="assets/images/acunetix.png" class="acu" />
+              </div>
+              <span class="heading-text">Acunetix</span>
+            </div>
+            <span class="heading-text">0 connection</span>
+          </div>
+          <div class="card-overlay-content-bg mt-2">
+            <div class="d-flex flex-row gap-2 align-items-center">
+              <div
+                class="circle d-flex align-items-center justify-content-center"
+              >
+                <img src="assets/images/netspark.png" class="net" />
+              </div>
+              <span class="heading-text">Netsparker</span>
+            </div>
+            <span class="heading-text">0 connection</span>
+          </div>
+          <div class="card-overlay-content-bg mt-2">
+            <div class="d-flex flex-row gap-2 align-items-center">
+              <div
+                class="circle d-flex align-items-center justify-content-center"
+              >
+                <img src="assets/images/nikto (1).png" class="nikto" />
+              </div>
+              <span class="heading-text">Nikto</span>
+            </div>
+            <span class="heading-text">0 connection</span>
+          </div>
+          <div class="card-overlay-content-bg mt-2">
+            <div class="d-flex flex-row gap-2 align-items-center">
+              <div
+                class="circle d-flex align-items-center justify-content-center"
+              >
+                <img src="assets/images/w3af.png" class="nikto" />
+              </div>
+              <span class="heading-text">W3AF</span>
+            </div>
+            <span class="heading-text">0 connection</span>
+          </div>
+          <div class="card-overlay-content-bg mt-2">
+            <div class="d-flex flex-row gap-2 align-items-center">
+              <div
+                class="circle d-flex align-items-center justify-content-center"
+              >
+                <img src="assets/images/rapid71.png" class="rapid7" />
+              </div>
+              <span class="heading-text">Rapid7</span>
+            </div>
+            <span class="heading-text">0 connection</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-2 col-lg-2 col-sm-2 col-xl-2">
+      <div class="card-neutral-00">
+        <span class="heading-text">Code Quality/Security</span>
+        <div class="col-md-12 col-lg-12 col-sm-12">
+          <div class="card-overlay-content-bg">
+            <div class="d-flex flex-row gap-2 align-items-center">
+              <div
+                class="circle d-flex align-items-center justify-content-center"
+              >
+                <img src="assets/images/veracode.png" class="vera" />
+              </div>
+              <span class="heading-text">Veracode</span>
+            </div>
+            <span class="heading-text">0 connection</span>
+          </div>
+          <div class="card-overlay-content-bg mt-2">
+            <div class="d-flex flex-row gap-2 align-items-center">
+              <div
+                class="circle d-flex align-items-center justify-content-center"
+              >
+                <img src="assets/images/sonarq.png" class="sonar" />
+              </div>
+              <span class="heading-text">SonarQube</span>
+            </div>
+            <span class="heading-text">0 connection</span>
+          </div>
+          <div class="card-overlay-content-bg mt-2">
+            <div class="d-flex flex-row gap-2 align-items-center">
+              <div
+                class="circle d-flex align-items-center justify-content-center"
+              >
+                <img src="assets/images/wireshark.png" class="sonar" />
+              </div>
+              <span class="heading-text">Wireshark</span>
+            </div>
+            <span class="heading-text">0 connection</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-2 col-lg-2 col-sm-2 col-xl-2">
+      <div class="card-neutral-00 w-100">
+        <div
+          class="heading-text text-truncate text-ellipsis"
+          pTooltip="Cloud/Kubernetes/Container/IaC"
+        >
+          Cloud/Kubernetes/Container/IaC
+        </div>
+        <div class="col-md-12 col-lg-12 col-sm-12">
+          <div class="card-overlay-content-bg">
+            <div class="d-flex flex-row gap-2 align-items-center">
+              <div
+                class="circle d-flex align-items-center justify-content-center"
+              >
+                <img src="assets/images/qbench.png" class="nikto" />
+              </div>
+              <span class="heading-text">Kube-bench</span>
+            </div>
+            <span class="heading-text">0 connection</span>
+          </div>
+          <div class="card-overlay-content-bg mt-2">
+            <div class="d-flex flex-row gap-2 align-items-center">
+              <div
+                class="circle d-flex align-items-center justify-content-center"
+              >
+                <img src="assets/images/qhunter.png" class="nikto" />
+              </div>
+              <span class="heading-text">Kube-hunter</span>
+            </div>
+            <span class="heading-text">0 connection</span>
+          </div>
+          <div class="card-overlay-content-bg mt-2">
+            <div class="d-flex flex-row gap-2 align-items-center">
+              <div
+                class="circle d-flex align-items-center justify-content-center"
+              >
+                <img src="assets/images/terrascan.png" class="nikto" />
+              </div>
+              <span class="heading-text">Terrascan</span>
+            </div>
+            <span class="heading-text">0 connection</span>
+          </div>
+          <div class="card-overlay-content-bg mt-2">
+            <div class="d-flex flex-row gap-2 align-items-center">
+              <div
+                class="circle d-flex align-items-center justify-content-center"
+              >
+                <img src="assets/images/pacu.png" class="nikto" />
+              </div>
+              <span class="heading-text">Pacu</span>
+            </div>
+            <span class="heading-text">0 connection</span>
+          </div>
+          <div class="card-overlay-content-bg mt-2">
+            <div class="d-flex flex-row gap-2 align-items-center">
+              <div
+                class="circle d-flex align-items-center justify-content-center"
+              >
+                <img src="assets/images/scout.png" class="nikto" />
+              </div>
+              <span class="heading-text">ScoutSuite</span>
+            </div>
+            <span class="heading-text">0 connection</span>
+          </div>
+          <div class="card-overlay-content-bg mt-2">
+            <div class="d-flex flex-row gap-2 align-items-center">
+              <div
+                class="circle d-flex align-items-center justify-content-center"
+              >
+                <img src="assets/images/prowler.png" class="sonar" />
+              </div>
+              <span class="heading-text">Prowler</span>
+            </div>
+            <span class="heading-text">0 connection</span>
+          </div>
+          <div class="card-overlay-content-bg mt-2">
+            <div class="d-flex flex-row gap-2 align-items-center">
+              <div
+                class="circle d-flex align-items-center justify-content-center"
+              >
+                <img src="assets/images/grype.png" class="sonar" />
+              </div>
+              <span class="heading-text">Grype</span>
+            </div>
+            <span class="heading-text">0 connection</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-2 col-lg-2 col-sm-2 col-xl-2">
+      <div class="card-neutral-00">
+        <span class="heading-text">Source Composition Analysis</span>
+        <div class="col-md-12 col-lg-12 col-sm-12">
+          <div class="card-overlay-content-bg">
+            <div class="d-flex flex-row gap-2 align-items-center">
+              <div
+                class="circle d-flex align-items-center justify-content-center"
+              >
+                <img src="assets/images/deptrack.png" class="nikto" />
+              </div>
+              <span class="heading-text">DepTrack</span>
+            </div>
+            <span class="heading-text">0 connection</span>
+          </div>
+          <div class="card-overlay-content-bg mt-2">
+            <div class="d-flex flex-row gap-2 align-items-center">
+              <div
+                class="circle d-flex align-items-center justify-content-center"
+              >
+                <img src="assets/images/depcheck.png" class="nikto" />
+              </div>
+              <span class="heading-text">DepCheck</span>
+            </div>
+            <span class="heading-text">0 connection</span>
+          </div>
+          <div class="card-overlay-content-bg mt-2">
+            <div class="d-flex flex-row gap-2 align-items-center">
+              <div
+                class="circle d-flex align-items-center justify-content-center"
+              >
+                <img src="assets/images/snyk.png" class="nikto" />
+              </div>
+              <span class="heading-text">Snyk</span>
+            </div>
+            <span class="heading-text">0 connection</span>
+          </div>
+          <div class="card-overlay-content-bg mt-2">
+            <div class="d-flex flex-row gap-2 align-items-center">
+              <div
+                class="circle d-flex align-items-center justify-content-center"
+              >
+                <img src="assets/images/grype.png" class="sonar" />
+              </div>
+              <span class="heading-text">Grype</span>
+            </div>
+            <span class="heading-text">0 connection</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-2 col-lg-2 col-sm-2 col-xl-2">
+      <div class="card-neutral-00">
+        <span class="heading-text">Static Analysers for AppSec Issues</span>
+        <div class="col-md-12 col-lg-12 col-sm-12">
+          <div class="card-overlay-content-bg">
+            <div class="d-flex flex-row gap-2 align-items-center">
+              <div
+                class="circle d-flex align-items-center justify-content-center"
+              >
+                <img src="assets/images/semgrep.png" class="nikto" />
+              </div>
+              <span class="heading-text">Semgrep</span>
+            </div>
+            <span class="heading-text">0 connection</span>
+          </div>
+          <div class="card-overlay-content-bg mt-2">
+            <div class="d-flex flex-row gap-2 align-items-center">
+              <div
+                class="circle d-flex align-items-center justify-content-center"
+              >
+                <img src="assets/images/bandit.png" class="nikto" />
+              </div>
+              <span class="heading-text">Bandit</span>
+            </div>
+            <span class="heading-text">0 connection</span>
+          </div>
+          <div class="card-overlay-content-bg mt-2">
+            <div class="d-flex flex-row gap-2 align-items-center">
+              <div
+                class="circle d-flex align-items-center justify-content-center"
+              >
+                <img src="assets/images/brakeman.png" class="nikto" />
+              </div>
+              <span class="heading-text">Brakeman</span>
+            </div>
+            <span class="heading-text">0 connection</span>
+          </div>
+          <div class="card-overlay-content-bg mt-2">
+            <div class="d-flex flex-row gap-2 align-items-center">
+              <div
+                class="circle d-flex align-items-center justify-content-center"
+              >
+                <img src="assets/images/snyk.png" class="nikto" />
+              </div>
+              <span class="heading-text">Snyk</span>
+            </div>
+            <span class="heading-text">0 connection</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-2 col-lg-2 col-sm-2 col-xl-2">
+      <div class="card-neutral-00">
+        <span class="heading-text">Ticketing</span>
+        <div class="col-md-12 col-lg-12 col-sm-12">
+          <div class="card-overlay-content-bg">
+            <div class="d-flex flex-row gap-2 align-items-center">
+              <div
+                class="circle d-flex align-items-center justify-content-center"
+              >
+                <img src="assets/images/micro.png" class="nikto" />
+              </div>
+              <span class="heading-text">Micro Focus</span>
+            </div>
+            <span class="heading-text">0 connection</span>
+          </div>
+          <div class="card-overlay-content-bg mt-2">
+            <div class="d-flex flex-row gap-2 align-items-center">
+              <div
+                class="circle d-flex align-items-center justify-content-center"
+              >
+                <img src="assets/images/servicenow.png" class="nikto" />
+              </div>
+              <span class="heading-text">Service Now</span>
+            </div>
+            <span class="heading-text">0 connection</span>
+          </div>
+          <div class="card-overlay-content-bg mt-2">
+            <div class="d-flex flex-row gap-2 align-items-center">
+              <div
+                class="circle d-flex align-items-center justify-content-center"
+              >
+                <img src="assets/images/solar.jpg" class="solar" />
+              </div>
+              <span class="heading-text">Solarwinds</span>
+            </div>
+            <span class="heading-text">0 connection</span>
+          </div>
+          <div
+            class="card-overlay-content-bg mt-2 value1 pointer"
+            (click)="popup()"
+          >
+            <div class="d-flex flex-row gap-2 align-items-center">
+              <div
+                class="circle d-flex align-items-center justify-content-center"
+              >
+                <img src="assets/images/jiralogo.png" class="nikto" />
+              </div>
+              <span class="heading-text">Jira</span>
+            </div>
+            <span class="heading-text">1 connection</span>
+          </div>
+          <div class="card-overlay-content-bg mt-2">
+            <div class="d-flex flex-row gap-2 align-items-center">
+              <div
+                class="circle d-flex align-items-center justify-content-center"
+              >
+                <img src="assets/images/Okta.png" class="okta" />
+              </div>
+              <span class="heading-text">Okta</span>
+            </div>
+            <span class="heading-text">0 connection</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

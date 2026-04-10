@@ -1,0 +1,140 @@
+.card-neutral-00 {
+  border-radius: 0.6vh;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  padding: 0.5vh;
+  background-color: var(--neutral-00);
+  border: 0.2vh solid var(--neutral-100);
+
+  .card-body {
+    padding: 1vh;
+  }    
+}
+
+.card-neutral-25 {
+  border-radius: 0.6vh;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  padding: 0.5vh;
+  background-color: var(--neutral-25);
+  border: 0.2vh solid var(--neutral-100);
+
+  .card-body {
+    padding: 1vh;
+  }    
+}
+
+.card-transparent-bg {
+  border-radius: 0.6vh;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  background-color: var(--overlay-content-bg);
+  padding: 0.5vh;
+  border: 0.2vh solid var(--neutral-100);
+
+  .card-body {
+    padding: 1vh;
+  }    
+}
+
+.open{
+  min-width: 1vh;
+  height: 1vh;
+  background-color: var(--blue-500);
+  border-radius: 50%;
+}
+
+.closed{
+  background-color: var(--neutral-500);
+  border-radius: 50%;
+  width: 1vh;
+  height: 1vh;
+}
+
+.onHold{
+  min-width: 1vh;
+  height: 1vh;
+  background-color: var(--orange-500);
+  border-radius: 50%;
+}
+
+.overDue{
+  min-width: 1vh;
+  height: 1vh;
+  background-color: var(--red-500);
+  border-radius: 50%;
+}
+
+.resolved{
+  background-color: var(--green-500);
+  border-radius: 50%;
+  width: 1vh;
+  height: 1vh;
+}
+
+
+.width-request{
+  width: 9vw;
+}
+
+.max-height-card{
+  max-height: 43vh;
+  overflow-y: auto;
+  scrollbar-color: var(--neutral-25) transparent ;
+  scrollbar-width: thin;
+}
+
+.gauge {
+  height: 31vh;
+  min-width: 21vw;
+  justify-content: center;
+  display: flex;
+}
+
+@media (max-width: 576px) {
+  .gauge {
+    min-width: 40vw;
+  }
+}
+
+.violated{
+  background-color: var(--red-500);
+  border-radius: 50%;
+  width: 1rem;
+  height: 1rem;
+}
+
+.non-violated{
+  background-color: var(--purple-500);
+  border-radius: 50%;
+  width: 1rem;
+  height: 1rem;
+}
+
+.Opened{
+  background-color: var(--blue-500);
+  border-radius: 50%;
+  width: 1rem;
+  height: 1rem;
+}
+
+.Resolved{
+  background-color: var(--green-500);
+  border-radius: 50%;
+  width: 1rem;
+  height: 1rem;
+}
+
+.OverDue{
+  background-color: var(--red-500);
+  border-radius: 50%;
+  width: 1rem;
+  height: 1rem;
+}
+
+.min-height {
+  max-height: 39vh;
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-primary) var(--scrollbar-secondary);
+  overflow-y: auto;
+}

@@ -1,0 +1,270 @@
+<div class="container-fluid">
+  <div class="row gx-2 gy-2">
+    <div class="col-md-4 col-lg-4">
+      <div class="col-md-12 col-lg-12">
+        <div class="d-flex align-items-center justify-content-center">
+          <div *ngIf="!dataLoadFailed"
+            class="chart-circle d-flex justify-content-center align-items-center"
+          >
+            <div
+              id="chartDiv"
+              class="d-flex justify-content-center margin-chart"
+
+            ></div>
+          </div>
+            <div *ngIf="dataLoadFailed" class="error-message">
+              <div>No data available for the selected IP address.</div>
+            </div>
+        </div>
+      </div>
+      <div class="col-md-12 col-lg-12">
+        <div class="row gx-2 gy-2 mt-1">
+          <div class="col-md-6 col-lg-6">
+            <div
+              class="card-transparent p-3 h-100 d-flex flex-column justify-content-between"
+            >
+              <div class="d-flex flex-row gap-2 align-items-center">
+                <div class="pi pi-shield heading-text"></div>
+                <div class="heading-text">Risk Score</div>
+              </div>
+              <div class="d-flex flex-column gap-1 mt-3">
+                <div class="large-text">{{ riskScore }}</div>
+                <div class="flex-grow-1">
+                  <p-progressBar
+                    [value]="riskScore * 10"
+                    [showValue]="false"
+                    [style]="{ position: 'relative', height: '1vh' }"
+                    tooltipStyleClass="custom-tooltip"
+                    [ngClass]="getProgressSeverityColorClass(riskScore * 10)"
+                  ></p-progressBar>
+                </div>
+              </div>
+               <div *ngIf="dataLoadFailed" class="error-message">
+              <p>No data available for the selected IP address.</p>
+            </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-6">
+            <div
+              class="card-transparent p-3 h-100 d-flex flex-column justify-content-between"
+            >
+              <div class="d-flex flex-row gap-2 align-items-center">
+                <div class="pi pi-shield heading-text"></div>
+                <div class="heading-text">Compromisability</div>
+              </div>
+              <div class="d-flex flex-column gap-1 mt-3">
+                <div class="large-text">{{ compromisibilityPercentage }}%</div>
+                <div class="flex-grow-1">
+                  <p-progressBar
+                    [value]="compromisibilityPercentage"
+                    [showValue]="false"
+                    [style]="{ position: 'relative', height: '1vh' }"
+                    tooltipStyleClass="custom-tooltip"
+                    [ngClass]="
+                      getProgressSeverityColorClass(compromisibilityPercentage)
+                    "
+                  ></p-progressBar>
+                </div>
+              </div>
+               <div *ngIf="dataLoadFailed" class="error-message">
+              <p>No data available for the selected IP address.</p>
+            </div>
+            </div>
+          </div>
+          <div class="col-md-12 col-lg-12">
+            <div
+              class="card-transparent p-3 h-100 d-flex flex-row justify-content-between align-items-center"
+            >
+              <div class="d-flex flex-row gap-2 align-items-center">
+                <div class="pi pi-shield heading-text"></div>
+                <div class="heading-text">MTTR</div>
+              </div>
+              <div class="large-text">{{ mttr }} Days</div>
+              <div *ngIf="dataLoadFailed" class="error-message align-items-center">
+                No data available for the selected IP address.
+              </div>
+           </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-8 col-lg-8">
+      <div class="row gx-2">
+        <div class="col-md-2 col-lg-2 col-sm-2 col-xl-2">
+          <div
+            class="card-transparent p-3 h-100 d-flex flex-column align-items-center justify-content-between pointer"
+            (click)="this.openDetailsPopup(this.inputIp,'KEV Count')"
+          >
+            <div class="pi pi-shield heading-text"></div>
+            <div class="heading-text text-center">
+              Known Exploited Vulnerabilities
+            </div>
+            <div class="large-text">{{ apiData?.kevCount[0]?.Count }}</div>
+            <div *ngIf="dataLoadFailed" class="error-message">
+              <p>No data available for the selected IP address.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-2 col-lg-2 col-sm-2 col-xl-2">
+          <div
+            class="card-transparent p-3 h-100 d-flex flex-column align-items-center justify-content-between pointer"
+            (click)="this.openDetailsPopup(this.inputIp,'Vulnerabilities with patches available')"
+          >
+            <div class="pi pi-shield heading-text"></div>
+            <div class="heading-text text-center">
+              Vulnerabilities with patches available
+            </div>
+            <div class="large-text">
+              {{ apiData?.patchNetCount[0]?.Count }}
+            </div>
+            <div *ngIf="dataLoadFailed" class="error-message">
+              <p>No data available for the selected IP address.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-2 col-lg-2 col-sm-2 col-xl-2">
+          <div
+            class="card-transparent p-3 h-100 d-flex flex-column align-items-center justify-content-between pointer"
+            (click)="this.openDetailsPopup(this.inputIp,'Number of CWEs')"
+          >
+            <div class="pi pi-shield heading-text"></div>
+            <div class="heading-text text-center">Number Of CWEs</div>
+            <div class="large-text">{{ apiData?.cweCount[0]?.Count }}</div>
+            <div *ngIf="dataLoadFailed" class="error-message">
+              <p>No data available for the selected IP address.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-2 col-lg-2 col-sm-2 col-xl-2">
+          <div
+            class="card-transparent p-3 h-100 d-flex flex-column align-items-center justify-content-between pointer"
+            (click)="this.openDetailsPopup(this.inputIp,'EPSS Count')"
+          >
+            <div class="pi pi-shield heading-text"></div>
+            <div class="heading-text text-center">EPSS Count</div>
+            <div class="large-text">{{ apiData?.epssCount[0]?.Count }}</div>
+            <div *ngIf="dataLoadFailed" class="error-message">
+              <p>No data available for the selected IP address.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-2 col-lg-2 col-sm-2 col-xl-2">
+          <div
+            class="card-transparent p-3 h-100 d-flex flex-column align-items-center justify-content-between pointer"
+            (click)="this.openDetailsPopup(this.inputIp,'Exploit Code')"
+          >
+            <div class="pi pi-shield heading-text"></div>
+            <div class="heading-text text-center">Exploit Count</div>
+            <div class="large-text">
+              {{ apiData?.exploitDbMapVUlCount[0]?.Count }}
+            </div>
+            <div *ngIf="dataLoadFailed" class="error-message">
+              <p>No data available for the selected IP address.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-2 col-lg-2 col-sm-2 col-xl-2">
+          <div
+            class="card-transparent p-3 h-100"
+            class="card-transparent p-3 h-100 d-flex flex-column align-items-center justify-content-between pointer"
+            (click)="this.openDetailsPopup(this.inputIp,'Ransomware Count')"
+          >
+            <div class="pi pi-shield heading-text"></div>
+            <div class="heading-text text-center">Ransomware Count</div>
+            <div class="large-text">
+              {{ apiData?.ransomwareNetCount[0]?.Count }}
+            </div>
+            <div *ngIf="dataLoadFailed" class="error-message">
+              <p>No data available for the selected IP address.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row mt-2 gx-2 card-transparent-no-border">
+        <div class="d-flex flex-row justify-content-between align-items-center">
+          <div class="heading-text">TTP details for IP - {{ inputIp }}</div>
+          <div class="ey-search-container">
+            <i class="pi pi-search ey-search-icon"></i>
+            <input
+              type="text"
+              class="ey-search-input"
+              placeholder="Search by tactic"
+              [(ngModel)]="tacticSearch"
+            />
+          </div>
+        </div>
+        <div class="max-height-card row gx-2">
+          <div
+            *ngIf="ttpLoading || ttpError" 
+            class="d-flex justify-content-center align-items-center w-100" 
+            style="height:200px"
+          >
+            <div class="ey-loader text-center">
+                <ng-container *ngIf="ttpLoading && !ttpError">
+                  <div class="ey-spinner"></div>
+                  <p class="sub-value-text"> Loading... </p>
+                </ng-container>
+
+                <ng-container *ngIf="ttpError">
+                  <p class="large-text">Data not available</p>
+                </ng-container>
+              </div>
+            </div>
+            <ng-container *ngIf="!ttpLoading">
+              <div
+                class="col-md-4 col-lg-4 col-sm-4 mt-2"
+                *ngFor="let tactic of filteredTactics()"
+              >
+                <div class="card-transparent p-2 h-100">
+                  <div class="heading-text mb-2 font-bold">{{ tactic.tactic }}</div>
+                  <div
+                    *ngFor="let group of tactic.grouped"
+                    class="mb-2 card-neutral-00"
+                  >
+                    <div class="d-flex flex-column gap-1 mb-2">
+                      <span class="heading-text">Attack technique :</span>
+                      <div class="d-flex flex-row gap-2">
+                        <span class="heading-text">{{
+                          group.attackTacticName
+                        }}</span>
+                        <span class="attack-pill pl-2 pr-2 sub-value-text">
+                          {{ group.attackTechniqueId }}
+                        </span>
+                      </div>
+                    </div>
+                    <div class="d-flex flex-column gap-1 mb-2">
+                      <span class="heading-text">Defence Technique :</span>
+                      <div class="d-flex flex-row gap-2">
+                        <span class="heading-text">{{
+                          group.DefendTacticName
+                        }}</span>
+                        <span class="defence-pill pl-2 pr-2 sub-value-text">
+                          {{ group.DefendTechniqueId }}
+                        </span>
+                      </div>
+                    </div>
+                    <div class="d-flex flex-column gap-1">
+                      <span class="heading-text">CVEs</span>
+                      <div class="d-flex flex-row flex-wrap gap-2 max-height-cve">
+                        <span
+                          *ngFor="let cve of group.cves"
+                          class="cve-pill sub-value-text"
+                          pTooltip="{{ cve.CveId }}"
+                          tooltipPosition="top"
+                        >
+                          {{ cve.CveId }}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </ng-container>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<p-toast key="collectiveVulnCount" position="top-right"></p-toast>
+<p-toast key="attackDetails" position="top-right"></p-toast>

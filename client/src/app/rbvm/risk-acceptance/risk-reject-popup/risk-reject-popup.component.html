@@ -1,0 +1,71 @@
+<div class="margin-sm margin-top-sm">
+  <div class="flex align-items-center sticky justify-content-center">
+    <div class="flex align-items-center justify-content-center col-2 header">
+      IP Address
+    </div>
+    <div
+      *ngIf="riskAcceptedFor === 'vulnerability'"
+      class="flex align-items-center justify-content-center col-5 header"
+    >
+      Vulnerability Title
+    </div>
+
+    <div class="flex align-items-center justify-content-center col-5 header">
+      Feedback
+    </div>
+  </div>
+
+  <form [formGroup]="rejectForm" (ngSubmit)="submit()">
+    <ng-container *ngIf="rejectForm">
+      <div formArrayName="records">
+        <div *ngFor="let data of records.controls; let idx = index">
+          <div [formGroupName]="idx" class="flex flex-column margin-top-sm">
+            <div class="flex align-items-center justify-content-center">
+              <div
+                class="col-2 justify-content-center flex justify-content-center"
+              >
+                {{ display(data, "ip") }}
+              </div>
+              <div
+                class="cal col-5 justify-content-center flex"
+                *ngIf="riskAcceptedFor === 'vulnerability'"
+              >
+                {{ display(data, "vulnerability") }}
+              </div>
+
+              <div class="col-5">
+                <div class="flex">
+                  <input
+                    pInputText
+                    placeholder="Feedback"
+                    formControlName="Feedback"
+                    class="full-width"
+                  />
+                </div>
+                <span
+                  *ngIf="
+                    submitted && data.get('Feedback')?.hasError('required')
+                  "
+                  class="error-message"
+                >
+                  Feedback is Mandatory
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+  </form>
+</div>
+<div class="flex margin-top-sm">
+  <button
+    pButton
+    type="button"
+    severity="secondary"
+    class="ey-primary-button center"
+    (click)="submit()"
+  >
+    Submit
+  </button>
+</div>

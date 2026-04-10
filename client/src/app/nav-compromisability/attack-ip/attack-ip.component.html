@@ -1,0 +1,547 @@
+<!-- <div class="container">
+  <div class="graph-wrapper">
+    <div class="side-panel left-panel" *ngIf="sourceIpData">
+      <div class="flex flex-row gap-1 title-card align-items-center">
+        <div class="value">
+          Destination IP Details - {{ sourceIpData.IpAddress }}
+        </div>
+      </div>
+
+      <div class="cve-card">
+        <p><strong>IP Address:</strong> {{ sourceIpData.IpAddress }}</p>
+        <p><strong>MTTC:</strong> {{ sourceIpData.MTTCDays }} days</p>
+        <p>
+          <strong>Compromisibility Probability%:</strong>
+          {{ sourceIpData.compromisibilityProbabilityPercentage }}%
+        </p>
+        <p><strong>Severity:</strong> {{ sourceIpData.severity }}</p>
+        <p *ngIf="sourceIpData && sourceIpData.exploitCount != null">
+          <strong>Exploit Code Count:</strong> {{ sourceIpData.exploitCount }}
+        </p>
+
+        <p><strong>Hops:</strong> {{ hops }}</p>
+      </div>
+      <div *ngIf="sourceIpData?.exploitableCodeList?.length">
+        <div class="title mb-1 mt-2">Exploitable Code Snippets</div>
+        <div
+          class="exploitable-card mt-2"
+          *ngFor="let code of sourceIpData.exploitableCodeList"
+        >
+          <pre class="code-snippet pointer" (click)="showFullScreen(code)">{{
+            code
+          }}</pre>
+        </div>
+      </div>
+
+      <div class="flex flex-column gap-1">
+        <div class="title mb-1 mt-2">CVEs</div>
+        <div
+          *ngIf="sourceIpData.cveIDs"
+          class="grid flex flex-row justify-content-center cve"
+        >
+          <div class="label" *ngFor="let cve of sourceIpData.cveIDs.split(',')">
+            {{ cve }}
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-column gap-1 mt-2">
+        <div class="title mb-1 mt-2">Attack Techniques</div>
+        <div *ngIf="sourceIpData.attackTechniqueName">
+          <div
+            *ngFor="
+              let technique of sourceIpData.attackTechniqueName.split(',')
+            "
+          >
+            <div class="flex flex-row align-items-center gap-1">
+              <div class="attack-circle"></div>
+              <div class="value">{{ technique }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-column gap-1 mt-2">
+        <div class="title mb-1 mt-2">Attack Tactics</div>
+        <div *ngIf="sourceIpData.attackTacticName">
+          <div *ngFor="let tactic of sourceIpData.attackTacticName.split(',')">
+            <div class="flex flex-row align-items-center gap-1">
+              <div class="attack-circle"></div>
+              <div class="value">{{ tactic }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-column gap-1">
+        <div class="title mb-1 mt-2">Defence Tactics</div>
+        <div *ngIf="sourceIpData.defendTacticName">
+          <div *ngFor="let tactic of sourceIpData.defendTacticName.split(',')">
+            <div class="flex flex-row align-items-center gap-1">
+              <div class="defend-circle"></div>
+              <div class="value">{{ tactic }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-column gap-1">
+        <div class="title mb-1 mt-2">Defence Technique</div>
+        <div *ngIf="sourceIpData.defendTechniqueName">
+          <div
+            *ngFor="
+              let technique of sourceIpData.defendTechniqueName.split(',')
+            "
+          >
+            <div class="flex flex-row align-items-center gap-1">
+              <div class="defend-circle"></div>
+              <div class="value">{{ technique }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-button-wrapper" *ngIf="zoomedIn">
+      <button class="nav-button" (click)="goToPreviousNode()">
+        <i class="pi pi-angle-left icon"></i>
+        <span class="label">Previous</span>
+      </button>
+
+      <button class="nav-button" (click)="goToNextNode()">
+        <span class="label">Next</span>
+        <i class="pi pi-angle-right icon"></i>
+      </button>
+    </div>
+
+    <div #chart class="chart-container">
+      <div *ngIf="promptVisible" class="navigation-prompt">
+        Press Esc to exit.
+      </div>
+
+      <div class="graph-padding-wrapper">
+        <div id="graph"></div>
+      </div>
+    </div>
+    <div class="side-panel right-panel" *ngIf="data">
+      <div class="flex flex-row gap-1 title-card align-items-center">
+        <div class="value">Asset Information for IP - {{ data.IpAddress }}</div>
+        <div (click)="close()" class="value flex justify-content-end pointer">
+          <i class="pi pi-times-circle close-icon"></i>
+        </div>
+      </div>
+      <ng-container *ngIf="!data.message; else noTtpBlock">
+        <div class="cve-card">
+          <p><strong>IP Address:</strong> {{ data.IpAddress }}</p>
+          <p><strong>MTTC:</strong> {{ data.MTTCDays }} days</p>
+          <p>
+            <strong>Compromisibility Probability%:</strong>
+            {{ data.compromisibilityProbabilityPercentage }}%
+          </p>
+          <p><strong>Severity:</strong> {{ data.severity }}</p>
+          <p *ngIf="sourceIpData && sourceIpData.exploitCount != null">
+            <strong>Exploit Code Count:</strong> {{ sourceIpData.exploitCount }}
+          </p>
+          <p *ngIf="data.IpAddress === sourceIP">
+            <strong>Hops:</strong> {{ hops }}
+          </p>
+        </div>
+        <div class="flex flex-column gap-1">
+          <div class="title mb-1 mt-2">CVEs</div>
+          <div
+            *ngIf="data.cveIDs"
+            class="grid flex flex-row justify-content-center cve"
+          >
+            <div class="label" *ngFor="let cve of data.cveIDs.split(',')">
+              {{ cve }}
+            </div>
+          </div>
+        </div>
+        <div *ngIf="sourceIpData?.exploitableCodeList?.length">
+          <div class="title mb-1 mt-2">Exploitable Code Snippets</div>
+          <div
+            class="exploitable-card mt-2"
+            *ngFor="let code of sourceIpData.exploitableCodeList"
+          >
+            <p-dialog
+              [(visible)]="fullScreenCodeVisible"
+              [modal]="true"
+              [style]="{ width: '80vw', height: '80vh' }"
+              [baseZIndex]="10000"
+              header="Exploitable Code Snippet"
+              [closable]="true"
+              [resizable]="true"
+              [draggable]="true"
+            >
+              <pre
+                style="
+                  white-space: pre-wrap;
+                  font-size: 13px;
+                  overflow: auto;
+                  max-height: 70vh;
+                "
+              >
+                {{ selectedCodeSnippet }}
+              </pre
+              >
+            </p-dialog>
+            <p-dialog
+              [(visible)]="fullScreenCodeVisible"
+              [modal]="true"
+              [style]="{ width: '80vw', height: '80vh' }"
+              [baseZIndex]="10000"
+              header="Exploitable Code Snippet"
+              [closable]="true"
+              [resizable]="true"
+              [draggable]="true"
+            >
+              <pre
+                style="
+                  white-space: pre-wrap;
+                  font-size: 13px;
+                  overflow: auto;
+                  max-height: 70vh;
+                "
+                >{{ selectedCodeSnippet }}
+                </pre
+              >
+            </p-dialog>
+
+            <pre class="code-snippet pointer" (click)="showFullScreen(code)">{{
+              code
+            }}</pre>
+          </div>
+        </div>
+
+        <div class="flex flex-column gap-1 mt-2">
+          <div class="title mb-1 mt-2">Attack Techniques</div>
+          <div *ngIf="data.attackTechniqueName">
+            <div *ngFor="let technique of data.attackTechniqueName.split(',')">
+              <div class="flex flex-row align-items-center gap-1">
+                <div class="attack-circle"></div>
+                <div class="value">{{ technique }}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="flex flex-column gap-1 mt-2">
+          <div class="title mb-1 mt-2">Attack Tactics</div>
+          <div *ngIf="data.attackTacticName">
+            <div *ngFor="let tactic of data.attackTacticName.split(',')">
+              <div class="flex flex-row align-items-center gap-1">
+                <div class="attack-circle"></div>
+                <div class="value">{{ tactic }}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="flex flex-column gap-1">
+          <div class="title mb-1 mt-2">Defence Tactics</div>
+          <div *ngIf="data.defendTacticName">
+            <div *ngFor="let tactic of data.defendTacticName.split(',')">
+              <div class="flex flex-row align-items-center gap-1">
+                <div class="defend-circle"></div>
+                <div class="value">{{ tactic }}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="flex flex-column gap-1">
+          <div class="title mb-1 mt-2">Defence Technique</div>
+          <div *ngIf="data.defendTechniqueName">
+            <div *ngFor="let technique of data.defendTechniqueName.split(',')">
+              <div class="flex flex-row align-items-center gap-1">
+                <div class="defend-circle"></div>
+                <div class="value">{{ technique }}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </ng-container>
+
+      <ng-template #noTtpBlock>
+        <div class="no-data-message mt-3">
+          No TTP details found for IP: <strong>{{ data.IpAddress }}</strong>
+        </div>
+      </ng-template>
+    </div>
+  </div>
+  <p-toast key="graph" position="top-right"></p-toast>
+</div> -->
+
+<div class="container-fluid">
+  <div class="d-flex flex-row gap-2">
+    <div
+      class="ey-search-container"
+      [ngClass]="{ focused: isFocused1, hovered: isHovered1 }"
+      (mouseenter)="isHovered1 = true"
+      (mouseleave)="isHovered1 = false"
+    >
+      <input
+        type="text"
+        class="ey-search-input"
+        placeholder="Source IP"
+        [(ngModel)]="destinationIP"
+        (focus)="isFocused1 = true"
+        (blur)="isFocused1 = false"
+        (keydown.enter)="generatePathGraph()"
+      />
+    </div>
+    <div
+      class="ey-search-container"
+      [ngClass]="{ focused: isFocused2, hovered: isHovered2 }"
+      (mouseenter)="isHovered2 = true"
+      (mouseleave)="isHovered2 = false"
+    >
+      <input
+        type="text"
+        class="ey-search-input"
+        placeholder="Destination IP"
+        [(ngModel)]="sourceIP"
+        (focus)="isFocused2 = true"
+        (blur)="isFocused2 = false"
+        (keydown.enter)="generatePathGraph()"
+      />
+    </div>
+    <div
+      class="ey-search-container pointer"
+      (click)="generatePathGraph()"
+      aria-label="Search"
+    >
+      <span class="pi pi-search"></span>
+    </div>
+  </div>
+</div>
+
+<div class="container-fluid mt-2">
+  <div #chart class="parent-container card-transparent">
+    <div id="graph-container" class="graph-container"></div>
+  </div>
+</div>
+
+<div class="container-fluid mt-1">
+  <div class="col-md-12 col-lg-12 col-sm-12 col-xl-12">
+    <div class="card-neutral-00">
+      <div class="row gx-2" *ngIf="sourceIpData">
+        <div class="col-md-2 col-lg-2 col-sm-2 col-xl-2">
+          <div class="d-flex flex-column gap-1">
+            <div class="heading-text">Destination IP Details</div>
+            <div class="card-dark">
+              <div class="d-flex flex-row align-items-center gap-2">
+                <p-knob
+                  *ngIf="
+                    sourceIpData?.compromisibilityProbabilityPercentage != null
+                  "
+                  [(ngModel)]="
+                    sourceIpData.compromisibilityProbabilityPercentage
+                  "
+                  [strokeWidth]="8"
+                  [readonly]="true"
+                  [valueColor]="
+                    getColorByCompromisability(
+                      sourceIpData.compromisibilityProbabilityPercentage
+                    )
+                  "
+                  rangeColor="#23232f"
+                  [size]="60"
+                  [valueTemplate]="'{value}%'"
+                />
+                <div class="heading-text">Compromisibility Probability%</div>
+              </div>
+            </div>
+            <div class="card-dark">
+              <div
+                class="d-flex flex-row align-items-center justify-content-between p-1"
+              >
+                <div class="heading-text">MTTC</div>
+                <div class="heading-text">{{ sourceIpData?.MTTCDays }}</div>
+              </div>
+            </div>
+            <div class="card-dark">
+              <div
+                class="d-flex flex-row align-items-center justify-content-between p-1"
+              >
+                <div class="heading-text">Exploit Code Count</div>
+                <div class="heading-text">{{ sourceIpData?.exploitCount }}</div>
+              </div>
+            </div>
+            <div class="d-flex flex-row gap-2">
+              <div class="card-dark w-50">
+                <div
+                  class="d-flex flex-column align-items-center justify-content-between p-1"
+                >
+                  <div class="heading-text">Severity</div>
+                  <div class="heading-text">{{ sourceIpData?.severity }}</div>
+                </div>
+              </div>
+              <div class="card-dark w-50">
+                <div
+                  class="d-flex flex-column align-items-center justify-content-between p-1"
+                >
+                  <div class="heading-text">Hops</div>
+                  <div class="heading-text">{{ hops }}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-2 col-lg-2 col-sm-2 col-xl-2">
+          <div class="d-flex flex-column gap-2">
+            <div
+              class="ip-card d-flex text-center justify-content-between align-items-center"
+            >
+              <div class="heading-text">IP Address</div>
+              <div class="heading-text">{{ sourceIpData?.IpAddress }}</div>
+            </div>
+            <div *ngIf="sourceIpData?.exploitableCodeList?.length">
+              <div class="title mb-1 mt-2">Exploitable Code Snippets</div>
+              <div
+                class="exploitable-card mt-2"
+                *ngFor="let code of sourceIpData?.exploitableCodeList"
+              >
+                <pre
+                  class="code-snippet pointer"
+                  (click)="showFullScreen(code)"
+                  >{{ code }}</pre
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-2 col-lg-2 col-sm-2 col-xl-2">
+          <div class="d-flex flex-column gap-1">
+            <div class="value-text mb-1">CVE ID's</div>
+            <div *ngIf="sourceIpData?.cveIDs">
+              <div class="row gx-2 max-height-card">
+                <div
+                  class="col-lg-6 col-sm-4 col-md-3 col-lg-2"
+                  *ngFor="let cve of sourceIpData?.cveIDs.split(',')"
+                >
+                  <a
+                    class="sub-card-neutral-00 sub-value-text px-1 py-1 d-block text-center text-decoration-none"
+                  >
+                    {{ cve }}
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3 col-lg-3 col-sm-3 col-xl-3">
+          <div class="d-flex flex-column gap-1">
+            <div class="value-text mb-1">Attack Techniques</div>
+            <div *ngIf="sourceIpData.attackTechniqueName">
+              <div class="p-2 max-height-attack">
+                <div
+                  *ngFor="
+                    let technique of sourceIpData.attackTechniqueName.split(',')
+                  "
+                >
+                  <div class="d-flex flex-row gap-1 align-items-center">
+                    <div class="attack"></div>
+                    <div
+                      class="sub-value-text px-1 d-block text-decoration-none text-truncate"
+                      pTooltip="{{ technique }}"
+                      tooltipPosition="top"
+                    >
+                      {{ technique }}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="value-text mb-1">Attack Tactics</div>
+            <div *ngIf="sourceIpData.attackTacticName">
+              <div class="p-2 max-height-attack">
+                <div
+                  *ngFor="
+                    let tactic of sourceIpData.attackTacticName.split(',')
+                  "
+                >
+                  <div class="d-flex flex-row gap-1 align-items-center">
+                    <div class="attack"></div>
+                    <div
+                      class="sub-value-text px-1 d-block text-decoration-none text-truncate"
+                      pTooltip="{{ tactic }}"
+                      tooltipPosition="top"
+                    >
+                      {{ tactic }}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3 col-lg-3 col-sm-3 col-xl-3">
+          <div class="d-flex flex-column gap-1">
+            <div class="value-text mb-1">Defend Techniques</div>
+            <div *ngIf="sourceIpData.defendTechniqueName">
+              <div class="p-2 max-height-attack">
+                <div
+                  *ngFor="
+                    let technique of sourceIpData.defendTechniqueName.split(',')
+                  "
+                >
+                  <div class="d-flex flex-row gap-1 align-items-center">
+                    <div class="defend"></div>
+                    <div
+                      class="sub-value-text px-1 d-block text-decoration-none text-truncate"
+                      pTooltip="{{ technique }}"
+                      tooltipPosition="top"
+                    >
+                      {{ technique }}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="value-text mb-1">Defend Tactics</div>
+            <div *ngIf="sourceIpData.defendTacticName">
+              <div class="p-2 max-height-attack">
+                <div
+                  *ngFor="
+                    let tactic of sourceIpData.defendTacticName.split(',')
+                  "
+                >
+                  <div class="d-flex flex-row gap-1 align-items-center">
+                    <div class="defend"></div>
+                    <div
+                      class="sub-value-text px-1 d-block text-decoration-none text-truncate"
+                      pTooltip="{{ tactic }}"
+                      tooltipPosition="top"
+                    >
+                      {{ tactic }}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<p-dialog
+  [(visible)]="fullScreenCodeVisible"
+  [modal]="true"
+  [baseZIndex]="10000"
+  header="Exploitable Code Snippet"
+  [closable]="true"
+  [resizable]="true"
+  [draggable]="true"
+>
+  <pre
+    style="
+      white-space: pre-wrap;
+      font-size: 13px;
+      overflow: auto;
+      max-height: 70vh;
+    "
+  >
+                {{ selectedCodeSnippet }}
+              </pre
+  >
+</p-dialog>

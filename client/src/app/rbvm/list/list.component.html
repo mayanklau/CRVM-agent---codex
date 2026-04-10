@@ -1,0 +1,425 @@
+<div class="container-fluid">
+  <div class="row gx-2 gy-2">
+    <div
+      class="d-flex flex-row justify-content-between align-items-center flex-wrap gap-2"
+    >
+      <div *ngIf="!crossButton">
+        <span class="large-text font-bold">{{ listTitle }}</span>
+      </div>
+      <div class="d-flex flex-row gap-2 align-items-center" *ngIf="crossButton">
+        <button
+          pButton
+          type="button"
+          class="ey-primary-button"
+          aria-label="Back to List"
+          (click)="backToList()"
+        >
+          Back to List
+        </button>
+      </div>
+      <div
+        class="d-flex flex-row gap-2 align-items-center flex-wrap"
+        *ngIf="!crossButton"
+      >
+        <app-list-search
+          [listType]="type"
+          [zoneId]="zoneId"
+          [scannerId]="scannerId"
+          (search)="onListSearch($event)"
+          (clear)="onListSearchClear()"
+        ></app-list-search>
+        <p-dropdown
+          [options]="fields"
+          [(ngModel)]="selectedFields"
+          optionLabel="name"
+          placeholder="Select Field"
+          [showClear]="true"
+          appendTo="body"
+          (onChange)="onChangeField($event)"
+          (onClear)="onClearField()"
+          ariaLabel="Select sort field"
+        >
+        </p-dropdown>
+        <p-dropdown
+          [options]="orderBy"
+          [(ngModel)]="selectedOrder"
+          optionLabel="name"
+          placeholder="Select Order"
+          [showClear]="true"
+          appendTo="body"
+          (onChange)="onChangeField($event)"
+          (onClear)="onClearField()"
+          ariaLabel="Select sort order"
+        >
+        </p-dropdown>
+        <p-menu
+          #menu [model]="downloadItems" 
+          [popup]="true" 
+          appendTo="body" 
+          aria-label="Download options menu"
+        ></p-menu>
+        <button
+          type="button"
+          class="ey-secondary-button d-flex flex-row gap-1 align-items-center pointer"
+          aria-label="More options"
+          aria-haspopup="true"
+          (click)="menu.toggle($event)"
+          (keydown.enter)="menu.toggle($event)"
+          (keydown.space)="menu.toggle($event)"
+        >
+          <i class="pi pi-ellipsis-v value-text" aria-hidden="true"></i>
+        </button>
+        <div *ngIf="!showCheckBoxes">
+          <button
+            pButton
+            type="button"
+            severity="secondary"
+            class="ey-primary-button"
+            aria-label="Create Incident"
+            (click)="showCheckBox()"
+          >
+            Raise Incident
+          </button>
+        </div>
+        <div *ngIf="showCheckBoxes">
+          <button
+            pButton
+            type="button"
+            severity="secondary"
+            class="ey-primary-button"
+            aria-label="Create Ticket"
+            (click)="showPopup()"
+          >
+            Create Incident
+          </button>
+        </div>
+        <div *ngIf="commonService.isEmpty(selectedRecords) && showRa">
+          <button
+            pButton
+            type="button"
+            severity="secondary"
+            class="ey-primary-button"
+            aria-label="Accept Risk"
+            (click)="showRiskPopup()"
+          >
+            Accept Risk
+          </button>
+        </div>
+        <button
+          pButton
+          type="button"
+          severity="secondary"
+          class="ey-secondary-button"
+          aria-label="Close panel"
+          (click)="goBack()"
+        >
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+<ng-container *ngIf="type === 'vuln-severity' || type === 'unique-vuln'">
+  <div class="justify-content-center barchart flex">
+    <div class="custom-graphic mb-2">
+      <div class="custom-row" *ngFor="let bar of chartData">
+        <div class="custom-chart">
+          <span
+             *ngFor="let category of bar.categories; let first = first; let last = last"
+            class="custom-block ptr"
+            role="button"
+            tabindex="0"
+            [style.width]="category.width + '%'"
+            [attr.title]="category.name"
+            [attr.aria-label]="category.name + ': ' + category.value"
+            [ngStyle]="{
+              'background-color': category.color,
+              'border-radius': first ? '10px 0 0 10px' : last ? '0 10px 10px 0' : '0',
+              height: '2vh'
+            }"
+            (click)="handleLabelSelect({ Severity: category.name, Count: category.value })"
+            (keydown.enter)="handleLabelSelect({ Severity: category.name, Count: category.value })"
+            (keydown.space)="handleLabelSelect({ Severity: category.name, Count: category.value })"
+          >
+            <span class="custom-value">{{ category.value }}</span>
+          </span>
+        </div>
+      </div>
+      <div class="custom-x-axis blk">
+        <ul class="custom-legend flex flex-row justify-content-center">
+          <div class="chart-container justify-content-center gap-1">
+            <div
+              class="label-container pointer"
+              *ngFor="let data of parameterData; let i = index"
+              role="button"
+              tabindex="0"
+              [attr.aria-label]="data.Severity + ': ' + data.Count + ' items'"
+              [attr.aria-pressed]="data.Severity === pathParam"
+              (click)="handleLabelSelect(data)"
+              (keydown.enter)="handleLabelSelect(data)"
+              (keydown.space)="handleLabelSelect(data)"
+              [ngClass]="{ clicked: data.Severity === pathParam }"
+            >
+              <div class="flex flex-row align-items-center gap-2">
+                <div
+                  class="dot"
+                  [style.background-color]="getDotColor(data.Severity)"
+                  aria-hidden="true"
+                ></div>
+                <div class="value-text">{{ data.Severity }} :</div>
+                <div class="value-text">{{ data.Count }}</div>
+              </div>
+            </div>
+          </div>
+          <div
+            class="label-container pointer"
+            role="button"
+            tabindex="0"
+            [attr.aria-label]="'Total: ' + totalCount + ' items'"
+            [attr.aria-pressed]="selectedData === 'total'"
+            (click)="handleLabelSelect('total')"
+            (keydown.enter)="handleLabelSelect('total')"
+            (keydown.space)="handleLabelSelect('total')"
+            [ngClass]="{ clicked: selectedData === 'total' }"
+          >
+            <div class="flex flex-row align-items-center gap-2">
+              <div class="dot" aria-hidden="true"></div>
+              <div class="value-text">Total :</div>
+              <div class="value-text">{{ totalCount }}</div>
+            </div>
+          </div>
+        </ul>
+      </div>
+    </div>
+  </div>
+</ng-container>
+
+<ng-container *ngIf="!showDetails && type != 'aes'">
+  <div class="container-fluid mt-2">
+    <div (scroll)="onScroll($event)" class="scroll-div">
+      <p-table
+        [value]="listData"
+        [(selection)]="selectedPatches"
+        selectionMode="multiple"
+        [responsive]="true"
+        [resizableColumns]="true"
+        [scrollable]="true"
+        responsiveLayout="scroll"
+        [sortMode]="'multiple'"
+      >
+        <ng-template pTemplate="header">
+          <tr>
+            <th
+              *ngIf="showRa"
+              pResizableColumn
+              style="width: 1%"
+              class="sticky-header"
+            >
+              RA
+            </th>
+            <th pResizableColumn scope="col" style="width: 1%" *ngIf="showCheckBoxes">
+              <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
+            </th>
+            <th
+              pResizableColumn
+              scope="col"
+              style="width: 10%"
+              *ngFor="let header of model[type].tableHeaders"
+              pSortableColumn="{{ header.tableHeader | removeWhitespace }}"
+              [ngStyle]="getHeaderStyle(header.tableHeader)"
+            >
+              {{ header.tableHeader }}
+            </th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-product let-rowIndex="rowIndex">
+          <tr pSelectableRow>
+            <td *ngIf="showRa">
+              <p-checkbox
+                (onChange)="selectRA(rowIndex, $event)"
+                [value]="rowIndex"
+              />
+            </td>
+            <td *ngIf="showCheckBoxes" pSelectableRow>
+              <p-tableCheckbox
+                [value]="product"
+                pSelectableRowCheckbox
+                [attr.aria-label]="'Select row ' + (rowIndex + 1)"
+              ></p-tableCheckbox>
+            </td>
+            <td *ngFor="let data of model[type].tableDetails">
+              <span *ngIf="data.icon">
+                <i
+                  class="sub-value-text fa-solid fa-gauge mr-1"
+                  [ngClass]="commonService.getClass(product[data.tableDetail])"
+                  aria-hidden="true"
+                ></i>
+                {{ product[data.tableDetail] }}
+              </span>
+              <span *ngIf="data.type == 'bar'">
+                <ngx-barcode6
+                  [bc-format]="'CODE128'"
+                  [bc-value]="product[data.tableDetail]"
+                  bc-text-align="center"
+                  bc-text-position="bottom"
+                  [bc-width]="1"
+                  [bc-height]="20"
+                  role="img"
+                  [attr.aria-label]="'Barcode for: ' + product[data.tableDetail]"
+                ></ngx-barcode6>
+              </span>
+              <span *ngIf="!data.icon && data.type != 'tag'">
+                {{ product[data.tableDetail] }}
+              </span>
+              <span
+                *ngIf="data.type == 'tag'"
+                class="pointer underlineOnHover link"
+                role="link"
+                tabindex="0"
+                [attr.aria-label]="product[data.tableDetail]"
+                (click)="routeToDetail(product, data.cve, data.tableDetail)"
+                (keydown.enter)="routeToDetail(product, data.cve, data.tableDetail)"
+                (keydown.space)="routeToDetail(product, data.cve, data.tableDetail)"
+              >
+                {{ product[data.tableDetail] }}
+              </span>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </div>
+  </div>
+</ng-container>
+
+<ng-container *ngIf="!showDetails && type == 'aes'">
+  <div class="container-fluid mt-2">
+    <div (scroll)="onScroll($event)" class="scroll-div">
+      <p-table
+        [value]="listData"
+        responsiveLayout="scroll"
+        [resizableColumns]="true"
+        [(selection)]="selectedPatches"
+        selectionMode="multiple"
+        [responsive]="true"
+      >
+        <ng-template pTemplate="header">
+          <tr>
+            <th
+              pResizableColumn
+              scope="col"
+              *ngFor="let header of model[type].tableHeaders"
+              class="sticky-header"
+              style="width: 3%"
+              [ngStyle]="getHeaderStyle(header.tableHeader)"
+            >
+              {{ header.tableHeader }}
+            </th>
+            <th
+              pResizableColumn
+              scope="col"
+              style="width: 1%"
+              *ngIf="type === 'aes'"
+              class="sticky-header"
+            >
+              RA
+            </th>
+            <th
+              pResizableColumn
+              scope="col"
+              style="width: 3%"
+              *ngIf="showCheckBoxes"
+              class="sticky-header"
+            >
+              <p-tableHeaderCheckbox />Ticket
+            </th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-product let-rowIndex="rowIndex">
+          <tr>
+            <td *ngFor="let data of model[type].tableDetails">
+              <span *ngIf="data.icon" [ngClass]="commonService.getClass(product[data.tableDetail])">
+                <i class="fa-solid fa-gauge" aria-hidden="true"></i>
+                {{ product[data.tableDetail] }}
+              </span>
+              <span *ngIf="data.type == 'bar'">
+                <ngx-barcode6
+                  [bc-format]="'CODE128'"
+                  [bc-value]="product[data.tableDetail]"
+                  bc-text-align="center"
+                  bc-text-position="bottom"
+                  [bc-width]="1"
+                  [bc-height]="20"
+                  role="img"
+                  [attr.aria-label]="'Barcode for: ' + product[data.tableDetail]"
+                >
+                </ngx-barcode6>
+              </span>
+              <span *ngIf="!data.icon">
+                {{ data.type != "tag" ? product[data.tableDetail] : "" }}
+              </span>
+              <span
+                *ngIf="data.type == 'tag'"
+                class="pointer underlineOnHover link"
+                role="link"
+                tabindex="0"
+                [attr.aria-label]="product[data.tableDetail]"
+                (click)="routeToDetail(product, data.cve, data.tableDetail)"
+                (keydown.enter)="routeToDetail(product, data.cve, data.tableDetail)"
+                (keydown.space)="routeToDetail(product, data.cve, data.tableDetail)"
+              >
+                {{ product[data.tableDetail] }}
+              </span>
+            </td>
+            <td>
+              <p-checkbox
+                (onChange)="selectRA(rowIndex, $event)"
+                [value]="rowIndex"
+                [attr.aria-label]="'Select row ' + (rowIndex + 1) + ' for risk acceptance'"
+              />
+            </td>
+            <td *ngIf="showCheckBoxes">
+              <p-tableCheckbox
+                [value]="product"
+                [attr.aria-label]="'Select row ' + (rowIndex + 1) + ' for ticket creation'"
+              />
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </div>
+  </div>
+</ng-container>
+
+<ng-container *ngIf="showDetails">
+  <app-riskscore-landing [pathParam]="pathParam"></app-riskscore-landing>
+</ng-container>
+
+<p-sidebar *ngIf="showSidebar" [(visible)]="showSidebar" position="right">
+  <ng-template pTemplate="header">
+    <div class="sidebar-header">
+      <span class="score"><i class="fa-solid fa-bug" aria-hidden="true"></i></span>
+      <div class="sidebar-title">{{ vulnerabilityTitle }}</div>
+    </div>
+  </ng-template>
+  <ng-template pTemplate="content">
+    <app-cve-details
+      [vulnerabilityTitle]="vulnerabilityTitle"
+      [cveGroupDetails]="cveGroupDetails"
+      [ransomware]="true"
+      [exploitCode]="exploitCode"
+      [ransomwareData]="ransomwareData"
+      [attackDefend]="attackDefend"
+    ></app-cve-details>
+  </ng-template>
+</p-sidebar>
+<app-popup-component
+  *ngIf="showPopupFlag"
+  (selectedData)="onSelectedData($event)"
+></app-popup-component>
+<p-toast key="downloadToast" position="top-right"></p-toast>
+<p-toast
+  key="checkbox"
+  position="top-right"
+  role="alert"
+  aria-live="assertive"
+></p-toast>

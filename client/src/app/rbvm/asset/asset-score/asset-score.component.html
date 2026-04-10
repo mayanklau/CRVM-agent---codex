@@ -1,0 +1,301 @@
+<div class="d-flex ml-3 mt-2">
+  <div class="large-text font-bold">Inherent Risk Dashboard</div>
+  <!-- <div class="sc-card">
+    <div
+      class="flex flex-row gdownload-container gap-1"
+      (click)="downloadPDF()"
+      role="button"
+      aria-label="Download PDF"
+      (keydown.enter)="downloadPDF()"
+      tabindex="0"
+    >
+      <div class="gdownload-holder">
+        <i class="pi pi-download gdownload-btn" aria-hidden="true"></i>
+        Export
+      </div>
+    </div>
+  </div> -->
+</div>
+
+<div id="AssetRisk">
+  <div class="container-fluid mt-2">
+    <div class="row gx-2 gy-2 align-items-stretch mb-2">
+      <div class="col-md-5 col-lg-3 col-xl-3 d-flex flex-column gap-2">
+        <div class="card sub-card h-100">
+          <div class="card-body">
+            <div
+              class="d-flex gap-2 align-items-center justify-content-between"
+            >
+              <div class="heading-text">Global Impact (CIA)</div>
+              <div class="heading-text">{{ CIAGlobal }}</div>
+            </div>
+          </div>
+        </div>
+        <div class="card h-100 d-flex flex-column">
+          <div class="heading-text">Inherent Asset Risk Score</div>
+          <div
+            class="card-body d-flex flex-column justify-content-center align-items-center position-relative"
+          >
+            <div
+              echarts
+              [options]="guageOption"
+              class="gauge"
+              role="img"
+              aria-label="Gauge chart showing inherent asset risk score."
+            ></div>
+            <div class="heading-text position-absolute">
+              {{ getRiskLabel(envScore) }}
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-7 col-lg-5 col-xl-5">
+        <div class="card h-100 d-flex flex-column">
+          <div class="heading-text">CIA</div>
+          <div class="card-body max-height-card">
+            <table class="tablecard">
+              <thead>
+                <tr>
+                  <th>Impact</th>
+                  <th>Confidentiality</th>
+                  <th>Integrity</th>
+                  <th>Availability</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>API : {{ CIAapi }}</td>
+                  <td>
+                    <span
+                      class="status-circle me-1"
+                      [ngClass]="getCircleColor(apiConfidentiality)"
+                    ></span
+                    >{{ apiConfidentiality }}
+                  </td>
+                  <td>
+                    <span
+                      class="status-circle me-1"
+                      [ngClass]="getCircleColor(apiIntegrity)"
+                    ></span
+                    >{{ apiIntegrity }}
+                  </td>
+                  <td>
+                    <span
+                      class="status-circle me-1"
+                      [ngClass]="getCircleColor(apiAvailability)"
+                    ></span
+                    >{{ apiAvailability }}
+                  </td>
+                </tr>
+                <tr>
+                  <td>Database : {{ CIAdatabase }}</td>
+                  <td>
+                    <span
+                      class="status-circle me-1"
+                      [ngClass]="getCircleColor(databaseConfidentiality)"
+                    ></span
+                    >{{ databaseConfidentiality }}
+                  </td>
+                  <td>
+                    <span
+                      class="status-circle me-1"
+                      [ngClass]="getCircleColor(databaseIntegrity)"
+                    ></span
+                    >{{ databaseIntegrity }}
+                  </td>
+                  <td>
+                    <span
+                      class="status-circle me-1"
+                      [ngClass]="getCircleColor(databaseAvailability)"
+                    ></span
+                    >{{ databaseAvailability }}
+                  </td>
+                </tr>
+                <tr>
+                  <td>Data : {{ CIAdata }}</td>
+                  <td>
+                    <span
+                      class="status-circle me-1"
+                      [ngClass]="getCircleColor(dataConfidentiality)"
+                    ></span
+                    >{{ dataConfidentiality }}
+                  </td>
+                  <td>
+                    <span
+                      class="status-circle me-1"
+                      [ngClass]="getCircleColor(dataIntegrity)"
+                    ></span
+                    >{{ dataIntegrity }}
+                  </td>
+                  <td>
+                    <span
+                      class="status-circle me-1"
+                      [ngClass]="getCircleColor(dataAvailability)"
+                    ></span
+                    >{{ dataAvailability }}
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-2 col-xl-2">
+        <div class="card h-100 d-flex flex-column">
+          <div class="heading-text">Asset OS Category</div>
+          <div
+            class="card-body d-flex flex-column align-items-center gap-2 max-height-card"
+          >
+            <div
+              *ngFor="let os of OSCategoryData; let i = index"
+              class="category-card d-flex justify-content-between align-items-center w-100 h-100 pointer"
+              role="button"
+              tabindex="0"
+              (click)="OScategory(i)"
+              (keydown.enter)="OScategory(i)"
+              [attr.aria-label]="'OS Category: ' + os.key + ', ' + os.count + ' assets'"
+            >
+              <div class="heading-text">{{ os.key }}</div>
+              <div class="heading-text">{{ os.count }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-2 col-xl-2">
+        <div class="card h-100 d-flex flex-column">
+          <div class="heading-text">Asset Data Classification</div>
+          <div class="card-body d-flex flex-column align-items-center gap-2 max-height-card">
+            <div *ngFor="let item of riskClassificationData; let i = index"
+              class="category-card d-flex flex-row justify-content-between align-items-center w-100 h-100 pointer"
+              role="button" tabindex="0" (click)="riskClassificationList({ element: { index: i } })"
+              (keydown.enter)="riskClassificationList({ element: { index: i } })"
+              [attr.aria-label]="'Asset Data: ' + item?.key + ', ' + item?.count + ' items'">
+              <div class="heading-text">{{ item?.key }}</div>
+              <div class="heading-text">{{ item?.count }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="container-fluid mt-2">
+    <div class="row gx-2 gy-2 align-items-stretch mb-2">
+      <div class="col-md-6 col-lg-3 col-xl-3">
+        <div class="card h-100 d-flex flex-column">
+          <div class="d-flex justify-content-between align-items-center p-1">
+            <div class="heading-text">Hardware User Interaction</div>
+          </div>
+          <div
+            class="card-body d-flex flex-column justify-content-center align-items-center"
+          >
+            <p-chart
+              type="doughnut"
+              [data]="hardwareUserInteractionDetails"
+              [options]="pieOptions"
+              (onDataSelect)="hardwareUserInteraction($event)"
+              height="22vh"
+              width="100%"
+            ></p-chart>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3 col-xl-3">
+        <div class="card h-100 d-flex flex-column">
+          <div class="d-flex justify-content-between align-items-center p-1">
+            <div class="heading-text">Hardware Complexity</div>
+          </div>
+          <div
+            class="card-body d-flex flex-column justify-content-center gap-2 align-items-center"
+          >
+            <ng-container *ngFor="let bar of chartData">
+              <div
+                class="category-card d-flex justify-content-between align-items-center w-100 h-100 pointer"
+                role="button"
+                tabindex="0"
+                [attr.aria-label]="bar.name + ', ' + bar.value + ' assets'"
+              >
+                <div class="heading-text">{{ bar.name }}</div>
+                <div
+                  class="value-text asset-count-badge"
+                  [ngStyle]="{ 'background-color': bar.color }"
+                  (click)="hardwareComplexity(bar.name)"
+                  (keydown.enter)="hardwareComplexity(bar.name)"
+                >
+                  {{
+                    bar.value > 1
+                      ? bar.value + "  Assets"
+                      : bar.value + " Asset"
+                  }}
+                </div>
+              </div>
+            </ng-container>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3 col-xl-3">
+        <div class="card h-100 d-flex flex-column">
+          <div class="d-flex justify-content-between align-items-center p-1">
+            <div class="heading-text">Department Wise Classification</div>
+          </div>
+          <div
+            class="card-body d-flex flex-column justify-content-center align-items-center pointer"
+          >
+            <p-chart
+              type="bar"
+              [data]="departmentWiseDetails"
+              [options]="barOptions2"
+              height="22vh"
+              style="width: 100%;"
+              (onDataSelect)="departmentWiseCounts($event)"
+              aria-label="Department Line Chart"
+            />
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3 col-xl-3">
+        <div class="card h-100 d-flex flex-column">
+          <div class="d-flex justify-content-between align-items-center p-1">
+            <div class="heading-text">Asset Proximity</div>
+          </div>
+          <div
+            class="card-body d-flex flex-column justify-content-center align-items-center position-relative"
+          >
+            <p-chart
+              type="bar"
+              [data]="hardwareLocationDetails"
+              [options]="barOptions2"
+              height="22vh"
+              style="width: 100%"
+              aria-label="Asset Proximity Bar Chart"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<p-toast key="downloadToast" position="top-right"></p-toast>
+
+<div id="targetDiv" role="region" aria-labelledby="impact-list-heading">
+  <app-impact-list
+    *ngIf="impactList && !showList"
+    [type]="type"
+    [pathParam]="pathParam"
+    [parameterData]="parameterData"
+    (closeList)="hideImpactList()"
+  ></app-impact-list>
+</div>
+<div id="targetDiv" role="region" aria-labelledby="asset-list-heading">
+  <app-asset-list
+    *ngIf="showList"
+    [showDetails]="showDetails"
+    [type]="type"
+    [pathParam]="pathParam"
+    (changeDetail)="changeDetail($event)"
+    [chartDetails]="chartDetails"
+    [parameterData]="parameterData"
+    [chartType]="chartType"
+    (closeList)="hideAssetList()"
+  ></app-asset-list>
+</div>

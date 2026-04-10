@@ -1,0 +1,134 @@
+<div class="container-fluid">
+  <div class="row gx-2 gy-2">
+    <ng-container *ngFor="let threat of threatData">
+      <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+        <div class="card-primary">
+          <div class="row gy-2">
+            <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+              <div class="d-flex justify-content-start">
+                <div class="heading-text">
+                  Threat Name : {{ threat.ThreatName }}
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+              <div class="card-primary rounded">
+                <div class="row gx-2 gy-2">
+                  <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                    <div class="d-flex justify-content-between align-items-center">
+                      <div class="heading-text">
+                        SLE (Single Loss Expectancy)
+                      </div>
+                      <div class="heading-text">
+                        $ {{ threat.SleB | formatNumberShort }}
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                    <div class="d-flex justify-content-between align-items-center">
+                      <div class="heading-text">
+                        ALE (Annual Loss Expectancy)
+                      </div>
+                      <div class="heading-text">
+                        $ {{ threat.ALEBefore | formatNumberShort }}
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                    <div class="d-flex flex-row justify-content-between">
+                      <div class="d-flex justify-content-start align-items-center">
+                        <div class="heading-text">
+                          Proability
+                        </div>
+                      </div>
+                      <div class="card-border-orange d-flex justify-content-center align-items-center w-50">
+                        <div class="value-text font-orange">
+                          {{ threat.Probability }}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                    <div class="d-flex flex-row justify-content-between">
+                      <div class="d-flex justify-content-start align-items-center">
+                        <div class="heading-text">
+                          Impact
+                        </div>
+                      </div>
+                      <div class="card-blue-op-32 d-flex justify-content-center align-items-center w-50">
+                        <div class="sub-value-text font-blue-300">
+                          {{ threat.Impact }}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                    <div class="row gx-2">
+                      <div class="col-sm-4 col-md-4 col-lg-4 col-xl-4">
+                        <div class="d-flex justify-content-center align-items-center flex-column">
+                          <div class="heading-text">
+                            Risk Score
+                          </div>
+                          <div class="d-flex flex-row justify-content-between align-items-center position-relative mt-3">
+                            <p-knob
+                              [ngModel]="getKnobValue(threat)"
+                              [strokeWidth]="10"
+                              [size]="80"
+                              valueColor="#51ff36"
+                              rangeColor="#2e2e38"
+                              [readonly]="true"
+                              [textColor]="'#bfbfc8'"
+                              [showValue]="false"
+                            ></p-knob>
+                            <div class="knob-value-overlay value-text">
+                              {{ threat.RiskScore * 10 | number:'1.1-2' }}/10
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="col-sm-8 col-md-8 col-lg-8 col-xl-8">
+                        <div class="row gx-2 gy-2">
+                          <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                            <div class="d-flex justify-content-between align-items-center">
+                              <div class="heading-text">
+                                Cybersecurity Breach probability
+                              </div>
+                              <div class="heading-text">
+                                {{ (threat.BreachProbability * 100) | number:'1.0-0' }}%
+                              </div>
+                            </div>
+                          </div>
+                          <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12 mt-3">
+                            <div class="flex-grow-1">
+                              <p-progressBar
+                                [value]="threat.BreachProbability * 100"
+                                [showValue]="false"
+                                [style]="{
+                                  position: 'relative',
+                                  height: '1.7vh',
+                                  'border-radius': '3rem'
+                                }"
+                                tooltipStyleClass="custom-tooltip"
+                                unit="%"
+                                [ngClass]="{
+                                  'progress-blue': threat.BreachProbability * 100 > 0 && threat.BreachProbability * 100 <= 20,
+                                  'progress-green': threat.BreachProbability * 100 > 20 && threat.BreachProbability * 100 <= 40,
+                                  'progress-orange': threat.BreachProbability * 100 > 40 && threat.BreachProbability * 100 <= 80,
+                                  'progress-red': threat.BreachProbability * 100 > 80 && threat.BreachProbability * 100 <= 100
+                                }"
+                              ></p-progressBar>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+  </div>
+</div>

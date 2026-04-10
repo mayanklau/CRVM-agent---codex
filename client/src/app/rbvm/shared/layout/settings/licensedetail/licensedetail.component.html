@@ -1,0 +1,26 @@
+<ng-container>
+    <div class="grid" style="justify-content: center;margin-top: 2vh;">
+      <div class="col-9 aggregate-card" >
+        <div class="user" style="display: flex;">
+        <div class="circle" >
+          <i class="pi pi-user"></i>
+        </div>
+          <div class="label">ID : {{ data.Id }}</div>
+          <div class="label">Product Id : {{ data.ProductId }}</div>
+          <div class="label">License Version : {{ data.LicenseVersion }}</div>
+          <div class="label">License Status : {{ data.LicenseStatus }}</div>
+        </div>
+        <p-divider></p-divider>
+        <div class="user" style="display: flex;justify-content: center;">
+  
+          <div class="label" style="margin: 3vh;">License Number : {{ data.LicenseNumber }}</div>
+          <div class="label" style="margin: 3vh;">License Expiry Date : {{ data.LicenseExpiryDate | date : "dd/MM/yyyy" }}</div>
+          <div class="label" style="margin: 3vh;">License Updated Date : {{ data.UpdatedDate | date : "dd/MM/yyyy" }}</div>
+        </div>
+        <p-divider></p-divider>
+        <div class="user">
+            <div class="label" style="margin: 3vh;">License Information : {{ data.LicenseInformation }}</div>
+        </div>
+        </div>
+    </div>
+  </ng-container>

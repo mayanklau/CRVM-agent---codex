@@ -1,0 +1,279 @@
+<div class="container-fluid">
+  <div class="row gx-2 gy-2">
+    <div class="col-md-9 col-lg-10 col-xl-10 col-sm-10">
+      <span class="large-text font-bold">Roles</span>
+    </div>
+    <div class="col-md-3 col-lg-2 col-xl-2 col-sm-2">
+      <div class="d-flex justify-content-end">
+        <button
+          pButton
+          type="button"
+          class="ey-primary-button"
+          (click)="openRolePopup()"
+        >
+          Create New Role
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+<p-confirmDialog [closable]="false"></p-confirmDialog>
+<p-toast key="role" position="top-right" life="3000"></p-toast>
+<p-dialog
+  [draggable]="false"
+  [(visible)]="showRolePopup"
+  styleClass="custom-width"
+  [modal]="true"
+  [closable]="false"
+  header="{{ isEdit ? 'Edit Role' : 'Create Role' }}"
+>
+  <div class="container-fluid">
+    <div class="row gx-2 gy-2">
+      <input
+        id="roleName"
+        [(ngModel)]="roleName"
+        placeholder="Enter Role Name"
+        [disabled]="isEdit"
+        autocomplete="off"
+        minlength="3"
+        required
+      />
+      <textarea
+        rows="5"
+        cols="40"
+        pTextarea
+        id="roleDescription"
+        [(ngModel)]="roleDescription"
+        placeholder="Enter Role Description"
+      ></textarea>
+    </div>
+    <div class="d-flex flex-row gap-1 justify-content-end mt-2">
+      <app-custom-button
+        type="primary"
+        label="{{ isEdit ? 'Update' : 'Create' }}"
+        [disabled]="roleName.length < 3"
+        (btnClick)="submitRole()"
+      ></app-custom-button>
+
+      <app-custom-button
+        type="secondary"
+        label="Cancel"
+        (btnClick)="closeRolePopup()"
+      ></app-custom-button>
+    </div>
+  </div>
+</p-dialog>
+<p-dialog
+  [draggable]="false"
+  [(visible)]="showUsersPopup"
+  [modal]="true"
+  [closable]="true"
+  header="{{ 'Associated Users with ' + roleName }}"
+>
+  <div class="dialog-content">
+    <p-table
+      [value]="associatedUsersList"
+      responsiveLayout="scroll"
+      [responsive]="true"
+      [scrollable]="true"
+      scrollHeight="60vh"
+    >
+      <ng-template pTemplate="header">
+        <tr class="customtr">
+          <th class="customtr" pResizableColumn>First Name</th>
+          <th class="customtr" pResizableColumn>Last Name</th>
+          <th class="customtr" pResizableColumn>Email ID</th>
+          <th class="customtr" pResizableColumn>Created On</th>
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="body" let-user>
+        <tr class="customtr">
+          <td class="customtr">{{ user.FirstName }}</td>
+          <td class="customtr">{{ user.LastName }}</td>
+          <td class="customtr">{{ user.EmailId }}</td>
+          <td class="customtr">{{ user.CreatedDate | date }}</td>
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="emptymessage">
+        <tr>
+          <td colspan="7" class="text-center">No Users Found</td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+</p-dialog>
+<p-dialog
+  [draggable]="false"
+  [(visible)]="showAssignUsersPopup"
+  [modal]="true"
+  [closable]="true"
+  (onHide)="OnCancelUnAssociated()"
+  header="{{ 'Assign Users To ' + roleName }}"
+>
+  <div class="container-fluid">
+    <div class="row gx-2 gy-2">
+      <p-table
+        [value]="unassociatedUsers"
+        [(selection)]="selectedUnassociated"
+        selectionMode="multiple"
+        dataKey="Id"
+      >
+        <ng-template pTemplate="header">
+          <tr>
+            <th style="width: 3rem">
+              <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
+            </th>
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>Email ID</th>
+          </tr>
+        </ng-template>
+
+        <ng-template pTemplate="body" let-user>
+          <tr>
+            <td>
+              <p-tableCheckbox [value]="user"></p-tableCheckbox>
+            </td>
+            <td>{{ user.FirstName }}</td>
+            <td>{{ user.LastName }}</td>
+            <td>{{ user.EmailId }}</td>
+          </tr>
+        </ng-template>
+      </p-table>
+      <div class="d-flex justify-content-end flex-row gap-1 mt-2">
+        <button
+          pButton
+          pRipple
+          label="Cancel"
+          class="ey-primary-button"
+          (click)="OnCancelUnAssociated()"
+        ></button>
+        <button
+          pButton
+          pRipple
+          label="Save"
+          class="ey-primary-button"
+          (click)="addSelectedUsers()"
+        ></button>
+      </div>
+    </div>
+  </div>
+</p-dialog>
+<div *ngIf="roles">
+  <p-table
+    [value]="roles"
+    [scrollable]="true"
+    scrollHeight="72vh"
+    [totalRecords]="totalRecords"
+    [tableStyle]="{ 'min-width': '50rem' }"
+  >
+    <ng-template pTemplate="header">
+      <tr>
+        <th style="width: 5%">Role Id</th>
+        <th style="width: 5%">Role Name</th>
+        <th style="width: 15%">Role Description</th>
+        <th style="width: 26%">Privileges</th>
+        <th style="width: 2%">Associated User</th>
+        <th style="width: 8%">Actions</th>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-role>
+      <tr>
+        <td>{{ role.Id }}</td>
+        <td>
+          <span
+            class="pointer underlineOnHover link"
+            (click)="setPrivileges(role)"
+            >{{ role.RoleName }}</span
+          >
+        </td>
+        <td>
+          <span
+            *ngIf="
+              role.RoleDescription !== null &&
+              role.RoleDescription !== undefined
+            "
+          >
+            {{ role.RoleDescription }}
+          </span>
+          <span
+            *ngIf="
+              role.RoleDescription === null ||
+              role.RoleDescription === undefined
+            "
+          >
+            No description available
+          </span>
+        </td>
+        <td>
+          <div class="chip-container margin-top-sm">
+            <span *ngFor="let menu of role.MenuNames"
+              ><span class="chip">{{ menu }}</span></span
+            >
+            <span
+              *ngIf="role.HiddenMenusCount > 0"
+              class="pointer"
+              (click)="setPrivileges(role)"
+            >
+              +<span class="more-chips"> {{ role.HiddenMenusCount }}</span>
+            </span>
+          </div>
+        </td>
+        <td>
+          <div
+            [ngClass]="{ 'more-chips pointer': role.associatedUserCount > 0 }"
+            (click)="getAssociatedUsers(role)"
+          >
+            {{ role.associatedUserCount }}
+          </div>
+        </td>
+        <td>
+          <div class="actions">
+            <span
+              (click)="openRolePopup(role)"
+              class="fa fa-edit"
+              pTooltip="Edit"
+              tooltipPosition="top"
+            ></span>
+            <span
+              class="fas fa-user-cog"
+              pTooltip="Assign Users"
+              (click)="assignUsers(role)"
+            ></span>
+            <span
+              (click)="unAssignUsers($event, role)"
+              [ngClass]="{
+                'no-pointer': !role.associatedUserCount,
+                pointer: role.associatedUserCount
+              }"
+              class="fas fa-user-slash"
+              pTooltip="UnAssign Associated Users"
+              tooltipPosition="left"
+            ></span>
+            <span
+              class="fa fa-trash"
+              [ngClass]="{
+                'no-pointer': role.associatedUserCount,
+                pointer: !role.associatedUserCount
+              }"
+              [pTooltip]="
+                role.associatedUserCount
+                  ? 'UnAssign Users to delete Role'
+                  : 'Delete'
+              "
+              tooltipPosition="left"
+              (click)="confirmDelete($event, role)"
+            ></span>
+          </div>
+        </td>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="emptymessage">
+      <tr>
+        <td colspan="7" class="text-center">No Roles Found</td>
+      </tr>
+    </ng-template>
+  </p-table>
+</div>

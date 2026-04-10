@@ -1,0 +1,381 @@
+<div class="tab-overflow">
+  <div class="container-fluid mt-2">
+    <div class="row gx-2 gy-2 mb-3">
+      <div class="col-md-4 col-lg-4 d-flex">
+        <div class="card-neutral-00 p-3 w-100">
+          <div class="d-flex flex-column justify-content-between">
+            <span class="heading-text font-muted font-bold"
+              >Connected Devices</span
+            >
+            <span class="main-count-text">{{ totalDevices }}</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 col-lg-4 d-flex">
+        <div class="card-neutral-00 p-3 w-100">
+          <div class="d-flex flex-column justify-content-between">
+            <span class="heading-text font-muted font-bold"
+              >Unique Vendors</span
+            >
+            <span class="main-count-text">{{ uniqueVendors }}</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 col-lg-4 d-flex">
+        <div class="card-neutral-00 p-3 w-100">
+          <div class="d-flex flex-column justify-content-between">
+            <span class="heading-text font-muted font-bold"
+              >Unique Locations</span
+            >
+            <span class="main-count-text">{{ uniqueLocations }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="mb-3">
+      <div
+        class="mb-2 d-flex flex-row align-items-center justify-content-between gap-2"
+      >
+        <span class="large-text font-bold">SNMP Discovery List</span>
+        <div class="d-flex align-items-center">
+          <div
+            class="ey-search-container d-flex flex-row"
+            [ngClass]="{ focused: isFocused, hovered: isHovered }"
+            (mouseenter)="isHovered = true"
+            (mouseleave)="isHovered = false"
+          >
+            <i class="pi pi-search ey-search-icon"></i>
+            <input
+              type="text"
+              [(ngModel)]="searchQuery"
+              (focus)="isFocused = true"
+              (blur)="isFocused = false"
+              (keyup.enter)="onSearch()"
+              (input)="onSearchInput()"
+              placeholder="Search all fields"
+              class="ey-search-input"
+              style="padding-right: 1.8rem"
+            />
+            <i
+              class="pi pi-times ey-clear-icon d-flex justify-content-end align-items-center mr-1"
+              (click)="searchQuery ? onClearSearch() : null"
+              *ngIf="searchQuery"
+              style="cursor: pointer; color: #aaa"
+            ></i>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div (scroll)="onScroll($event)" class="scroll-div">
+      <p-table
+        [value]="filteredData"
+        [responsive]="false"
+        responsiveLayout="scroll"
+      >
+        <ng-template pTemplate="header">
+          <tr>
+            <th
+              class="position-relative"
+              [ngClass]="{
+                'sortable-header': isSortableColumn('Location'),
+              }"
+            >
+              <div class="d-flex gap-1 align-items-center">
+                <span class="pointer" (click)="toggleLocationFilter($event)">
+                  Location
+                </span>
+                <span
+                  class="pointer"
+                  (click)="
+                    isSortableColumn('Location')
+                      ? toggleSort(getSortFieldCode('Location'), $event)
+                      : null
+                  "
+                >
+                  <ng-container *ngIf="isSortableColumn('Location')">
+                    <i
+                      *ngIf="
+                        sortField === 'Location' && sortOrder === 'ASC'
+                      "
+                      class="pi pi-chevron-up"
+                    ></i>
+                    <i
+                      *ngIf="
+                        sortField === 'Location' && sortOrder === 'DESC'
+                      "
+                      class="pi pi-chevron-down"
+                    ></i>
+                    <div
+                      *ngIf="
+                        sortField !== 'Location' ||
+                        (!sortField && !sortOrder)
+                      "
+                      class="default-sort-icons"
+                    >
+                      <i class="pi pi-chevron-up"></i>
+                      <i class="pi pi-chevron-down"></i>
+                    </div>
+                  </ng-container>
+                </span>
+                <img
+                  src="assets/icons/filter-icon.png"
+                  alt="Filter"
+                  class="filter-icon pointer"
+                  (click)="toggleLocationFilter($event)"
+                  title="Toggle Filter"
+                />
+              </div>
+              <div
+                *ngIf="showLocationFilterMenu"
+                class="location-filter-menu"
+                (mouseenter)="$event.stopPropagation()"
+                (mouseleave)="$event.stopPropagation()"
+              >
+                <div
+                  class="filter-option"
+                  *ngFor="let loc of locations"
+                  (click)="selectLocation(loc.value, $event)"
+                >
+                  {{ loc.label }}
+                </div>
+                <div
+                  class="filter-option border-top d-flex align-items-center justify-content-between"
+                  (click)="clearLocationFilter($event)"
+                  *ngIf="locationFilter"
+                >
+                  Clear Filter
+                  <i
+                    class="pi pi-times"
+                    style="color: #f44336; font-size: 0.9rem"
+                  ></i>
+                </div>
+              </div>
+            </th>
+            <th
+              [ngClass]="{
+                'sortable-header pointer': isSortableColumn('Switch IP'),
+              }"
+              (click)="
+                isSortableColumn('Switch IP')
+                  ? toggleSort(getSortFieldCode('Switch IP'), $event)
+                  : null
+              "
+            >
+              <div class="d-flex gap-1 align-items-center">
+                Switch IP
+                <ng-container *ngIf="isSortableColumn('Switch IP')">
+                  <i
+                    *ngIf="sortField === 'SwitchIp' && sortOrder === 'ASC'"
+                    class="pi pi-chevron-up"
+                  ></i>
+                  <i
+                    *ngIf="sortField === 'SwitchIp' && sortOrder === 'DESC'"
+                    class="pi pi-chevron-down"
+                  ></i>
+                  <div
+                    *ngIf="
+                      sortField !== 'SwitchIp' || (!sortField && !sortOrder)
+                    "
+                    class="default-sort-icons"
+                  >
+                    <i class="pi pi-chevron-up"></i>
+                    <i class="pi pi-chevron-down"></i>
+                  </div>
+                </ng-container>
+              </div>
+            </th>
+            <th
+              [ngClass]="{
+                'sortable-header pointer': isSortableColumn(
+                  'Connected Device IP'
+                ),
+              }"
+              (click)="
+                isSortableColumn('Connected Device IP')
+                  ? toggleSort(getSortFieldCode('Connected Device IP'), $event)
+                  : null
+              "
+            >
+              <div class="d-flex gap-1 align-items-center">
+                Connected Device IP
+                <ng-container *ngIf="isSortableColumn('Connected Device IP')">
+                  <i
+                    *ngIf="
+                      sortField === 'ConnectedDeviceIp' && sortOrder === 'ASC'
+                    "
+                    class="pi pi-chevron-up"
+                  ></i>
+                  <i
+                    *ngIf="
+                      sortField === 'ConnectedDeviceIp' && sortOrder === 'DESC'
+                    "
+                    class="pi pi-chevron-down"
+                  ></i>
+                  <div
+                    *ngIf="
+                      sortField !== 'ConnectedDeviceIp' ||
+                      (!sortField && !sortOrder)
+                    "
+                    class="default-sort-icons"
+                  >
+                    <i class="pi pi-chevron-up"></i>
+                    <i class="pi pi-chevron-down"></i>
+                  </div>
+                </ng-container>
+              </div>
+            </th>
+            <th
+              [ngClass]="{
+                'sortable-header pointer': isSortableColumn('MAC Address'),
+              }"
+              (click)="
+                isSortableColumn('MAC Address')
+                  ? toggleSort(getSortFieldCode('MAC Address'), $event)
+                  : null
+              "
+            >
+              <div class="d-flex gap-1 align-items-center">
+                MAC Address
+                <ng-container *ngIf="isSortableColumn('MAC Address')">
+                  <i
+                    *ngIf="sortField === 'Mac' && sortOrder === 'ASC'"
+                    class="pi pi-chevron-up"
+                  ></i>
+                  <i
+                    *ngIf="sortField === 'Mac' && sortOrder === 'DESC'"
+                    class="pi pi-chevron-down"
+                  ></i>
+                  <div
+                    *ngIf="sortField !== 'Mac' || (!sortField && !sortOrder)"
+                    class="default-sort-icons"
+                  >
+                    <i class="pi pi-chevron-up"></i>
+                    <i class="pi pi-chevron-down"></i>
+                  </div>
+                </ng-container>
+              </div>
+            </th>
+            <th
+              [ngClass]="{
+                'sortable-header pointer': isSortableColumn('Hostname'),
+              }"
+              (click)="
+                isSortableColumn('Hostname')
+                  ? toggleSort(getSortFieldCode('Hostname'), $event)
+                  : null
+              "
+            >
+              <div class="d-flex gap-1 align-items-center">
+                Hostname
+                <ng-container *ngIf="isSortableColumn('Hostname')">
+                  <i
+                    *ngIf="sortField === 'Hostname' && sortOrder === 'ASC'"
+                    class="pi pi-chevron-up"
+                  ></i>
+                  <i
+                    *ngIf="sortField === 'Hostname' && sortOrder === 'DESC'"
+                    class="pi pi-chevron-down"
+                  ></i>
+                  <div
+                    *ngIf="
+                      sortField !== 'Hostname' || (!sortField && !sortOrder)
+                    "
+                    class="default-sort-icons"
+                  >
+                    <i class="pi pi-chevron-up"></i>
+                    <i class="pi pi-chevron-down"></i>
+                  </div>
+                </ng-container>
+              </div>
+            </th>
+            <th
+              [ngClass]="{
+                'sortable-header pointer': isSortableColumn('Vendor'),
+              }"
+              (click)="
+                isSortableColumn('Vendor')
+                  ? toggleSort(getSortFieldCode('Vendor'), $event)
+                  : null
+              "
+            >
+              <div class="d-flex gap-1 align-items-center">
+                Vendor
+                <ng-container *ngIf="isSortableColumn('Vendor')">
+                  <i
+                    *ngIf="sortField === 'Vendor' && sortOrder === 'ASC'"
+                    class="pi pi-chevron-up"
+                  ></i>
+                  <i
+                    *ngIf="sortField === 'Vendor' && sortOrder === 'DESC'"
+                    class="pi pi-chevron-down"
+                  ></i>
+                  <div
+                    *ngIf="sortField !== 'Vendor' || (!sortField && !sortOrder)"
+                    class="default-sort-icons"
+                  >
+                    <i class="pi pi-chevron-up"></i>
+                    <i class="pi pi-chevron-down"></i>
+                  </div>
+                </ng-container>
+              </div>
+            </th>
+            <th
+              [ngClass]="{
+                'sortable-header pointer': isSortableColumn('Category'),
+              }"
+              (click)="
+                isSortableColumn('Category')
+                  ? toggleSort(getSortFieldCode('Category'), $event)
+                  : null
+              "
+            >
+              <div class="d-flex gap-1 align-items-center">
+                Category
+                <ng-container *ngIf="isSortableColumn('Category')">
+                  <i
+                    *ngIf="sortField === 'Category' && sortOrder === 'ASC'"
+                    class="pi pi-chevron-up"
+                  ></i>
+                  <i
+                    *ngIf="sortField === 'Category' && sortOrder === 'DESC'"
+                    class="pi pi-chevron-down"
+                  ></i>
+                  <div
+                    *ngIf="
+                      sortField !== 'Category' || (!sortField && !sortOrder)
+                    "
+                    class="default-sort-icons"
+                  >
+                    <i class="pi pi-chevron-up"></i>
+                    <i class="pi pi-chevron-down"></i>
+                  </div>
+                </ng-container>
+              </div>
+            </th>
+          </tr>
+        </ng-template>
+
+        <ng-template pTemplate="body" let-item>
+          <tr>
+            <td>{{ item.Location }}</td>
+            <td>{{ item.SwitchIp }}</td>
+            <td>{{ item.ConnectedDeviceIp }}</td>
+            <td>{{ item.Mac }}</td>
+            <td>{{ item.Hostname }}</td>
+            <td>{{ item.Vendor }}</td>
+            <td>{{ item.Category }}</td>
+          </tr>
+        </ng-template>
+
+        <ng-template pTemplate="emptymessage">
+          <tr>
+            <td colspan="7" class="text-center p-4">
+              <div class="value-text">No SNMP discovery data found</div>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </div>
+  </div>
+</div>

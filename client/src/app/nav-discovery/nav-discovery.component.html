@@ -1,0 +1,10 @@
+<p-tabView [(activeIndex)]="activeTab" (onChange)="onTabChange($event)">
+  <p-tabPanel *ngFor="let tab of dynamicTabs; let i = index" [header]="tab.MenuName">
+    <ng-container *ngIf="activeTab === i">
+      <app-tap-discovery *ngIf="tab.MenuName === 'TAP/SPAN Discovery'"></app-tap-discovery>
+      <app-auto-discovery *ngIf="tab.MenuName === 'Auto Discovery'"></app-auto-discovery>
+      <app-configuration-management *ngIf="tab.MenuName === 'Scope'"></app-configuration-management>
+      <app-switch-discovery *ngIf="tab.MenuName === 'SNMP Discovery'"></app-switch-discovery>
+    </ng-container>
+  </p-tabPanel>
+</p-tabView>

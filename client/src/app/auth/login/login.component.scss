@@ -1,0 +1,118 @@
+.login-button {
+  padding: 1.5vh;
+  border-radius: 0.5vh;
+  background-color: #ffe600;
+  color: black; 
+  font-size: 0.7rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 8vw;
+  border: 0.1vh solid #272a30;
+  box-shadow: none;
+}
+
+.line{
+  background-color: #5f5f72;
+  width: 0.2rem;
+  height: 4vh;
+}
+
+.input {
+  padding: 2vh;
+}
+
+.logo {
+  height: 5vh !important;
+  width: 5vh !important;
+}
+
+::ng-deep .p-inputotp input {
+  -webkit-text-security: disc;
+  border-bottom: 0.2vh solid white !important;
+}
+
+.p-0 {
+  color: #1275c1;
+}
+
+::ng-deep .p-inputgroup-addon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent !important;
+  border: none;
+  border-bottom: 0.3vh solid #ffe600;
+  border-radius: 0vh;
+}
+
+::ng-deep .p-inputtext {
+  font-family: var(--font-family);
+  font-feature-settings: var(--font-feature-settings, normal);
+  font-size: 0.8rem;
+  color: white !important;
+  padding: 0.5rem 0.5rem;
+  background-color: transparent !important;
+  border: none !important;
+  border-bottom: 0.2vh solid #4e4e5d !important;
+  border-radius: 0vh;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s, box-shadow 0.2s;
+  appearance: none;
+}
+
+.login-icon{
+  font-size: 0.8rem;
+  color: #ffe600;
+}
+
+.change-password {
+  color: #7a7c85;
+  font-size: 2vh;
+}
+
+.change-password:hover {
+  text-decoration: underline;
+}
+
+.card-neutral-25 {
+  border-radius: 0.6vh;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  padding: 1vh;
+  background-color: #23232f;
+  border: 0.2vh solid #33333e;
+
+  .card-body {
+    padding: 1vh;
+  }
+}
+
+.value-text {
+  color: #bfbfc8;
+  font-size: 0.8rem;
+}
+
+.sub-value-text {
+  color: #bfbfc8;
+  font-size: 0.6rem;
+}
+
+.font-yellow{
+  color: #ffe600;
+}
+
+//panel
+::ng-deep .p-panel .p-panel-content {
+  padding: 1.25rem;
+  border: 0vh;
+  background: #23232f;
+  color: #bfbfc8;
+  border-top: 0 none;
+}
+
+::ng-deep .p-panel .p-panel-header {
+  padding: 3vh;
+  background: #23232f;
+  color: #bfbfc8;
+  border: none;
+}

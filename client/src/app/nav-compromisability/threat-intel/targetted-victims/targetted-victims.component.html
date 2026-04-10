@@ -1,0 +1,169 @@
+<p-tabView>
+  <p-tabPanel header="Overview" [selected]="activeTab === 0">
+    <div class="flex flex-row justify-content-center gap-2 mt-2 ml-1 mr-1">
+      <div class="entity-card col-6 flex flex-column gap-1">
+        <div class="entity-heading">BASIC INFORMATION</div>
+        <div class="entity-card-inner">
+          <div class="flex flex-row gap-3">
+            <div class="flex flex-column gap-3">
+              <div class="flex flex-column gap-2">
+                <div class="entity-heading">Marking</div>
+                <div class="marking">
+                  {{ marking ? marking : "-" }}
+                </div>
+              </div>
+              <div class="flex flex-column gap-2">
+                <div class="entity-heading">Author</div>
+                <div class="report">
+                  {{ (author ? author : "-") | uppercase }}
+                </div>
+              </div>
+              <div class="flex flex-row gap-2">
+                <div class="flex flex-column gap-2 mt-2">
+                  <div class="entity-heading">Reliability (of author)</div>
+                  <div class="reliability level-truncate">
+                    Unknown
+                  </div>
+                </div>
+                <div class="flex flex-column gap-2 mt-2">
+                  <div class="entity-heading">Confidence Level</div>
+                  <div class="confidence level-truncate">
+                    1 - Confirmed by other sources
+                  </div>
+                </div>
+              </div>
+              <div class="flex flex-column">
+                <div class="entity-heading mt-2">Original creation date</div>
+                <div class="entity-value mt-2">
+                  {{ originalCreated ? originalCreated : "-" }}
+                </div>
+                <div class="entity-heading mt-4">Modification Date</div>
+                <div class="entity-value mt-2">
+                  {{ modificationDate ? modificationDate : "-" }}
+                </div>
+              </div>
+            </div>
+            <div class="flex flex-column gap-2">
+              <div class="flex flex-column gap-2">
+                <div class="entity-heading">Processing Status</div>
+                <div class="status">
+                  {{ status ? status : "DISABLED" }}
+                </div>
+              </div>
+              <div class="flex flex-column gap-2 mt-2">
+                <div class="entity-heading">Revoked</div>
+                <div class="revoked confidence">
+                    {{ revoked ? revoked : "-" }}
+                </div>
+              </div>
+              <div class="flex flex-column gap-2">
+                <div class="flex flex-row align-items-center">
+                  <div class="entity-heading mr-2">Labels</div>
+                </div>
+                <div class="grid flex flex-row">
+                  <div
+                    *ngFor="let label of label"
+                    [ngStyle]="getLabelStyle(label.color)"
+                    class="flex flex-row"
+                  >
+                    {{ label.value ? label.value : "no label" }}
+                  </div>
+                </div>
+              </div>
+              <div class="flex flex-column mt-2">
+                <div class="entity-heading">Platform creation date</div>
+                <div class="entity-value mt-2">
+                  {{ platformCreation ? platformCreation : "-" }}
+                </div>
+              </div>
+              <div class="flex flex-column gap-2 mt-2">
+                <div class="entity-heading">Creators</div>
+                <div class="report">
+                  {{ (createrName ? createrName : "-") | uppercase }}
+                </div>
+              </div>
+              <div class="flex flex-column gap-2 mt-2">
+                <div class="flex flex-row align-items-center gap-2">
+                  <div class="entity-heading">Standard STIX ID</div>
+                </div>
+                <div class="code-content">
+                  {{ standardId ? standardId : "-" }}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="entity-heading mt-1">
+            LATEST CONTAINERS ABOUT THE OBJECT
+          </div>
+          <div
+            class="flex flex-column justify-content-center align-items-center max-height-container"
+          >
+          <div
+          *ngFor="let containers of latestContainers"
+          class="flex flex-row table-bg gap-2 mb-1 align-items-center"
+        >
+          <div class="pi pi-file report mr-1"></div>
+          <div class="report mr-1 confidence-truncate">
+            {{ containers.type }}
+          </div>
+          <div class="name containers-truncate mr-1">
+            {{ containers.name }}
+          </div>
+          <div class="name mr-1 confidence-truncate">
+            {{ containers.author }}
+          </div>
+          <div class="name mr-1 confidence-truncate">
+            {{ containers.createdDate }}
+          </div>
+          <div class="marking confidence-truncate">
+            {{ containers.objectMarking }}
+          </div>
+        </div>
+          </div>
+      </div>
+      <div class="entity-card col-6 flex flex-column gap-1">
+        <div class="entity-card flex flex-column gap-1">
+            <div class="entity-heading">DETAILS</div>
+            <div class="entity-card-inner">
+              <div class="flex flex-row gap-3">
+                <div class="flex flex-column gap-2">
+                  <div class="flex flex-column gap-1 mb-1">
+                    <div class="entity-heading">Description</div>
+                    <div class="entity-value" [innerHTML]="description">
+                      <!-- {{ description ? description : "-" }}    -->
+                      </div>
+                  </div>
+                </div>
+                <!-- <div class="flex flex-column gap-3">
+                  <div class="flex flex-column gap-1">
+                    <div class="entity-heading">Subsectors</div>
+                    <div class="entity-value">
+                          <div class="pi pi-building font-blue heading-text"></div>
+                          Central administrationa and government 
+                    </div>
+                    <p-divider></p-divider>
+                  </div>
+                </div> -->
+              </div>
+            </div>
+        </div>
+        <div class="flex flex-column gap-2">
+            <div class="entity-heading p-2">LATEST CREATED RELATIONSHIPS</div>
+            <div *ngFor="let relationship of latestRelationShips" class="flex flex-row table-bg gap-2 mb-1 align-items-center">
+              <div class="fa-solid fa-bezier-curve beizer"></div>
+              <div class="name indicator mr-1 report">{{ relationship.fromType }}</div>
+              <div class="flex flex-row status name mr-1">
+                  <div class="pi pi-shield shield"></div>
+                  <div class="indicator">{{ relationship.toType }}</div>
+              </div>
+              <div class="name w-20vw mr-1 description-truncate">{{ relationship.name }}</div>
+              <div class="name mr-1 description-truncate">{{ relationship.createdDate }}</div>
+              <div class="confidence confidence-truncate">1 - Confirmed by other sources</div>
+              <div class="marking confidence-truncate">TLP:CLEAR</div>
+            </div>
+          </div>
+      </div>
+    </div>
+  </p-tabPanel>
+</p-tabView>

@@ -1,0 +1,73 @@
+.critical-rounded {
+  background-color: rgba(255, 65, 54, 0.64);
+  margin-left: 1vw;
+  margin-right: 1vw;
+  height: 2.5vh;
+  display: flex;
+  align-items: center;
+  text-align: center;
+  justify-content: center;
+}
+
+.high-rounded {
+  background-color: rgba(238, 131, 0, 0.64);
+  margin-left: 1vw;
+  margin-right: 1vw;
+  height: 2.5vh;
+  display: flex;
+  align-items: center;
+  text-align: center;
+  justify-content: center;
+}
+
+.medium-rounded {
+  background-color: rgba(24, 140, 229, 0.64);
+  margin-left: 1vw;
+  margin-right: 1vw;
+  height: 2.5vh;
+  display: flex;
+  align-items: center;
+  text-align: center;
+  justify-content: center;
+}
+
+.low-rounded {
+  background-color: rgba(45, 183, 87, 0.64);
+  margin-left: 1vw;
+  margin-right: 1vw;
+  height: 2.5vh;
+  display: flex;
+  align-items: center;
+  text-align: center;
+  justify-content: center;
+}
+
+.max-height-card {
+  // max-height: 33vh;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.min-height-card {
+  min-height: auto;
+}
+
+.equal-columns > div {
+  flex: 1 1 0;
+  padding: 0.5vh;
+  min-width: 0;
+}
+
+.equal-columns {
+  display: flex;
+  flex-wrap: nowrap;
+  width: 100%;
+}
+
+.scrollbar-label{
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-primary) var(--scrollbar-secondary);
+  max-width: 46vw; 
+  overflow-x: auto; 
+  overflow-y: hidden;
+}

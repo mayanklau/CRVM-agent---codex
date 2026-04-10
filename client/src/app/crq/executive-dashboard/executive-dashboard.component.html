@@ -1,0 +1,326 @@
+<div class="container-fluid">
+  <div class="row gx-2">
+    <div class="large-text font-bold">Executive Dashboard</div>
+  </div>
+</div>
+<div class="container-fluid mt-2">
+  <div class="row gx-2">
+    <div class="col-md-6 col-lg-6 col-sm-6">
+      <div class="row gx-2">
+        <div class="col-md-4 col-lg-4">
+          <div
+            class="card-primary-no-border d-flex flex-row justify-content-between h-100 pl-3 pr-3"
+          >
+            <div class="d-flex flex-column gap-1">
+                <div class="value-text">Net Revenue</div>
+                <div class="heading-text">$1838.4M</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 col-lg-4">
+          <div
+            class="card-primary-no-border d-flex flex-column gap-1 h-100 pl-3 pr-3"
+          >
+            <div class="value-text">Total Operating Expense</div>
+            <div class="heading-text">$427.4M</div>
+          </div>
+        </div>
+        <div class="col-md-4 col-lg-4">
+          <div
+            class="card-primary-no-border d-flex flex-column gap-1 h-100 pl-3 pr-3"
+          >
+            <div class="value-text">Infrastructure & Technology Costs</div>
+            <div class="heading-text">$126.86M</div>
+          </div>
+        </div>
+      </div>
+      <div class="row gx-2 mt-2">
+        <div class="col-md-7 col-sm-7 col-lg-7">
+          <div class="row gx-2">
+            <div class="col-md-7 col-lg-7 col-sm-7">
+              <div
+                class="card-primary-no-border d-flex flex-column gap-1 h-100 pl-3 pr-3"
+              >
+                <div class="value-text">Growth On Net Income</div>
+                <div class="heading-text">10.8%</div>
+              </div>
+            </div>
+            <div class="col-md-5 col-lg-5 col-sm-5">
+              <div
+                class="card-primary-no-border d-flex flex-column gap-1 h-100 pl-3 pr-3"
+              >
+                <div class="value-text">Net Income</div>
+                <div class="heading-text">$198.3M</div>
+              </div>
+            </div>
+          </div>
+          <div class="card-transparent mt-2 border-none p-0">
+            <table class="table h-100">
+              <tbody>
+                <tr>
+                  <td>Possible Successful Cyber Incidents</td>
+                  <td>03</td>
+                </tr>
+                <tr>
+                  <td>
+                    Inherent & Adversarial Risk Score of all assets (CPM Score)
+                  </td>
+                  <td>7/10</td>
+                </tr>
+                <tr>
+                  <td>Threat actors score against Enterprise</td>
+                  <td>5/10</td>
+                </tr>
+                <tr>
+                  <td>Asset Criticality, Asset weight, Asset Reachability</td>
+                  <td>10/10</td>
+                </tr>
+                <tr>
+                  <td>Combined Cyber Threat Protection Level</td>
+                  <td>4/5</td>
+                </tr>
+                <tr>
+                  <td>Cyber Risk Assessment period (in year)</td>
+                  <td>1</td>
+                </tr>
+                <tr>
+                  <td>Depreciation on 03 year term</td>
+                  <td>33.33% / year</td>
+                </tr>
+                <tr>
+                  <td>Impact per hour on 637 Apps</td>
+                  <td>$329.46</td>
+                </tr>
+                <tr>
+                  <td>
+                    Total Assets considered (mapped with Asset & Vuln data)
+                  </td>
+                  <td>4282</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="col-md-5 col-sm-5 col-lg-5 p-3">
+          <div class="d-flex flex-row gap-4 align-items-center">
+            <div class="card-transparent h-100 w-100 p-3 border-neutral-25">
+              <div class="d-flex flex-column gap-2">
+                <div
+                  class="card-gradient-blue p-3 d-flex flex-column gap-2 align-items-center justify-content-center"
+                >
+                  <div class="value-text font-neutral-600 text-center">
+                    SLE (Single Loss Expectancy)
+                  </div>
+                  <div class="large-text text-center">${{sleBefore | formatNumberShort}}</div>
+                </div>
+                <div
+                  class="card-gradient-purple p-3 d-flex flex-column gap-2 align-items-center justify-content-center"
+                >
+                  <div class="value-text font-neutral-600 text-center">
+                    ALE (Annual Loss Expectancy)
+                  </div>
+                  <div class="large-text text-center">${{aleBefore | formatNumberShort}}</div>
+                </div>
+                <div
+                  class="card-gradient-blue p-3 d-flex flex-column gap-2 align-items-center justify-content-center"
+                >
+                  <div class="value-text font-neutral-600 text-center">
+                    CyVaR (Cyber Value At Risk)
+                  </div>
+                  <div class="large-text text-center">${{cyVarBefore | formatNumberShort}}</div>
+                </div>
+              </div>
+            </div>
+            <div class="heading-text manual-vertical">
+              <span>U</span>
+              <span>N</span>
+              <span>S</span>
+              <span>E</span>
+              <span>C</span>
+              <span>U</span>
+              <span>R</span>
+              <span>E</span>
+              <span>D</span>
+              <br />
+              <span>V</span>
+              <span>A</span>
+              <span>L</span>
+              <span>U</span>
+              <span>E</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-6 col-sm-6">
+      <div class="row gx-2">
+        <div class="col-md-5 col-lg-5">
+          <div class="d-flex flex-column gap-2">
+            <div class="d-flex flex-row gap-1 h-100 w-100">
+              <div
+                class="card-primary-no-border d-flex justify-content-center align-items-center h-100 padding-ex"
+              >
+                <img
+                  src="assets/images/oui_app-security.png"
+                  class="ex-img"
+                  alt="Controls Icon"
+                />
+              </div>
+              <div
+                class="card-primary-no-border d-flex justify-content-center align-items-center h-100 w-100"
+              >
+                <div class="heading-text p-1">Security Control</div>
+              </div>
+            </div>
+            <div class="card-transparent border-neutral-25">
+              <div class="d-flex flex-column gap-2 p-2">
+                <div class="d-flex flex-row align-items-center">
+                  <div class="heading-text w-75">No of controls</div>
+                  <div class="heading-text w-25">58</div>
+                </div>
+                <div class="d-flex flex-row align-items-center">
+                  <div class="heading-text w-75">Primary Control</div>
+                  <div class="heading-text w-25">$11.9M</div>
+                </div>
+                <div class="d-flex flex-row align-items-center">
+                  <div class="heading-text w-75">Compensatory Control</div>
+                  <div class="heading-text w-25">$3.34M</div>
+                </div>
+              </div>
+            </div>
+            <div echarts [options]="resilienceGauge" class="gauge-small"></div>
+            <div class="d-flex flex-row gap-1 h-100 w-100">
+              <div
+                class="card-primary-no-border d-flex justify-content-center align-items-center h-100 padding-ex"
+              >
+                <img
+                  src="assets/images/oui_app-security.png"
+                  class="ex-img"
+                  alt="Controls Icon"
+                />
+              </div>
+              <div
+                class="card-primary-no-border d-flex justify-content-center align-items-center h-100 w-100"
+              >
+                <div class="heading-text p-1">Protection from threat</div>
+              </div>
+            </div>
+            <div class="card-transparent border-neutral-25">
+              <div class="d-flex flex-column gap-2 p-2">
+                <div class="d-flex flex-row align-items-center">
+                  <div class="heading-text w-75">Threat Considered</div>
+                  <div class="heading-text w-25">107</div>
+                </div>
+                <div class="d-flex flex-row align-items-center">
+                  <div class="heading-text w-75">Threat Vector weight</div>
+                  <div class="heading-text w-25">50%</div>
+                </div>
+                <div class="d-flex flex-row align-items-center">
+                  <div class="heading-text w-75">Threat Protection Level</div>
+                  <div class="heading-text w-25">80%</div>
+                </div>
+              </div>
+            </div>
+            <div class="card-primary text-center">
+              <div class="heading-text font-neutral-600">
+                CyVaR - <span class="card-red-500 ml-1">5.04%</span> of Net
+                Revenue
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-7 col-lg-7">
+          <div class="row gx-2">
+            <div class="col-md-1 col-lg-1 position-relative top">
+              <div
+                class="d-flex flex-column align-items-center position-relative"
+              >
+                <div class="dotted-line-top"></div>
+                <div class="heading-text manual-vertical">
+                  <span>S</span>
+                  <span>E</span>
+                  <span>C</span>
+                  <span>U</span>
+                  <span>R</span>
+                  <span>E</span>
+                  <span>D</span>
+                </div>
+                <div class="dotted-line-bottom"></div>
+              </div>
+              <div class="line-blue"></div>
+            </div>
+            <div class="col-md-1 col-lg-1"></div>
+            <div class="col-md-10 col-lg-10">
+              <div class="d-flex flex-column gap-2">
+                <div class="card-transparent p-3 border-neutral-25">
+                  <div class="d-flex flex-column gap-2">
+                    <div class="d-flex flex-row gap-2 align-items-center">
+                      <div class="yellow-circle"></div>
+                      <div class="value-text">
+                        Risk Reduced - $74.12M which is XX % on net Revenue
+                      </div>
+                    </div>
+                    <div class="d-flex flex-row gap-2 align-items-center">
+                      <div class="yellow-circle"></div>
+                      <div class="value-text">
+                        Security Investment worth - 201.3 %
+                      </div>
+                    </div>
+                    <div class="d-flex flex-row gap-2 align-items-center">
+                      <div class="yellow-circle"></div>
+                      <div class="value-text">
+                        Risk adjusted with Security controls - 40.30 %
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div
+                class="d-flex flex-row gap-2 mt-2 justify-content-center align-items-center"
+              >
+                <div class="card-transparent h-100 w-60 p-3 border-neutral-25">
+                  <div class="d-flex flex-column gap-2">
+                    <div
+                      class="card-gradient-blue p-3 d-flex flex-column gap-2 align-items-center justify-content-center"
+                    >
+                      <div class="value-text font-neutral-600 text-center">
+                        SLE (Single Loss Expectancy)
+                      </div>
+                      <div class="large-text text-center">${{sleAfter | formatNumberShort}}</div>
+                    </div>
+                    <div
+                      class="card-gradient-purple p-3 d-flex flex-column gap-2 align-items-center justify-content-center"
+                    >
+                      <div class="value-text font-neutral-600 text-center">
+                        ALE (Annual Loss Expectancy)
+                      </div>
+                      <div class="large-text text-center">${{aleAfter | formatNumberShort}}</div>
+                    </div>
+                    <div
+                      class="card-gradient-blue p-3 d-flex flex-column gap-2 align-items-center justify-content-center"
+                    >
+                      <div class="value-text font-neutral-600 text-center">
+                        CyVaR (Cyber Value At Risk)
+                      </div>
+                      <div class="large-text text-center">${{cyVarAfter | formatNumberShort}}</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="card-primary-no-border d-flex flex-row gap-1">
+                  <div class="pi pi-flag-fill font-purple"></div>
+                  <div class="heading-text">Residual Risk</div>
+                </div>
+              </div>
+              <div class="card-primary text-center mt-2">
+                <div class="heading-text font-neutral-600">
+                  CyVaR - <span class="card-green-500 ml-1">01%</span> of Net
+                  Revenue
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

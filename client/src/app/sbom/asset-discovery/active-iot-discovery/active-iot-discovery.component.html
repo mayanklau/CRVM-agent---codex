@@ -1,0 +1,624 @@
+<div class="card-transparent p-3">
+  <h6 class="heading-lg mb-3">Active Discovery</h6>
+
+  <div class="row g-3">
+
+
+    <!----------Placeholder for future active discovery tools -->
+    <!-- Network Scope-->
+    <!-- <div class="col-12">
+      <div class="card-primary p-3">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <div class="d-flex align-items-center gap-2">
+            <span class="tag tag-blue"><i class="pi pi-search font-blue"></i></span>
+            <span class="heading-lg">Network Scope</span>
+          </div>
+          <div class="d-flex gap-2 p-1">
+            <p-inputSwitch [(ngModel)]="networkScopeSwitch"></p-inputSwitch>
+          </div>
+        </div>
+
+        <ng-container *ngIf="networkScopeSwitch">
+          <p-divider></p-divider>
+          <div class="row g-3">
+            <div class="col-lg-6">
+              <div class="d-flex flex-column gap-3">
+                <div>
+                  <span class="value-text font-muted d-block mb-1">IP Range Configuration</span>
+                  <div class="d-flex gap-2">
+                    <input pInputText class="w-100" placeholder="192.168.1.1" [(ngModel)]="ipRangeStart" (ngModelChange)="onNetworkScopeTextChange()" [disabled]="networkScopeHasFile" />
+                  </div>
+                </div>
+                <div>
+                  <span class="value-text font-muted d-block mb-1">Exclusions (CIDR or Range)</span>
+                  <textarea pInputTextarea rows="3" class="w-100" placeholder="192.168.1.50, 192.168.1.100/24" [(ngModel)]="exclusions" (ngModelChange)="onNetworkScopeTextChange()" [disabled]="networkScopeHasFile"></textarea>
+                </div>
+                <div>
+                  <div class="d-flex justify-content-between align-items-center mb-1">
+                    <span class="value-text font-muted">Discovery Speed</span>
+                    <span class="value-text fw-semibold" [ngClass]="speedLabelColor">{{ speedLabel }}</span>
+                  </div>
+                  <p-slider [(ngModel)]="scopeSpeed" [min]="1" [max]="5" class="w-100"></p-slider>
+                  <div class="d-flex justify-content-between mt-1">
+                    <span class="sub-value-text font-muted">Stealth</span>
+                    <span class="sub-value-text font-muted">Balanced</span>
+                    <span class="sub-value-text font-muted">Insane</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-6 d-flex flex-column gap-3">
+              <input #ipFileInput type="file" accept=".csv,.txt,.json" class="hidden" (change)="onNetworkScopeFileSelected($event)" />
+              <div class="card-secondary p-3 text-center file-drop-zone" [class.disabled-zone]="networkScopeHasText" [style.opacity]="networkScopeHasText ? '0.4' : '1'" [style.pointer-events]="networkScopeHasText ? 'none' : 'auto'" [style.cursor]="networkScopeHasText ? 'not-allowed' : 'pointer'" (click)="!networkScopeHasText && ipFileInput.click()">
+                <i class="pi pi-upload font-muted mb-2"></i>
+                <span class="heading-text fw-semibold d-block">{{ networkScopeHasFile ? selectedNetworkScopeFile!.name : 'Import IP List' }}</span>
+                <span class="sub-value-text font-muted">{{ networkScopeHasFile ? 'Click to replace file' : 'Drag & drop .csv, .txt, or .json' }}</span>
+                <ng-container *ngIf="networkScopeHasFile">
+                  <br />
+                  <span class="sub-value-text font-red pointer" (click)="$event.stopPropagation(); clearNetworkScopeFile()">✕ Remove</span>
+                </ng-container>
+              </div>
+              <div class="info-banner">
+                <i class="pi pi-info-circle mt-1"></i>
+                <span class="sub-value-text">Executing a discovery scan will perform ARP/ICMP sweeps and basic OS fingerprinting. High speed settings may trigger local IDS alerts.</span>
+              </div>
+              <app-custom-button type="primary" label="EXECUTE DISCOVERY SCAN" icon="pi pi-bolt" (btnClick)="executeDiscoveryScan()"></app-custom-button>
+            </div>
+          </div>
+
+          <div class="terminal-window mt-3">
+            <div class="terminal-bar">
+              <span class="terminal-dot red"></span><span class="terminal-dot yellow"></span><span class="terminal-dot green"></span>
+              <span class="flex-grow-1 text-center sub-value-text font-muted terminal-title">DISCOVERY_OUTPUT.LOG</span>
+              <div class="d-flex gap-1">
+                <app-custom-button type="tertiary" label="Clear" (btnClick)="clearDiscoveryOutput()"></app-custom-button>
+                <app-custom-button type="secondary" icon="pi pi-copy" label="" (btnClick)="(null)"></app-custom-button>
+              </div>
+            </div>
+            <div class="terminal-body">
+              <span class="terminal-placeholder">Awaiting execution…</span>
+              <span class="terminal-cursor"></span>
+            </div>
+          </div>
+        </ng-container>
+      </div>
+    </div> -->
+
+    <!-- Service Scanner -->
+    <!-- <div class="col-12">
+      <div class="card-primary p-3">
+        <div class="d-flex align-items-center gap-2 mb-3">
+          <span class="tag tag-blue"
+            ><i class="pi pi-server font-blue"></i
+          ></span>
+          <span class="heading-lg">Service Scanner</span>
+          <div class="ms-auto">
+            <p-inputSwitch [(ngModel)]="serviceScannerSwitch"></p-inputSwitch>
+          </div>
+        </div>
+
+        <ng-container *ngIf="serviceScannerSwitch">
+          <p-divider></p-divider>
+          <div class="row g-3">
+            <div class="col-lg-6">
+              <div class="d-flex flex-column gap-3">
+                <span class="value-text font-muted d-block field-label"
+                  >Target IP</span
+                >
+                <input pInputText class="w-100" [(ngModel)]="targetIp" />
+                <div>
+                  <span class="value-text font-muted d-block mb-1"
+                    >Target Ports</span
+                  >
+                  <input
+                    pInputText
+                    class="w-100"
+                    [(ngModel)]="targetPorts"
+                    (ngModelChange)="onServiceScanTextChange()"
+                    [disabled]="serviceScanHasFile"
+                  />
+                </div>
+                <div class="row g-3">
+                  <div class="col-6">
+                    <span class="value-text font-muted d-block mb-1"
+                      >Scan Intensity</span
+                    >
+                    <p-dropdown
+                      [options]="intensityOptions"
+                      optionLabel="label"
+                      optionValue="value"
+                      [(ngModel)]="selectedIntensity"
+                      class="w-100"
+                      placeholder="Select intensity"
+                    ></p-dropdown>
+                  </div>
+                  <div class="col-6">
+                    <span class="value-text font-muted d-block mb-1"
+                      >Scan Method</span
+                    >
+                    <p-dropdown
+                      [options]="scanMethodOptions"
+                      optionLabel="label"
+                      optionValue="value"
+                      [(ngModel)]="selectedScanMethod"
+                      class="w-100"
+                      placeholder="Select method"
+                    ></p-dropdown>
+                  </div>
+                </div>
+                <div>
+                  <div
+                    class="d-flex justify-content-between align-items-center mb-1"
+                  >
+                    <span class="value-text font-muted"
+                      >Throughput Limit (pkts/s)</span
+                    >
+                    <span class="value-text font-yellow fw-semibold">{{
+                      svcSpeed
+                    }}</span>
+                  </div>
+                  <p-slider
+                    [(ngModel)]="svcSpeed"
+                    [min]="100"
+                    [max]="5000"
+                    class="w-100"
+                  ></p-slider>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-6 d-flex flex-column gap-3">
+              <input
+                #serviceScanFileInput
+                type="file"
+                accept=".csv,.txt,.json"
+                class="hidden"
+                (change)="onServiceScanFileSelected($event)"
+              />
+              <div
+                class="card-secondary p-3 text-center file-drop-zone"
+                [style.opacity]="serviceScanHasText ? '0.4' : '1'"
+                [style.cursor]="serviceScanHasText ? 'not-allowed' : 'pointer'"
+                [title]="serviceScanHasText ? 'Clear target ports to enable file import' : ''"
+                (click)="!serviceScanHasText && serviceScanFileInput.click()"
+              >
+                <i
+                  class="mb-2"
+                  [class]="serviceScanHasFile ? 'pi pi-file font-blue' : 'pi pi-upload font-muted'"
+                ></i>
+                <span class="heading-text fw-semibold d-block">{{
+                  serviceScanHasFile ? selectedServiceScanFile!.name : "Import Port Config"
+                }}</span>
+                <span class="sub-value-text font-muted">{{
+                  serviceScanHasFile ? "Click to replace file" : "Drag & drop .csv, .txt, or .json"
+                }}</span>
+                <ng-container *ngIf="serviceScanHasFile">
+                  <br />
+                  <span
+                    class="sub-value-text font-red pointer"
+                    (click)="$event.stopPropagation(); clearServiceScanFile()"
+                    >✕ Remove</span
+                  >
+                </ng-container>
+              </div>
+              <app-custom-button
+                type="primary"
+                [label]="isServiceScanRunning ? 'SCANNING…' : 'EXECUTE SERVICE SCAN'"
+                [icon]="isServiceScanRunning ? 'pi pi-spin pi-spinner' : 'pi pi-play'"
+                [disabled]="isServiceScanRunning"
+                (btnClick)="executeServiceScan()"
+              ></app-custom-button>
+            </div>
+          </div>
+
+          <div class="terminal-window mt-3">
+            <div class="terminal-bar">
+              <span class="terminal-dot red"></span
+              ><span class="terminal-dot yellow"></span
+              ><span class="terminal-dot green"></span>
+              <span
+                class="flex-grow-1 text-center sub-value-text font-muted terminal-title"
+                >SERVICE_OUTPUT.LOG</span
+              >
+              <div class="d-flex gap-1">
+                <app-custom-button
+                  type="tertiary"
+                  label="Clear"
+                  (btnClick)="clearServiceOutput()"
+                ></app-custom-button>
+                <app-custom-button
+                  type="secondary"
+                  icon="pi pi-copy"
+                  label=""
+                  (btnClick)="copyServiceOutput()"
+                ></app-custom-button>
+              </div>
+            </div>
+            <div class="terminal-body" #serviceTerminalBody>
+              <ng-container *ngIf="serviceOutputLines.length === 0">
+                <span class="terminal-placeholder">Awaiting execution…</span>
+                <span class="terminal-cursor"></span>
+              </ng-container>
+              <div *ngFor="let line of serviceOutputLines" class="log-line">
+                <span class="log-ts">{{ line.ts }}</span>
+                <span
+                  [ngClass]="{
+                    'badge-ok':    line.badge === '[OK]' || line.badge === '✓' || line.badge === '▶',
+                    'badge-warn':  line.badge === '[WARN]',
+                    'badge-error': line.badge === '[ERROR]'
+                  }"
+                  >{{ line.badge }}</span
+                >
+                <span class="log-msg">{{ line.msg }}</span>
+              </div>
+              <ng-container *ngIf="serviceOutputLines.length > 0">
+                <span class="terminal-cursor"></span>
+              </ng-container>
+            </div>
+          </div>
+        </ng-container>
+      </div>
+    </div> -->
+
+    <!-- Net Device Enumerator -->
+    <div class="col-12">
+      <div class="card-primary p-3">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <!-- <div class="d-flex align-items-center gap-2">
+            <span class="tag tag-blue"
+              ><i class="pi pi-table font-blue"></i
+            ></span>
+            <span class="heading-lg">Net Device Enumerator</span>
+          </div> -->
+          <!-- <p-inputSwitch [(ngModel)]="netDeviceEnumeratorSwitch"></p-inputSwitch> -->
+        </div>
+
+        <ng-container>
+          <!-- <p-divider></p-divider> -->
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <span class="value-text font-muted">SNMP Version</span>
+            <div class="d-flex gap-1 p-1 mode-toggle">
+              <button
+                class="toggle-btn"
+                [class.active]="activeTab === 'v2'"
+                (click)="activeTab = 'v2'"
+              >
+                v2c
+              </button>
+              <button
+                class="toggle-btn"
+                [class.active]="activeTab === 'v3'"
+                (click)="activeTab = 'v3'"
+              >
+                v3
+              </button>
+            </div>
+          </div>
+
+          <div class="row g-3">
+            <!-- ── LEFT COLUMN ── -->
+            <div class="col-lg-7 d-flex flex-column gap-3">
+              <!-- v2c fields -->
+              <ng-container *ngIf="activeTab === 'v2'">
+                <div class="row g-2">
+                  <div class="col-9">
+                    <span class="value-text font-muted d-block mb-1">
+                      Community String <span class="font-red">*</span>
+                    </span>
+                    <input
+                      pInputText
+                      type="password"
+                      class="w-100"
+                      placeholder="public"
+                      [(ngModel)]="communityString"
+                    />
+                  </div>
+                  <div class="col-3">
+                    <span class="value-text font-muted d-block mb-1">Port</span>
+                  <textarea
+                  pInputTextarea
+                  rows="3"
+                  type="number"
+                  class="w-100"
+                  [(ngModel)]="snmpPort"
+                ></textarea>
+
+                  </div>
+                </div>
+              </ng-container>
+
+              <!-- v3 fields -->
+              <ng-container *ngIf="activeTab === 'v3'">
+                <div class="row g-2">
+                  <div class="col-8">
+                    <span class="value-text font-muted d-block mb-1"
+                      >V3 Username</span
+                    >
+                    <input pInputText class="w-100" placeholder="snmpuser" />
+                  </div>
+                  <div class="col-4">
+                    <span class="value-text font-muted d-block mb-1">Port</span>
+                    <input pInputText type="number" class="w-100" value="161" />
+                  </div>
+                  <div class="col-6">
+                    <span class="value-text font-muted d-block mb-1"
+                      >Auth Protocol</span
+                    >
+                    <p-dropdown
+                      [options]="authProtocol"
+                      optionLabel="label"
+                      optionValue="value"
+                      [(ngModel)]="selectedAuthProtocol"
+                      class="w-100"
+                      placeholder="Select"
+                      [showClear]="true"
+                    ></p-dropdown>
+                  </div>
+                  <div class="col-6">
+                    <span class="value-text font-muted d-block mb-1"
+                      >Auth Passphrase</span
+                    >
+                    <input
+                      pInputText
+                      type="password"
+                      class="w-100"
+                      placeholder="authpass"
+                    />
+                  </div>
+                  <div class="col-6">
+                    <span class="value-text font-muted d-block mb-1"
+                      >Privacy Protocol</span
+                    >
+                    <p-dropdown
+                      [options]="privacyProtocol"
+                      optionLabel="label"
+                      optionValue="value"
+                      [(ngModel)]="selectedPrivacyProtocol"
+                      class="w-100"
+                      placeholder="Select"
+                      [showClear]="true"
+                    ></p-dropdown>
+                  </div>
+                  <div class="col-6">
+                    <span class="value-text font-muted d-block mb-1"
+                      >Privacy Passphrase</span
+                    >
+                    <input
+                      pInputText
+                      type="password"
+                      class="w-100"
+                      placeholder="privpass"
+                    />
+                  </div>
+                </div>
+              </ng-container>
+
+              <!-- Switch/Router IP List -->
+              <div>
+                <span class="value-text font-muted d-block mb-1"
+                  >Switch/Router IP List</span
+                >
+                <textarea
+                  pInputTextarea
+                  rows="3"
+                  class="w-100"
+                  [(ngModel)]="targetDeviceList"
+                  (ngModelChange)="onEnumTextChange()"
+                  [disabled]="enumHasFile"
+                ></textarea>
+              </div>
+
+              <!-- DNS Server IP -->
+              <div>
+                <span class="value-text font-muted d-block mb-1"
+                  >DNS Server IP</span
+                >
+                <textarea
+                  pInputText
+                  rows="3"
+                  class="w-100"
+                  [(ngModel)]="enumDnsServerIp"
+                  (ngModelChange)="onEnumDnsTextChange()"
+                  [disabled]="enumDnsHasFile"
+                ></textarea>
+              </div>
+
+              <div>
+                <span class="value-text font-muted d-block mb-1">Location</span>
+                <input
+                  pInputText
+                  class="w-100"
+                  [(ngModel)]="locationValue"
+                />
+              </div>
+
+              <!-- Parallel Threads -->
+              <div>
+                <div
+                  class="d-flex justify-content-between align-items-center mb-1"
+                >
+                  <span class="value-text font-muted">Parallel Threads</span>
+                  <span class="value-text font-yellow fw-semibold">{{
+                    parallelThreads
+                  }}</span>
+                </div>
+                <p-slider
+                  [(ngModel)]="parallelThreads"
+                  [min]="1"
+                  [max]="128"
+                  class="w-100"
+                ></p-slider>
+              </div>
+            </div>
+
+            <!-- ── RIGHT COLUMN ── -->
+            <div class="col-lg-5 d-flex flex-column gap-3 margin">
+              <!-- hidden file inputs -->
+              <input
+                #enumFileInput
+                type="file"
+                accept=".csv,.txt,.json"
+                class="hidden"
+                (change)="onEnumFileSelected($event)"
+              />
+              <input
+                #enumDnsFileInput
+                type="file"
+                accept=".txt,.csv"
+                class="hidden"
+                (change)="onEnumDnsFileSelected($event)"
+              />
+
+              <!-- Import IP List -->
+              <div
+                class="card-secondary p-3 text-center file-drop-zone d-flex flex-column align-items-center justify-content-center flex-grow-1"
+                [style.opacity]="enumHasText ? '0.4' : '1'"
+                [style.cursor]="enumHasText ? 'not-allowed' : 'pointer'"
+                [title]="
+                  enumHasText ? 'Clear the IP list to enable file import' : ''
+                "
+                (click)="!enumHasText && enumFileInput.click()"
+              >
+                <i
+                  class="mb-2"
+                  [class]="
+                    enumHasFile
+                      ? 'pi pi-file font-blue'
+                      : 'pi pi-upload font-muted'
+                  "
+                ></i>
+                <span class="heading-text fw-semibold d-block">{{
+                  enumHasFile ? selectedEnumFile!.name : "Import IP List"
+                }}</span>
+                <span class="sub-value-text font-muted">{{
+                  enumHasFile
+                    ? "Click to replace file"
+                    : "Drag & drop .csv, .txt, or .json"
+                }}</span>
+                <ng-container *ngIf="enumHasFile">
+                  <br />
+                  <span
+                    class="sub-value-text font-red pointer"
+                    (click)="$event.stopPropagation(); clearEnumFile()"
+                    >✕ Remove</span
+                  >
+                </ng-container>
+              </div>
+
+              <!-- Import DNS Server List — same style as Import IP List -->
+              <div
+                class="card-secondary p-3 text-center file-drop-zone d-flex flex-column align-items-center justify-content-center flex-grow-1"
+                [style.opacity]="enumDnsHasText ? '0.4' : '1'"
+                [style.cursor]="enumDnsHasText ? 'not-allowed' : 'pointer'"
+                [title]="
+                  enumDnsHasText ? 'Clear the DNS IP to enable file import' : ''
+                "
+                (click)="!enumDnsHasText && enumDnsFileInput.click()"
+                tabindex="0"
+                (keydown.enter)="!enumDnsHasText && enumDnsFileInput.click()"
+                role="button"
+              >
+                <i
+                  class="mb-2"
+                  [class]="
+                    enumDnsHasFile
+                      ? 'pi pi-file font-blue'
+                      : 'pi pi-upload font-muted'
+                  "
+                ></i>
+                <ng-container *ngIf="enumDnsHasFile; else noDnsFile">
+                  <span class="heading-text fw-semibold d-block">{{
+                    enumDnsFileName
+                  }}</span>
+                  <span class="sub-value-text font-muted">
+                    {{ (enumDnsFileSize! / 1024).toFixed(1) }} KB —
+                    {{ enumDnsServersFromFile.length }} server(s) loaded
+                  </span>
+                  <br />
+                  <span
+                    class="sub-value-text font-red pointer"
+                    (click)="$event.stopPropagation(); clearEnumDnsFile()"
+                    >✕ Remove</span
+                  >
+                </ng-container>
+                <ng-template #noDnsFile>
+                  <span class="heading-text fw-semibold d-block"
+                    >Import DNS Server List</span
+                  >
+                  <span class="sub-value-text font-muted"
+                    >Drag & drop .txt or .csv</span
+                  >
+                </ng-template>
+              </div>
+
+              <!-- Run Enumeration -->
+
+              <div class="d-flex justify-content-center">
+              <app-custom-button
+                type="tertiary"
+                [label]="isEnumRunning ? 'ENUMERATING…' : 'Execute'"
+                [icon]="
+                  isEnumRunning ? 'pi pi-spin pi-spinner' : 'pi pi-sitemap'
+                "
+                [disabled]="isEnumRunning"
+                (btnClick)="runEnumeration()"
+              ></app-custom-button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Terminal -->
+          <div class="terminal-window mt-3">
+            <div class="terminal-bar">
+              <span class="terminal-dot red"></span
+              ><span class="terminal-dot yellow"></span
+              ><span class="terminal-dot green"></span>
+              <span
+                class="flex-grow-1 text-center sub-value-text font-muted terminal-title"
+                >NDE_OUTPUT.LOG</span
+              >
+              <div class="d-flex gap-1">
+                <app-custom-button
+                  type="tertiary"
+                  label="Clear"
+                  (btnClick)="clearEnumOutput()"
+                ></app-custom-button>
+                <app-custom-button
+                  type="secondary"
+                  icon="pi pi-copy"
+                  label=""
+                  (btnClick)="copyEnumOutput()"
+                ></app-custom-button>
+              </div>
+            </div>
+            <div class="terminal-body" #enumTerminal>
+              <ng-container *ngIf="enumOutputLines.length === 0">
+                <span class="terminal-placeholder">Awaiting enumeration…</span>
+                <span class="terminal-cursor"></span>
+              </ng-container>
+              <div *ngFor="let line of enumOutputLines" class="log-line">
+                <span class="log-ts">{{ line.ts }}</span>
+                <span
+                  [ngClass]="{
+                    'badge-ok':
+                      line.badge === '[OK]' ||
+                      line.badge === '✓' ||
+                      line.badge === '▶',
+                    'badge-warn': line.badge === '[WARN]',
+                    'badge-error': line.badge === '[ERROR]',
+                  }"
+                  >{{ line.badge }}</span
+                >
+                <span class="log-msg">{{ line.msg }}</span>
+              </div>
+              <ng-container *ngIf="enumOutputLines.length > 0">
+                <span class="terminal-cursor"></span>
+              </ng-container>
+            </div>
+          </div>
+        </ng-container>
+      </div>
+    </div>
+  </div>
+</div>

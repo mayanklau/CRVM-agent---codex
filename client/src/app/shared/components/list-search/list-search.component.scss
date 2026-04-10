@@ -1,0 +1,20 @@
+.border-bottom-neutral-300 {
+  border-bottom: 0.1vh solid var(--neutral-300) !important;
+}
+
+.bg-neutral-25{
+  background-color: var(--neutral-25) !important ;
+}
+
+.max-height-card {
+  z-index: 100; 
+  max-height: 200px;
+}
+
+.border-clear{
+  border-top: 0.1vh solid var(--neutral-300);
+  border-bottom: 0.1vh solid var(--neutral-300);
+  border-right: 0.1vh solid var(--neutral-300);
+  border-top-right-radius: 0.5vh;
+  border-bottom-right-radius: 0.5vh;
+}

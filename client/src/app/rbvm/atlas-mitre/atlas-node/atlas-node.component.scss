@@ -1,0 +1,63 @@
+.parent {
+    border: 1px solid yellow;
+    margin: 5px;
+  }
+  
+  .subcard {
+    border-radius: 0.6vh;
+    background-color: var(--neutral-25);
+    border: 0.2vh solid var(--neutral-100);
+    margin-top: 1vh;
+    display: flex;
+    justify-content: center;
+    padding: 0.4vh;
+    width: 10vw;
+  }
+  
+  .countcard {
+    border-radius: 0.3vh;
+    border: 1px solid var(--neutral-100-mitre);
+    background-color: var(--attack-red);
+    margin: 1vh;
+  }
+  
+  .label2 {
+    font-size: 11.2px;
+    color: var(--text-color);
+    margin: 1.1vh;
+  }
+  
+  .childlabel {
+    font-size: 1.75vh;
+    color: var(--text-color);
+    margin: 1.1vh;
+  }
+  
+  .childcard {
+    border-radius: 0.3vh;
+    border: 1px solid white;
+    background-color: #676767;
+    margin: 1vh;
+    width: 6.3vw;
+  }
+  
+  .red-child {
+    border-radius: 0.3vh;
+    border: 1px solid white;
+    background-color: #890d0d;
+    margin: 1vh;
+    width: 6.3vw;
+  }
+  
+  .arrow {
+    color: white;
+    left: 0;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  .underlineOnHover:hover {
+    text-decoration: underline;
+  }

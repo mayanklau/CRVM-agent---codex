@@ -1,0 +1,424 @@
+<div class="tab-overflow">
+  <div class="container-fluid h-100 pr-0">
+    <div class="row h-100 g-0">
+      <div class="col-md-10 col-lg-10 col-xl-10 d-flex flex-column h-100">
+        <div class="tab-overflow flex-grow-1">
+          <div #chatContainer class="chat-container h-100">
+            <div
+              *ngIf="firstSearch"
+              class="first-search-container flex flex-column justify-content-center mt-3 h-100"
+            >
+              <div class="greeting">Hi {{ data?.Name }},</div>
+              <div class="welcome-message main-count-text">
+                Welcome to <span class="highlight">CPM Copilot</span>
+              </div>
+
+              <div class="subheading">How Can I Help You?</div>
+
+              <div class="option justify-content-center">
+                <i class="pi pi-bolt send-icon pointer"></i> Generating report
+                with asset details...
+              </div>
+              <div class="option justify-content-center">
+                <i class="pi pi-bolt send-icon pointer"></i> Preparing charts
+                based on asset data...
+              </div>
+              <div class="option justify-content-center">
+                <i class="pi pi-bolt send-icon pointer"></i> Analyze Asset
+                Data...
+              </div>
+
+              <div class="mt-auto"></div>
+              <div
+                class="ai-disclaimer p-toast p-toast-top-right p-component p-toast-message-warning"
+                style="width: 100%; margin: 0; position: relative"
+              >
+                <div
+                  class="p-toast-message-content d-flex justify-content-between align-items-start"
+                >
+                  <div class="d-flex align-items-start flex-grow-1">
+                    <i
+                      class="pi pi-exclamation-triangle disclaimer-icon me-3"
+                    ></i>
+                    <div>
+                      <h5 class="alert-heading mb-2">AI Content Notice</h5>
+                      <p class="mb-0">
+                        AI-generated content should not be solely relied upon
+                        and may contain inaccuracies. CPM Co-Pilot does not
+                        process any PII data, with guardrails in place for
+                        responsible AI usage.
+                      </p>
+                    </div>
+                  </div>
+                  <button
+                    pButton
+                    type="button"
+                    icon="pi pi-times"
+                    class="ey-secondary-button"
+                    (click)="closeDisclaimer()"
+                  ></button>
+                </div>
+              </div>
+            </div>
+            <div *ngIf="!firstSearch">
+              <div #messageDiv class="messages">
+                <div
+                  class="flex flex-row"
+                  *ngFor="let message of messages"
+                  [ngClass]="{
+                    'user-message-container': message.sender === 'user',
+                    'bot-message-container':
+                      message.sender === 'bot' || message.sender === 'bot-image'
+                  }"
+                  class="message-row flex flex-row"
+                >
+                  <div class="flex flex-row w-100">
+                    <!-- Avatar Section -->
+                    <div class="avatar">
+                      <div
+                        [ngClass]="{
+                          'user-avatar': message.sender === 'user',
+                          'bot-avatar pl-2': message.sender === 'bot' || message.sender === 'bot-image'
+                        }"
+                      >
+                        <i
+                          *ngIf="message.sender === 'user'"
+                          class="pi pi-user"
+                        ></i>
+                        <ng-container *ngIf="message.sender === 'bot' || message.sender === 'bot-image'">
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="24"
+                            height="24"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="var(--neutral-25)"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            class="robot-icon"
+                          >
+                            <path d="M12 2v2" />
+                            <path d="M9 2h6" />
+                            <rect
+                              x="3"
+                              y="7"
+                              width="18"
+                              height="10"
+                              rx="2"
+                              ry="2"
+                            />
+                            <circle cx="8" cy="12" r="1" />
+                            <circle cx="16" cy="12" r="1" />
+                            <path d="M8 22v-2h8v2" />
+                          </svg>
+                        </ng-container>
+                      </div>
+                    </div>
+
+                    <!-- Message Content Section -->
+                    <div
+                      class="flex flex-column"
+                      [ngClass]="{
+                        'user-message': message.sender === 'user',
+                        'bot-message': message.sender === 'bot',
+                        'bot-image': message.sender === 'bot-image'
+                      }"
+                    >
+                      <!-- Username -->
+                      <div class="sender-name">
+                        {{ message.sender === 'user' ? data?.Name : 'Copilot' }}
+                      </div>
+
+                      <!-- Text or Download Content -->
+                      <ng-container *ngIf="message.sender !== 'bot-image'" class="d-flex flex-column gap-2">
+                        <span [innerHTML]="message.text"></span>
+
+                        <!-- PDF Download Button -->
+                        <a
+                          *ngIf="message.isDownload"
+                          class="gdownload-holder d-flex align-items-center"
+                          [href]="message.downloadUrl"
+                          [download]="message.fileName"
+                          target="_blank"
+                        >
+                          <i class="pi pi-download gdownload-btn me-2" aria-hidden="true"></i>
+                          Export
+                        </a>
+                      </ng-container>
+
+                      <!-- Image Content -->
+                      <ng-container *ngIf="message.sender === 'bot-image'">
+                        <img
+                          [src]="message.text"
+                          alt="Response Image"
+                          class="response-image mt-2"
+                        />
+                      </ng-container>
+                    </div>
+                  </div>
+
+                  <!-- Optional Feedback Icon -->
+                  <div
+                    *ngIf="message.sender === 'bot'"
+                    class="pt-2"
+                    pTooltip="Report Response"
+                  >
+                    <svg
+                      (click)="showFeedbackForm = true"
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="send-icon file-icon pointer"
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="var(--neutral-500)"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path
+                        d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+                      />
+                      <polyline points="14 2 14 8 20 8" />
+                      <path d="M16 12l2 2l-6 6H10v-2z" />
+                      <path d="M18 14l2-2" />
+                    </svg>
+                  </div>
+                </div>
+
+                <div *ngIf="isLoading" class="typing-indicator">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="input-section p-3">
+          <div class="progress-holder"></div>
+          <div *ngIf="isRecording" class="wave-container">
+            <canvas #waveCanvas></canvas>
+          </div>
+
+          <div class="flex flex-row justify-content-between gap-2">
+            <div class="input-container flex flex-row justify-content-between">
+              <input
+                type="textbox"
+                class="input"
+                [(ngModel)]="userText"
+                (keyup.enter)="sendAiMessage()"
+                (keyup)="onKeyUp($event)"
+                [placeholder]="
+                  isRecording ? 'Mic is Recording' : 'Type your message...'
+                "
+              />
+              <div class="flex flex-row justify-content-between gap-2">
+                <!-- TODO : Audio Text Library is not working, Review this -->
+                <!-- <div *ngIf="!isRecording" (click)="startRecording()">
+                  <i class="pointer pi pi-microphone send-icon"></i>
+                </div> -->
+
+                <div *ngIf="isRecording" (click)="stopRecording()">
+                  <i class="pi pi-ban send-icon pointer"></i>
+                </div>
+
+                <div *ngIf="!isLoading">
+                  <i
+                    class="pi pi-send send-icon pointer"
+                    (click)="sendAiMessage()"
+                  ></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-2 col-lg-2 col-xl-2 custom-border d-none d-sm-block">
+        <div class="sidebar-content h-100 d-flex flex-column p-2">
+          <div class="sidebar-header mb-3 pb-2 border-bottom">
+            <h3 class="h5 mb-0">Quick Actions</h3>
+          </div>
+
+          <button class="ey-primary-button" (click)="clearChat()">
+            <i class="pi pi-trash me-2"></i> Clear Chat
+          </button>
+
+          <!-- <div class="prompts-section flex-grow-1 overflow-auto">
+            <h4 class="h6 mb-3">Ready Prompts</h4>
+
+            <div class="list-group custom-list">
+              <button
+                type="button"
+                class="list-group-item list-group-item-action d-flex align-items-center custom-sublist"
+                (click)="
+                  usePrompt('What is the CyTwinRiskScore for [Enter IP Here]?')
+                "
+              >
+                <i class="pi pi-shield me-2"></i> Get CyTwinRiskScore
+              </button>
+
+              <button
+                type="button"
+                class="list-group-item list-group-item-action d-flex align-items-center custom-sublist"
+                (click)="
+                  usePrompt(
+                    'What is the vulnerability count for the IP address [Enter IP Here]?'
+                  )
+                "
+              >
+                <i class="pi pi-list me-2"></i> Get Vulnerability Count
+              </button>
+
+              <button
+                type="button"
+                class="list-group-item list-group-item-action d-flex align-items-center custom-sublist"
+                (click)="
+                  usePrompt(
+                    'Provide me the Asset Risk Classification Value for [Enter Asset ID Here]'
+                  )
+                "
+              >
+                <i class="pi pi-table me-2"></i> Check Asset Risk Class
+              </button>
+
+              <button
+                type="button"
+                class="list-group-item list-group-item-action d-flex align-items-center custom-sublist"
+                (click)="
+                  usePrompt(
+                    'How many patches are missing for assets in [Enter Coordinates Here]?'
+                  )
+                "
+              >
+                <i class="pi pi-wrench me-2"></i> Check Missing Patches
+              </button>
+
+              <button
+                type="button"
+                class="list-group-item list-group-item-action d-flex align-items-center custom-sublist"
+                (click)="
+                  usePrompt(
+                    'What are the common web vulnerabilities and how to protect against them?'
+                  )
+                "
+              >
+                <i class="pi pi-lock me-2"></i> Web Vulnerabilities Guide
+              </button>
+
+              <button
+                type="button"
+                class="list-group-item list-group-item-action d-flex align-items-center custom-sublist"
+                (click)="
+                  usePrompt(
+                    'What is the difference between symmetric and asymmetric encryption?'
+                  )
+                "
+              >
+                <i class="pi pi-key me-2"></i> Encryption Types Explained
+              </button>
+
+              <button
+                type="button"
+                class="list-group-item list-group-item-action d-flex align-items-center custom-sublist"
+                (click)="
+                  usePrompt(
+                    'What steps should be taken in case of a data breach?'
+                  )
+                "
+              >
+                <i class="pi pi-exclamation-triangle me-2"></i> Data Breach
+                Protocol
+              </button>
+
+              <button
+                type="button"
+                class="list-group-item list-group-item-action d-flex align-items-center custom-sublist"
+                (click)="usePrompt('Mention few vulnerability scanning tools')"
+              >
+                <i class="pi pi-search me-2"></i> Vulnerability Tools
+              </button>
+
+              <button
+                type="button"
+                class="list-group-item list-group-item-action d-flex align-items-center custom-sublist"
+                (click)="
+                  usePrompt(
+                    'What are the key principles of the Zero Trust security model?'
+                  )
+                "
+              >
+                <i class="pi pi-eye me-2"></i> Zero Trust Principles
+              </button>
+            </div>
+          </div> -->
+          <div
+            class="justify-content-center flex-grow-1 flex overflow-auto h-100"
+          >
+            <div class="centered-content">
+              <div class="sender-name">No Quick Actions Available</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p-dialog
+    [draggable]="false"
+    header="Report an Issue via Mail"
+    [(visible)]="showFeedbackForm"
+    [modal]="true"
+    [closable]="true"
+    [dismissableMask]="true"
+    [style]="{ width: '40vw' }"
+    class="feedback-dialog"
+  >
+    <div class="feedback-section">
+      <p-accordion [multiple]="true">
+        <p-accordionTab
+          *ngFor="let section of feedbackQuestions"
+          [header]="section.category"
+        >
+          <div class="option-group">
+            <div class="radio-option" *ngFor="let option of section.options">
+              <p-radioButton
+                name="feedback"
+                [value]="option"
+                [(ngModel)]="selectedIssue"
+              ></p-radioButton>
+              <label>{{ option }}</label>
+            </div>
+          </div>
+        </p-accordionTab>
+      </p-accordion>
+
+      <div class="form-group centered-input">
+        <label for="remarks">Remarks <span class="required">*</span></label>
+        <textarea
+          id="remarks"
+          rows="4"
+          [(ngModel)]="remarks"
+          required
+        ></textarea>
+      </div>
+
+      <div class="form-group centered-input">
+        <button
+          class="submit-feedback modern-button"
+          [disabled]="!selectedIssue || !remarks.trim()"
+          (click)="sendFeedbackEmail()"
+        >
+          Send Mail
+        </button>
+      </div>
+
+      <div *ngIf="feedbackSuccess" class="feedback-success">
+        ✅ Request ID: {{ requestId }}<br />
+        📅 Submitted At: {{ timestamp }}
+      </div>
+    </div>
+  </p-dialog>
+</div>

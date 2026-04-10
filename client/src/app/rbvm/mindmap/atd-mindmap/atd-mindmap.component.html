@@ -1,0 +1,48 @@
+<div class="tab-overflow">
+<div class="flex flex-row justify-content-end">
+  <div class="search-container">
+    <form (ngSubmit)="onFormSubmit()" class="search-form">
+      <div class="search-box">
+        <input
+          type="text"
+          pInputText
+          [(ngModel)]="searchIP"
+          (keydown.enter)="onFormSubmit()"
+          placeholder="Search for IP"
+          class="search-input"
+          [ngModelOptions]="{ standalone: true }"
+          (input)="onInputChange($event)"
+        />
+        <i class="fas fa-search search-icon"></i>
+      </div>
+    </form>
+  </div>
+  <div class="toggle-container ms-1">
+    <span class="toggle-label" *ngIf="isSankeyChart">Sankey Chart</span>
+    <p-inputSwitch [(ngModel)]="isSankeyChart" (onChange)="toggleChartType($event)"></p-inputSwitch>
+    <span class="toggle-label" *ngIf="!isSankeyChart">Graph</span>
+  </div>
+</div>
+
+<div *ngIf="!isSearchClicked && searchIP" class="no-data">
+  No information available for the provided IP address.
+</div>
+
+<div *ngIf="!isSearchClicked" class="placeholder">
+  Enter IP to view risk lifecycle.
+</div>
+
+<div *ngIf="isSearchClicked">
+  <div class="chart-container">
+    <div *ngIf="!isSankeyChart" id="treeChart" style="width: 100%; height: 500px;"></div>
+    <canvas *ngIf="isSankeyChart" #sankeyChart class="d3-container"></canvas>
+  </div>
+  
+  <div class="heading-container">
+    <h2>MITRE ATT&CK & D3FEND</h2>
+  </div>
+  
+
+  <app-attackdefence [searchIP]="searchIP"></app-attackdefence>
+</div>
+</div>

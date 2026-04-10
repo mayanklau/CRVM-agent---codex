@@ -1,0 +1,223 @@
+<div class="flex justify-content-between default-text-color">
+  <div>Accept Risk</div>
+  <div>
+    <ng-container *ngIf="activeTab === 'IP' && selectedItemsIp.length">
+      <button
+        pButton
+        type="button"
+        severity="secondary"
+        class="ey-primary-button justify-content-end"
+        (click)="onSubmitIp(true)"
+      >
+        Accept
+      </button>
+      <button
+        pButton
+        type="button"
+        severity="secondary"
+        class="ey-primary-button justify-content-end"
+        (click)="reject()"
+      >
+        Reject
+      </button>
+    </ng-container>
+    <ng-container *ngIf="activeTab === 'Vulnerability' && selectedItems.length">
+      <button
+        pButton
+        type="button"
+        severity="secondary"
+        class="ey-primary-button justify-content-end"
+        (click)="onSubmitVulnerability()"
+      >
+        Accept
+      </button>
+      <button
+        pButton
+        type="button"
+        severity="secondary"
+        class="ey-primary-button justify-content-end"
+        (click)="reject(false)"
+      >
+        Reject
+      </button>
+    </ng-container>
+  </div>
+</div>
+<p-tabView (onChange)="onTabChange($event)">
+  <p-tabPanel header="IP">
+    <div class="table-card mt-1 p-2">
+      <p-table
+        [value]="ipList"
+        responsiveLayout="scroll"
+        [responsive]="true"
+        [(selection)]="selectedItemsIp"
+        [(rows)]="pageSize"
+        class="custom-table"
+        [paginator]="true"
+        [totalRecords]="totalRecords"
+        (onPage)="onPageChange($event)"
+        [showCurrentPageReport]="true"
+        [lazy]="true"
+        [tableStyle]="{ 'min-width': '50rem' }"
+        currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
+      >
+        <ng-template pTemplate="header">
+          <tr>
+            <th class="custom-header">IP Address</th>
+            <th style="width: 20%; text-align: center" class="custom-header">
+              Start Date
+            </th>
+            <th style="width: 20%; text-align: center" class="custom-header">
+              Expiration Date
+            </th>
+            <th style="width: 40%; text-align: center">Reason</th>
+            <th style="width: 5%"><p-tableHeaderCheckbox /> Accept/Reject</th>
+          </tr>
+        </ng-template>
+
+        <ng-template pTemplate="body" let-rowData let-i="index">
+          <tr class="custom-row">
+            <td>{{ rowData.IpAddress }}</td>
+            <td pEditableColumn>
+              <p-cellEditor>
+                <ng-template pTemplate="input">
+                  <div class="cal">
+                    <p-calendar
+                      [showIcon]="true"
+                      placeholder="End Date"
+                      [(ngModel)]="rowData['StartDate']"
+                    ></p-calendar></div
+                ></ng-template>
+                <ng-template pTemplate="output">
+                  {{ rowData["StartDate"] | date: "dd/MM/yyyy" }}
+                </ng-template>
+              </p-cellEditor>
+            </td>
+            <td pEditableColumn>
+              <p-cellEditor>
+                <ng-template pTemplate="input">
+                  <div class="cal">
+                    <p-calendar
+                      [showIcon]="true"
+                      placeholder="End Date"
+                      [(ngModel)]="rowData['ExpiryDate']"
+                    ></p-calendar></div
+                ></ng-template>
+                <ng-template pTemplate="output">
+                  {{ rowData["ExpiryDate"] | date: "dd/MM/yyyy" }}
+                </ng-template>
+              </p-cellEditor>
+            </td>
+            <td pEditableColumn>
+              <p-cellEditor>
+                <ng-template pTemplate="input">
+                  <input
+                    pInputText
+                    type="text"
+                    [(ngModel)]="rowData['Reason']"
+                  />
+                </ng-template>
+                <ng-template pTemplate="output">
+                  {{ rowData["Reason"] }}
+                </ng-template>
+              </p-cellEditor>
+            </td>
+            <td><p-tableCheckbox [value]="rowData" /></td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </div>
+  </p-tabPanel>
+  <p-tabPanel header="Vulnerability">
+    <div class="table-card mt-1 p-2">
+      <p-table
+        [value]="vulnerabilityList"
+        [(selection)]="selectedItems"
+        class="custom-table"
+        [paginator]="true"
+        [rows]="50"
+        [(rows)]="pageSize"
+        [totalRecords]="totalRecordsVuln"
+        (onPage)="onPageChange($event)"
+        responsiveLayout="scroll"
+        [responsive]="true"
+        [lazy]="true"
+        [showCurrentPageReport]="true"
+        [tableStyle]="{ 'min-width': '50rem' }"
+        currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
+      >
+        <ng-template pTemplate="header">
+          <tr>
+            <th class="custom-header" style="width: 12%; text-align: center">
+              IP Address
+            </th>
+            <th class="custom-header" style="text-align: center">
+              Vulnerability Title
+            </th>
+            <th style="width: 8%; text-align: center" class="custom-header">
+              Start Date
+            </th>
+            <th style="width: 8%; text-align: center" class="custom-header">
+              Expiration Date
+            </th>
+            <th style="width: 25%; text-align: center">Reason</th>
+            <!-- <th style="width: 20%; text-align: center">Feedback</th> -->
+            <th style="width: 5%"><p-tableHeaderCheckbox /> Accept/Reject</th>
+          </tr>
+        </ng-template>
+
+        <ng-template pTemplate="body" let-rowData let-i="index">
+          <tr class="custom-row">
+            <td>{{ rowData.IpAddress }}</td>
+            <td>{{ rowData.VulnerabilityTitle }}</td>
+            <td pEditableColumn>
+              <p-cellEditor>
+                <ng-template pTemplate="input">
+                  <div class="cal">
+                    <p-calendar
+                      [showIcon]="true"
+                      placeholder="End Date"
+                      [(ngModel)]="rowData['StartDate']"
+                    ></p-calendar></div
+                ></ng-template>
+                <ng-template pTemplate="output">
+                  {{ rowData["StartDate"] | date: "dd/MM/yyyy" }}
+                </ng-template>
+              </p-cellEditor>
+            </td>
+            <td pEditableColumn>
+              <p-cellEditor>
+                <ng-template pTemplate="input">
+                  <div class="cal">
+                    <p-calendar
+                      [showIcon]="true"
+                      placeholder="End Date"
+                      [(ngModel)]="rowData['ExpiryDate']"
+                    ></p-calendar></div
+                ></ng-template>
+                <ng-template pTemplate="output">
+                  {{ rowData["ExpiryDate"] | date: "dd/MM/yyyy" }}
+                </ng-template>
+              </p-cellEditor>
+            </td>
+            <td pEditableColumn>
+              <p-cellEditor>
+                <ng-template pTemplate="input">
+                  <input
+                    pInputText
+                    type="text"
+                    [(ngModel)]="rowData['Reason']"
+                  />
+                </ng-template>
+                <ng-template pTemplate="output">
+                  {{ rowData["Reason"] }}
+                </ng-template>
+              </p-cellEditor>
+            </td>
+            <td><p-tableCheckbox [value]="rowData" /></td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </div> </p-tabPanel
+></p-tabView>
+<p-toast></p-toast>

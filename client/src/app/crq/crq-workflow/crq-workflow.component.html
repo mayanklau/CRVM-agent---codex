@@ -1,0 +1,629 @@
+<div class="container-fluid financial-metrics-container">
+  <div class="row">
+    <div class="col-12">
+      <div class="header-section">
+        <h2 class="page-title">Financial Metrics Data Collection</h2>
+        <p class="page-subtitle">Enter the required parameters to simulate cybersecurity financial metrics</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Data Collection Form -->
+  <div *ngIf="!showResults" class="data-collection-section">
+    <div class="row">
+      <div class="col-12">
+        <div class="form-card">
+          <div class="row g-4">
+            <!-- Probability -->
+            <div class="col-lg-6 col-md-6 col-sm-12">
+              <div class="form-field-group">
+                <label class="field-label">Probability</label>
+                <p-dropdown 
+                  [options]="probabilityOptions" 
+                  [(ngModel)]="formData.probability"
+                  placeholder="Select Probability"
+                  [style]="{'width': '100%'}">
+                </p-dropdown>
+              </div>
+            </div>
+
+            <!-- Impact -->
+            <div class="col-lg-6 col-md-6 col-sm-12">
+              <div class="form-field-group">
+                <label class="field-label">Impact</label>
+                <p-dropdown 
+                  [options]="impactOptions" 
+                  [(ngModel)]="formData.impact"
+                  placeholder="Select Impact"
+                  [style]="{'width': '100%'}">
+                </p-dropdown>
+              </div>
+            </div>
+
+            <!-- Impact -->
+            <div class="col-lg-6 col-md-6 col-sm-12">
+              <div class="form-field-group">
+                <label class="field-label">Threat Protection Level</label>
+                <p-dropdown 
+                  [options]="threatProtectionLevelOptions" 
+                  [(ngModel)]="formData.threatProtectionLevel"
+                  placeholder="Select Impact"
+                  [style]="{'width': '100%'}">
+                </p-dropdown>
+              </div>
+            </div>
+
+            <!-- CPM Score -->
+            <div class="col-lg-6 col-md-6 col-sm-12">
+              <div class="form-field-group">
+                <label class="field-label">CPM Score <span class="range-hint">(0-10)</span></label>
+                <input 
+                  type="number" 
+                  class="form-control custom-input" 
+                  [(ngModel)]="formData.cpmScore"
+                  min="0"
+                  max="10"
+                  step="0.1"
+                  placeholder="Enter CPM Score">
+              </div>
+            </div>
+
+            <!-- Asset Value -->
+            <div class="col-lg-6 col-md-6 col-sm-12">
+              <div class="form-field-group">
+                <label class="field-label">Asset Value</label>
+                <div class="input-group">
+                  <span class="input-group-text dollar-sign">$</span>
+                  <input 
+                    type="number" 
+                    class="form-control custom-input" 
+                    [(ngModel)]="formData.assetValue"
+                    min="0"
+                    step="0.01"
+                    placeholder="Enter Asset Value">
+                </div>
+              </div>
+            </div>
+
+            <!-- total no of Assets -->
+            <div class="col-lg-6 col-md-6 col-sm-12">
+              <div class="form-field-group">
+                <label class="field-label">Total No of Assets</label>
+                <div class="input-group">
+                  <input 
+                    type="number" 
+                    class="form-control custom-input" 
+                    [(ngModel)]="formData.noOfAssets"
+                    min="0"
+                    step="1"
+                    placeholder="Enter No of assets">
+                </div>
+              </div>
+            </div>
+
+            <!-- Asset Reachability -->
+            <div class="col-lg-6 col-md-6 col-sm-12">
+              <div class="form-field-group">
+                <label class="field-label">Asset Reachability <span class="range-hint">(0-10)</span></label>
+                <input 
+                  type="number" 
+                  class="form-control custom-input" 
+                  [(ngModel)]="formData.assetReachability"
+                  min="0"
+                  max="10"
+                  step="0.1"
+                  placeholder="Enter Asset Reachability">
+              </div>
+            </div>
+
+            <!-- Asset Weight -->
+            <div class="col-lg-6 col-md-6 col-sm-12">
+              <div class="form-field-group">
+                <label class="field-label">Asset Weight <span class="range-hint">(0-10)</span></label>
+                <input 
+                  type="number" 
+                  class="form-control custom-input" 
+                  [(ngModel)]="formData.assetWeight"
+                  min="0"
+                  max="10"
+                  step="0.1"
+                  placeholder="Enter Asset Weight">
+              </div>
+            </div>
+
+            <!-- Number of Past Incidents -->
+            <div class="col-lg-6 col-md-6 col-sm-12">
+              <div class="form-field-group">
+                <label class="field-label">Number of Past Incidents</label>
+                <input 
+                  type="number" 
+                  class="form-control custom-input" 
+                  [(ngModel)]="formData.numberOfPastIncidents"
+                  min="0"
+                  step="1"
+                  placeholder="Enter Number of Incidents">
+              </div>
+            </div>
+
+            <!-- Total Observed Period -->
+            <div class="col-lg-6 col-md-6 col-sm-12">
+              <div class="form-field-group">
+                <label class="field-label">Total Observed Period</label>
+                <div class="input-group">
+                  <input 
+                    type="number" 
+                    class="form-control custom-input" 
+                    [(ngModel)]="formData.totalObservedPeriod"
+                    min="0"
+                    step="1"
+                    placeholder="Enter Period">
+                  <span class="input-group-text years-text">years</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Security Control Cost -->
+            <div class="col-lg-6 col-md-6 col-sm-12">
+              <div class="form-field-group">
+                <label class="field-label">Security Control Cost</label>
+                <div class="input-group">
+                  <span class="input-group-text dollar-sign">$</span>
+                  <input 
+                    type="number" 
+                    class="form-control custom-input" 
+                    [(ngModel)]="formData.securityControlCost"
+                    min="0"
+                    step="0.01"
+                    placeholder="Enter Security Control Cost">
+                </div>
+              </div>
+            </div>
+
+            <!-- Economic Capital -->
+            <div class="col-lg-6 col-md-6 col-sm-12">
+              <div class="form-field-group">
+                <label class="field-label">Economic Capital</label>
+                <div class="input-group">
+                  <span class="input-group-text dollar-sign">$</span>
+                  <input 
+                    type="number" 
+                    class="form-control custom-input" 
+                    [(ngModel)]="formData.economicCapital"
+                    min="0"
+                    step="0.01"
+                    placeholder="Enter Economic Capital">
+                </div>
+              </div>
+            </div>
+
+            <!-- Depreciation -->
+            <div class="col-lg-6 col-md-6 col-sm-12">
+              <div class="form-field-group">
+                <label class="field-label">Depreciation</label>
+                <div class="input-group">
+                  <input 
+                    type="number" 
+                    class="form-control custom-input" 
+                    [(ngModel)]="formData.depreciation"
+                    min="0"
+                    max="100"
+                    step="0.1"
+                    placeholder="Enter Depreciation">
+                  <span class="input-group-text years-text">%</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Compensatory Control Amount -->
+            <div class="col-lg-6 col-md-6 col-sm-12">
+              <div class="form-field-group">
+                <label class="field-label">Compensatory Control Amount</label>
+                <div class="input-group">
+                  <span class="input-group-text dollar-sign">$</span>
+                  <input 
+                    type="number" 
+                    class="form-control custom-input" 
+                    [(ngModel)]="formData.compensatoryControlAmount"
+                    min="0"
+                    step="0.01"
+                    placeholder="Enter Amount">
+                </div>
+              </div>
+            </div>
+
+            <!-- Total Years -->
+            <div class="col-lg-6 col-md-6 col-sm-12">
+              <div class="form-field-group">
+                <label class="field-label">Total Years</label>
+                <div class="input-group">
+                  <input 
+                    type="number" 
+                    class="form-control custom-input" 
+                    [(ngModel)]="formData.totalYears"
+                    min="0"
+                    step="1"
+                    placeholder="Enter Total Years">
+                  <span class="input-group-text years-text">years</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Asset Criticality -->
+            <div class="col-lg-6 col-md-6 col-sm-12">
+              <div class="form-field-group">
+                <label class="field-label">Asset Criticality <span class="range-hint">(1-10)</span></label>
+                <input 
+                  type="number" 
+                  class="form-control custom-input" 
+                  [(ngModel)]="formData.assetCriticality"
+                  min="1"
+                  max="10"
+                  step="1"
+                  placeholder="Enter Asset Criticality">
+              </div>
+            </div>
+
+            <!-- RTO -->
+            <div class="col-lg-6 col-md-6 col-sm-12">
+              <div class="form-field-group">
+                <label class="field-label">RTO (Recovery Time Objective)</label>
+                <div class="input-group">
+                  <input 
+                    type="number" 
+                    class="form-control custom-input" 
+                    [(ngModel)]="formData.rto"
+                    min="0"
+                    step="0.1"
+                    placeholder="Enter RTO">
+                  <span class="input-group-text years-text">hours</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Threat Weight -->
+            <div class="col-lg-6 col-md-6 col-sm-12">
+              <div class="form-field-group">
+                <label class="field-label">Threat Weight <span class="range-hint">(1-10)</span></label>
+                <input 
+                  type="number" 
+                  class="form-control custom-input" 
+                  [(ngModel)]="formData.threatWeight"
+                  min="1"
+                  max="10"
+                  step="1"
+                  placeholder="Enter Threat Weight">
+              </div>
+            </div>
+
+            <!-- RPO -->
+            <div class="col-lg-6 col-md-6 col-sm-12">
+              <div class="form-field-group">
+                <label class="field-label">RPO (Recovery Point Objective)</label>
+                <div class="input-group">
+                  <input 
+                    type="number" 
+                    class="form-control custom-input" 
+                    [(ngModel)]="formData.rpo"
+                    min="0"
+                    step="0.1"
+                    placeholder="Enter RPO">
+                  <span class="input-group-text years-text">hours</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="row mt-4">
+            <div class="col-12 text-center">
+              <button 
+                type="button" 
+                class="btn btn-simulate" 
+                (click)="onSimulate()">
+                Simulate
+              </button>
+              <button 
+                type="button" 
+                class="btn btn-reset ms-3" 
+                (click)="resetForm()">
+                Reset
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Results Section (Placeholder) -->
+  <div *ngIf="showResults" class="results-section">
+    <div class="row">
+      <div class="col-12">
+        <div class="results-header">
+          <h3 class="results-main-title">Simulation Results</h3>
+          <p class="results-main-subtitle">Calculated financial metrics based on your input parameters</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <!-- Risk Score (QRS) -->
+      <div class="col-lg-4 col-md-6 col-sm-12">
+        <div class="metric-card">
+          <div class="metric-header">
+            <h5 class="metric-title">Risk Score (QRS)</h5>
+            <span class="metric-badge">Core Metric</span>
+          </div>
+          <div class="metric-value">{{ calculatedResults.qrs | number:'1.4-4' }}</div>
+          <p class="metric-description">Quantitative risk assessment score</p>
+        </div>
+      </div>
+
+      <!-- TPL -->
+      <div class="col-lg-4 col-md-6 col-sm-12">
+        <div class="metric-card">
+          <div class="metric-header">
+            <h5 class="metric-title">Threat Protection Level (TPL)</h5>
+            <span class="metric-badge">Protection</span>
+          </div>
+          <div class="metric-value">{{ calculatedResults.tpl | number:'1.4-4' }}</div>
+          <p class="metric-description">Level of threat mitigation</p>
+        </div>
+      </div>
+
+      <!-- Reduced Risk Score -->
+      <div class="col-lg-4 col-md-6 col-sm-12">
+        <div class="metric-card">
+          <div class="metric-header">
+            <h5 class="metric-title">Reduced Risk Score</h5>
+            <span class="metric-badge positive">Improved</span>
+          </div>
+          <div class="metric-value">{{ calculatedResults.reducedRiskScore | number:'1.4-4' }}</div>
+          <p class="metric-description">Risk score after controls applied</p>
+        </div>
+      </div>
+
+      <!-- SLE -->
+      <div class="col-lg-4 col-md-6 col-sm-12">
+        <div class="metric-card">
+          <div class="metric-header">
+            <h5 class="metric-title">Single Loss Expectancy (SLE)</h5>
+            <span class="metric-badge financial">Financial</span>
+          </div>
+          <div class="metric-value currency">{{ calculatedResults.sle | currency:'USD':'symbol':'1.2-8' }}</div>
+          <p class="metric-description">Expected loss per incident</p>
+        </div>
+      </div>
+
+      <!-- SLEA -->
+      <div class="col-lg-4 col-md-6 col-sm-12">
+        <div class="metric-card">
+          <div class="metric-header">
+            <h5 class="metric-title">SLEA (After Controls)</h5>
+            <span class="metric-badge financial">Financial</span>
+          </div>
+          <div class="metric-value currency">{{ calculatedResults.slea | currency:'USD':'symbol':'1.2-8' }}</div>
+          <p class="metric-description">Expected loss after mitigation</p>
+        </div>
+      </div>
+
+      <!-- ARO -->
+      <div class="col-lg-4 col-md-6 col-sm-12">
+        <div class="metric-card">
+          <div class="metric-header">
+            <h5 class="metric-title">Annual Rate of Occurrence (ARO)</h5>
+            <span class="metric-badge">Frequency</span>
+          </div>
+          <div class="metric-value">{{ calculatedResults.aro | number:'1.2-8' }}</div>
+          <p class="metric-description">Expected incidents per year</p>
+        </div>
+      </div>
+
+      <!-- ALE -->
+      <div class="col-lg-4 col-md-6 col-sm-12">
+        <div class="metric-card highlight-card">
+          <div class="metric-header">
+            <h5 class="metric-title">Annual Loss Expectancy (ALE)</h5>
+            <span class="metric-badge financial">Financial</span>
+          </div>
+          <div class="metric-value currency">{{ calculatedResults.ale | currency:'USD':'symbol':'1.2-8' }}</div>
+          <p class="metric-description">Expected annual loss before controls</p>
+        </div>
+      </div>
+
+      <!-- ALEA -->
+      <div class="col-lg-4 col-md-6 col-sm-12">
+        <div class="metric-card highlight-card">
+          <div class="metric-header">
+            <h5 class="metric-title">ALEA (After Controls)</h5>
+            <span class="metric-badge financial">Financial</span>
+          </div>
+          <div class="metric-value currency">{{ calculatedResults.alea | currency:'USD':'symbol':'1.2-8' }}</div>
+          <p class="metric-description">Expected annual loss after controls</p>
+        </div>
+      </div>
+
+      <!-- CyVaR Before -->
+      <div class="col-lg-4 col-md-6 col-sm-12">
+        <div class="metric-card">
+          <div class="metric-header">
+            <h5 class="metric-title">CyVaR (Before)</h5>
+            <span class="metric-badge financial">Financial</span>
+          </div>
+          <div class="metric-value currency">{{ calculatedResults.cyVarBefore | currency:'USD':'symbol':'1.2-8' }}</div>
+          <p class="metric-description">Cyber value at risk before controls</p>
+        </div>
+      </div>
+
+      <!-- CyVaR After -->
+      <div class="col-lg-4 col-md-6 col-sm-12">
+        <div class="metric-card">
+          <div class="metric-header">
+            <h5 class="metric-title">CyVaR (After)</h5>
+            <span class="metric-badge financial">Financial</span>
+          </div>
+          <div class="metric-value currency">{{ calculatedResults.cyVarAfter | currency:'USD':'symbol':'1.2-8' }}</div>
+          <p class="metric-description">Cyber value at risk after controls</p>
+        </div>
+      </div>
+
+      <!-- CPRE -->
+      <div class="col-lg-4 col-md-6 col-sm-12">
+        <div class="metric-card">
+          <div class="metric-header">
+            <h5 class="metric-title">CPRE</h5>
+            <span class="metric-badge positive">Reduction</span>
+          </div>
+          <div class="metric-value currency">{{ calculatedResults.cpre | currency:'USD':'symbol':'1.2-8' }}</div>
+          <p class="metric-description">Cyber protection risk exposure</p>
+        </div>
+      </div>
+
+      <!-- ROSI -->
+      <div class="col-lg-4 col-md-6 col-sm-12">
+        <div class="metric-card highlight-card">
+          <div class="metric-header">
+            <h5 class="metric-title">ROSI</h5>
+            <span class="metric-badge roi">ROI</span>
+          </div>
+          <div class="metric-value percentage" [class.negative]="calculatedResults.rosi < 0">
+            {{ calculatedResults.rosi | percent:'1.2-8' }}
+          </div>
+          <p class="metric-description">Return on security investment</p>
+        </div>
+      </div>
+
+      <!-- RaROSI -->
+      <div class="col-lg-4 col-md-6 col-sm-12">
+        <div class="metric-card">
+          <div class="metric-header">
+            <h5 class="metric-title">Risk-Adjusted ROSI</h5>
+            <span class="metric-badge roi">ROI</span>
+          </div>
+          <div class="metric-value percentage" [class.negative]="calculatedResults.raRosi < 0">
+            {{ calculatedResults.raRosi | percent:'1.2-8' }}
+          </div>
+          <p class="metric-description">Risk-adjusted return on security investment</p>
+        </div>
+      </div>
+
+      <!-- RAROC -->
+      <div class="col-lg-4 col-md-6 col-sm-12">
+        <div class="metric-card">
+          <div class="metric-header">
+            <h5 class="metric-title">RAROC</h5>
+            <span class="metric-badge roi">ROI</span>
+          </div>
+          <div class="metric-value percentage" [class.negative]="calculatedResults.raroc < 0">
+            {{ calculatedResults.raroc | percent:'1.2-8' }}
+          </div>
+          <p class="metric-description">Risk-adjusted return on capital</p>
+        </div>
+      </div>
+
+      <!-- NPV -->
+      <div class="col-lg-4 col-md-6 col-sm-12">
+        <div class="metric-card highlight-card">
+          <div class="metric-header">
+            <h5 class="metric-title">Net Present Value (NPV)</h5>
+            <span class="metric-badge financial">Financial</span>
+          </div>
+          <div class="metric-value currency" [class.negative]="calculatedResults.npv < 0">
+            {{ calculatedResults.npv | currency:'USD':'symbol':'1.2-8' }}
+          </div>
+          <p class="metric-description">Present value of future cash flows</p>
+        </div>
+      </div>
+
+      <!-- WCR -->
+      <div class="col-lg-4 col-md-6 col-sm-12">
+        <div class="metric-card">
+          <div class="metric-header">
+            <h5 class="metric-title">Weighted Cyber Risk (WCR)</h5>
+            <span class="metric-badge">Risk</span>
+          </div>
+          <div class="metric-value">{{ calculatedResults.wcr | number:'1.4-4' }}</div>
+          <p class="metric-description">Threat-weighted risk score</p>
+        </div>
+      </div>
+
+      <!-- Cybersecurity Breach Probability -->
+      <div class="col-lg-4 col-md-6 col-sm-12">
+        <div class="metric-card">
+          <div class="metric-header">
+            <h5 class="metric-title">Breach Probability</h5>
+            <span class="metric-badge">Probability</span>
+          </div>
+          <div class="metric-value percentage">{{ calculatedResults.cyberSecurityBreachProbability | percent:'1.2-8' }}</div>
+          <p class="metric-description">Probability of security breach</p>
+        </div>
+      </div>
+
+      <!-- Operational Impact -->
+      <div class="col-lg-4 col-md-6 col-sm-12">
+        <div class="metric-card">
+          <div class="metric-header">
+            <h5 class="metric-title">Operational Impact</h5>
+            <span class="metric-badge">Operations</span>
+          </div>
+          <div class="metric-value">{{ calculatedResults.operationalImpact | number:'1.6-6' }}</div>
+          <p class="metric-description">Impact on operations</p>
+        </div>
+      </div>
+
+      <!-- Resistance Strength -->
+      <div class="col-lg-4 col-md-6 col-sm-12">
+        <div class="metric-card">
+          <div class="metric-header">
+            <h5 class="metric-title">Resistance Strength</h5>
+            <span class="metric-badge positive">Strength</span>
+          </div>
+          <div class="metric-value percentage">{{ calculatedResults.resistanceStrength | percent:'1.2-8' }}</div>
+          <p class="metric-description">Control effectiveness measure</p>
+        </div>
+      </div>
+
+      <!-- Resilience Score -->
+      <div class="col-lg-4 col-md-6 col-sm-12">
+        <div class="metric-card">
+          <div class="metric-header">
+            <h5 class="metric-title">Resilience Score</h5>
+            <span class="metric-badge positive">Recovery</span>
+          </div>
+          <div class="metric-value">{{ calculatedResults.resilienceScore | number:'1.4-4' }}</div>
+          <p class="metric-description">Recovery capability score</p>
+        </div>
+      </div>
+
+      <!-- Cybersecurity Savings Ratio -->
+      <div class="col-lg-4 col-md-6 col-sm-12">
+        <div class="metric-card highlight-card">
+          <div class="metric-header">
+            <h5 class="metric-title">Savings Ratio</h5>
+            <span class="metric-badge positive">Savings</span>
+          </div>
+          <div class="metric-value percentage">{{ calculatedResults.cyberSecuritySavingsRatio | percent:'1.2-8' }}</div>
+          <p class="metric-description">Cost savings from controls</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="row mt-5">
+      <div class="col-12 text-center">
+        <button 
+          type="button" 
+          class="btn btn-back" 
+          (click)="showResults = false">
+          <i class="pi pi-arrow-left me-2"></i> Back to Data Collection
+        </button>
+        <button 
+          type="button" 
+          class="btn btn-reset ms-3" 
+          (click)="resetForm()">
+          <i class="pi pi-refresh me-2"></i> Reset All
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,59 @@
+{
+    "APP_MESSAGES": {
+        "SUCCESS": {
+            "errorCode": "success",
+            "message": "Success"
+        },
+        "ERROR_VALIDATION": {
+            "errorCode": "requestParamsNotComplete",
+            "message": "Validation Error",
+            "statusCode": 400
+        },
+        "ERROR_AUTHENTICATION": {
+            "errorCode": "authenticationError",
+            "message": "Authentication Failed",
+            "statusCode": 401
+        },
+        "ERROR_NO_DATA": {
+            "errorCode": "dataNotAvailable",
+            "message": "No Data Available",
+            "statusCode": 404
+        },
+        "ERROR_UNSUPPORTED_SERVICE": {
+            "errorCode": "unsupportedService",
+            "message": "Service not supported",
+            "statusCode": 404
+        },
+        "ERROR_SERVER_ERROR": {
+            "errorCode": "serverError",
+            "message": "Server Error",
+            "statusCode": 500
+        },
+        "ERROR_NOT_FOUND": {
+            "errorCode": "resourceNotFound",
+            "message": "Resource Not Found",
+            "statusCode": 404
+        },
+        "ERROR_DATA_NOT_FOUND": {
+            "errorCode": "dataNotFound",
+            "message": "No data found",
+            "statusCode": 404
+        },
+        "ERROR_CONNECTION_TIMEOUT": {
+            "errorCode": "connectionTimeout",
+            "message": "Not able to connect to client",
+            "statusCode": 500
+        },
+        "ERROR_FETCH_DATA": {
+            "errorCode": "fetchDataError",
+            "message": "Error while fetching data",
+            "statusCode": 500
+        },
+        "DatabaseException": {
+            "errorCode": "databaseError",
+            "message": "Database Error",
+            "statusCode": 500   
+        }
+    }
+}
+

@@ -1,0 +1,91 @@
+<div class="tab-overflow">
+  <!-- <div class="container-fluid">
+    <p-multiSelect
+      [options]="allThreats"
+      [(ngModel)]="selectedThreats"
+      multiple="true"
+      placeholder="Select Threats"
+      [showClear]="true"
+      (onChange)="onThreatChange($event)"
+      (ngModelChange)="onThreatSelectionChange($event)"
+    >
+    </p-multiSelect>
+  </div> -->
+  <div class="container-fluid mt-2">
+    <div class="row gx-2 gy-2 align-items-stretch">
+        <div class="card-transparent h-100 max-height-card min-height-card">
+          <div class="card-transparent">
+            <div class="d-flex text-center equal-columns">
+              <div class="value-text">Threat Name</div>
+              <div class="value-text">Risk Score</div>
+              <div class="value-text ml-1 mr-1">Probability</div>
+              <div class="value-text">ARO</div>
+              <div class="value-text">WCR</div>
+              <div class="value-text">Breach Probability</div>
+              <div class="value-text">Financial Loss</div>
+              <div class="value-text">Controls</div>
+            </div>
+          </div>
+          <div
+            class="card-primary w-100 mt-1"
+            *ngFor="let threat of allThreats"
+          >
+            <div class="d-flex text-center equal-columns align-items-center">
+              <div class="value-text">{{ threat.ThreatName }}</div>
+              <div class="value-text">
+                <p-progressBar
+                  [value]="threat.RiskScore * 100"
+                  [showValue]="false"
+                  tooltipStyleClass="custom-tooltip"
+                  [style]="{ height: '1vh', position: 'relative' }"
+                  [ngClass]="{
+                    'progress-blue': threat.RiskScore * 100 <= 20,
+                    'progress-green':
+                      threat.RiskScore * 100 > 20 &&
+                      threat.RiskScore * 100 <= 40,
+                    'progress-yellow':
+                    threat.RiskScore * 100 > 40 &&
+                    threat.RiskScore * 100 <= 60,
+                    'progress-orange':
+                      threat.RiskScore * 100 > 60 &&
+                      threat.RiskScore * 100 <= 80,
+                    'progress-red': threat.RiskScore * 100 > 80
+                  }"
+                ></p-progressBar>
+                {{ threat.RiskScore }}
+              </div>
+              <div class="value-text">{{ threat.Probability }}</div>
+              <div class="value-text">{{ threat.ARO }}</div>
+              <div class="value-text">{{ threat.WCR }}</div>
+              <div class="value-text">{{ threat.BreachProbability }} %</div>
+              <div class="value-text rounded-3"
+              >$ {{ threat.ALEBefore | formatNumberShort}}</div>
+              <div class="scrollbar-label">
+                <div
+                  class="d-flex flex-row flex-nowrap gap-1 align-items-center ">
+                <div
+                  *ngFor="let label of threat.Controls"
+                  class="label text-nowrap px-2 py-1 rounded sub-value-text"
+                  [ngStyle]="{
+                    'text-overflow': 'ellipsis',
+                    color: label.color,
+                    border: '1px solid ' + label.color,
+                    'white-space': 'nowrap'
+                  }"
+                >
+                  {{ label.value }}
+                </div>
+                </div>
+              </div>
+              <!-- <div
+                class="value-text rounded-3"
+                [ngClass]="getImpactClass(threat.value.impact)"
+              >
+                {{ getImpactLabel(threat.value.impact) }}
+              </div> -->
+            </div>
+          </div>
+        </div>
+      </div>
+  </div>
+</div>

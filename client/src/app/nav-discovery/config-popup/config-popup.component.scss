@@ -1,0 +1,129 @@
+//Cards
+.card-blue-900 {
+  background-color: var(--blue-900);
+  border: 0.2vh solid var(--blue-400);
+  border-radius: 1.2vh;
+}
+
+.card-green-25 {
+  background-color: var(--green-25);
+  border: 0.2vh soild var(--green-700);
+  border-radius: 1.2vh;
+}
+
+.card-neutral-00-no-border-more-rad {
+  background-color: var(--neutral-00);
+  border-radius: 1.2vh;
+}
+
+.card-transparent{
+  background-color: var(--overlay-content-bg);
+  border: 0.2vh solid var(--neutral-50);
+  border-radius: 1vh;
+  padding: 1vh;
+}
+
+.card-transparent-no-border{
+  background-color: var(--overlay-content-bg);
+  border-radius: 1vh;
+  padding: 1vh;
+}
+
+.card-neutral-00{
+  background-color: var(--neutral-00);
+  border: 0.2vh solid var(--neutral-50);
+  border-radius: 1vh;
+  padding: 1vh;
+}
+
+.card-green-900 {
+  background-color: var(--green-900);
+  border-radius: 0.8vh;
+  padding: 1vh;
+}
+
+//Navigation Styles
+.tab-container {
+  background: var(--neutral-50);
+  border-radius: 0.8vh;
+  border: 0.2vh solid var(--neutral-100);
+}
+
+.nav-pills .nav-link {
+  border-radius: 0.8vh;
+  padding: 1vh;
+}
+
+.nav-pills .nav-link.active {
+  background-color: var(--neutral-700);
+  color: var(--neutral-25);
+}
+
+::ng-deep :host .nav-link:focus, .nav-link:hover {
+    color: var(--neutral-1000) !important;
+}
+
+//helper styles
+.round-blue-400 {
+  height: 1vh;
+  width: 1vh;
+  background-color: var(--blue-400);
+  border-radius: 50%;
+}
+
+.font-neutral-500 {
+  color: var(--neutral-500) !important;
+}
+
+.br-inactive {
+  border: 0.3vh solid var(--red-700);
+}
+
+.br-active {
+  border: 0.3vh solid var(--green-700);
+}
+
+.image-size {
+	height: 5vh !important;
+  width: 7vh !important;
+}
+
+.image-size-sm {
+	height: 3vh !important;
+  width: 5vh !important;
+}
+
+.line-vr1 {
+  width: 0.4vh;
+  align-self: stretch;
+  background-color: var(--neutral-400);
+}
+
+.border-orange-400 {
+  border: 0.2vh solid var(--orange-400);
+}
+
+//line
+.section-divider::before,
+.section-divider::after {
+  content: "";
+  flex: 1;
+  height: 0.1vh;
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+//Height
+
+.max-height-card {
+  overflow-y: hidden; 
+}
+
+.max-height-card:hover {
+  overflow-y: auto; 
+  scrollbar-width: thin;
+  scrollbar-color: var(--neutral-100) var(--neutral-00);
+}
+
+.mh-25 {
+  max-height: 25vh;
+}

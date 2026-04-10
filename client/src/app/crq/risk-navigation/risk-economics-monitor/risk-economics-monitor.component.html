@@ -1,0 +1,546 @@
+<!-- <div class="tab-overflow">
+    <div class="container-fluid">
+      <div class="row gx-2 gy-2">
+        <div class="col-md-12 col-xl-12 col-sm-12 col-lg-12">
+          <div class="d-flex flex-row justify-content-between">
+            <span class="large-text font-bold">
+              {{
+                isIpFiltered
+                  ? "Cyber Risk Overview for IP: " + ipAddress
+                  : "Cyber Risk Overview (Global View)"
+              }}
+            </span>
+            <div class="d-flex align-items-center">
+              <div
+                class="ey-search-container global-search"
+                [ngClass]="{ focused: isFocused, hovered: isHovered }"
+                (mouseenter)="isHovered = true"
+                (mouseleave)="isHovered = false"
+              >
+                <i class="pi pi-search ey-search-icon" (click)="onSearch()"></i>
+                <input
+                  type="text"
+                  [(ngModel)]="ipAddress"
+                  (keyup.enter)="onSearch()"
+                  (focus)="isFocused = true"
+                  (blur)="isFocused = false"
+                  placeholder="Enter IP Address"
+                  class="ey-search-input"
+                  style="padding-right: 1.8rem"
+                />
+                <i
+                class="pi pi-times ey-clear-icon"
+                (click)="clearSearch()"
+                pTooltip="Clear and reset to global"
+                style="
+                  cursor: pointer;
+                  color: #aaa;">
+                </i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div> 
+    <div class="container-fluid mt-2">
+      <div class="row gx-2 gy-2">
+        <div class="col-md-4 col-sm-4 col-xl-4 col-lg-4">
+          <div class="card-primary h-100">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-center">
+                <div class="d-flex gap-2 align-items-center">
+                  <div class="dashboard-icon pi pi-bolt"></div>
+                  <div class="heading-text">{{ raroc.label }}</div>
+                  <div class="value-text">{{raroc.full}}</div>
+                </div>
+                <i
+                  *ngIf="raroc.tooltip"
+                  pTooltip="{{ raroc.tooltip }}"
+                  class="pi pi-info-circle heading-text"
+                >
+                </i>
+              </div>
+              <div class="d-flex flex-row gap-2 ml-2 mt-2 mb-2">
+                <div class="category-card d-flex justify-content-between align-items-center w-100 h-100 mt-1">
+                  <div class="value-text ">
+                    {{ raroc.value }}
+                  </div>
+                </div>
+              </div>
+              <div class="d-flex flex-row gap-2 align-items-stretch mt-3">
+                  <div class="recommendation"></div>
+                  <div class="d-flex flex-column" *ngIf="raroc.recommendation">
+                    <span class="value-text">Recommendation :</span>
+                    <div
+                      class="text-truncate multi-line-text-ellipsis lines-2 value-text"
+                      [pTooltip]="raroc.recommendation"
+                    >
+                      {{ getRecommendationTail(raroc.recommendation) }}
+                    </div>
+                  </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 col-sm-4 col-xl-4 col-lg-4">
+          <div class="card-primary h-100">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-center">
+                <div class="d-flex gap-2 align-items-center">
+                  <div class="dashboard-icon pi pi-bolt"></div>
+                  <div class="heading-text">{{ cyRaroc.label }}</div>
+                  <div class="value-text">{{cyRaroc.full}}</div>
+                </div>
+                <i
+                  *ngIf="cyRaroc.tooltip"
+                  pTooltip="{{ cyRaroc.tooltip }}"
+                  class="pi pi-info-circle heading-text"
+                >
+                </i>
+              </div>
+              <div class="d-flex flex-row gap-2 ml-2 mt-2 mb-2">
+                <div class="category-card d-flex justify-content-between align-items-center w-100 h-100 mt-1">
+                  <div class="value-text ">
+                    {{ cyRaroc.value }}
+                  </div>
+                </div>
+              </div>
+              <div class="d-flex flex-row gap-2 align-items-stretch mt-3">
+                  <div class="recommendation"></div>
+                  <div class="d-flex flex-column" *ngIf="cyRaroc.recommendation">
+                    <span class="value-text">Recommendation :</span>
+                    <div
+                      class="text-truncate multi-line-text-ellipsis lines-2 value-text"
+                      [pTooltip]="cyRaroc.recommendation"
+                    >
+                      {{ getRecommendationTail(cyRaroc.recommendation) }}
+                    </div>
+                  </div>
+                </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 col-sm-4 col-xl-4 col-lg-4">
+          <div class="card-primary h-100">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-center">
+                <div class="d-flex gap-2 align-items-center">
+                  <div class="dashboard-icon pi pi-bolt"></div>
+                  <div class="heading-text">{{ raRosi.label }}</div>
+                  <div class="value-text">{{raRosi.full}}</div>
+                </div>
+                <i
+                  *ngIf="raRosi.tooltip"
+                  pTooltip="{{ raRosi.tooltip }}"
+                  class="pi pi-info-circle heading-text"
+                >
+                </i>
+              </div>
+              <div class="d-flex flex-row gap-2 ml-2 mt-2 mb-2">
+                <div class="category-card d-flex justify-content-between align-items-center w-100 h-100 mt-1">
+                  <div class="value-text ">
+                    {{ raRosi.value }}
+                  </div>
+                </div>
+              </div>
+              <div class="d-flex flex-row gap-2 align-items-stretch mt-3">
+                  <div class="recommendation"></div>
+                  <div class="d-flex flex-column" *ngIf="raRosi.recommendation">
+                    <span class="value-text">Recommendation :</span>
+                    <div
+                      class="text-truncate multi-line-text-ellipsis lines-2 value-text"
+                      [pTooltip]="raRosi.recommendation"
+                    >
+                      {{ getRecommendationTail(raRosi.recommendation) }}
+                    </div>
+                  </div>
+                </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="container-fluid mt-2">
+      <div class="row gx-2 gy-2">
+        <div class="col-md-7 col-lg-7 col-xl-7 col-sm-7">
+          <div class="card h-100">
+            <span class="heading-text mb-2">Risk Adjusted Return Metrics Comparison</span>
+            <div class="card-body d-flex flex-row justify-content-between align-items-center">
+              <p-chart
+                type="bar"
+                [data]="stackedBardata"
+                [options]="stackedBarOptions"
+                style="width: 100%; height: 100%;"
+                height="35vh"
+              >
+              </p-chart>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-5 col-lg-5 col-xl-5 col-sm-5">
+          <div class="card h-100">
+            <span class="heading-text mb-2">SCOI Distribution by Business Unit</span>
+            <div class="card-body d-flex flex-row justify-content-between align-items-center mt-2">
+              <p-chart
+                type="doughnut"
+                [data]="pieData"
+                [options]="pieOptions"
+                style="width: 100%; height: 100%;"
+                height="32vh"
+              >
+              </p-chart>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>  -->
+<div class="tab-overflow">
+  <div class="d-flex justify-content-end me-3">
+    <p-dropdown [options]="categoryOptions" [(ngModel)]="selectedCategory" [placeholder]="'Select Category'"
+      [style]="{width: '22vw', height: '5vh'}"  (onChange)="onCategoryChange($event)" appendTo="body">
+     </p-dropdown>
+  </div>
+  <div class="container-fluid mt-2">
+    <div class="row gx-2">
+      <div class="col-md-4 col-lg-4 col-xl-4 col-sm-4">
+        <div class="card-transparent h-100">
+          <div class="card-transparen-no-border d-flex flex-column">
+            <div class="heading-text">
+              ALE
+            </div>
+            <div class="value-text d-flex justify-content-between align-items-center">
+              <span>(Annual Loss Expectancy)</span>
+              <i [pTooltip]="'Before - ' + aleBefore.tooltip + '<br>After - ' + aleAfter.tooltip" [escape]="false"
+                tooltipPosition="right" class="pi pi-info-circle heading-text"></i>
+            </div>
+            <div class="d-flex flex-row">
+              <div class="d-flex flex-column mt-3">
+                <div class="d-flex flex-column justify-content-center align-items-center">
+                  <div class="d-flex justify-content-start align-items-center">
+                    <div class="before-after-card">Before Controls</div>
+                    <img src="assets/images/simulations.svg" (click)="openCrqPopup('ALE')" class="ey-ibutton status-icon pointer" alt="simulation-icon"
+                      aria-hidden="true" />
+                  </div>
+                </div>
+                <div class="main-count-text d-flex flex-column justify-content-center align-items-center mt-2">
+                  <div>$ {{ aleBefore.value | formatNumberShort }}</div>
+                </div>
+                <div class="d-flex flex-row align-items-center justify-content-center mt-2">
+                  <i class="fa fa-solid fa-circle-check font-green"></i>
+                  <div class="d-flex flex-column ml-2">
+                    <div class="value-text font-green">
+                      RECOMMENDATION
+                    </div>
+                    <div class="value-text mt-2">
+                      {{ aleBefore.recommendation }}
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="d-flex flex-column justify-content-center align-items-center position-relative">
+                <div class="dotted-line"></div>
+              </div>
+              <div class="d-flex flex-column mt-3 ml-2">
+                <div class="d-flex flex-column justify-content-center align-items-center">
+                  <div class="d-flex justify-content-start align-items-center">
+                    <div class="before-after-card">After Controls</div>
+                    <img src="assets/images/simulations.svg" (click)="openCrqPopup('ALEA')" class="ey-ibutton status-icon pointer" alt="simulation-icon"
+                      aria-hidden="true" />
+                  </div> 
+                </div>
+                <div class="main-count-text d-flex flex-column justify-content-center align-items-center mt-2">
+                  <div>$ {{ aleAfter.value | formatNumberShort }}</div>
+                </div>
+                <div class="d-flex flex-row align-items-center justify-content-center mt-2">
+                  <i class="fa fa-solid fa-circle-check font-green"></i>
+                  <div class="d-flex flex-column ml-2">
+                    <div class="value-text font-green">
+                      RECOMMENDATION
+                    </div>
+                    <div class="value-text mt-2">
+                      {{ aleAfter.recommendation }}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-8 col-lg-8 col-xl-8 col-sm-8">
+        <div class="row gx-2 gy-2">
+          <div class="col-md-4 col-lg-4 col-xl-4 col-sm-4">
+            <div class="card-transparent h-100 p-3">
+              <div class="d-flex flex-column justify-content-between gap-2">
+                <div
+                  class="d-flex flex-row justify-content-between align-items-center"
+                >
+                  <div class="heading-text mt-2">{{ rosi.label }}
+                      <img src="assets/images/simulations.svg" (click)="openCrqPopup('ROSI')" class="ey-ibutton status-icon pointer" alt="simulation-icon"
+                        aria-hidden="true" />
+                  </div>
+                  <i
+                    *ngIf="rosi.tooltip"
+                    pTooltip="{{ rosi.tooltip }}"
+                    class="pi pi-info-circle heading-text"
+                  >
+                  </i>
+                </div>
+                <div class="heading-text">{{ rosi.full }}</div>
+                <div class="d-flex flex-row gap-2 mt-2 mb-2">
+                  <div class="main-count-text">{{ rosi.value | number:'1.2-2' }}%</div>
+                </div>
+                <div class="line"></div>
+                <div class="d-flex flex-row align-items-center gap-2 mt-2 mb-3">
+                  <i class="fa fa-check-circle large-text font-green"></i>
+                  <div class="d-flex flex-column gap-2">
+                    <div class="value-text font-neutral-600">Recommendation</div>
+                    <div class="value-text">{{ rosi.recommendation }}</div>
+                  </div>
+                </div>
+              </div>
+        </div>
+          </div>
+          <div class="col-md-4 col-lg-4 col-xl-4 col-sm-4">
+            <div class="card-transparent h-100 p-3">
+              <div class="d-flex flex-column justify-content-between gap-2">
+                <div
+                  class="d-flex flex-row justify-content-between align-items-center"
+                >
+                  <div class="heading-text mt-2">{{ raRosi.label }}
+                    <img src="assets/images/simulations.svg" (click)="openCrqPopup('RAROSI')" class="ey-ibutton status-icon pointer" alt="simulation-icon"
+                      aria-hidden="true" />
+                  </div>
+                  <i
+                    *ngIf="raRosi.tooltip"
+                    pTooltip="{{ raRosi.tooltip }}"
+                    class="pi pi-info-circle heading-text"
+                  >
+                  </i>
+                </div>
+                <div class="heading-text">{{ raRosi.full }}</div>
+                <div class="d-flex flex-row gap-2 mt-2 mb-2">
+                  <div class="main-count-text">{{ raRosi.value }}%</div>
+                </div>
+                <div class="line"></div>
+                <div class="d-flex flex-row align-items-center gap-2 mt-2 mb-3">
+                  <i class="fa fa-check-circle large-text font-green"></i>
+                  <div class="d-flex flex-column gap-2">
+                    <div class="value-text font-neutral-600">Recommendation</div>
+                    <div class="value-text">{{ raRosi.recommendation }}</div>
+                  </div>
+                </div>
+              </div>
+        </div>
+          </div>
+          <div class="col-md-4 col-lg-4 col-xl-4 col-sm-4">
+            <div class="card-transparent h-100 p-3">
+              <div class="d-flex flex-column justify-content-between gap-2">
+                <div
+                  class="d-flex flex-row justify-content-between align-items-center"
+                >
+                  <div class="heading-text mt-2">{{ raroc.label }}
+                    <img src="assets/images/simulations.svg" (click)="openCrqPopup('RAROC')" class="ey-ibutton status-icon pointer" alt="simulation-icon"
+                      aria-hidden="true" />
+                  </div>
+                  <i
+                    *ngIf="raroc.tooltip"
+                    pTooltip="{{ raroc.tooltip }}"
+                    class="pi pi-info-circle heading-text"
+                  >
+                  </i>
+                </div>
+                <div class="heading-text">{{ raroc.full }}</div>
+                <div class="d-flex flex-row gap-2 mt-2 mb-2">
+                  <div class="main-count-text">{{ raroc.value | number:'1.2-2' }}%</div>
+                </div>
+                <div class="line"></div>
+                <div class="d-flex flex-row align-items-center gap-2 mt-2">
+                  <i class="fa fa-check-circle large-text font-green"></i>
+                  <div class="d-flex flex-column gap-2">
+                    <div class="value-text font-neutral-600">Recommendation</div>
+                    <div class="value-text">{{ raroc.recommendation }}</div>
+                  </div>
+                </div>
+              </div>
+        </div>
+          </div>
+      </div>
+      </div>
+    </div>
+  </div>
+  <div class="container-fluid mt-2">
+    <div class="row gx-2 gy-2">
+      <div class="col-md-4 col-lg-4 col-xl-4 col-sm-4">
+        <div class="card-transparent h-100">
+          <div class="card-transparen-no-border d-flex flex-column">
+            <div class="heading-text">
+              CyVAR
+            </div>
+            <div class="value-text d-flex justify-content-between align-items-center">
+              <span>(Cybersecurity Value-at-Risk)</span>
+              <i [pTooltip]="'Before - ' + valRiskBefore.tooltip + '<br>After - ' + valRiskAfter.tooltip" [escape]="false"
+                tooltipPosition="right" class="pi pi-info-circle heading-text"></i>
+            </div>
+            <div class="d-flex flex-row">
+              <div class="d-flex flex-column mt-3">
+                <div class="d-flex flex-column justify-content-center align-items-center">
+                  <div class="d-flex justify-content-start align-items-center">
+                    <div class="before-after-card">Before Controls</div>
+                    <img src="assets/images/simulations.svg" (click)="openCrqPopup('CyVarBefore')" class="ey-ibutton status-icon pointer" alt="simulation-icon"
+                      aria-hidden="true" />
+                  </div>
+                </div>
+                <div class="main-count-text d-flex flex-column justify-content-center align-items-center mt-2">
+                  <div>$ {{ valRiskBefore.value | formatNumberShort }}</div>
+                </div>
+                <div class="d-flex flex-row align-items-center justify-content-center mt-2">
+                  <i class="fa fa-solid fa-circle-check font-green"></i>
+                  <div class="d-flex flex-column ml-2">
+                    <div class="value-text font-green">
+                      RECOMMENDATION
+                    </div>
+                    <div class="value-text mt-2">
+                      {{ valRiskBefore.recommendation }}
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="d-flex flex-column justify-content-center align-items-center position-relative">
+                <div class="dotted-line"></div>
+              </div>
+              <div class="d-flex flex-column mt-3 ml-2">
+                <div class="d-flex flex-column justify-content-center align-items-center">
+                  <div class="d-flex justify-content-start align-items-center">
+                    <div class="before-after-card">After Controls</div>
+                    <img src="assets/images/simulations.svg" (click)="openCrqPopup('CyVarAfter')" class="ey-ibutton status-icon pointer" alt="simulation-icon"
+                      aria-hidden="true" />
+                  </div>
+                </div>
+                <div class="main-count-text d-flex flex-column justify-content-center align-items-center mt-2">
+                  <div>$ {{ valRiskAfter.value | formatNumberShort }}</div>
+                </div>
+                <div class="d-flex flex-row align-items-center justify-content-center mt-2">
+                  <i class="fa fa-solid fa-circle-check font-green"></i>
+                  <div class="d-flex flex-column ml-2">
+                    <div class="value-text font-green">
+                      RECOMMENDATION
+                    </div>
+                    <div class="value-text mt-2">
+                      {{ valRiskAfter.recommendation }}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-8 col-lg-8 col-xl-8 col-sm-8">
+        <div class="row gx-2">
+          <div class="col-md-4 col-lg-4 col-xl-4 col-sm-4">
+            <div class="card-transparent h-100 p-3">
+              <div class="d-flex flex-column justify-content-between gap-2">
+                <div
+                  class="d-flex flex-row justify-content-between align-items-center"
+                >
+                  <div class="heading-text mt-2">{{ cpre.label }}
+                    <img src="assets/images/simulations.svg" (click)="openCrqPopup('cpre')" class="ey-ibutton status-icon pointer" alt="simulation-icon"
+                      aria-hidden="true" />
+                  </div>
+                  <i
+                    *ngIf="cpre.tooltip"
+                    pTooltip="{{ cpre.tooltip }}"
+                    class="pi pi-info-circle heading-text"
+                  >
+                  </i>
+                </div>
+                <div class="heading-text">{{ cpre.full }}</div>
+                <div class="d-flex flex-row gap-2 mt-2 mb-2">
+                  <div class="main-count-text">$ {{ cpre.value | formatNumberShort}}</div>
+                </div>
+                <div class="line"></div>
+                <div class="d-flex flex-row align-items-center gap-2 mt-2 mb-3">
+                  <i class="fa fa-check-circle large-text font-green"></i>
+                  <div class="d-flex flex-column gap-2">
+                    <div class="value-text font-neutral-600">Recommendation</div>
+                    <div class="value-text">{{ cpre.recommendation }}</div>
+                  </div>
+                </div>
+              </div>
+        </div>
+          </div>
+          <div class="col-md-4 col-lg-4 col-xl-4 col-sm-4">
+            <div class="card-transparent h-100 p-3">
+              <div class="d-flex flex-column justify-content-between gap-2">
+                <div
+                  class="d-flex flex-row justify-content-between align-items-center"
+                >
+                  <div class="heading-text mt-2">{{ csr.label }}
+                    <img src="assets/images/simulations.svg" (click)="openCrqPopup('CyberSecuritySavingsRatio')" class="ey-ibutton status-icon pointer" alt="simulation-icon"
+                      aria-hidden="true" />
+                  </div>
+                  <i
+                    *ngIf="csr.tooltip"
+                    pTooltip="{{ csr.tooltip }}"
+                    class="pi pi-info-circle heading-text"
+                  >
+                  </i>
+                </div>
+                <div class="heading-text">{{ csr.full }}</div>
+                <div class="d-flex flex-row gap-2 mt-2 mb-2">
+                  <div class="main-count-text">{{ csr.value }}%</div>
+                </div>
+                <!-- <div class="d-flex flex-row gap-2 mt-2 mb-2">
+                  <p-knob [(ngModel)]="resistanceStrengthPercentage" [min]="1" [max]="10"  [strokeWidth]="10" [size]="80" valueColor="#016DBE"
+                    rangeColor="#2e2e38" [readonly]="true" [textColor]="'#bfbfc8'"></p-knob>
+                </div> -->
+                <div class="line"></div>
+                <div class="d-flex flex-row align-items-center gap-2 mt-2">
+                  <i class="fa fa-check-circle large-text font-green"></i>
+                  <div class="d-flex flex-column gap-2">
+                    <div class="value-text font-neutral-600">Recommendation</div>
+                    <div class="value-text">{{ csr.recommendation }}</div>
+                  </div>
+                </div>
+              </div>
+        </div>
+          </div>
+          <div class="col-md-4 col-lg-4 col-xl-4 col-sm-4">
+            <div class="card-transparent h-100 p-3">
+              <div class="d-flex flex-column justify-content-between gap-2">
+                <div
+                  class="d-flex flex-row justify-content-between align-items-center"
+                >
+                  <div class="heading-text mt-2">{{ npv.label }}
+                    <img src="assets/images/simulations.svg" (click)="openCrqPopup('NPV')" class="ey-ibutton status-icon pointer" alt="simulation-icon"
+                      aria-hidden="true" />
+                  </div>
+                  <i
+                    *ngIf="npv.tooltip"
+                    pTooltip="{{ npv.tooltip }}"
+                    class="pi pi-info-circle heading-text"
+                  >
+                  </i>
+                </div>
+                <div class="heading-text">{{ npv.full }}</div>
+                <div class="d-flex flex-row gap-2 mt-2 mb-2">
+                  <div class="main-count-text">$ {{ npv.value | formatNumberShort}}</div>
+                </div>
+                <div class="line"></div>
+                <div class="d-flex flex-row align-items-center gap-2 mt-2">
+                  <i class="fa fa-check-circle large-text font-green"></i>
+                  <div class="d-flex flex-column gap-2">
+                    <div class="value-text font-neutral-600">Recommendation</div>
+                    <div class="value-text">{{ npv.recommendation }}</div>
+                  </div>
+                </div>
+              </div>
+        </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,312 @@
+
+.button-container {
+  text-align: right;
+  margin: 1vh 2vh 1vh 0;
+}
+
+.download-button {
+  background-color: var(--neutral-25);
+  color: var(--text-color);
+  width: 5vh;
+  height: 2vh;
+}
+
+::ng-deep .p-tag {
+  width: 120px;
+  font-size: 14px;
+  color: black;
+}
+
+.clicked {
+  background-color: transparent;
+  align-self: center;;
+  border-radius: 0.5vh;
+  border: 0.2vh solid var(--ey-yellow);
+}
+
+.clickedTotal {
+  background-color: transparent;
+  height: 12vh;
+  align-self: center;
+  box-shadow: 0px 0px 0.6vh 0px var(--button-color);
+  border-radius: 3vh;
+}
+
+.patchesPie {
+  height: 18vh;
+  display: flex;
+  flex-wrap: nowrap;
+  padding: 1rem 0 1rem 0;
+  background-color: var(--neutral-25);
+  box-shadow: 0vh 0vh 1.5vh 0vh var(--box-shadow1);
+  border-radius: 3vh;
+}
+
+.total {
+  align-self: center;
+  padding-right: 41px;
+}
+
+.patches {
+  display: flex;
+  flex-wrap: nowrap;
+  padding: 0vh 0vh 0vh 11vh;
+}
+
+.holder {
+  margin-top: 1vh;
+  padding: 0.5vh 0 2vh 0;
+}
+
+.chart-container {
+  display: flex;
+  position: relative;
+  justify-content: center;
+}
+
+.dot {
+  width: 1.5vh;
+  height: 1.5vh;
+  border-radius: 16vh;
+  margin-top: 0.3vh;
+}
+
+canvas {
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.label-container {
+  position: relative;
+  background-color: transparent;
+  display: flex;
+  align-items: center;
+  padding: 1vh 2vh 0vh 2vh;
+}
+
+.total-container {
+  position: relative;
+  background-color: transparent;
+  padding-right: 7vh;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  padding-left: 3vh;
+  padding-top: 1vh;
+}
+
+.label {
+  font-size: var(--text-md);
+  justify-content: center;
+  font-weight: bold;
+  color: var(--text-color);
+  text-align: right;
+  display: flex;
+  padding-bottom: 1vh;
+}
+
+.icon {
+  padding: 0px;
+}
+
+.value {
+  font-size: var(--text-md);
+  color: var(--text-color);
+  font-weight: bold;
+  text-align: right;
+  margin-bottom: 1vh;
+  padding-left: 1vh;
+}
+
+.wid-line-rrrs {
+  background-color: var(--button-color);
+  width: 0.5vh;
+  height: 12vh;
+  align-self: center;
+}
+
+.dot-holder {
+  padding: 0vh 1vh 1vh 0vh;
+}
+
+
+.bgcol{
+  background: var(--neutral-00) !important;
+}
+
+
+// ::ng-deep .p-tag {
+//   min-width: 1vw;
+//   severity:var(serverity);
+//  }
+::ng-deep .p-tag{
+  background: #3B82F6;
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.25rem 0.4rem;
+  border-radius: 6px;
+}
+
+.custom-graphic {
+  width: 146vh;
+}
+
+/* Chart rows */
+.custom-row {
+  margin-bottom: 0.5em;
+}
+
+.custom-chart {
+  overflow: hidden;
+  padding-left:2vw ;
+  animation: custom-expand 1.5s ease forwards;
+}
+
+.custom-row + .custom-row .custom-chart {
+  animation-delay: 0.2s;
+}
+
+.custom-row + .custom-row + .custom-row .custom-chart {
+  animation-delay: 0.4s;
+}
+
+/* Bar blocks */
+.custom-block {
+  display: block;
+  height: 40px;
+  color: white;
+  font-size: 0.75em;
+  float: left;
+  position: relative;
+  opacity: 1;
+  transition: opacity 0.3s ease;
+  cursor: pointer;
+  border-radius: 10px; /* Adjust the radius as needed */
+}
+
+.ptr{
+  cursor: pointer;
+}
+.custom-block:hover {
+  opacity: 0.65;
+}
+
+/* Centered value text */
+.custom-value {
+  display: block;
+  line-height: 1em;
+  padding-left:4vw;;
+  padding-top: 1vh;
+  position: absolute;
+  transform: translate(-50%);
+}
+
+/* Legend */
+.custom-legend {
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9em;
+  text-align: center;
+}
+
+.custom-legend li {
+  display: inline-block;
+  padding: 0.25em 1em;
+}
+
+.custom-legend-color {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 0.5em;
+  vertical-align: middle;
+}
+
+/* Animations */
+@keyframes custom-expand {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+.close-icon {
+  color: #ec3939;
+  transition: all 0.3s ease;
+  font-size: 3vh;
+  margin: 1vh 0vh 1vh 0.5vh;
+}
+
+.close-icon:hover {
+  text-shadow: 0 0 0.5vh #be3838, 0 0 0.5vh #be3838, 0 0 2vh #be3837; 
+}
+
+.download-container{
+  font-size: 2vh;
+  height: 5vh;
+  width: 7vw;
+  background-color: var(--neutral-25);
+  border: 0.1vh solid #504f4c;
+  border-radius: 3.5vh;
+  color: white;
+  align-items: center;
+  padding-left: 0vh;
+}
+
+.download-container:hover {
+  box-shadow: 0 0 0.5vh 0.25vh #00ff3a; 
+  border: 0.1vh solid #00ff3a;
+}
+
+.download-holder{
+  height: 3vh;
+  width: 3vh;
+  background-color: #39703f;
+  border: 0.1vh solid #00ff3a;
+  border-radius: 50%;
+  color: white;
+  display: flex;
+  align-items: center;
+  margin-left: 1vh;
+}
+
+.download-btn {
+	color: white;
+  font-size: 1.5vh;
+  margin-left: 0.65vh;
+}
+
+.custom-button1 {
+  min-height: 5vh;
+  background-color: var(--neutral-25);
+  border: 0.1vh solid #504f4c;
+  color: var(--text-color);
+  font-size: var(--text-md) !important;
+  margin-left: 1vh;
+  max-height: 4vh;
+}
+
+.custom-button1:hover {
+  box-shadow: 0 0 0.5vh 0.25vh #eb1606;
+  border: 0.1vh solid #d64040;
+}
+
+.scroll-div {
+  max-height: 40vh; 
+  overflow-y: auto;
+  width: 100%;
+  scrollbar-width: none;
+}
+
+::ng-deep .p-dropdown .p-dropdown-clear-icon {
+  right: 1.5rem;
+  padding-right: 1vh;
+}
+
+::ng-deep .p-dropdown .p-dropdown-label{
+  padding-right: 3vh;
+}

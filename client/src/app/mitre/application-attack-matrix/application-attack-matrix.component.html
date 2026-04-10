@@ -1,0 +1,41 @@
+<div class="container-fluid p-0">
+  <div class="row g-0">
+    <div class="col-12">
+      <div class="d-flex flex-wrap gap-2">
+          <!-- [style.background-color]="phase.color" -->
+        <div class="phase-column card-transparent" 
+             *ngFor="let phase of matrixData; let phaseIndex = index"
+             [style.border-right]="phaseIndex < matrixData.length - 1 ? '1px solid #33333e' : 'none'">
+          
+          <div class="phase-header text-center py-3">
+            <h5 class="mb-0 fw-bold text-dark">{{ phase.phase }}</h5>
+          </div>
+          
+          <div class="sub-phase" 
+               *ngFor="let tactic of phase.tactics; let tacticIndex = index"
+               [class.border-top]="tacticIndex > 0">
+            
+            <div class="sub-phase-header text-center py-2 bg-light border-bottom">
+              <h6 class="mb-0 fw-semibold">{{ tactic.tacticName }}</h6>
+            </div>
+            
+            <div class="techniques-list p-3">
+              <div class="technique-item mb-2" 
+                   *ngFor="let technique of tactic.techniques">
+                <div class="technique-name small text-primary">
+                  {{ technique.name }}
+                  <span *ngIf="technique.tag" class="badge ms-1"
+                        [class.bg-warning]="technique.tag === 'MITRE'">
+                    {{ technique.tag }}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>

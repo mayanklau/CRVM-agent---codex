@@ -1,0 +1,46 @@
+<div class="container-fluid">
+  <div class="card-neutral-00 p-2 mb-3" *ngFor="let ipDetail of cveData">
+    <div class="mb-2">IP Address: {{ ipDetail?.IpAddress }}</div>
+    <div class="card-neutral-25 rounded">
+      <div class="mb-2">CVE's associated:</div>
+      <div class="row gx-2 gy-2">
+        <div
+          class="card-neutral-00 custom-cve-width d-flex align-items-center border rounded m-1"
+          *ngFor="let cve of ipDetail['AssociatedCVEs']"
+        >
+          <span class="me-2">{{ cve }}</span>
+          <i
+            class="pi pi-external-link pointer"
+            style="font-size: 2vh"
+            (click)="openDialogLink(cve)"
+          ></i>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<p-dialog
+  [draggable]="false"
+  header="Are you sure you want to browse this link?"
+  [(visible)]="display"
+  [modal]="true"
+  [closable]="false"
+>
+  <div class="flex flex-row justify-content-center gap-5 p-3">
+    <div class="cancel pointer" (click)="closeDialogLink()">CANCEL</div>
+    <div class="browse pointer" (click)="goToLink()">BROWSE THE LINK</div>
+  </div>
+</p-dialog>
+
+<p-sidebar *ngIf="showSidebar" [(visible)]="showSidebar" position="right">
+  <ng-template pTemplate="header">
+    <div class="p-3">
+      <span class="score"><i class="fa-solid fa-bug"></i></span>
+      {{ cveId }}
+    </div>
+  </ng-template>
+  <ng-template pTemplate="content">
+    <app-cve [cveId]="cveId" [cveDetails]="cveDetails"></app-cve>
+  </ng-template>
+</p-sidebar>

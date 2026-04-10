@@ -1,0 +1,36 @@
+<!-- <p>{{ nodeDetails | json }}</p> -->
+<!-- <div *ngIf="nodeDetails">
+    <h3>Node Details</h3>
+    <p><strong>ID:</strong> {{ nodeDetails.id }}</p>
+    <p><strong>IP:</strong> {{ nodeDetails.ip }}</p>
+    <p><strong>Label:</strong> {{ nodeDetails.label }}</p>
+    <p><strong>Port:</strong> {{ nodeDetails.port }}</p>
+    <p><strong>MAC Address:</strong> {{ nodeDetails.mac }}</p>
+    <p><strong>Type:</strong> {{ nodeDetails.type }}</p>
+</div> -->
+<div class="background">
+    <button class="close-button flex justify-content-end" (click)="closeDetails()">X</button>
+    <div class="heading">
+        Node Details: 
+    </div>
+    <br />
+    <div class="flex flex-row justify-content-between">
+        <div class="flex flex-column">
+        <div class="label" *ngIf="nodeDetails?.id">ID</div>
+        <div class="label" *ngIf="nodeDetails?.ip">IP</div>
+        <div class="label" *ngIf="nodeDetails?.label">Label</div>
+        <div class="label" *ngIf="nodeDetails?.port">Port</div>
+        <div class="label" *ngIf="nodeDetails?.mac">MAC Address</div>
+        <div class="label" *ngIf="nodeDetails?.type">Type</div>
+        </div>
+        <div class="vertical-line"></div>
+        <div class="flex flex-column">
+        <div class="value" *ngIf="nodeDetails?.id">{{ nodeDetails?.id }}</div>
+        <div class="value" *ngIf="nodeDetails?.ip">{{ nodeDetails?.ip }}</div>
+        <div class="value" *ngIf="nodeDetails?.label">{{ nodeDetails?.label }}</div>
+        <div class="value" *ngIf="nodeDetails?.port">{{ nodeDetails?.port }}</div>
+        <div class="value" *ngIf="nodeDetails?.mac">{{ nodeDetails?.mac }}</div>
+        <div class="value" *ngIf="nodeDetails?.type">{{ nodeDetails?.type }}</div>
+        </div>
+    </div>
+</div>

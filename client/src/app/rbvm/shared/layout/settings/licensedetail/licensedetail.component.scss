@@ -1,0 +1,34 @@
+.widget-card1 {
+    box-sizing: border-box;
+    // border: 1px solid #e5e7eb;
+    border: 0.2vh solid var(--text-color);
+    border-radius: 0.3vh;
+    background-color: var(--neutral-25);
+    height: 70vh;
+  }
+
+  .user {
+    margin: 5vh;
+  }
+
+  .label {
+    font-size: var(--text-md);
+    color: var(--text-color);
+    margin: auto;
+  }
+
+  .circle {
+    width: 5vw;
+    height: 10vh;
+    background-color: var(--button-color);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    }
+
+  .text {
+    color:var(--text-color); 
+    font-size:(--text-lg);
+  }
+

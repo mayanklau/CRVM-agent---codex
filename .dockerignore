@@ -1,0 +1,12 @@
+.git
+.gitignore
+node_modules
+client/node_modules
+logs
+temp
+.vscode
+.env
+.env.*
+!.env.example
+db
+npm-debug.log

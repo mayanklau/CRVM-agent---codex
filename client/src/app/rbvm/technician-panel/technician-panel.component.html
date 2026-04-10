@@ -1,0 +1,325 @@
+<div class="container-fluid mt-2">
+  <div class="d-flex justify-content-between align-items-center">
+    <h6 class="mb-0">My Tickets</h6>
+    <div>
+      <p-dropdown
+        *ngIf="!showDetails"
+        [options]="ticketViewOptions"
+        [(ngModel)]="selectedTicketView"
+        placeholder="Select Ticket View"
+        optionLabel="label"
+        optionValue="value"
+        (onChange)="onTicketViewChange()"
+        styleClass="w-100"
+      ></p-dropdown>
+      <button 
+        *ngIf="showDetails"
+        pButton 
+        type="button" 
+        (click)="backToList()" 
+        class="ey-primary-button mb-2" 
+        label="Back to List">
+      </button>
+    </div>
+  </div>
+
+  <div *ngIf="selectedTicketView === 'open' && !showDetails" class="row">
+    <div class="col-12">
+      <p-table
+        [value]="openTickets"
+        [paginator]="true"
+        [rows]="pageSize"
+        [totalRecords]="totalRecords"
+        [lazy]="true"
+        [scrollable]="true"
+        [responsiveLayout]="'scroll'"
+        scrollHeight="70vh"
+        (onLazyLoad)="onPageChange($event)"
+      >
+        <ng-template pTemplate="header">
+          <tr>
+            <th>Id</th>
+            <th>Subject</th>
+            <th>Description</th>
+            <th>Priority</th>
+            <th>Department</th>
+            <th>Status</th>
+            <th>Admin Status</th>
+            <th>Technician Email</th>
+            <th>Requester Email</th>
+            <th>Resolution</th>
+            <th>Due Date</th>
+            <th>Created Date</th>
+            <th>Edit</th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-ticket>
+          <tr>
+            <td class="pointer underline" (click)="viewTicketDetails(ticket?.Id)">{{ ticket.Id }}</td>
+            <td class="pointer underline" (click)="viewTicketDetails(ticket?.Id)">{{ ticket.Subject }}</td>
+            <td>{{ ticket.Description }}</td>
+            <td>
+              <span class="tag" [ngClass]="getPriorityTagClass(ticket.Priority)">
+                {{ ticket.Priority }}
+              </span>
+            </td>
+            <td>{{ ticket.DepartmentName }}</td>
+            <td>
+              <span class="tag" [ngClass]="getStatusTagClass(ticket.StatusName)">
+                {{ ticket.StatusName }}
+              </span>
+            </td>
+            <td>
+              <span class="tag" [ngClass]="getAdminStatusTagClass(ticket.PreviousAdminStatusName)">
+                {{ ticket.PreviousAdminStatusName }}
+              </span>
+            </td>
+            <td>{{ ticket.TechnicianEmailId || "Not provided" }}</td>
+            <td>{{ ticket.RequesterEmailId }}</td>
+            <td>{{ ticket.Resolution || "Not provided" }}</td>
+            <td>{{ ticket.DueDate | date : "dd/MM/yyyy HH:mm" }}</td>
+            <td>{{ ticket.CreatedDate | date : "dd/MM/yyyy HH:mm" }}</td>
+            <td>
+              <div class="actions" (click)="editTicket(ticket)">
+                <span
+                  class="fa fa-edit"
+                  pTooltip="Update Ticket"
+                  tooltipPosition="left"
+                ></span>
+              </div>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </div>
+  </div>
+
+  <div *ngIf="selectedTicketView === 'all' && !showDetails" class="row">
+    <div class="col-12">
+      <p-table
+        [value]="allTickets"
+        [paginator]="true"
+        [rows]="pageSize"
+        [totalRecords]="totalRecords"
+        [lazy]="true"
+        [scrollable]="true"
+        [responsiveLayout]="'scroll'"
+        scrollHeight="70vh"
+        (onLazyLoad)="onPageChange($event)"
+      >
+        <ng-template pTemplate="header">
+          <tr>
+            <th>Id</th>
+            <th>Subject</th>
+            <th>Description</th>
+            <th>Priority</th>
+            <th>Analyst Status</th>
+            <th>Technician Email</th>
+            <th>Requester Email</th>
+            <th>Resolution</th>
+            <th>Admin Status</th>
+            <th>Due Date</th>
+            <th>Evidence</th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-ticket>
+          <tr>
+            <td class="pointer underline" (click)="viewTicketDetails(ticket?.Id)">
+              {{ ticket.Id }}
+            </td>
+            <td class="pointer underline" (click)="viewTicketDetails(ticket?.Id)">
+              {{ ticket.Subject }}
+            </td>
+            <td>{{ ticket.Description }}</td>
+            <td>
+              <span class="tag" [ngClass]="getPriorityTagClass(ticket.Priority)">
+                {{ ticket.Priority }}
+              </span>
+            </td>
+            <td>
+              <span class="tag" [ngClass]="getStatusTagClass(ticket.AnalystStatus)">
+                {{ ticket.AnalystStatus }}
+              </span>
+            </td>
+            <td>{{ ticket.TechnicianEmailId }}</td>
+            <td>{{ ticket.RequesterEmailId }}</td>
+            <td>{{ ticket.Resolution }}</td>
+            <td>
+              <span class="tag" [ngClass]="getAdminStatusTagClass(ticket.AdminStatus)">
+                {{ ticket.AdminStatus }}
+              </span>
+            </td>
+            <td>{{ ticket.DueDate | date : "dd/MM/yyyy" }}</td>
+            <td>
+              <div class="d-flex gap-2 align-items-center">
+                <app-custom-button
+                  *ngIf="ticket.HasEvidence === 1"
+                  icon="pi pi-eye"
+                  class="primary"
+                  (btnClick)="viewEvidence(ticket.Id)"
+                ></app-custom-button>
+                <span *ngIf="ticket.HasEvidence === 0" class="">
+                  No Evidence
+                </span>
+              </div>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </div>
+  </div>
+
+  <p-dialog
+    header="Evidence Preview"
+    [(visible)]="showEvidenceDialog"
+    [modal]="true"
+    [draggable]="false"
+    [closable]="true"
+    [style]="{ width: '70vw', height: '80vh' }"
+    (onHide)="closeEvidenceDialog()"
+  >
+    <div class="evidence-preview-container">
+      <div *ngIf="!isLoadingEvidence && evidenceType === 'image'" class="text-center">
+        <img [src]="evidencePreviewUrl" [alt]="evidenceName" style="max-width: 100%; max-height: 60vh; object-fit: contain;" />
+      </div>
+      <div *ngIf="!isLoadingEvidence && evidenceType === 'pdf'" style="height: 60vh;">
+        <iframe
+          [src]="evidencePreviewUrl"
+          class="h-100 w-100"
+          type="application/pdf"
+        ></iframe>
+      </div>
+    </div>
+    <ng-template pTemplate="footer">
+      <app-custom-button
+        label="Close"
+        class="primary"
+        (btnClick)="closeEvidenceDialog()"
+      ></app-custom-button>
+    </ng-template>
+  </p-dialog>
+
+  <p-dialog
+    header="Edit Ticket"
+    [(visible)]="showEditDialog"
+    [modal]="true"
+    [draggable]="false"
+    [closable]="true"
+    [style]="{ width: '50vw' }"
+  >
+    <form (ngSubmit)="submitEditForm()">
+      <div class="container-fluid">
+        <div class="row gx-2 gy-2">
+          <div class="col-md-6">
+            <div class="d-flex flex-column justify-content-start">
+              <span class="heading-text" for="ticketId">Ticket ID</span>
+              <input
+                id="ticketId"
+                type="text"
+                pInputText
+                [(ngModel)]="selectedTicket.Id"
+                name="ticketId"
+                readonly
+              />
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="d-flex flex-column justify-content-start">
+              <span class="heading-text" for="technicianEmailId">Technician Email</span>
+              <input
+                id="technicianEmailId"
+                type="email"
+                pInputText
+                [(ngModel)]="selectedTicket.TechnicianEmailId"
+                name="technicianEmailId"
+                readonly
+              />
+            </div>
+          </div>
+          <div class="col-md-12">
+            <div class="d-flex flex-column justify-content-start">
+              <span class="heading-text" for="remarks">Resolution Remarks</span>
+              <textarea
+                id="remarks"
+                rows="5"
+                cols="30"
+                pInputTextarea
+                [(ngModel)]="selectedTicket.remarks"
+                name="remarks"
+              ></textarea>
+            </div>
+          </div>
+          <div class="col-md-6 h-100">
+            <div class="d-flex flex-column justify-content-start">
+              <span class="heading-text" for="status">Status</span>
+              <p-dropdown
+                [options]="statusOptions"
+                [(ngModel)]="selectedStatusId"
+                name="status"
+                placeholder="Select Status"
+                optionLabel="label"
+                optionValue="value"
+                appendTo="body"
+              ></p-dropdown>
+            </div>
+          </div>
+          <div class="col-md-6 h-100">
+            <div class="d-flex flex-column justify-content-start">
+              <span class="heading-text">Evidence</span>
+              <input
+                type="file"
+                id="evidenceFileInput"
+                style="display: none"
+                (change)="onFileSelect($event)"
+                accept="image/*,.pdf"
+                #fileInput
+              />
+              <app-custom-button
+                *ngIf="!isFileUploaded"
+                type="primary"
+                label="Upload Evidence"
+                icon="pi pi-plus-circle"
+                (click)="triggerFileUpload(); $event.preventDefault()"
+              ></app-custom-button>
+              <div *ngIf="isFileUploaded" class="card-transparent">
+                <div *ngIf="filePreviewUrl && filePreviewUrl !== 'pdf'" class="d-flex align-items-center justify-content-center">
+                  <img [src]="filePreviewUrl" alt="Evidence Preview" class="preview-card" />
+                </div>
+                <div *ngIf="filePreviewUrl === 'pdf'" class="d-flex align-items-center justify-content-center flex-column p-2">
+                  <i class="pi pi-file-pdf font-red main-count-text"></i>
+                  <p class="value-text">{{ selectedFile?.name }}</p>
+                </div>
+                <div class="d-flex align-items-center justify-content-between">
+                  <span class="value-text">{{ selectedFile?.name }} ({{ ((selectedFile?.size ?? 0) / 1024).toFixed(2) }}KB)</span>
+                  <span class="pi pi-times-circle heading-text font-red pointer" (click)="removeFile(); $event.preventDefault()"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-12">
+            <div class="d-flex align-items-center justify-content-center gap-2">
+              <button
+                pButton
+                type="button"
+                label="Cancel"
+                class="ey-secondary-button"
+                (click)="cancelEdit()"
+              ></button>
+              <button
+                pButton
+                type="submit"
+                label="Submit"
+                class="ey-primary-button"
+              ></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </form>
+  </p-dialog>
+
+  <p-toast></p-toast>
+  <ng-container *ngIf="showDetails">
+    <app-subject-detail [ticketId]="ticketId"></app-subject-detail>
+  </ng-container>
+</div>

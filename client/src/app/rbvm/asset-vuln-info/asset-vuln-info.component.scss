@@ -1,0 +1,123 @@
+.card {
+    background-color: var(--neutral-100);
+    font-size: var(--text-md);
+    border: 0.2vh solid var(--ey-yellow);
+    border-radius: 1vh;
+    padding: 2vh;
+    border: var(--neutral-25);
+    min-width: 4vw;
+    min-height: 3vh;
+    box-shadow: 0 0.33vh 0.67vh var(--button-color);
+}
+
+.assetcard {
+    background-color: var(--button-color);
+    font-size: var(--text-md);
+    width: 0.5vw;
+    height: 8vh;
+    box-shadow: 0 0.33vh 0.67vh var(--ey-yellow);
+}
+
+.card1 {
+    background-color: var(--neutral-50);
+    font-size: var(--text-md);
+    border: 0.1vh solid var(--neutral-100);
+    border-radius: 0.5vh;
+    padding: 1vh;
+    min-width: 16vw;
+}
+
+.vulncard1 {
+    background-color: var(--neutral-50);
+    font-size: var(--text-md);
+    border: 0.1vh solid var(--neutral-100);
+    border-radius: 0.5vh;
+    padding: 1vh;
+    min-width: 20vw;
+}
+
+.text{
+    font-size: var(--text-md);
+    color: var(--text-color);
+}
+
+.heading{
+    font-size: var(--text-md);
+    color: var(--text-color);
+    margin-bottom: 0.5vh;
+}
+
+.text1{
+    font-size: var(--text-md);
+    color: var(--text-color);
+    min-width: 4vw;
+}
+
+.text2{
+    font-size: var(--text-md);
+    color: var(--text-color);
+    min-width: 7vw;
+}
+
+::ng-deep .p-accordion .p-accordion-content {
+    padding: 0vh;
+    border: 1px solid var(--neutral-100);
+    background: var(--neutral-25);
+    color: #4b5563;
+    border-top: 0;
+    border-top-right-radius: 0;
+    border-top-left-radius: 0;
+    border-bottom-right-radius: 6px;
+    border-bottom-left-radius: 6px;
+}
+
+::ng-deep .p-accordion .p-accordion-header:not(.p-disabled).p-highlight .p-accordion-header-link {
+    background: var(--neutral-25);
+    border-color: var(--neutral-100);
+    color: var(--text-color);
+    padding: 2vh;
+    border-bottom-right-radius: 0;
+    border-bottom-left-radius: 0;
+}
+
+::ng-deep .p-accordion .p-accordion-header .p-accordion-header-link {
+    padding: 2vh;
+    border: 0.1vh solid var(--neutral-100);
+    color: var(--text-color);
+    background: var(--neutral-25);
+    font-weight: 700;
+    border-radius: 0.5vh;
+    transition: box-shadow 0.2s;
+}
+
+.dot {
+    width: 0.5vh;
+    height: 2vh;
+    padding-right: 0.5vh;
+    margin-right: 1vh;
+}
+
+
+.rectangle_critical {
+    background-color: var(--red-400);
+}
+  
+.rectangle_high {
+    background-color: var(--orange-400);
+}
+  
+.rectangle_medium {
+    background-color: var(--green-500);
+}
+  
+.rectangle_low {
+    background-color: var(--blue-500);
+}
+
+.card1:hover .hover-info {
+    display: block;
+}
+
+.col-12 {
+    margin-bottom: 1.5vh;
+}

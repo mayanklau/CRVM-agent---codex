@@ -1,0 +1,161 @@
+.heatmap-table {
+    overflow-y: clip;
+}
+
+.heatmap-table td,
+.heatmap-table th {
+    width: 10vw;
+    height: 10vh;
+    vertical-align: middle;
+}
+
+.main-heading {
+    font-size: var(--text-lg);
+    color: var(--text-color);
+}
+
+.heat-one {
+    background-color: #cae7d3;
+    border: .2vh solid #cae7d3 !important;
+}
+
+.heat-two {
+    background-color: #d6eece;
+    border: .2vh solid #d6eece !important;
+}
+
+.heat-three {
+    background-color: #e8f5c9;
+    border: .2vh solid #e8f5c9 !important;
+}
+
+.heat-four {
+    background-color: #f4f3bd;
+    border: .2vh solid #f4f3bd !important;
+}
+
+.heat-five {
+    background-color: #fff4b5;
+    border: .2vh solid #fff4b5 !important;
+}
+
+.heat-six {
+    background-color: #ffebae;
+    border: .2vh solid #ffebae !important;
+}
+
+.heat-seven {
+    background-color: #ffdba7;
+    border: .2vh solid #ffdba7 !important;
+}
+
+.heat-eight {
+    background-color: #ffcea5;
+    border: .2vh solid #ffcea5 !important;
+}
+
+.heat-nine {
+    background-color: #febf9c;
+    border: .2vh solid #febf9c !important;
+}
+
+.heat-ten {
+    background-color: #fcb294;
+    border: .2vh solid #fcb294 !important;
+}
+
+.cell-dimmed {
+    background-color: #f0f0f0 !important;
+    opacity: 0.3;
+}
+
+.default {
+    background-color: var(--overlay-content-bg);
+}
+
+.y-label {
+    background-color: #f1f1f1;
+    font-weight: bold;
+}
+
+.x-label {
+    background-color: #f1f1f1;
+    font-weight: bold;
+    transform: rotate(330deg);
+}
+
+.y-label,
+.x-label {
+    font-size: var(--text-md1);
+    color: var(--text-color);
+    background-color: transparent !important;
+    border: none !important;
+    font-weight: bold;
+    vertical-align: middle;
+    text-align: center;
+}
+
+.heatmap-table td {
+    border: 1px solid #dee2e6;
+}
+
+.heatmap-table th {
+    border: none;
+}
+
+.heatmap-table tbody tr:last-child td:first-child {
+    border: none;
+}
+
+.table-bordered> :not(caption)>* {
+    border-width: inherit;
+}
+
+.removeBg {
+    background-color: var(--overlay-content-bg);
+}
+
+.hidden-cell {
+    background-color: #f1f1f1 !important;
+    color: transparent;
+    border: 1px solid #e0e0e0;
+}
+
+.custom-range-list .list-group-item {
+    background-color: var(--neutral-25);
+    color: #333;
+    margin-bottom: 4px;
+    transition: background-color 0.3s ease;
+    cursor: pointer;
+    font-size: var(--text-md1);
+    color: var(--text-color);
+}
+
+.custom-range-list .list-group-item:hover {
+    background-color: #e2e6ea;
+}
+
+.custom-range-list .list-group-item.custom-active {
+    background: var(--neutral-400);
+    font-weight: bold;
+}
+
+.yaxis-heading {
+    position: absolute;
+    left: 6%;
+    top: 40%;
+    transform: rotate(-90deg) translateX(-50%);
+}
+  
+  .heatmap-table th,
+  .heatmap-table td {
+    border: 1px solid #333;
+  }
+
+.no-border{
+    border: none;
+}
+
+.opacity-70{
+    opacity: 0.88 !important;
+}

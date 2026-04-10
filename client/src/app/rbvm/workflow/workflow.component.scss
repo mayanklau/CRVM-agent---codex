@@ -1,0 +1,79 @@
+.card-neutral-00 {
+  border-radius: 0.6vh;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  padding: 0.5vh;
+  background-color: var(--neutral-00);
+  border: 0.2vh solid var(--neutral-100);
+
+  .card-body {
+    padding: 1vh;
+  }    
+}
+
+.card-neutral-25 {
+  border-radius: 0.6vh;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  padding: 0.5vh;
+  background-color: var(--neutral-25);
+  border: 0.2vh solid var(--neutral-100);
+
+  .card-body {
+    padding: 1vh;
+  }    
+}
+
+.card-transparent-bg {
+  border-radius: 0.6vh;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  background-color: var(--overlay-content-bg);
+  padding: 0.5vh;
+  border: 0.2vh solid var(--neutral-100);
+
+  .card-body {
+    padding: 1vh;
+  }    
+}
+
+.max-height-card{
+  max-height: 45vh;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.open{
+  min-width: 1vh;
+  height: 1vh;
+  background-color: var(--blue-500);
+  border-radius: 50%;
+}
+
+.closed{
+  background-color: var(--neutral-500);
+  border-radius: 50%;
+  width: 1vh;
+  height: 1vh;
+}
+
+.onHold{
+  min-width: 1vh;
+  height: 1vh;
+  background-color: var(--orange-500);
+  border-radius: 50%;
+}
+
+.overDue{
+  min-width: 1vh;
+  height: 1vh;
+  background-color: var(--red-500);
+  border-radius: 50%;
+}
+
+.resolved{
+  background-color: var(--green-500);
+  border-radius: 50%;
+  width: 1vh;
+  height: 1vh;
+}

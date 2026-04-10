@@ -1,0 +1,195 @@
+//Card 
+.card-transparent-no-border {
+  background-color: transparent;
+  padding: 1vh;
+}
+
+.card-transparent {
+  background-color: var(--overlay-content-bg);
+  padding: 1vh;
+  border-radius: 0.6vh;
+  border: 0.2vh solid var(--neutral-100);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+
+  .card-body {
+    padding: 1vh;
+  }
+}
+
+.card-no-border-neutral-00 {
+  border-radius: 0.6vh;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  padding: 1vh;
+  background-color: var(--neutral-00);
+
+  .card-body {
+    padding: 1vh;
+  }
+}
+
+.card-neutral-200-rounded-border {
+  background-color: var(--neutral-200);
+  border-radius: 2.5vh;
+  padding: 1vh;
+}
+
+.card-neutral-0-rounded-border {
+  background-color: var(--neutral-00);
+  border: 0.2vh solid var(--neutral-100);
+  border-radius: 2.5vh;
+  padding: 1vh;
+}
+
+.card-transparant-border-600 {
+  background-color: transparent;
+  border: 0.1vh solid var(--neutral-600);
+  border-radius: 1.5vh;
+  padding: 1vh;
+}
+
+.card-neutral-25-no-border {
+  background-color: var(--neutral-25);
+  padding: 1vh;
+  border-radius: 1vh;
+}
+
+.card-gradient-yellow {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 230, 0, 0.2) 0%,
+    rgba(238, 131, 0, 0.05) 100%
+  );
+  border-radius: 0.6vh;
+  border: 0.2vh solid var(--ey-yellow);
+  padding: 1vh;
+}
+
+.card-gradient-blue {
+  background: linear-gradient(
+    90deg,
+    rgba(24, 140, 229, 0.2) 0%,
+    rgba(6, 67, 114, 0.05) 100%
+  );
+  border-radius: 0.6vh;
+  border: 0.2vh solid var(--blue-400);
+  padding: 1vh;
+}
+
+.card-gradient-green {
+  background: linear-gradient(
+    90deg,
+    rgba(52, 206, 99, 0.2) 0%,
+    rgba(18, 94, 41, 0.05) 100%
+  );
+  border-radius: 0.6vh;
+  border: 0.2vh solid var(--green-300);
+  padding: 1vh;
+}
+
+.card-gradient-red {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 65, 54, 0.2) 0%,
+    rgba(131, 0, 11, 0.05) 100%
+  );
+  border-radius: 0.6vh;
+  border: 0.2vh solid var(--red-400);
+  padding: 1vh;
+}
+
+.dot-card {
+  border-radius: 50%;
+  height: 0.5rem;
+  width: 0.8rem;
+}
+//Helper CSS
+.w-98 {
+  width: 98%;
+}
+
+.dotted-line {
+  border: 0;
+  border-top-style: dotted;
+  border-top-width: medium;
+  border-top-color: var(--neutral-200);
+  width: 100%;                
+}
+
+.dot-critical {
+  background-color: var(--red-400);
+}
+
+.dot-high {
+  background-color: var(--orange-300);
+}
+
+.dot-medium {
+  background-color: var(--green-500);
+}
+
+.dot-low {
+  background-color: var(--blue-500);
+}
+
+.bottom-border {
+  border-bottom: 0.2vh solid var(--neutral-100);
+}
+
+.right-border {
+  border-right: 0.2vh solid var(--neutral-200);
+}
+
+.font-neutral-600 {
+  color: var(--neutral-600);
+}
+
+.font-blue-400 {
+  color: var(--blue-400);
+}
+
+.line-1 {
+  width: 0.2vh;
+  height: 2vh;
+  background-color: var(--neutral-100);
+}
+
+.line-h {
+  height: 0.2vh;
+  background-color: var(--neutral-100);
+}
+
+.w-99 {
+  width: 98%;
+}
+
+.w-1 {
+  width: 2%;
+}
+
+.gauge {
+  height: 30vh;
+  justify-content: center; 
+}
+
+@media (max-width: 576px) {
+  .gauge {
+    min-width: 10vw;
+  }
+}
+
+::ng-deep .progress-res .p-progressbar .p-progressbar-value{
+  background-image: linear-gradient(90deg, var(--ey-yellow), var(--orange-400)) !important;
+}
+
+::ng-deep .progress-aro .p-progressbar .p-progressbar-value{
+  background-image: linear-gradient(90deg, var(--blue-400), var(--blue-800)) !important;
+}
+
+::ng-deep .progress-rosi .p-progressbar .p-progressbar-value{
+  background-image: linear-gradient(90deg, var(--green-300), var(--green-700)) !important;
+}
+
+::ng-deep .progress-cbp .p-progressbar .p-progressbar-value{
+  background-image: linear-gradient(90deg, var(--red-400), var(--red-800)) !important;
+}

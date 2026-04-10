@@ -1,0 +1,93 @@
+.dashboard-icon {
+  background-color: var(--neutral-100);
+  padding: 1.5vh;
+  border-radius: 50%;
+  color: var(--text-color);
+  font-size: var(--text-md1);
+}
+
+.ey-search-container {
+  border-radius: 0.3rem;
+  background-color: var(--neutral-00);
+  border: 1px solid var(--neutral-200);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  padding: 0.3rem;
+
+  &.hovered {
+    border-color: var(--neutral-100);
+    background-color: var(--neutral-25);
+
+    .ey-search-icon {
+      color: var(--text-color);
+      font-size: var(--text-md1);
+    }
+
+    .ey-search-input::placeholder {
+      color: var(--text-color);
+    }
+  }
+}
+
+.ey-search-icon {
+  color: var(--text-color);
+  font-size: var(--text-md1);
+  cursor: pointer;
+  transition: color 0.25s ease;
+  margin: 0.4rem;
+}
+
+.ey-search-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: var(--text-color);
+  font-size: var(--text-md1);
+  outline: none;
+
+  &::placeholder {
+    color: var(--text-color);
+    opacity: 0.7;
+    transition: color 0.25s ease;
+  }
+}
+
+.ey-clear-icon {
+  color: #aaa;
+  transition: color 0.2s ease-in-out;
+  &:hover {
+    color: #f44336;
+  }
+}
+
+.recommendation {
+  background-color: var(--blue-500);
+  width: 0.12rem;
+}
+
+.card-low-risk {
+  background-color: var(--neutral-00);
+  padding: 0.5vh;
+  border-bottom: 0.3vh solid var(--blue-500);
+}
+
+.card-medium-risk {
+  background-color: var(--neutral-00);
+  padding: 0.5vh;
+  border-bottom: 0.3vh solid var(--ey-yellow);
+}
+
+.card-high-risk {
+  background-color: var(--neutral-00);
+  padding: 0.5vh;
+  border-bottom: 0.3vh solid var(--orange-500);
+}
+
+.card-critical-risk {
+  background-color: var(--neutral-00);
+  padding: 0.5vh;
+  border-bottom: 0.3vh solid var(--red-500);
+}
+
+.min-height-card {
+  height: 27vh;
+}

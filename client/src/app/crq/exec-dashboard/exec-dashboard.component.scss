@@ -1,0 +1,141 @@
+.card-maroon-800 {
+  border-radius: 0.6vh;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  background-color: var(--maroon-800);
+  padding: 0.5vh;
+
+  .card-body {
+    padding: 1vh;
+  }
+}
+
+.h-70 {
+  height: 70%;
+}
+
+.h-30 {
+  height: 30%;
+}
+
+.h-40 {
+  height: 40%;
+}
+
+.border-blue-500 {
+  border-right-color: var(--blue-500) !important;
+}
+
+.border-purple-500 {
+  border-right-color: var(--purple-500) !important;
+}
+
+.border-orange-500 {
+  border-right-color: var(--orange-500) !important;
+}
+
+.border-maroon-500 {
+  border-right-color: var(--maroon-500) !important;
+}
+
+.border-right {
+  border-right: 0.5vh solid;
+}
+
+.border-green {
+  border: 0.2vh solid var(--green-400) !important;
+}
+
+.line-neutral-25 {
+  background-color: var(--neutral-25);
+  height: 0.2vh;
+}
+
+.circle-ale_b {
+  border-radius: 50%;
+  width: 1vh;
+  height: 1vh;
+  background-color: var(--blue-500);
+}
+
+.circle-ale_a {
+  border-radius: 50%;
+  width: 1vh;
+  height: 1vh;
+  background-color: var(--red-400);
+}
+
+.w-33 {
+  width: 33.33%;
+}
+
+.circle-dot {
+  border-radius: 50%;
+  width: 0.4rem;
+  height: 0.4rem;
+}
+
+.bg-high {
+  background-color: var(--orange-400);
+}
+
+.bg-medium {
+  background-color: var(--green-400);
+}
+
+.bg-low {
+  background-color: var(--blue-500);
+}
+
+.chart {
+  width: 100%;
+  height: 100%;
+  min-width: 5vw;
+  display: flex;
+  justify-content: center;
+}
+
+.chart-gauge {
+  width: 100%;
+  height: 25vh !important;
+  min-width: 5vw;
+  display: flex;
+  justify-content: center;
+}
+
+.card-gradient {
+  background-image: linear-gradient(43deg, var(--green-900), var(--neutral-25));
+}
+
+.rect {
+  width: 0.8vh;
+  height: 5vh;
+}
+
+.line{
+  width: 100%;
+  height: 0.2vh;
+  background-color: var(--neutral-50);
+}
+
+.circle {
+  border-radius: 50%;
+  width: 2rem;
+  height: 2rem;
+}
+
+.max-height-key{
+  height: 18vh;
+  max-height: 18vh;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+dl, ol, ul {
+    margin-top: 0;
+    margin-bottom: 0rem !important;
+}
+
+.progress{
+  height: 7vh;
+}

@@ -1,0 +1,63 @@
+<div class="container-fluid">
+  <div class="row gx-2 gy-2">
+    <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+      <div class="d-flex justify-content-start">
+        <app-custom-button
+          label="Back"
+          type="primary"
+          (btnClick)="goBack()"
+        >
+        </app-custom-button>
+      </div>
+    </div>
+    <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+      <p-table
+        *ngIf="tickets.length > 0"
+        [value]="tickets"
+        [paginator]="true"
+        [rows]="pageSize"
+        [totalRecords]="totalRecords"
+        [lazy]="true"
+        [scrollable]="true"
+        scrollHeight="70vh"
+        (onLazyLoad)="onPageChange($event)"
+      >
+        <ng-template pTemplate="header">
+          <tr>
+            <th>Asset</th>
+            <th>Subject</th>
+            <th>Priority</th>
+            <th>Status</th>
+            <th>Requester Email</th>
+            <th>Department</th>
+            <th>Technician Email</th>
+            <th>Due Date</th>
+            <th>Created Time</th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-request>
+          <tr>
+            <td>{{ request.CpmAssetId || "Not Available" }}</td>
+            <td>{{ request.Subject || "Not Available" }}</td>
+            <td >        
+              <span class="tag" [ngClass]="getPriorityTagClass(request.Priority)">
+                {{ request.Priority }}
+              </span>
+            </td>
+            <td>
+              <span class="tag" [ngClass]="getStatusTagClass(request.StatusName)">
+                {{ request.StatusName }}
+              </span>
+            </td>
+            <td>{{ request.RequesterEmailId || "Not Available" }}</td>
+            <td>{{ request.DepartmentName }}</td>
+            <td>{{ request.TechnicianEmailId || "Not Available" }}</td>
+            <td>{{ request.DueDate | date : "short" }}</td>
+            <td>{{ request.CreatedDate | date : "short" }}</td>
+          </tr>
+        </ng-template>
+      </p-table>
+      <div *ngIf="tickets.length === 0" class="main-count-text">No tickets found.</div>
+    </div>
+  </div>
+</div>

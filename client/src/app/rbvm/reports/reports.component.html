@@ -1,0 +1,209 @@
+<div class="container-fluid">
+  <div class="d-flex flex-row justify-content-between align-items-center">
+    <span class="large-text font-bold">{{ selectedListLabel || "" }}</span>
+    <div class="d-flex flex-row gap-2 align-items-center">
+      <div class="card-transparent-no-border border-none">
+        <span class="heading-text font-bold">Select Widget:</span>
+      </div>
+      <div class="card-transparent-no-border p-0">
+        <p-autoComplete
+          [(ngModel)]="selectedListLabel"
+          [suggestions]="filteredLists"
+          (completeMethod)="filterList($event)"
+          field="label"
+          dropdown="true"
+          placeholder="Select List"
+          (onSelect)="onItemSelect($event)"
+          (onFocus)="showAllOptions()"
+          class="autocomplete-inline"
+          [forceSelection]="true"
+        >
+        </p-autoComplete>
+      </div>
+      <div
+        class="ey-tertiary-button sc-card"
+        role="button"
+        aria-label="Download options"
+        tabindex="0"
+        (click)="menu.toggle($event)"
+        (keydown.enter)="menu.toggle($event)"
+      >
+        <div class="d-flex flex-row gap-2 align-items-center">
+          <i class="pi pi-download value-text" aria-hidden="true"></i>
+          <span class="value-text">Download</span>
+        </div>
+      </div>
+
+      <p-tieredMenu
+        #menu
+        [model]="items"
+        [popup]="true"
+        appendTo="body"
+      ></p-tieredMenu>
+    </div>
+  </div>
+</div>
+
+<div class="container-fluid mt-2">
+  <div class="card-neutral-00-no-border p-2">
+    <div class="row gx-2 gy-2 align-items-center">
+      <div class="col-md-6 col-lg-6 col-sm-6 col-xl-6">
+        <div class="d-flex flex-row align-items-center gap-3">
+          <div
+            class="pill-card text-center pointer"
+            [ngClass]="{ 'border-severity': !severity }"
+            (click)="fetchList(0, false, true)"
+            (keydown.enter)="fetchList(0, false, true)"
+            (keydown.space)="fetchList(0, false, true)"
+            role="button"
+            tabindex="0"
+            [attr.aria-label]="'Fetch list with total count: ' + totalCount"
+          >
+            <span class="heading-text">Total: {{ totalCount }}</span>
+          </div>
+
+          <span class="text-muted fs-6 md-2">|</span>
+
+          <div class="d-flex flex-row align-items-center gap-2 flex-wrap">
+            <div
+              *ngFor="let data of countData"
+              class="pill-card d-flex align-items-center pointer"
+              role="button"
+              tabindex="0"
+              (click)="
+                getSeverityList(data.Severity ? data.Severity : data.OsType)
+              "
+              (keydown.enter)="
+                getSeverityList(data.Severity ? data.Severity : data.OsType)
+              "
+              (keydown.space)="
+                getSeverityList(data.Severity ? data.Severity : data.OsType)
+              "
+              [ngClass]="
+                severity === (data.Severity || data.OsType)
+                  ? getSeverityDotClass(data.Severity)
+                  : 'pill-default'
+              "
+              [attr.aria-label]="
+                'Fetch list with ' +
+                (data.Severity
+                  ? 'Severity: ' + data.Severity
+                  : 'OS Type: ' + data.OsType)
+              "
+            >
+              <span class="heading-text">
+                {{ data.Severity ? data.Severity : data.OsType }}:
+                {{ data.Count }}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-6 col-sm-6 col-xl-6">
+        <div
+          class="d-flex flex-row gap-2 align-items-center justify-content-end"
+        >
+          <sort-control
+            [fields]="fields"
+            [orderOptions]="orderBy"
+            [applyMode]="'immediate'"
+            (sortChange)="onSortChanged($event)"
+          ></sort-control>
+
+          <p-multiSelect
+            [options]="columns"
+            [(ngModel)]="_selectedColumns"
+            optionLabel="label"
+            placeholder="Select Columns"
+            [showClear]="true"
+            [defaultLabel]="'Select Columns'"
+          ></p-multiSelect>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container-fluid mt-2">
+  <div (scroll)="onScroll($event)" class="max-height-card">
+    <p-table
+      id="my-table"
+      [value]="data"
+      [columns]="_selectedColumns"
+      [lazy]="true"
+      [(rows)]="pageSize"
+      [totalRecords]="totalRecords"
+      [showCurrentPageReport]="true"
+      currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
+      [rowsPerPageOptions]="[5, 10, 20, 50]"
+      (onLazyLoad)="onPageChange($event)"
+      selectionMode="multiple"
+    >
+      <ng-template pTemplate="header" let-columns>
+        <tr>
+          <th style="width: 3%">SL No</th>
+          <th
+            style="width: 1%"
+            *ngIf="selectedList === 'aes' && showCheckBoxes"
+          >
+            <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
+          </th>
+          <th *ngFor="let col of columns">
+            {{ col.label }}
+          </th>
+        </tr>
+      </ng-template>
+      <ng-template
+        pTemplate="body"
+        let-detail
+        let-columns="columns"
+        let-rowIndex="rowIndex"
+      >
+        <tr>
+          <td style="width: 3%">{{ rowIndex + 1 }}</td>
+
+          <td *ngIf="selectedList === 'aes' && showCheckBoxes">
+            <p-tableCheckbox [value]="detail"></p-tableCheckbox>
+          </td>
+
+          <td *ngFor="let col of columns">
+            <div class="description-wrapper">
+              <span
+                [ngClass]="{
+                  'truncate-2-lines':
+                    (col.code === 'description' || col.code === 'name') &&
+                    detail[col.code]?.length > 0,
+                }"
+                [pTooltip]="detail[col.code]"
+                tooltipPosition="top"
+              >
+                {{
+                  detail[col.code] === null
+                    ? "null"
+                    : detail[col.code] === undefined
+                      ? "-"
+                      : detail[col.code] === "" || detail[col.code] === " "
+                        ? "-"
+                        : detail[col.code] === 0 ||
+                            detail[col.code] === 0.0 ||
+                            detail[col.code] === "0.00"
+                          ? "0.00"
+                          : detail[col.code]
+                }}
+              </span>
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="emptymessage">
+        <tr>
+          <td [attr.colspan]="_selectedColumns.length + 2" class="text-center">
+            No Records Found
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+</div>

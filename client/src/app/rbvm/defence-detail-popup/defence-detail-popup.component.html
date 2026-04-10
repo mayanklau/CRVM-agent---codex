@@ -1,0 +1,30 @@
+<div class="container-fluid">
+  <div class="card-neutral-00">
+    <div class="heading-text">
+      Technique Name : {{ popupData[0]?.defendTechniqueName }}
+    </div>
+    <div class="heading-text">
+      Tactic Name : {{ popupData[0]?.defendTacticName }}
+    </div>
+    <div class="row gx-2 gy-2">
+      <div
+        class="col-md-4 col-lg-4 col-sm-6 col-xl-4"
+        *ngFor="let item of popupData"
+      >
+        <div class="card-neutral-25 card-body h-100">
+          <p>
+            <strong>Technique Description:</strong>
+            {{ item.defendTechniqueDescription || '-' }}
+          </p>
+          <p>
+            <strong>Artifact Relationship:</strong>
+            {{ item.defendArtifactRelationship }}
+          </p>
+          <p>
+            <strong>Artifact Name:</strong> {{ item.defendArtifactName }}
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

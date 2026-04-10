@@ -1,0 +1,181 @@
+.table-container {
+  margin: 0.5vh;
+  height: 68vh;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  text-align: center;
+  padding: 8px;
+}
+
+th {
+  background-color: #f3d4c4;
+  font-weight: bold;
+}
+
+td {
+  background-color: var(--dark-widget);
+  color: var(--text-color);
+  cursor: pointer;
+}
+
+.table-cell:hover {
+  background-color: #666;
+}
+
+.control{
+  font-size: var(--text-sm);
+  font-weight:500;
+  background-image: linear-gradient(30deg, #0a1c43, rgba(1, 80, 116, 0.737254902));
+}
+
+.threat{
+  font-size: var(--text-sm);
+  font-weight:500;
+  background-image: linear-gradient(5deg, rgba(188, 65, 65, 0.6666666667), rgba(75, 19, 79, 0.7568627451));
+}
+
+.bg-color{
+  background-color: var(--neutral-25);
+  border-bottom: 0.1vh solid #464b5e;
+  border-right: 0.1vh solid #464b5e;
+}
+
+.bg-heading{
+  background-color: var(--neutral-25);
+  padding: 0;
+  width: 5vw;
+}
+
+.border{
+  border: 0.1vh solid transparent;
+}
+
+.sc-card {
+  top: 9vh;
+  position: fixed;
+  right: 4.6vh;
+}
+
+
+.disabled-cell {
+  pointer-events: none;  /* Prevents clicks */
+  opacity: 0.5;         /* Makes it look disabled */
+  background-color: #ddd !important; /* Light gray background */
+  cursor: not-allowed;
+}
+
+thead {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+td.control {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+}
+
+th.bg-heading {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+}
+
+th.threat {
+  position: sticky;
+  top: 0;
+  background-color: #f0f0f0;
+  z-index: 2;
+}
+
+.container {
+  position: relative;
+  width: 9vw;
+  height: 12.5vh;
+  overflow: hidden;
+}
+.container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image:linear-gradient(to bottom right, rgb(129 52 134 / 76%), rgb(223 160 160 / 67%));
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+  z-index: 1;
+}
+.container::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: linear-gradient(to bottom right, #0a1c43, rgb(52 105 129 / 74%));
+  clip-path: polygon(0 0, 0 100%, 100% 100%);
+  z-index: 0;
+}
+.text-top {
+  position: absolute;
+  top: 12px;
+  left: 4.5vw;
+  z-index: 2;
+  color: white;
+}
+.text-bottom {
+  position: absolute;
+  bottom: 10px;
+  left: .5vw;
+  z-index: 2;
+}
+
+::ng-deep .remove-dialog .p-multiselect-panel {
+  width: 20vw !important; 
+}
+
+.chip-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.35vh;
+  margin: 0vh 0.25vh;
+  border-radius: var(--border-radius);
+  border: 0.2vh solid var(--neutral-100);
+  font-size: 1.35vh;
+  color: var(--text-color);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  border: 0.2vh solid rgb(55, 100, 136);
+  cursor: pointer;
+}
+
+.chip-circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.35vh;
+  margin: 0vh 0.25vh;
+  border-radius: 100%;
+  border: 0.2vh solid var(--neutral-100);
+  font-size: 1.35vh;
+  color: var(--text-color);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  border: 0.2vh solid rgb(55, 100, 136);
+  cursor: pointer;
+}
+
+.caution-size{
+  font-size: 6vh;
+}

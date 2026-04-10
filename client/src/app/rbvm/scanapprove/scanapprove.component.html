@@ -1,0 +1,121 @@
+<div class="scanapprove-container">
+  <p-toast></p-toast>
+  <!-- Ensure p-toast is present -->
+
+  <p-tabView>
+    <!-- Scan Details Tab -->
+    <p-tabPanel header="Scan Details">
+      <div class="scan-cards">
+        <div
+          *ngFor="let scan of pendingScans"
+          class="scan-card"
+          [ngClass]="{ 'rejected-card': scan.rejected }"
+        >
+          <div class="scan-card-content">
+            <div class="zone-number">
+              {{ scan.zoneNumber }}
+              <div *ngIf="scan.scanner === 'tenable'">
+                <img src="assets/images/tenable1.png" class="zone-logo" />
+              </div>
+              <div *ngIf="scan.scanner === 'grype'">
+                <img src="assets/images/grype1.png" class="zone-logo" />
+              </div>
+              <div *ngIf="scan.scanner === 'qualys'">
+                <img src="assets/images/qualys1.png" class="zone-logo" />
+              </div>
+            </div>
+            <div class="date-of-scan">
+              <p class="txt">Date of Ingestion</p>
+              <p class="txt">{{ scan.dateOfScan | date : "yyyy-MM-dd" }}</p>
+            </div>
+            <div class="request-id">
+              <p class="txt">Request ID</p>
+              <p class="txt">{{ scan.requestId }}</p>
+            </div>
+            <div class="requester-email">
+              <p class="txt">Requester Email</p>
+              <p class="txt">{{ scan.requesterEmail }}</p>
+            </div>
+            <div class="view-details justify-content-center">
+              <p class="lnk" (click)="showDetailsforScan(scan)">
+                View Details
+              </p>
+            </div>
+            <div class="actions" *ngIf="!scan.rejected">
+              <button
+                pButton
+                type="button"
+                label="Approve"
+                class="approve-scan-btn"
+                (click)="approveScan(scan)"
+                [disabled]="scan.loading"
+              ></button>
+              <button
+                pButton
+                type="button"
+                label="Reject"
+                class="reject-scan-btn"
+                (click)="rejectScan(scan)"
+                [disabled]="scan.loading"
+              ></button>
+              <p-progressSpinner
+                *ngIf="scan.loading"
+                strokeWidth="2"
+                styleClass="inline-loader"
+              ></p-progressSpinner>
+            </div>
+            <div class="rejected-info" *ngIf="scan.rejected">
+              <p class="txt">Rejected</p>
+              <i class="fa-solid fa-times-circle" style="color: red"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </p-tabPanel>
+
+    <!-- Approved Scans Tab -->
+    <p-tabPanel header="Approved Scans" class="mx-10">
+      <div class="scan-cards">
+        <div *ngFor="let scan of approvedScans" class="scan-card">
+          <div class="scan-card-content">
+            <div class="zone-number">
+              {{ scan.zoneNumber }}
+              <div *ngIf="scan.scanner === 'tenable'">
+                <img src="assets/images/tenable1.png" class="zone-logo" />
+              </div>
+              <div *ngIf="scan.scanner === 'grype'">
+                <img src="assets/images/grype1.png" class="zone-logo" />
+              </div>
+              <div *ngIf="scan.scanner === 'qualys'">
+                <img src="assets/images/qualys1.png" class="zone-logo" />
+              </div>
+            </div>
+            <div class="date-of-scan">
+              <p class="txt">Date of Ingestion</p>
+              <p class="txt">{{ scan.dateOfScan | date : "yyyy-MM-dd" }}</p>
+            </div>
+            <div class="request-id">
+              <p class="txt">Request ID</p>
+              <p class="txt">{{ scan.requestId }}</p>
+            </div>
+            <div class="requester-email">
+              <p class="txt">Requester Email</p>
+              <p class="txt">{{ scan.requesterEmail }}</p>
+            </div>
+            <div class="view-details">
+              <p class="lnk" (click)="showDetailsforScan(scan)">
+                View Details
+              </p>
+            </div>
+            <div class="date-of-approval">
+              <p class="txt">Date of Approval</p>
+              <div class="approval-info">
+                <span class="txt">{{ scan.dateOfApproval | date : "yyyy-MM-dd" }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </p-tabPanel>
+  </p-tabView>
+</div>

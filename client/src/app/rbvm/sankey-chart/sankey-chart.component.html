@@ -1,0 +1,77 @@
+<div class="d-flex flex-row justify-content-between">
+  <div
+    class="heading-text"
+    *ngIf="sankeyData?.length"
+    role="heading"
+    aria-level="2"
+  >
+    Scanner Vulnerability
+  </div>
+  <div
+    class="heading-text"
+    *ngIf="sankeyData?.length"
+    role="heading"
+    aria-level="3"
+  >
+    Reduction + Aggregation
+  </div>
+  <div
+    class="heading-text"
+    *ngIf="sankeyData?.length"
+    role="heading"
+    aria-level="3"
+  >
+    Risk based vulnerability Prioritization
+  </div>
+</div>
+
+<div
+  *ngIf="!showLoader && !sankeyData?.length"
+  class="errorTextHolder"
+  role="alert"
+>
+  Data not available. Check input Sources
+</div>
+
+<canvas
+  id="sankeyChart"
+  role="img"
+  aria-label="Sankey Chart displaying data visualization"
+></canvas>
+
+<p-progressBar
+  mode="indeterminate"
+  [style]="{
+    height: '0.6vh',
+    'border-radius': '0.1vh',
+    width: '100%',
+    'margin-top': '3.2vh'
+  }"
+  *ngIf="showLoader"
+  aria-live="polite"
+  role="progressbar"
+  aria-valuenow="0"
+  aria-valuemin="0"
+  aria-valuemax="100"
+></p-progressBar>
+
+<app-list
+  *ngIf="showList"
+  [type]="type"
+  [pathParam]="pathParam"
+  [listTitle]="listTitle"
+  (closeList)="hideAssetList()"
+></app-list>
+
+<p-toast
+  key="exportToast"
+  position="top-right"
+  role="alert"
+  aria-live="assertive"
+></p-toast>
+<p-toast
+  key="checkbox"
+  position="top-right"
+  role="alert"
+  aria-live="assertive"
+></p-toast>

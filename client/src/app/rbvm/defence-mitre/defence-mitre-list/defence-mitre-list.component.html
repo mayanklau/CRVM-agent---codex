@@ -1,0 +1,73 @@
+<!-- <div *ngIf="searchResults"> -->
+<div *ngIf="searchType === 'Technique name'">
+  <div *ngFor="let result of searchResults">
+    <div class="grid justify-content-center">
+      <div class="col-12">
+        <div class="asset-scorecard">
+          <div class="asset-card-body" style="justify-content: center">
+            <div class="flex flex-column">
+            <div class="label1">Technique ID : 
+            {{ result.defendTechniqueID }}
+            </div>
+              <div class="label1">Tactic Name : {{ result.defendTacticName }}
+            </div>
+          </div>
+          <div class="wid-line-rrrs"></div>
+          <div class="flex flex-column">
+            <div class="label1">Technique Name : {{ result.defendTechniqueName }}</div>
+              <div class="label1">Artifact Relationship :
+                {{ result.defendArtifactRelationship }}
+            </div>
+          </div>
+          <div class="wid-line-rrrs"></div>
+          <div class="flex flex-column">
+            <div class="label1">Defend Artifact Name : {{ result.defendArtifactName }}</div>
+              <div class="label1">Technique Description :
+                {{ result.defendTechniqueDescription }}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<div *ngIf="searchType !== 'Technique name'">
+  <div id="box">
+    <div>CVE ID : {{ id }}</div>
+  </div>
+  <div *ngFor="let result of searchResults">
+    <div class="grid justify-content-center">
+      <div class="col-12">
+        <div class="asset-scorecard">
+          <div class="asset-card-body" style="justify-content: center">
+            <div class="flex flex-column">
+            <div class="label1">Technique ID : 
+            {{ result.defendTechniqueID }}
+            </div>
+              <div class="label1">Tactic Name : {{ result.defendTacticName }}
+            </div>
+          </div>
+          <div class="wid-line-rrrs"></div>
+          <div class="flex flex-column">
+            <div class="label1">Technique Name : {{ result.defendTechniqueName }}</div>
+              <div class="label1">Artifact Relationship :
+                {{ result.defendArtifactRelationship }}
+            </div>
+          </div>
+          <div class="wid-line-rrrs"></div>
+          <div class="flex flex-column">
+            <div class="label1">Defend Artifact Name : {{ result.defendArtifactName }}</div>
+              <div class="label1">Technique Description :
+                {{ result.defendTechniqueDescription }}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+    <p-divider class="customdivider"></p-divider>
+  </div>
+</div>
+<!-- </div> -->

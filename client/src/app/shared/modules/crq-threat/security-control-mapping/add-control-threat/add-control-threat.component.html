@@ -1,0 +1,35 @@
+<div>
+    <div class="flex flex-column gap-2">
+        <div class="flex justify-content-center mt-4">
+            <p-selectButton 
+                [options]="stateOptions" 
+                [(ngModel)]="value" 
+                optionLabel="label" 
+                optionValue="value"
+                class="custom-select-button" />
+        </div>
+        <div class="flex flex-wrap justify-content-center flex-row gap-2 mt-3">
+            <input class="inputbox"
+                type="text" [(ngModel)]="addedValue"
+                pInputText
+            />
+        </div>
+        <div class="flex flex-wrap justify-content-center flex-row gap-2 mt-3">
+            <button
+                pButton
+                pRipple
+                label="Cancel"
+                class="p-button-danger button"
+            >
+            </button>
+            <button
+                pButton
+                pRipple
+                label="Save"
+                class="p-button-success button"
+                (click)="addParameter()"
+            >
+            </button>
+        </div>
+    </div>
+</div>

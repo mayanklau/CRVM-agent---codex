@@ -1,0 +1,78 @@
+/* Full-screen overlay */
+.np-loader {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  z-index: 999;
+}
+
+/* Toggle visibility */
+.hidden {
+  display: none;
+}
+
+/* Loader container */
+.ey-loader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Loader squares */
+.ey-box {
+  width: 16px;
+  height: 16px;
+  margin-right: 16px;
+
+  background-color: #ffe600;
+  border: 1px solid #ffe600;
+  box-shadow: none;
+
+  opacity: 0;
+
+  animation: eyLoaderFade 2s ease-in-out infinite;
+}
+
+/* Remove margin for last square */
+.ey-box:last-child {
+  margin-right: 0;
+}
+
+/* Staggered animation delays */
+.ey-box:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.ey-box:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.ey-box:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+/* Fade animation – same timing as motif */
+@keyframes eyLoaderFade {
+  0% {
+    opacity: 0;
+  }
+
+  25% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 1;
+  }
+
+  75% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}

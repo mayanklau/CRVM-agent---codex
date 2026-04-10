@@ -1,0 +1,10 @@
+<div class="ng-header-show">
+  <header></header>
+</div>
+<app-nav-bar></app-nav-bar>
+<div [ngClass]="showSidebar ? 'ng-content-show' : 'ng-content-hide'">
+  <router-outlet></router-outlet>
+</div>
+<div class="ng-footer-show flex justify-content-center">
+  <footer></footer>
+</div>

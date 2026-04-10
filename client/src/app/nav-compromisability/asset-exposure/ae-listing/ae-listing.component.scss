@@ -1,0 +1,112 @@
+.p-datatable > .p-datatable-wrapper {
+  overflow: auto;
+  min-height: 50vh !important;
+}
+
+.canvas {
+  height: 250px !important;
+  width: 250px !important;
+}
+
+canvas {
+  height: 250px !important;
+  width: 250px !important;
+}
+
+.truncate-description {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 70vh;
+}
+
+.underlineOnHover:hover {
+  text-decoration: underline;
+}
+
+.max-height-card {
+  max-height: 60vh;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.card-active {
+  background-color: var(--green-400);
+  border-radius: 1vh;
+  padding: 0.5vh 1vh;
+}
+
+.class-policy {
+  background-color: rgba(18, 117, 193, 0.18);
+  border: 0.2vh solid var(--blue-300);
+  padding: 0.5vh 1vh;
+  border-radius: 0.8vh;
+}
+
+.class-purple {
+  background-color: rgba(114, 75, 195, 0.3);
+  border: 0.2vh solid var(--purple-600);
+  border-radius: 1vh;
+  padding: 0.5vh 1vh;
+}
+
+.class-disabled {
+  background-color: var(--red-600);
+  border-radius: 1.5vh;
+  padding: 0.5vh 1vh;
+}
+
+.card-blue-800-record {
+  background-color: var(--blue-800);
+  border-radius: 1.5vh;
+  padding: 1vh;
+}
+
+.card-neutral-25 {
+  background-color: var(--neutral-25);
+  padding: 1vh;
+}
+
+.max-height-card-domain {
+  max-height: 100%;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.card-blue-300-score {
+  background-color: var(--blue-300);
+  padding: 1vh;
+  border-radius: 1.5vh;
+}
+
+.dot-red {
+  background-color: var(--red-300);
+  border-radius: 50%;
+  height: 1vh;
+  width: 1vh;
+}
+
+.dot-green {
+  background-color: var(--green-300);
+  border-radius: 50%;
+  height: 1vh;
+  width: 1vh;
+}
+
+.word-cloud-container {
+  width: 100%;
+  height: 100%;
+  min-height: 200px;
+  max-height: 100%;
+  position: relative;
+}
+
+.card-days-to-expire {
+  background-color: #c7011766;
+  padding: 0.5vh 1vh;
+  border-radius: 1.5vh;
+}
+
+.card-transparent-h-no-pad {
+  background-color: transparent;
+}

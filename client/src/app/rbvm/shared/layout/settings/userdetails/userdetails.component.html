@@ -1,0 +1,22 @@
+<div class="grid" style="justify-content: center; margin-top: 8vh">
+  <div class="col-6 widget-card">
+    <div class="user" style="display: flex">
+      <div class="circle">
+        <i class="pi pi-user"></i>
+      </div>
+      <div class="label">Name : {{ data?.Name }}</div>
+      <div class="label">Role Name : {{ data?.RoleName }}</div>
+    </div>
+    <p-divider></p-divider>
+    <div class="user">
+      <div class="label" style="margin: 3vh">
+        Email Id : {{ data?.EmailId }}
+      </div>
+      <div class="label" style="margin: 3vh">Role Id : {{ data?.RoleId }}</div>
+      <div class="label" style="margin: 3vh">
+        Role Expiration Date :
+        {{ data?.RoleExpirationDate | date : "dd/MM/yyyy" }}
+      </div>
+    </div>
+  </div>
+</div>

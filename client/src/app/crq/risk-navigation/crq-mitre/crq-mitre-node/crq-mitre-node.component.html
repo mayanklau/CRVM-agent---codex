@@ -1,0 +1,111 @@
+<div [ngClass]="{ parent: isExpanded() }">
+  <div class="">
+    <div
+      class="d-flex justify-content-center mb-1"
+      [ngClass]="hasSLEB(data) ? 'card-red-900' : 'card-neutral-200'"
+    >
+      <span
+        class="heading-text pointer"
+        *ngIf="isChildAvailable(data['child']) && !isExpanded()"
+        (click)="expandCompress(data)"
+        >&#9660;</span
+      >
+      <span
+        class="heading-text pointer"
+        *ngIf="isChildAvailable(data['child']) && isExpanded()"
+        (click)="expandCompress(data)"
+        >&#9650;</span
+      >
+      <div class="sub-value-text m-1">
+        <span class="pointer underlineOnHover">
+          {{ data["techniqueName"] }}
+          {{
+            isChildAvailable(data["child"])
+              ? "(" + getAvailableChilds(data["child"]) + ")"
+              : ""
+          }}
+        </span>
+        <br />
+        <div class="mt-1">
+          <span
+            tooltipPosition="top"
+            class="p-1 cyvar pointer"
+            (click)="
+              getAttackTtpDetails(data['techniqueName'], data['techniqueID'])
+            "
+            *ngIf="data?.sleB"
+            >${{ getSleValue() }}
+          </span>
+        </div>
+        <ng-template #tooltipContent>
+          <i
+            class="pi pi-spin pi-spinner"
+            id="spin"
+            style="font-size: 1.5rem"
+            *ngIf="!toolTipData"
+          ></i>
+          <ng-container *ngIf="scanner == 'tenable'">
+            <div class="align-items-center">
+              <div *ngFor="let data of toolTipData">{{ data.IpAddress }}</div>
+            </div>
+          </ng-container>
+          <ng-container *ngIf="scanner == 'grype'">
+            <div class="align-items-center">
+              <div *ngFor="let data of toolTipData">{{ data.hostIP }}</div>
+            </div>
+          </ng-container>
+        </ng-template>
+      </div>
+    </div>
+  </div>
+
+  <ng-container *ngIf="isChildAvailable(data['child'])">
+    <div [ngClass]="{ hidden: !isExpanded() }">
+      <ng-container *ngFor="let childData of data['child']">
+        <div
+          class="pointer"
+          [ngClass]="hasSLEB(data) ? 'card-red-child' : 'card-secondary'"
+          class="d-flex justify-content-center align-items-center h-100 mb-1"
+        >
+          <div class="childlabel">
+            <span class="pointer underlineOnHover">
+              {{ childData["techniqueName"] }}
+            </span>
+            <!-- <span
+              [pTooltip]="tooltipContent"
+              tooltipPosition="top"
+              class="badge"
+              *ngIf="getIPAssociatedCount(data['techniqueID'])"
+              (mouseover)="getAssociatedIPs(data['techniqueID'])"
+            >
+              {{ getIPAssociatedCount(data["techniqueID"]) }}</span
+            > -->
+
+            <ng-template #tooltipContent>
+              <i
+                class="pi pi-spin pi-spinner"
+                id="spin"
+                style="font-size: 1.5rem"
+                *ngIf="!toolTipData"
+              ></i>
+              <ng-container *ngIf="scanner == 'tenable'">
+                <div class="align-items-center">
+                  <div *ngFor="let data of toolTipData">
+                    {{ data.IpAddress }}
+                  </div>
+                </div>
+              </ng-container>
+              <ng-container *ngIf="scanner == 'grype'">
+                <div class="align-items-center">
+                  <div *ngFor="let data of toolTipData">
+                    {{ data.hostIP }}
+                  </div>
+                </div>
+              </ng-container>
+            </ng-template>
+          </div>
+        </div>
+      </ng-container>
+    </div>
+  </ng-container>
+</div>

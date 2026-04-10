@@ -1,0 +1,263 @@
+<p-tabView [(activeIndex)]="activeTab">
+  <p-tabPanel header="Calculator">
+    <app-cytwin-calculator></app-cytwin-calculator>
+  </p-tabPanel>
+  <p-tabPanel header="Parameters">
+    <div class="justify-content-center">
+      <p-accordion [multiple]="true" [activeIndex]="[0, 1]">
+        <p-accordionTab header="Parameters used with Vulnerability Context">
+          <div class="col-12 flex flex-row gap-3 justify-content-between">
+            <div class="flex flex-row">
+              <div class="assetcard"></div>
+              <div
+                class="vulncard1 flex align-items-center flex-column justify-content-center"
+              >
+                <div class="text">CVE</div>
+                <div class="text">(Common Vulnerabilities and Exposures)</div>
+              </div>
+            </div>
+            <div class="flex flex-row">
+              <div class="assetcard"></div>
+              <div
+                class="vulncard1 flex align-items-center flex-column justify-content-center"
+              >
+                <div class="text">CWE</div>
+                <div class="text">(Common Weakness Enumeration)</div>
+              </div>
+            </div>
+            <div class="flex flex-row">
+              <div class="assetcard"></div>
+              <div
+                class="vulncard1 flex align-items-center flex-column justify-content-center"
+              >
+                <div class="text">KEV</div>
+                <div class="text">(Known Exploited Vulnerabilities)</div>
+              </div>
+            </div>
+            <div class="flex flex-row">
+              <div class="assetcard"></div>
+              <div class="vulncard1 flex align-items-center justify-content-center">
+                <div class="text">Ransomware Groups</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 flex flex-row gap-3 justify-content-between">
+            <div class="flex flex-row">
+              <div class="assetcard"></div>
+              <div class="vulncard1 flex align-items-center justify-content-center">
+                <div class="text">OWSAP Top 10</div>
+              </div>
+            </div>
+            <div class="flex flex-row">
+              <div class="assetcard"></div>
+              <div class="vulncard1 flex align-items-center justify-content-center">
+                <div class="text">MITRE Attack</div>
+              </div>
+            </div>
+            <div class="flex flex-row">
+              <div class="assetcard"></div>
+              <div class="vulncard1 flex align-items-center justify-content-center">
+                <div class="text">MITRE Defend</div>
+              </div>
+            </div>
+            <div class="flex flex-row">
+              <div class="assetcard"></div>
+              <div class="vulncard1 flex align-items-center justify-content-center">
+                <div class="text">MITRE Atlas</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 flex flex-row gap-3 justify-content-between">
+            <div class="flex flex-row">
+              <div class="assetcard"></div>
+              <div class="vulncard1 flex align-items-center justify-content-center">
+                <div class="text">Exploit Code</div>
+              </div>
+            </div>
+            <div class="flex flex-row">
+              <div class="assetcard"></div>
+              <div class="vulncard1 flex align-items-center justify-content-center">
+                <div class="text">Internal & External threat</div>
+              </div>
+            </div>
+            <div class="flex flex-row">
+              <div class="assetcard"></div>
+              <div
+                class="vulncard1 flex align-items-center flex-column justify-content-center"
+              >
+                <div class="text">EPSS</div>
+                <div class="text">(Exploit Prediction Scoring System)</div>
+              </div>
+            </div>
+            <div class="flex flex-row">
+              <div class="assetcard"></div>
+              <div
+                class="vulncard1 flex align-items-center flex-column justify-content-center"
+              >
+                <div class="text">CVSS</div>
+                <div class="text">(Common Vulnerability Scoring System)</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 flex flex-row gap-3 justify-content-between">
+            <div class="flex flex-row">
+              <div class="assetcard"></div>
+              <div class="vulncard1 flex align-items-center justify-content-center">
+                <div class="text">Skill of an attacker</div>
+              </div>
+            </div>
+            <div class="flex flex-row">
+              <div class="assetcard"></div>
+              <div class="vulncard1 flex align-items-center justify-content-center">
+                <div class="text">Vulnerability Scanner Results</div>
+              </div>
+            </div>
+            <div class="flex flex-row">
+              <div class="assetcard"></div>
+              <div
+                class="vulncard1 flex align-items-center flex-column justify-content-center"
+              >
+                <div class="text">Vulnerability Grouping Technique</div>
+              </div>
+            </div>
+          </div>
+        </p-accordionTab>
+        <p-accordionTab header="Parameters associated with Asset Context">
+          <div class="col-12 flex flex-row gap-3 justify-content-between">
+            <div class="flex flex-row">
+              <div class="card flex align-items-center justify-content-center">
+                <img src="assets/images/vulnerability.png" width="30" height="30" />
+              </div>
+              <div class="card1 flex align-items-center justify-content-center">
+                <div class="text">CIA Impact</div>
+              </div>
+            </div>
+            <div class="flex flex-row">
+              <div class="card flex align-items-center justify-content-center">
+                <img src="assets/images/asset_weight.png" width="30" height="30" />
+              </div>
+              <div class="card1 flex align-items-center justify-content-center">
+                <div class="text">Asset Weight</div>
+              </div>
+            </div>
+            <div class="flex flex-row">
+              <div class="card flex align-items-center justify-content-center">
+                <img
+                  src="/assets/icons/asset_reach.svg"
+                  alt="Description of SVG"
+                  width="30"
+                  height="30"
+                />
+              </div>
+              <div class="card1 flex align-items-center justify-content-center">
+                <div class="text">Asset Reachability</div>
+              </div>
+            </div>
+            <div class="flex flex-row">
+              <div class="card flex align-items-center justify-content-center">
+                <img
+                  src="assets/images/asset_criticality.png"
+                  width="30"
+                  height="30"
+                />
+              </div>
+              <div class="card1 flex align-items-center justify-content-center">
+                <div class="text">Asset Criticality</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 flex flex-row gap-3 justify-content-between">
+            <div class="flex flex-row">
+              <div class="card flex align-items-center justify-content-center">
+                <img src="assets/icons/file-contract.svg" width="30" height="30" />
+              </div>
+              <div class="card1 flex align-items-center justify-content-center">
+                <div class="text">Compensatory Controls</div>
+              </div>
+            </div>
+            <div class="flex flex-row">
+              <div class="card flex align-items-center justify-content-center">
+                <img src="assets/images/threat.png" width="30" height="30" />
+              </div>
+              <div class="card1 flex align-items-center justify-content-center">
+                <div class="text">Threat Score</div>
+              </div>
+            </div>
+            <div class="flex flex-row">
+              <div class="card flex align-items-center justify-content-center">
+                <img
+                  src="assets/images/Probability_of_occurrences_of_Failure.png"
+                  width="30"
+                  height="30"
+                />
+              </div>
+              <div class="card1 flex align-items-center justify-content-center">
+                <div class="text">Probability of occurrences of Failure</div>
+              </div>
+            </div>
+            <div class="flex flex-row">
+              <div class="card flex align-items-center justify-content-center">
+                <img
+                  src="assets/images/asset_exposure.png"
+                  width="30"
+                  height="30"
+                />
+              </div>
+              <div class="card1 flex align-items-center justify-content-center">
+                <div class="text">Asset Exposure</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 flex flex-row gap-3 justify-content-between">
+            <div class="flex flex-row">
+              <div class="card flex align-items-center justify-content-center">
+                <img
+                  src="/assets/icons/Backup_Recovery.svg"
+                  alt="Description of SVG"
+                  width="25"
+                  height="20"
+                />
+              </div>
+              <div class="card1 flex align-items-center justify-content-center">
+                <div class="text">Backup & Recovery</div>
+              </div>
+            </div>
+            <div class="flex flex-row">
+              <div class="card flex align-items-center justify-content-center">
+                <img
+                  src="assets/icons/mobile-gps-on-svgrepo-com.svg"
+                  width="30"
+                  height="30"
+                />
+              </div>
+              <div class="card1 flex align-items-center justify-content-center">
+                <div class="text">Asset Location</div>
+              </div>
+            </div>
+            <div class="flex flex-row">
+              <div class="card flex align-items-center justify-content-center">
+                <img
+                  src="/assets/icons/buisness_Impact.svg"
+                  alt="Description of SVG"
+                  width="25"
+                  height="20"
+                />
+              </div>
+              <div class="card1 flex align-items-center justify-content-center">
+                <div class="text">Business Impact</div>
+              </div>
+            </div>
+            <div class="flex flex-row">
+              <div class="card flex align-items-center justify-content-center">
+                <img src="assets/images/proximity.png" width="30" height="30" />
+              </div>
+              <div class="card1 flex align-items-center justify-content-center">
+                <div class="text">Asset Proximity</div>
+              </div>
+            </div>
+          </div>
+        </p-accordionTab>
+      </p-accordion>
+    </div>
+  </p-tabPanel>
+</p-tabView>

@@ -1,0 +1,159 @@
+<div class="container-fluid gx-2 mt-1">
+  <div class="d-flex flex-column gap-1 max-width6rem">
+    <div
+      class="card-neutral-00 card-red"
+      [attr.data-defendpossibility]="
+        !!getIPAssociatedCount(data['techniqueID'])
+      "
+    >
+      <div>
+        <span
+          class="pointer hover-underline value-text font-bold"
+          (click)="getDefenceDetails(data['techniqueID'])"
+        >
+          {{ data["techniqueName"] }}
+        </span>
+        <span
+          (click)="getDefendDetails(data['techniqueName'], data['techniqueID'])"
+          tooltipPosition="top"
+          class="badge pointer value-text"
+          *ngIf="getIPAssociatedCount(data['techniqueID'])"
+        >
+          {{ getIPAssociatedCount(data["techniqueID"]) }}</span
+        >
+
+        <ng-template #tooltipContent>
+          <i
+            class="pi pi-spin pi-spinner"
+            id="spin"
+            style="font-size: 1.5rem"
+            *ngIf="!toolTipData"
+          ></i>
+          <ng-container *ngIf="scanner == 'tenable'">
+            <div class="align-items-center">
+              <div *ngFor="let data of toolTipData">
+                {{ data.IpAddress }}
+              </div>
+            </div>
+          </ng-container>
+          <ng-container *ngIf="scanner == 'grype'">
+            <div class="align-items-center">
+              <div *ngFor="let data of toolTipData">
+                {{ data.hostIP }}
+              </div>
+            </div>
+          </ng-container>
+        </ng-template>
+      </div>
+    </div>
+    <ng-container *ngIf="isChildAvailable(data['child'])">
+      <ng-container *ngFor="let childData of data['child']">
+        <div
+          class="card-neutral-25 card-red"
+          [attr.data-defendpossibility]="
+            !!getIPAssociatedCount(childData['techniqueID'])
+          "
+        >
+          <div>
+            <span
+              class="pointer hover-underline value-text"
+              (click)="getDefenceDetails(childData['techniqueID'])"
+              >{{ childData["techniqueName"] }}</span
+            >
+            <span
+              (click)="
+                getDefendDetails(
+                  childData['techniqueName'],
+                  childData['techniqueID']
+                )
+              "
+              tooltipPosition="top"
+              class="badge pointer value-text"
+              *ngIf="getIPAssociatedCount(childData['techniqueID'])"
+            >
+              {{ getIPAssociatedCount(childData["techniqueID"]) }}</span
+            >
+
+            <ng-template #tooltipContent>
+              <i
+                class="pi pi-spin pi-spinner"
+                id="spin"
+                style="font-size: 1.5rem"
+                *ngIf="!toolTipData"
+              ></i>
+              <ng-container *ngIf="scanner == 'tenable'">
+                <div class="align-items-center">
+                  <div *ngFor="let data of toolTipData">
+                    {{ data.IpAddress }}
+                  </div>
+                </div>
+              </ng-container>
+              <ng-container *ngIf="scanner == 'grype'">
+                <div class="align-items-center">
+                  <div *ngFor="let data of toolTipData">
+                    {{ data.hostIP }}
+                  </div>
+                </div>
+              </ng-container>
+            </ng-template>
+          </div>
+        </div>
+        <ng-container *ngIf="isChildAvailable(childData['child'])">
+          <div
+            *ngFor="let subChild of childData['child']"
+            class="card-red-child m-1 card-red-transparent-bg-subchild"
+            [attr.data-defendpossibility]="
+              !!getIPAssociatedCount(subChild['techniqueID'])
+            "
+          >
+            <div>
+              <span
+                class="pointer hover-underline value-text"
+                (click)="getDefenceDetails(subChild['techniqueID'])"
+              >
+                {{ subChild["techniqueName"] }}</span
+              >
+              <span
+                tooltipPosition="top"
+                (click)="
+                  getDefendDetails(
+                    subChild['techniqueName'],
+                    subChild['techniqueID']
+                  )
+                "
+                class="badge pointer value-text"
+                *ngIf="getIPAssociatedCount(subChild['techniqueID'])"
+                (mouseover)="getAssociatedIPs(subChild['techniqueID'])"
+              >
+                {{ getIPAssociatedCount(subChild["techniqueID"]) }}</span
+              >
+
+              <ng-template #tooltipContent>
+                <i
+                  class="pi pi-spin pi-spinner"
+                  id="spin"
+                  style="font-size: 1.5rem"
+                  *ngIf="!toolTipData"
+                ></i>
+                <ng-container *ngIf="scanner == 'tenable'">
+                  <div class="align-items-center">
+                    <div *ngFor="let data of toolTipData">
+                      {{ data.IpAddress }}
+                    </div>
+                  </div>
+                </ng-container>
+                <ng-container *ngIf="scanner == 'grype'">
+                  <div class="align-items-center">
+                    <div *ngFor="let data of toolTipData">
+                      {{ data.hostIP }}
+                    </div>
+                  </div>
+                </ng-container>
+              </ng-template>
+            </div>
+          </div>
+        </ng-container>
+      </ng-container>
+    </ng-container>
+  </div>
+</div>

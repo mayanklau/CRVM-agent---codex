@@ -1,0 +1,10 @@
+<p-tabView [(activeIndex)]="activeTab" (onChange)="onTabChange($event)">
+  <p-tabPanel *ngFor="let tab of dynamicTabs; let i = index" [header]="tab.MenuName">
+    <ng-container *ngIf="activeTab === i">
+      <!-- <app-asset-exposure *ngIf="tab.MenuName === 'Xtended ASM'"></app-asset-exposure> -->
+      <app-zone-segregation *ngIf="tab.MenuName === 'Heat Map'"></app-zone-segregation>
+      <app-compromisability-list *ngIf="tab.MenuName === 'Compromisability'"></app-compromisability-list>
+      <app-attack-path  *ngIf="tab.MenuName === 'Attack Knowledge Graph'"></app-attack-path>
+    </ng-container>
+  </p-tabPanel>
+</p-tabView>

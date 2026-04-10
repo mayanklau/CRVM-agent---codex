@@ -1,0 +1,389 @@
+.max-w-full {
+  color: #ffffff;
+}
+
+.button-container {
+  text-align: right;
+  margin-bottom: 1.5vh;
+}
+
+.clicked {
+  background-color: transparent;
+  align-self: center;
+  border: 1px solid var(--ey-yellow);
+  border-radius: 6vh;
+  padding: 2vh;
+}
+
+.patchesPie {
+  height: 18vh;
+  display: flex;
+  flex-wrap: nowrap;
+  padding: 1rem 0 1rem 0;
+  background-color: var(--neutral-25);
+  box-shadow: 0vh 0vh 1.5vh 0vh var(--box-shadow1);
+  border-radius: 3vh;
+  margin-bottom: 2vh;
+}
+
+.total {
+  align-self: center;
+  padding-right: 41px;
+}
+
+.patches {
+  display: flex;
+  flex-wrap: nowrap;
+}
+
+.holder {
+  margin-top: 1vh;
+}
+
+.chart-container {
+  display: flex;
+}
+
+.dot {
+  width: 1.5vh;
+  height: 1.5vh;
+  border-radius: 16vh;
+}
+
+canvas {
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.label-container {
+  position: relative;
+  background-color: transparent;
+  display: flex;
+  align-items: center;
+  padding: 0.6vh;
+}
+
+.total-container {
+  position: relative;
+  background-color: transparent;
+  padding-right: 7vh;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  padding-left: 3vh;
+  padding-top: 1vh;
+}
+
+.label {
+  font-size: var(--text-md);
+  justify-content: center;
+  font-weight: bold;
+  color: var(--text-color);
+  text-align: right;
+  display: flex;
+  align-items: center;
+}
+
+.value {
+  font-size: var(--text-md);
+  color: var(--text-color);
+  font-weight: bold;
+  text-align: right;
+  align-content: center;
+}
+
+.icon {
+  padding: 0px;
+}
+
+.wid-line-rrrs {
+  background-color: var(--button-color);
+  width: 0.5vh;
+  height: 12vh;
+  align-self: center;
+  button {
+    padding: 10px 20px;
+    // margin-left: 2vh;
+    // background-color: var(--ey-yellow);
+    // color: #ffffff;
+    font-weight: bold;
+    font-size: 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    width: 100px !important;
+    text-align: center;
+    transition: background-color 0.3s;
+  }
+}
+
+.download-button {
+  background-color: var(--neutral-25);
+  color: var(--text-color);
+  height: 2vh;
+  width: 4vh;
+  font-size: 1.7vh;
+  margin-top: -1vh;
+}
+
+.underlineOnHover:hover {
+  text-decoration: underline;
+}
+
+.fa-bug {
+  color: grey;
+}
+
+.sidebar-title {
+  color: var(--neutral-800);
+  padding: 0vh 0vh 0vh 1vh;
+  font-weight: 550;
+}
+
+.sidebar-header {
+  padding: 1vh 0vh 0vh 3vh;
+  display: flex;
+  flex-direction: row;
+}
+
+.errorMessage {
+  font-size: 1.5vh;
+  color: rgb(255, 0, 0);
+  font-weight: bold;
+  text-align: center;
+  padding: 3vh;
+}
+
+.errorLogoHolder {
+  font-size: 7vh;
+  padding: 0vh 0vh 0vh 31vh;
+}
+
+.errorContainer {
+  padding: 30vh 0vh 0vh 64vh;
+  display: flex;
+  flex-direction: column;
+  color: white;
+}
+
+.tab-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  padding: 0.5rem 1rem;
+  border-bottom: 1px solid var(--neutral-100);
+}
+
+.download-button {
+  background-color: var(--neutral-25);
+  color: var(--text-color);
+  height: 2vh;
+  width: 5vh;
+}
+
+.button-container {
+  text-align: right;
+}
+
+.value {
+  color: white;
+}
+
+.close-icon {
+  color: #ec3939;
+  transition: all 0.3s ease;
+  font-size: 3vh;
+  margin: 1vh 0vh 1vh 0.5vh;
+}
+
+.close-icon:hover {
+  text-shadow: 0 0 0.5vh #be3838, 0 0 0.5vh #be3838, 0 0 2vh #be3837;
+}
+
+// .download-container {
+//   font-size: 2vh;
+//   height: 5vh;
+//   width: 7vw;
+//   background-color: var(--neutral-25);
+//   border: 0.1vh solid #504f4c;
+//   border-radius: 3.5vh;
+//   color: white;
+//   align-items: center;
+// }
+
+// .download-container:hover {
+//   box-shadow: 0 0 0.5vh 0.25vh #00ff3a;
+//   border: 0.1vh solid #00ff3a;
+// }
+
+// .download-holder {
+//   height: 3vh;
+//   width: 3vh;
+//   background-color: #39703f;
+//   border: 0.1vh solid #00ff3a;
+//   border-radius: 50%;
+//   color: white;
+//   display: flex;
+//   align-items: center;
+// }
+
+// .download-btn {
+//   color: white;
+//   font-size: 1.5vh;
+//   margin-left: 0.65vh;
+// }
+
+.custom-button1 {
+  background-color: var(--neutral-00);
+  border: 0.1vh solid #504f4c;
+  color: var(--text-color);
+  border-radius: 0;
+  font-size: var(--text-md1);
+  box-shadow: none;
+  padding: 1.3vh;
+}
+
+.custom-button1:hover {
+  box-shadow: 0 0 0.2vh 0.2vh #eb1606;
+  border: 0.1vh solid #d64040;
+  box-shadow: none;
+}
+
+.scroll-div {
+  max-height: 50vh;
+  overflow-y: auto;
+  width: 100%;
+}
+
+//Custom Bar Chart
+// custom bar chart
+
+.custom-graphic {
+  width: 60vw;
+}
+
+/* Chart rows */
+.custom-row {
+  margin-bottom: 0.5em;
+}
+
+.custom-chart {
+  overflow: hidden;
+  padding-top: 0.5vw;
+  animation: custom-expand 1.5s ease forwards;
+}
+
+.custom-row + .custom-row .custom-chart {
+  animation-delay: 0.2s;
+}
+
+.custom-row + .custom-row + .custom-row .custom-chart {
+  animation-delay: 0.4s;
+}
+
+.custom-block {
+  display: block;
+  height: 5vh;
+  color: white;
+  font-size: 0.75em;
+  float: left;
+  position: relative;
+  opacity: 1;
+  transition: opacity 0.3s ease;
+  cursor: pointer;
+}
+.ptr {
+  cursor: pointer;
+}
+.custom-block:hover {
+  opacity: 0.65;
+}
+
+/* Centered value text */
+.custom-value {
+  display: block;
+  line-height: 1em;
+  padding-left: 1.4vw;
+  padding-top: 0.4vh;
+  position: absolute;
+  transform: translate(-50%);
+}
+
+/* Legend */
+.custom-legend {
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9em;
+}
+
+.custom-legend li {
+  display: inline-block;
+  padding: 0.25em 1em;
+}
+
+.custom-legend-color {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 0.5em;
+  vertical-align: middle;
+}
+
+/* Animations */
+@keyframes custom-expand {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+.er-block {
+  width: 100%;
+  background-color: var(--neutral-25);
+}
+
+.custom-x-axis {
+  text-align: center;
+}
+
+.total-container {
+  position: relative;
+  background-color: transparent;
+  padding-right: 7vh;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  padding-left: 3vh;
+  padding-top: 1vh;
+}
+
+.label {
+  font-size: var(--text-md);
+  justify-content: center;
+  font-weight: bold;
+  color: var(--text-color);
+  text-align: right;
+  display: flex;
+  padding-bottom: 1vh;
+}
+
+.icon {
+  padding: 0px;
+}
+
+.blk {
+  background-color: var(--neutral-00);
+}
+
+::ng-deep .p-dropdown .p-dropdown-clear-icon {
+  right: 1.5rem;
+  padding-right: 1vh;
+}
+
+::ng-deep .p-dropdown .p-dropdown-label{
+  padding-right: 3vh;
+}

@@ -1,0 +1,162 @@
+.wid1 {
+  background-color: var(--neutral-50);
+  color: var(--text-color);
+  border: 0.2vh solid var(--neutral-100);
+  border-radius: 0.5vh;
+}
+
+.asset-card {
+  background-color: var(--neutral-25);
+  color: var(--text-color);
+  border: 0.2vh solid var(--neutral-100);
+  border-radius: 0.5vh;
+}
+
+.circle {
+  background-color: #dc07076f;
+  border-radius: 50%;
+  height: 3.2vh;
+  width: 2vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.text {
+  font-size: 2vh;
+  color: var(--text-color);
+}
+
+.text1 {
+  color: var(--text-color);
+  display: flex;
+  font-size: 2vh;
+  align-items: center;
+  justify-content: center;
+}
+
+.col-2 {
+  flex: 0 0 auto;
+  padding: 0.5rem;
+  width: 19.6667%;
+}
+
+.exploitability-column {
+  width: 10%;
+}
+
+.description-column {
+  width: 35%;
+}
+
+.cve-column {
+  width: 12%;
+}
+
+.truncate-description {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 70vh;
+}
+
+.chip {
+  border: 1px solid #78858e;
+  border-radius: 0.5vh;
+  font-size: 1.65vh;
+  padding: 0.25vh;
+  color: white;
+}
+
+.chip-container {
+  display: flex;
+  gap: 0.75vh;
+  flex-wrap: wrap;
+}
+
+.chip:hover {
+  background-color: #4f7ed6;
+}
+
+.col-4 {
+  flex: 0 0 auto;
+  width: 33.33%;
+}
+
+.col-8 {
+  flex: 0 0 auto;
+  width: 66.66%;
+}
+
+//view all button
+
+.mt-3 {
+  margin-top: 1.5rem;
+}
+
+.flex {
+  display: flex;
+}
+
+.justify-content-end {
+  justify-content: flex-end;
+}
+
+.p-button-outlined {
+  border: 1px solid var(--primary-color);
+  color: var(--primary-color);
+  font-size: 0.8rem; /* Smaller font size */
+  font-weight: bold;
+  padding: 0.3rem 1rem; /* Compact padding */
+  border-radius: 0.3rem;
+  transition: all 0.3s ease;
+}
+
+.p-button-outlined:hover {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+.p-table-wrapper {
+  border-radius: 0.5rem; /* Smaller radius for compactness */
+  overflow: hidden;
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2); /* Subtle shadow */
+  margin-bottom: 1.3rem; /* Adjust margin */
+}
+
+//Table heading
+
+.widget-toggle {
+  font-size: var(--text-md);
+  font-weight: 500;
+  color: #6c757d;
+  cursor: pointer;
+  padding: 0.3rem 1rem;
+  border-bottom: 2px solid transparent; /* Invisible border for spacing */
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.widget-toggle:hover {
+  color: #4f8cf7; /* Highlight color on hover */
+}
+
+.widget-toggle.active {
+  color: #4f8cf7; /* Highlight color for active toggle */
+  // border-color: #4f8cf7; /* Underline active toggle */
+  border-color: yellow;
+  font-size: var(--text-md);
+}
+
+.sc-card {
+  top: 9vh;
+  position: fixed;
+  right: 4.6vh;
+}
+
+.download-button {
+  background-color: var(--neutral-25);
+  color: var(--text-color);
+  height: 2vh;
+  width: 5vh;
+  margin-left: auto;
+}

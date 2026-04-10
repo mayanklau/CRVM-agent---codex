@@ -1,0 +1,38 @@
+<div class="d-flex flex-row align-items-center gap-2">
+  <p-dropdown
+    [options]="fields"
+    [(ngModel)]="selectedField"
+    optionLabel="name"
+    placeholder="Select Field"
+    [showClear]="true"
+    (onChange)="onFieldChange()"
+  ></p-dropdown>
+
+  <p-dropdown
+    [options]="orderOptions"
+    [(ngModel)]="selectedOrder"
+    optionLabel="name"
+    placeholder="Select Order"
+    [showClear]="true"
+    [disabled]="!selectedField"
+    (onChange)="onOrderChange()"
+  ></p-dropdown>
+
+  <button
+    *ngIf="applyMode === 'manual'"
+    pButton
+    type="button"
+    label="Apply"
+    (click)="emitChange()"
+    class="ey-secondary-button"
+  ></button>
+
+  <button
+    type="button"
+    pButton
+    icon="pi pi-times"
+    class="ey-tertiary-button"
+    (click)="clear()"
+    title="Clear sort"
+  ></button>
+</div>

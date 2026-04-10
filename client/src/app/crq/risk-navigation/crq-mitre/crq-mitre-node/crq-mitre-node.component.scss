@@ -1,0 +1,113 @@
+.parent {
+  margin: 0.5vh 0.2vh;
+}
+
+.subcard {
+  border-radius: 0.3vh;
+  border: 0.1vh solid var(--neutral-100);
+  background-color: var(--neutral-25);
+  display: flex;
+  padding: 0.4vh;
+  justify-content: center;
+  width: 10vw;
+  margin-bottom: 1vh;
+  font-size: var(--text-md1);
+}
+
+.countcard {
+  border-radius: 0.3vh;
+  border: 0.2vh solid #7b2319;
+  background-color: #a32e22;
+  display: flex;
+  padding: 0.4vh;
+  justify-content: center;
+  width: 10vw;
+  margin-bottom: 1vh;
+  font-size: var(--text-md1);
+}
+
+.label2 {
+  font-size: var(--text-md1);
+  color: white;
+  margin: 0.6vh;
+}
+
+.childlabel {
+  font-size: var(--text-sm);
+  color: white;
+  margin: 0.75vh;
+}
+
+.childcard {
+  border-radius: 0.3vh;
+  border-left: 0.5vh solid #545454;
+  margin: 0.3vh;
+  border-right: 0.1vh solid var(--neutral-100);
+  border-top: 0.1vh solid var(--neutral-100);
+  border-bottom: 0.1vh solid var(--neutral-100);
+  background-color: var(--neutral-25);
+
+}
+
+.card-neutral-200 {
+  border-radius: 0.6vh;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  padding: 0.2vh;
+  background-color: var(--neutral-200);
+  border: 0.2vh solid var(--neutral-100);
+
+  .card-body {
+    padding: 1vh;
+  }
+}
+
+.card-red-900 {
+  border-radius: 0.6vh;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  padding: 0.2vh;
+  background-color: var(--red-900);
+  border: 0.2vh solid var(--red-700);
+
+  .card-body {
+    padding: 1vh;
+  }
+}
+
+.card-red-child {
+  border-radius: 0.6vh;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  padding: 0.2vh;
+  border-left: 0.5vh solid #a32e22;
+  background-color: rgba(255, 87, 51, 0.2901960784);;
+
+  .card-body {
+    padding: 1vh;
+  }
+}
+
+.red-child {
+  border-radius: 0.3vh;
+  border-left: 0.5vh solid #a32e22;
+  background-color: rgba(255, 87, 51, 0.2901960784);
+  margin: 1vh;
+  width: 7.3vw;
+  padding: 0.1vh;
+}
+
+.underlineOnHover:hover {
+  text-decoration: underline;
+}
+
+.cyvar{
+    font: bold;
+    width: fit-content;
+    // border: 0.2vh solid var(--red-700);
+    border-radius: 0.6vh;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    padding: 0.2vh;
+    background-color: var(--red-700);
+}

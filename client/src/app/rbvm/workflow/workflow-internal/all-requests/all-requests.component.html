@@ -1,0 +1,91 @@
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+      <div class="d-flex justify-content-between align-items-center">
+        <button
+          *ngIf="!crossButton"
+          pButton
+          (click)="back()"
+          type="button"
+          severity="secondary"
+          icon="pi pi-arrow-left"
+          class="ey-secondary-button"
+        ></button>
+        <button 
+          *ngIf="crossButton"
+          pButton 
+          type="button" 
+          (click)="backToList()" 
+          class="ey-primary-button mb-2" 
+          label="Back to List">
+        </button>
+        <button
+          *ngIf="!crossButton"
+          pButton
+          (click)="newticket()"
+          type="button"
+          severity="secondary"
+          label="New Incident"
+          class="ey-primary-button"
+        ></button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="container-fluid mt-2" *ngIf="!showDetails">
+  <div class="row">
+    <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+      <p-table  
+        [value]="request"
+        [paginator]="true" 
+        (onLazyLoad)="onPageChange($event)"
+        currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
+        [showCurrentPageReport]="true"
+        responsiveLayout="scroll"
+        [(rows)]="pageSize"
+        [totalRecords]="totalRecords"
+        [responsive]="true"
+        [resizableColumns]="true" 
+        [scrollable]="true" 
+        [lazy]="true"
+        scrollHeight="68vh"
+        (onRowSelect)="editRequests($event.data)"
+      >
+        <ng-template pTemplate="header">
+          <tr>
+            <th class="id">ID</th>
+            <th>Subject</th>
+            <th class="technician">Technician</th>
+            <th class="department-name">Group</th>
+            <th class="department-name">Priority</th>
+            <th class="department-name">Status</th>
+            <th class="status">Due By Date</th>
+            <th class="status">Created Date</th>
+            <th class="created-date">Actions</th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-request>
+          <tr>
+            <td>{{ request?.Id }}</td>
+            <td (click)="viewTicketDetails(request?.Id)" style="cursor: pointer; text-decoration: underline;">{{ request?.Subject }}</td>
+            <td>{{ request?.technician }}</td>
+            <td>{{ request?.DepartmentName }}</td>
+            <td>{{ request?.Priority }}</td>
+            <td>{{ request?.status }}</td>
+            <td>{{ request?.dueDate | date : "yyyy-MM-dd"  }}</td>
+            <td>{{ request?.createdDate | date : "yyyy-MM-dd"  }}</td>
+            <td class="gap-1">
+              <!-- <button pButton (click)="selectRequestForEdit(request)" type="button" icon="pi pi-pencil" class="p-button-rounded p-button-text"></button> -->
+              <button pButton (click)="editRequests(request)" type="button" icon="pi pi-pencil" class="ey-tertiary-button"></button>
+              <button pButton (click)="deleteRequest(request,request?.Id)" type="button" icon="pi pi-trash" class="ey-tertiary-button"></button>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </div>
+  </div>
+</div>
+<p-confirmDialog></p-confirmDialog>
+<ng-container *ngIf="showDetails">
+  <app-subject-detail [ticketId]="ticketId"></app-subject-detail>
+</ng-container>

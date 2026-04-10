@@ -1,0 +1,299 @@
+<div class="tab-overflow">
+  <p-breadcrumb
+    *ngIf="isBusiness && items && items.length"
+    [model]="items"
+  ></p-breadcrumb>
+  <div *ngIf="!isBusiness">
+    <div class="container-fluid">
+      <div class="row gx-2 gy-2">
+        <div class="col-md-7 col-lg-7 col-sm-7 col-xl-7">
+          <div class="row gx-2">
+            <div class="col-md-6 col-lg-6 col-xl-6 col-sm-6">
+              <div class="row gx-2">
+                <div class="col-md-6 col-lg-6 col-xl-6 col-sm-6">
+                  <div class="card-neutral-25 h-100">
+                    <div class="d-flex flex-column ml-3">
+                      <div class="main-count-text">
+                        {{ totalAssetCount }}
+                      </div>
+                      <div class="heading-text">Total Assets</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6 col-lg-6 col-xl-6 col-sm-6">
+                  <div class="card-neutral-25 h-100">
+                    <div class="d-flex flex-column ml-3">
+                      <div class="main-count-text">
+                        $ {{ totalAssetValue.value | formatNumberShort }}
+                      </div>
+                      <div class="heading-text">Total Asset Value</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="heading-text mt-2 mb-2">
+                Asset Count Risk By Severity
+              </div>
+              <div class="row gx-2">
+                  <div class="col-md-6 col-lg-6 col-xl-6 col-sm-6">
+                    <div class="card-transparent h-100 rounded-3">
+                      <div class="heading-text ml-1">Pre - Control</div>
+                      <div class="row gx-2 p-1">
+                        <div
+                          *ngFor="let item of controlsBefore"
+                          class="d-flex flex-row justify-content-between align-items-center padding-bars position-relative"
+                        >
+                          <div class="col-md-8 col-lg-8 col-xl-8 col-sm-8">
+                            <p-progressBar
+                              [value]="getProgressForBeforeSeverity(item.Count)"
+                              [showValue]="false"
+                              [style]="{ position: 'relative', height: '3.5vh' }"
+                              tooltipStyleClass="custom-tooltip"
+                              unit=""
+                              [ngClass]="['custom-bar',getSeverityColorClass(item.Severity)]"
+                            ></p-progressBar>
+                            <div
+                              class="progress-severity-text value-text position-absolute"
+                            >
+                              {{ item.Severity }}
+                            </div>
+                          </div>
+                          <div
+                            class="col-md-4 col-lg-4 col-xl-4 col-sm-4 d-flex justify-content-end heading-text"
+                          >
+                            {{ item.Count }}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-6 col-lg-6 col-xl-6 col-sm-6">
+                    <div class="card-transparent h-100 rounded-3">
+                      <div class="heading-text ml-1">Post - Control</div>
+                      <div class="row gx-2 p-1">
+                        <div
+                          *ngFor="let item of controlsAfter"
+                          class="d-flex flex-row justify-content-between align-items-center padding-bars position-relative"
+                        >
+                          <div class="col-md-8 col-lg-8 col-xl-8 col-sm-8">
+                            <p-progressBar
+                              [value]="getProgressForAfterSeverity(item.Count)"
+                              [showValue]="false"
+                              [style]="{ position: 'relative', height: '3.5vh' }"
+                              tooltipStyleClass="custom-tooltip"
+                              unit=""
+                              [ngClass]="['custom-bar',getSeverityColorClass(item.Severity)]"
+                            >
+                            </p-progressBar>
+                            <div class="progress-severity-text value-text">
+                              {{ item.Severity }}
+                            </div>
+                          </div>
+                          <div
+                            class="col-md-4 col-lg-4 col-xl-4 col-sm-4 d-flex justify-content-end heading-text"
+                          >
+                            {{ item.Count }}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+              </div>
+            </div>
+            <div class="col-md-6 col-lg-6 col-xl-6 col-sm-6">
+              <div class="card-transparent h-100">
+              <div class="card-transparen-no-border d-flex flex-column">
+                <div class="heading-text">
+                  ALE
+                </div>
+                <div class="value-text d-flex justify-content-between align-items-center">
+                  <span>(Annual Loss Expectancy)</span>
+                  <i [pTooltip]="'Before - ' + aleBefore.tooltip + '<br>After - ' + aleAfter.tooltip" [escape]="false"
+                    tooltipPosition="right" class="pi pi-info-circle heading-text"></i>
+                </div>
+                <div class="d-flex flex-row">
+                  <div class="d-flex flex-column mt-3">
+                    <div class="d-flex flex-column justify-content-center align-items-center">
+                      <div class="before-after-card">Before Controls</div>
+                    </div>
+                    <div class="main-count-text d-flex flex-column justify-content-center align-items-center mt-2">
+                      <div>$ {{ aleBefore.value | formatNumberShort }}</div>
+                    </div>
+                    <div class="d-flex flex-row align-items-center justify-content-center mt-2">
+                      <i class="fa fa-solid fa-circle-check font-green"></i>
+                      <div class="d-flex flex-column ml-2">
+                        <div class="value-text font-green">
+                          RECOMMENDATION
+                        </div>
+                        <div class="value-text mt-2">
+                          {{ aleBefore.recommendation }}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="d-flex flex-column justify-content-center align-items-center position-relative">
+                    <div class="image-card d-flex justify-content-center align-items-center">
+                      <img src="assets/images/lineicons_bar-chart-dollar.svg" class="image-color" alt="ALE Image" />
+                    </div>
+                    <div class="dotted-line"></div>
+                    <div class="img-container z-index-1 mt-5">
+                      <img src="assets/images/solar_arrow-right-bold.svg" class="image-color" alt="Arrow" />
+                    </div>
+                  </div>
+                  <div class="d-flex flex-column mt-3 ml-2">
+                    <div class="d-flex flex-column justify-content-center align-items-center">
+                      <div class="before-after-card">After Controls</div>
+                    </div>
+                    <div class="main-count-text d-flex flex-column justify-content-center align-items-center mt-2">
+                      <div>$ {{ aleAfter.value | formatNumberShort }}</div>
+                    </div>
+                    <div class="d-flex flex-row align-items-center justify-content-center mt-2">
+                      <i class="fa fa-solid fa-circle-check font-green"></i>
+                      <div class="d-flex flex-column ml-2">
+                        <div class="value-text font-green">
+                          RECOMMENDATION
+                        </div>
+                        <div class="value-text mt-2">
+                          {{ aleAfter.recommendation }}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-5 col-lg-5 col-sm-5 col-xl-5">
+          <div class="row gx-2 gy-2 h-50">
+            <div class="col-md-6 col-lg-6 col-sm-6 col-xl-6">
+              <div class="card-transparent h-100 p-3 d-flex flex-column justify-content-between">
+                <div class="d-flex flex-column gap-1">
+                  <div class="heading-text">{{ rosi.label }}</div>
+                  <div class="heading-text">{{ rosi.full }}</div>
+                </div>
+                <div class="d-flex flex-row justify-content-between align-items-center">
+                  <div class="main-count-text w-50">{{ rosi.value| number:'1.2-2'  }} %</div>
+                  <div class="flex-grow-1">
+                    <p-progressBar
+                      [value]="getSafeProgressValue(rosi.value)"
+                      [showValue]="false"
+                      [style]="{ position: 'relative', height: '1vh' }"
+                      tooltipStyleClass="custom-tooltip"
+                      [ngClass]="getProgressSeverityColorClass(rosiValue)"
+                    ></p-progressBar>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6 col-lg-6 col-sm-6 col-xl-6">
+              <div class="card-transparent h-100 p-3 d-flex flex-column justify-content-between">
+                <div class="d-flex flex-column gap-1">
+                  <div class="heading-text">{{ raRosi.label }}</div>
+                  <div class="heading-text">{{ raRosi.full }}</div>
+                </div>
+                <div class="d-flex flex-row justify-content-between align-items-center">
+                  <div class="main-count-text w-50">{{ raRosi.value | number:'1.2-2' }} %</div>
+                  <div class="flex-grow-1">
+                    <p-progressBar
+                      [value]="getSafeProgressValue(raRosi.value)"
+                      [showValue]="false"
+                      [style]="{ position: 'relative', height: '1vh' }"
+                      tooltipStyleClass="custom-tooltip"
+                      [ngClass]="getProgressSeverityColorClass(rarosiValue)"
+                    ></p-progressBar>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="row gx-2 mt-2 h-50">
+            <div class="col-md-6 col-lg-6 col-sm-6 col-xl-6">
+              <div class="card-transparent h-100 p-3 d-flex flex-column justify-content-between">
+                <div class="d-flex flex-column gap-1">
+                  <div class="heading-text">{{ raroc.label }}</div>
+                  <div class="heading-text">{{ raroc.full }}</div>
+                </div>
+                <div class="d-flex flex-row justify-content-between align-items-center">
+                  <div class="main-count-text w-50">{{ raroc.value | number:'1.2-2'  }} %</div>
+                  <div class="flex-grow-1">
+                    <p-progressBar
+                      [value]="getSafeProgressValue(raroc.value)"
+                      [showValue]="false"
+                      [style]="{ position: 'relative', height: '1vh' }"
+                      tooltipStyleClass="custom-tooltip"
+                      [ngClass]="getProgressSeverityColorClass(rarocValue)"
+                    ></p-progressBar>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6 col-lg-6 col-sm-6 col-xl-6">
+              <div class="card-transparent h-100 p-3 d-flex flex-column justify-content-between">
+                <div class="d-flex flex-column gap-1">
+                  <div class="heading-text">{{ csr.label }}</div>
+                  <div class="heading-text">{{ csr.full }}</div>
+                </div>
+                <div class="d-flex flex-row justify-content-between align-items-center">
+                  <div class="main-count-text w-50">{{ csr.value | number:'1.2-2'  }} %</div>
+                  <div class="flex-grow-1">
+                    <p-progressBar
+                      [value]="getSafeProgressValue(csr.value)"
+                      [showValue]="false"
+                      [style]="{ position: 'relative', height: '1vh' }"
+                      tooltipStyleClass="custom-tooltip"
+                      [ngClass]="getProgressSeverityColorClass(csrValue)"
+                    ></p-progressBar>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="container-fluid mt-2">
+      <div class="heading-text p-1">Business Units</div>
+      <div class="row gx-2 gy-2">
+        <div class="col-md-2 col-lg-2 col-xl-2 col-sm-2" *ngFor="let unit of businessUnits" (click)="showBuisnessPage(unit.businessUnit)">
+          <div class="card-transparent h-100 p-3 rounded-3">
+            <div class="heading-text">{{ unit.businessUnit }}</div>
+            <div class="d-flex flex-column justify-content-between">
+              <div class="d-flex flex-row justify-content-between align-items-center">
+                <div class="main-count-text">
+                  {{ unit.asset }} <span class="value-text ml-1">Assets</span>
+                </div>
+                <div class="card-neutral-00-no-border p-2">
+                  <div class="d-flex flex-column gap-1">
+                    <div class="heading-text font-yellow">
+                      ${{ unit.operationalImpact | formatNumberShort }}
+                    </div>
+                    <div class="value-text">Financial loss</div>
+                  </div>
+                </div>
+              </div>
+              <div class="d-flex flex-row justify-content-between align-items-center mt-1">
+                <div class="d-flex flex-column gap-1">
+                  <div class="heading-text">Resilience Score</div>
+                  <div class="main-count-text">{{ unit.resilienceScore * 100 }}%</div>
+                </div>
+                <div echarts [options]="unit.resilienceGauge" class="gauge-small"></div>
+              </div>
+              <div class="d-flex flex-row justify-content-between align-items-center mt-1">
+                <div class="d-flex flex-column gap-1">
+                  <div class="heading-text">Risk Score</div>
+                  <div class="main-count-text">{{ unit.riskScore }}</div>
+                </div>
+                <div echarts [options]="unit.riskGauge" class="gauge-small"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div *ngIf="isBusiness">
+    <app-bu-risk-analysis [category]="buName"></app-bu-risk-analysis>
+  </div>
+</div>

@@ -1,0 +1,85 @@
+<div class="container">
+  <div class="graph-container" #graphContainer></div>
+  <div class="sidebar">
+    <div class="filter-section">
+      <label for="osFilter">Filter by OS</label>
+      <select id="osFilter" (change)="filterByOS($event)">
+        <option *ngFor="let os of osTypes" [value]="os">{{ os }}</option>
+        <option value="None">None</option>
+      </select>
+    </div>
+    <div class="filter-section">
+      <label for="hardwareFilter">Filter by Hardware</label>
+      <select id="hardwareFilter" (change)="filterByHardware($event)">
+        <option *ngFor="let hardware of hardwareTypes" [value]="hardware">
+          {{ hardware }}
+        </option>
+        <option value="None">None</option>
+      </select>
+    </div>
+    <div class="filter-section">
+      <label for="softwareFilter">Filter by Software</label>
+      <select id="softwareFilter" (change)="filterBySoftware($event)">
+        <option *ngFor="let software of softwareTypes" [value]="software">
+          {{ software }}
+        </option>
+        <option value="None">None</option>
+      </select>
+    </div>
+    <div class="filter-section">
+      <label for="macFilter">Filter by MAC Address</label>
+      <input type="text" id="macFilter" (input)="filterByMAC($event)" />
+    </div>
+    <div class="filter-section">
+      <label for="portFilter">Filter by Port</label>
+      <input type="number" id="portFilter" (input)="filterByPort($event)" />
+    </div>
+    <div class="filter-section">
+      <label for="startDate">Start Date</label>
+      <input type="date" id="startDate" />
+    </div>
+    <div class="filter-section">
+      <label for="startTime">Start Time</label>
+      <input type="time" id="startTime" />
+    </div>
+    <div class="filter-section">
+      <label for="endDate">End Date</label>
+      <input type="date" id="endDate" />
+    </div>
+    <div class="filter-section">
+      <label for="endTime">End Time</label>
+      <input type="time" id="endTime" />
+    </div>
+    <button
+      class="apply-button tooltip"
+      (click)="filterByTimeRange()"
+      title="Apply Filters"
+    >
+      <i class="fa fa-filter"></i>
+    </button>
+    <button
+      class="reset-button tooltip"
+      (click)="clearFilters()"
+      title="Clear Filters"
+    >
+      <i class="fa fa-times"></i>
+    </button>
+    <button
+      class="zoom-button tooltip"
+      (click)="setDefaultZoom()"
+      title="Reset Zoom"
+    >
+      <i class="fa fa-search-minus"></i>
+    </button>
+  </div>
+  <div class="legend">
+    <div class="legend-item"><span class="legend-color ip"></span> IP</div>
+    <div class="legend-item"><span class="legend-color os"></span> OS</div>
+    <div class="legend-item">
+      <span class="legend-color hardware"></span> Hardware
+    </div>
+    <div class="legend-item">
+      <span class="legend-color software"></span> Software
+    </div>
+  </div>
+</div>

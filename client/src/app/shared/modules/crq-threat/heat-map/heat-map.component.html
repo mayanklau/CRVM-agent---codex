@@ -1,0 +1,88 @@
+<div class="sc-card">
+  <div class="flex flex-row gdownload-container gap-1" (click)="downloadpage()">
+    <div class="gdownload-holder">
+      <i class="pi pi-download gdownload-btn"></i>
+    </div>
+    <div class="flex justify-content-center font-medium"></div>
+  </div>
+</div>
+
+<div class="heatmap-container">
+  <div class="corner-cell">
+    <div class="container">
+      <div class="text-top heading-text">Threats</div>
+      <div class="text-bottom heading-text">Controls</div>
+    </div>
+  </div>
+  
+  <div class="x-axis-header">
+    <div class="x-axis-scroll" #xAxisScroll>
+      <div 
+        *ngFor="let threat of threats; trackBy: trackByIndex" 
+        class="x-label">
+        <span>{{ threat }}</span>
+      </div>
+    </div>
+  </div>
+  
+  <div class="y-axis-header">
+    <div class="y-axis-scroll" #yAxisScroll>
+      <div 
+        *ngFor="let control of controls; trackBy: trackByIndex" 
+        class="y-label">
+        {{ control }}
+      </div>
+    </div>
+  </div>
+  
+  <div class="heatmap-scroll" #mainScroll>
+    <div class="heatmap-grid">
+      <div 
+        *ngFor="let control of controls; let rowIndex = index; trackBy: trackByIndex" 
+        class="heatmap-row">
+        <div 
+          *ngFor="let threat of threats; let colIndex = index; trackBy: trackByIndex"
+          class="heatmap-cell"
+          [style.background-color]="getCellColor(getCellValue(rowIndex, colIndex))"
+          (mouseenter)="showTooltip($event, threat, control, getCellValue(rowIndex, colIndex))"
+          (mouseleave)="hideTooltip()">
+          <span *ngIf="getCellValue(rowIndex, colIndex) > 0" class="cell-value">
+            {{ getCellValue(rowIndex, colIndex) }}
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Legend -->
+  <!-- <div class="legend">
+    <div class="legend-item">
+      <div class="legend-color" style="background-color: #478530b5;"></div>
+      <span>1</span>
+    </div>
+    <div class="legend-item">
+      <div class="legend-color" style="background-color: #1275c1;"></div>
+      <span>2</span>
+    </div>
+    <div class="legend-item">
+      <div class="legend-color" style="background-color: #e4640ec1;"></div>
+      <span>3</span>
+    </div>
+    <div class="legend-item">
+      <div class="legend-color" style="background-color: #dc232993;"></div>
+      <span>4</span>
+    </div>
+  </div> -->
+</div>
+
+<div 
+  *ngIf="tooltipVisible" 
+  class="heatmap-tooltip"
+  [style.left.px]="tooltipX"
+  [style.top.px]="tooltipY">
+  <div><strong>Threat:</strong> {{ tooltipContent.threat }}</div>
+  <div><strong>Control:</strong> {{ tooltipContent.control }}</div>
+  <div><strong>Value:</strong> {{ tooltipContent.value }}</div>
+</div>
+
+<p-toast key="downloadToast" position="top-right"></p-toast>

@@ -1,0 +1,257 @@
+<div class="tab-overflow">
+  <p-breadcrumb
+    *ngIf="items && items.length"
+    [model]="items"
+    styleClass="header-breadcrumb"
+  ></p-breadcrumb>
+  <ng-container *ngIf="!showDetails">
+    <div id="contentToExport">
+        <div class="container-fluid">
+          <div class="row gx-2 gy-2">
+              <div class="col-md-4">
+                <div class="d-flex flex-row gap-2">
+                  <div class="col-md-6">
+                    <div class="card d-flex flex-row justify-content-evenly">
+                      <div class="dashboard-icon pi pi-bolt"></div>
+                      <div class="d-flex align-items-center value-text">
+                        Total Ransomwares
+                      </div>
+                      <div class="d-flex align-items-center value-text">
+                        {{ ransomData }}
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="card d-flex flex-row justify-content-between">
+                      <div class="dashboard-icon pi pi-bolt"></div>
+                      <div class="d-flex align-items-center value-text">
+                        Assets with Ransomwares
+                      </div>
+                      <div class="d-flex align-items-center value-text">
+                        {{ hostRansomwareCount }}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-8 align-self-center">
+                <div class="row gx-2 gy-2">
+                  <div class="d-flex flex-row gap-2 justify-content-end align-items-center">
+                      <app-list-search
+                        listType="patches"
+                        [zoneId]="zoneId"
+                        [scannerId]="scannerId"
+                        (search)="onListSearch($event)"
+                        (clear)="onListSearchClear()"
+                      ></app-list-search>
+                      <p-dropdown [options]="fields" [(ngModel)]="selectedFields" optionLabel="name" placeholder="Select Field"
+                        [showClear]="true" (onChange)="onChangeField($event)" (onClear)="onClearField()">
+                      </p-dropdown>
+                      <p-dropdown [options]="orderBy" [(ngModel)]="selectedOrder" optionLabel="name" placeholder="Select Order"
+                        [showClear]="true" (onChange)="onChangeField($event)" (onClear)="onClearField()">
+                      </p-dropdown>
+                      <p-menu                             
+                        class="reportmenuitem"
+                        #menu
+                        [model]="downloadItems"
+                        [popup]="true"
+                        appendTo="body">
+                      </p-menu>
+                      <div
+                        (click)="menu.toggle($event)"
+                        role="button"
+                        aria-label="Downlaod"
+                        (keydown.enter)="menu.toggle($event)"
+                        tabindex="0"
+                        class="ey-secondary-button pointer"
+                      >
+                        <i class="pi pi-ellipsis-v value-text"></i>
+                      </div>
+                      <div *ngIf="!showCheckBoxes">
+                        <button
+                          pButton
+                          type="button"
+                          severity="secondary"
+                          class="ey-primary-button"
+                          (click)="showCheckBox()"
+                        >
+                          Raise Incident
+                        </button>
+                      </div>
+                      <div *ngIf="showCheckBoxes">
+                        <button
+                          pButton
+                          type="button"
+                          severity="secondary"
+                          class="ey-primary-button"
+                          (click)="showPopup()"
+                        >
+                          Create Incident
+                        </button>
+                      </div>
+                      <div *ngIf="commonService.isEmpty(selectedRecords)">
+                        <button
+                          pButton
+                          type="button"
+                          severity="secondary"
+                          class="ey-primary-button"
+                          (click)="showRiskPopup()"
+                        >
+                          Accept Risk
+                        </button>
+                      </div>
+                    <p-toast></p-toast>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-12 mt-2">
+                <div>
+                  <div
+                    (scroll)="onScroll($event)"
+                    style="height: 68vh; overflow-y: auto; width: 100%"
+                  >
+                    <p-table
+                      [value]="listData"
+                      [(selection)]="selectedPatches"
+                      selectionMode="multiple"
+                      [totalRecords]="totalRecords"
+                      [showCurrentPageReport]="true"
+                      currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
+                      [(rows)]="pageSize"
+                      [lazy]="true"
+                    >
+                      <ng-template pTemplate="header">
+                        <tr>
+                          <th
+                            pResizableColumn
+                            style="width: 1%"
+                            class="sticky-header"
+                          >
+                            RA
+                          </th>
+                          <th class="host-col">Host IP</th>
+                          <th class="vuln-col">Vulnerability Title</th>
+                          <th>Scanner Severity</th>
+                          <th>Vuln Discovery Score</th>
+                          <th>Env Discovery Score</th>
+                          <th>CPR Score</th>
+                          <th>Identified On</th>
+                          <th>Port</th>
+                          <th>Scan Age(Days)</th>
+                          <th>Scanned Date</th>
+                          <th style="width: 1%" *ngIf="showCheckBoxes">
+                            <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
+                          </th>
+                        </tr>
+                      </ng-template>
+                      <ng-template pTemplate="body" let-rowData let-rowIndex="rowIndex">
+                        <tr class="custom-row" pSelectableRow>
+                          <td>
+                            <p-checkbox
+                              (onChange)="selectRA(rowIndex, $event)"
+                              [value]="rowIndex"
+                            />
+                          </td>
+                          <td
+                            (click)="routeToDetailByIp(rowData.IpAddress)"
+                            class="pointer underlineOnHover link"
+                          >
+                            {{ rowData.IpAddress }}
+                          </td>
+                          <td
+                            (click)="
+                              routeToTitleDetail(
+                                rowData.name,
+                                rowData.CveId,
+                                rowData.IpAddress
+                              )
+                            "
+                            class="pointer underlineOnHover link"
+                          >
+                            {{ rowData.name }}
+                          </td>
+                          <td>{{ rowData.severity }}</td>
+                          <td>
+                            <span
+                              [ngClass]="
+                                getClass(rowData.vulnerabilityDiscoveryScore)
+                              "
+                            >
+                              <i class="fa-solid fa-gauge"></i>
+                              {{ rowData.vulnerabilityDiscoveryScore }}
+                            </span>
+                          </td>
+                          <td>
+                            <span
+                              [ngClass]="getClass(rowData.environmentScore)"
+                            >
+                              <i class="fa-solid fa-gauge"></i>
+                              {{ rowData.environmentScore }}
+                            </span>
+                          </td>
+                          <td>
+                            <span [ngClass]="getClass(rowData.cytwinRiskScore)">
+                              <i class="fa-solid fa-gauge"></i>
+                              {{ rowData.cytwinRiskScore }}
+                            </span>
+                          </td>
+                          <td>
+                            {{ rowData.OccurrenceDate | date : "yyyy-MM-dd" }}
+                          </td>
+                          <td>{{ rowData.Port }}</td>
+                          <td>{{ rowData.DaysSinceScanned }}</td> 
+                          <td>{{ rowData.scannedDate }}</td>  
+                          <td *ngIf="showCheckBoxes">
+                            <p-tableCheckbox
+                              [value]="rowData"
+                              pSelectableRowCheckbox
+                            ></p-tableCheckbox>
+                          </td>
+                        </tr>
+                      </ng-template>
+                    </p-table>
+                  </div>
+                </div>
+              </div>
+            </div>
+        </div>
+    </div>
+  </ng-container>
+
+  <ng-container *ngIf="showDetails">
+    <app-riskscore-landing [pathParam]="pathParam"></app-riskscore-landing>
+  </ng-container>
+
+  <p-sidebar
+    *ngIf="showSidebar && scanner == 'tenable'"
+    [(visible)]="showSidebar"
+    position="right"
+  >
+    <ng-template pTemplate="header">
+      <div class="sidebar-header">
+        <span class="score"><i class="fa-solid fa-bug"></i></span>
+        <div class="sidebar-title">
+          {{ vulnerabilityTitle }}
+        </div>
+      </div>
+    </ng-template>
+    <ng-template pTemplate="content">
+      <app-cve-details
+        [vulnerabilityTitle]="vulnerabilityTitle"
+        [cveGroupDetails]="cveGroupDetails"
+        [ransomware]="true"
+        [exploitCode]="exploitCode"
+        [ransomwareData]="ransomwareData"
+        [attackDefend]="attackDefend"
+      ></app-cve-details>
+    </ng-template>
+  </p-sidebar>
+</div>
+<p-toast key="exportToast" position="top-right"></p-toast>
+<p-toast key="pdfToast" position="top-right"></p-toast>
+<p-toast
+  key="checkbox"
+  position="top-right"
+  role="alert"
+  aria-live="assertive"
+></p-toast>

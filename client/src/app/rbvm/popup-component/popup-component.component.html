@@ -1,0 +1,78 @@
+<div class="container-fluid">
+  <form [formGroup]="popupForm">
+    <div class="row gx-2 gy-2">
+      <div class="col-md-6 col-lg-6">
+        <label>Group</label>
+        <p-dropdown
+          class="customdropdown"
+          [options]="departments"
+          [style]="{ width: '100%' }"
+          placeholder="--Select Group--"
+          formControlName="group"
+          (onChange)="OnDepartmentChange($event.value)"
+          autoWidth="false"
+          appendTo="body"
+          optionLabel="label"
+          optionValue="value"
+        ></p-dropdown>
+      </div>
+      <div class="col-md-6 col-lg-6">
+        <label>Technician</label>
+        <p-dropdown
+          class="customdropdown"
+          [options]="technicians"
+          [style]="{ width: '100%' }"
+          placeholder="--Select Technician--"
+          formControlName="technician"
+          optionLabel="label"
+          appendTo="body"
+          optionValue="value"
+          autoWidth="false"
+        ></p-dropdown>
+      </div>
+    </div>
+    <div class="row gx-2 mt-2 align-items-center">
+      <div class="col-md-6 col-lg-6">
+        <label>Priority</label>
+        <p-dropdown
+          [options]="priority"
+          optionLabel="label"
+          placeholder="--Select Priority--"
+          formControlName="priority"
+          autoWidth="false"
+          appendTo="body"
+          optionValue="value"
+          [style]="{ width: '100%' }"
+        ></p-dropdown>
+      </div>
+      <div class="col-md-6 col-lg-6">
+        <label>Subject</label>
+        <input
+          pInputText
+          type="text"
+          formControlName="subject"
+          placeholder="Enter subject"
+          class="w-100"
+        />
+      </div>
+      <div class="col-md-12 col-lg-12">
+        <label>Remarks</label>
+        <textarea
+          pInputTextarea
+          formControlName="remarks"
+          rows="4"
+          placeholder="Enter Remarks"
+          class="w-100"
+        ></textarea>
+      </div>
+    </div>
+    <div class="d-flex justify-content-center mt-2">
+      <app-custom-button
+        type="primary"
+        label="Create"
+        [disabled]="buttonDisabled"
+        (btnClick)="go()"
+      ></app-custom-button>
+    </div>
+  </form>
+</div>

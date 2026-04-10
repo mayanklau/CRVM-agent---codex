@@ -1,0 +1,56 @@
+
+   <p-tabView [(activeIndex)]="activeTab" (onChange)="onTabChange($event)">
+    <p-tabPanel header="Attack Landscape">
+      <h2>Attack Landscape</h2>
+      <p>{{ attackLandscapeContent }}</p>
+    </p-tabPanel>
+  
+    <p-tabPanel header="Attack Path">
+      <h2>Possible Attack Visualization</h2>
+      <div id="attackPathSvgContainer"></div>
+    </p-tabPanel>
+  
+    
+
+    <p-tabPanel header="Heat Map">
+      <h2>3D Layered Stack - Zone Separation</h2>
+      <div #heatmapContainer id="heatmapContainer" style="width: 100%; height: 600px;"></div>
+      <div #legendContainer id="legendContainer" style="padding: 10px;"></div>
+    </p-tabPanel>
+    
+  
+    <p-tabPanel header="Compromisability">
+      <h2>Asset-wise Compromisability Prediction</h2>
+      <p-table [value]="compromisabilityData" [paginator]="true" [rows]="5">
+        <ng-template pTemplate="header">
+          <tr>
+            <th>Asset</th>
+            <th>Adversarial Tactics</th>
+            <th>Attack TTP</th>
+            <th>Defend TTP</th>
+            <th>No of Hops</th>
+            <th>Vulnerabilities</th>
+            <th>Severity</th>
+            <th>Graph</th>
+          </tr>
+        </ng-template>
+        <ng-template let-row pTemplate="body">
+          <tr>
+            <td>{{ row.asset }}</td>
+            <td>{{ row.adversarialTactics }}</td>
+            <td>{{ row.attackTTP }}</td>
+            <td>{{ row.defendTTP }}</td>
+            <td>{{ row.noOfHops }}</td>
+            <td>{{ row.vulnerabilities }}</td>
+            <td>{{ row.severity }}</td>
+            <td><img src="assets/images/graph-icon.png" alt="Graph" /></td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </p-tabPanel>
+  
+    <p-tabPanel header="Threat Intelligence">
+      <h2>Threat Intelligence</h2>
+      <p>{{ threatIntelligenceContent }}</p>
+    </p-tabPanel>
+  </p-tabView>

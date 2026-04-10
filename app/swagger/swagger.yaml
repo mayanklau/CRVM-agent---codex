@@ -1,0 +1,242 @@
+openapi: "3.0.3"
+info:
+  version: "1.0.11"
+  title: CSP App
+# during dev, should point to your local machine
+servers:
+  - url: http://localhost:3000
+tags:
+  - name: hello
+    description: Everything about greetings
+  - name: user
+    description: Everything about user
+apis: ['../core/dependecy.js']
+paths:
+  /hello:
+    get:
+      tags:
+        - hello
+      description: Returns Greeting
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+        # responses may fall through to errors
+        default:
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+                
+  /user:
+    get:
+      description: Return all users
+      tags:
+        - user
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                properties:
+                  result:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/User"
+        # responses may fall through to errors
+        default:
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    post:
+      description: Add new user
+      tags:
+        - user
+      requestBody:
+        description: Add new user in database table
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AddUser"
+      responses:
+        "201":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+        "422":
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ValidationErrorResponse"
+        # responses may fall through to errors
+        default:
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    put:
+      description: Update an existing user
+      tags:
+        - user
+      requestBody:
+        description: Modify user details in database table
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ModifyUser"
+        required: true
+      responses:
+        "204":
+          description: Success
+        "422":
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ValidationErrorResponse"
+        "404":
+          description: Invalid User Id
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        # responses may fall through to errors
+        default:
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /user/{id}:
+    get:
+      description: Return user details by id
+      tags:
+        - user
+      parameters:
+        - name: id
+          in: path
+          description: Id of user to return
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+        "404":
+          description: Invalid User Id
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        # responses may fall through to errors
+        default:
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    delete:
+      description: Return user details by id
+      tags:
+        - user
+      parameters:
+        - name: id
+          in: path
+          description: Id of user to return
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+        "404":
+          description: Invalid User Id
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /swagger:
+    x-swagger-pipe: swagger_raw
+# complex objects have schema definitions
+components:
+  schemas:
+    AddUser:
+      required:
+        - first_name
+          email_id
+      properties:
+        first_name:
+          type: string
+        last_name:
+          type: string
+        mobile_number:
+          type: string
+        email_id:
+          type: string
+        password:
+          type: string
+    ModifyUser:
+      properties:
+        id:
+          type: integer
+        first_name:
+          type: string
+        last_name:
+          type: string
+        mobile_number:
+          type: string
+        email_id:
+          type: string
+    User:
+      properties:
+        Id:
+          type: integer
+        FirstName:
+          type: string
+        LastName:
+          type: string
+        MobileNumber:
+          type: string
+        EmailId:
+          type: string
+    ErrorResponse:
+      required:
+        - message
+      properties:
+        message:
+          type: string
+    MessageResponse:
+      required:
+        - message
+      properties:
+        message:
+          type: string
+    ValidationErrorResponse:
+      required:
+        - message
+      properties:
+        message:
+          type: string
+        errors:
+          type: object
+  

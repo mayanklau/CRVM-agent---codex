@@ -1,0 +1,70 @@
+.card-neutral-00 {
+  border-radius: 0.6vh;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  padding: 1vh;
+  background-color: var(--neutral-00);
+  border: 0.2vh solid var(--neutral-100);
+
+  .card-body {
+    padding: 1vh;
+  }
+}
+
+.card-transparent {
+  border-radius: 0.6vh;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  padding: 1vh;
+  background-color: var(--overlay-content-bg);
+  border: 0.2vh solid var(--neutral-100);
+
+  .card-body {
+    padding: 1vh;
+  }
+}
+
+.line{
+  width: 0.3vh;
+  background-color: var(--neutral-100);
+}
+
+.w-49{
+  width: 49%;
+}
+
+.w-2{
+  width: 2%;
+}
+
+.pill{
+  border-radius: 3vh;
+  padding: 2vh;
+  padding-top: 0.5vh;
+  padding-bottom: 0.5vh;
+}
+
+.pill-success{
+  background-color: var(--green-300);
+}
+
+.pill-pending{
+  background-color: var(--neutral-500);
+}
+
+.pill-failure{
+  background-color: var(--red-400);
+}
+
+.gauge-small {
+  height: 11vh;
+  min-width: 5vw;
+  justify-content: center;
+  display: flex;
+}
+
+@media (max-width: 576px) {
+  .gauge-small {
+    min-width: 10vw;
+  }
+}

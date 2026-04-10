@@ -1,0 +1,132 @@
+
+
+/* General Heatmap Container */
+.heatmap-container {
+  display: flex;
+  height: 100vh;
+}
+
+/* Sidebar Wrapper */
+.sidebar-wrapper {
+  display: flex;
+  align-items: stretch;
+}
+
+/* Sidebar Styles */
+.sidebar {
+  width: 300px; /* Expanded width */
+  background-color: #2a2a2a; /* Dark grey for dark mode */
+  color: #fff;
+  padding: 20px;
+  overflow-y: auto;
+  transition: width 0.3s ease, padding 0.3s ease;
+  border-right: 1px solid #444; /* Border for separation */
+}
+
+.sidebar.collapsed {
+  width: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+/* Toggle Arrow Styles */
+.toggle-arrow {
+  background-color: #333;
+  width: 25px;
+  height: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+}
+
+.arrow-left::before {
+  content: '◀';
+  color: white;
+}
+
+.arrow-right::before {
+  content: '▶';
+  color: white;
+}
+
+
+/* Accordion Styles */
+:host ::ng-deep .p-accordion .p-accordion-header-link {
+  padding: 1.25rem;
+  border: 1px solid #444444 !important; /* Dark grey border */
+  color: #ffffff !important; /* White text */
+  background: #333333 !important; /* Dark grey background */
+  font-weight: 700;
+  border-radius: 6px;
+  transition: box-shadow 0.2s, background-color 0.2s;
+}
+
+:host ::ng-deep .p-accordion .p-accordion-header-link:hover {
+  background: #444444 !important; /* Slightly lighter grey on hover */
+}
+
+:host ::ng-deep .p-accordion .p-accordion-header:hover {
+  background-color: #444444 !important; /* Slightly lighter grey on hover */
+}
+
+:host ::ng-deep .p-accordion .p-accordion-content {
+  background-color: #2a2a2a !important; /* Dark grey for content */
+  color: #ffffff !important; /* White text */
+  border: 1px solid #333333 !important;
+  padding: 10px;
+}
+
+/* List Inside Sidebar */
+.sidebar ul {
+  list-style: none; /* Remove bullet points */
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar ul li {
+  background-color: #444444; /* Slightly lighter grey background */
+  color: #ffffff; /* White text */
+  margin: 5px 0;
+  padding: 10px 15px; /* Add padding for better spacing */
+  border-radius: 6px;
+  font-size: 14px; /* Adjust font size */
+  border: 1px solid #555555; /* Border around each item */
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.sidebar ul li:hover {
+  background-color: #555555; /* Highlight on hover */
+  color: #e0e0e0; /* Lighter text color on hover */
+  cursor: pointer;
+}
+
+.sidebar ul li a {
+  text-decoration: none; /* Remove underline */
+  color: #add8e6; /* Light blue for links */
+  font-weight: bold;
+  transition: color 0.2s ease;
+}
+
+.sidebar ul li a:hover {
+  color: #ffffff; /* Change to white on hover */
+}
+
+/* Main Graph */
+.main-graph {
+  flex: 1;
+  position: relative;
+}
+
+.heatmap {
+  width: 100%;
+  height: 100%;
+}
+
+
+.chart-container {
+  width: 100%;
+  height: 700px;
+  display: block;
+  border: 1px solid #ccc;
+}

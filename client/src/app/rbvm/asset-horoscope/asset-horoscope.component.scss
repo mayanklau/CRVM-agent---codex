@@ -1,0 +1,235 @@
+::ng-deep .p-organizationchart .p-organizationchart-node-content {
+    font-size: var(--text-md1);
+    border: 0.1vh solid var(--neutral-100);
+    background: var(--neutral-00);
+    color: var(--text-color);
+    padding: 1vh;
+    border-radius: 0.5vh;
+}
+
+.tree-container{
+    overflow-x: auto;
+    max-width:98vw;
+}
+
+::ng-deep .p-organizationchart-table>tbody>tr>td {
+    text-align: center;
+    vertical-align:top;
+    padding-left: 0.2vh;
+    padding-right: 0.2vh;
+}
+
+.card-neutral-25 {
+  border-radius: 0.6vh;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  padding: 1vh;
+  background-color: var(--neutral-25);
+  border: 0.2vh solid var(--neutral-100);
+
+  .card-body {
+    padding: 1vh;
+  }
+}
+
+.card-transparent {
+  border-radius: 0.6vh;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  padding: 1vh;
+  background-color: var(--overlay-content-bg);
+  border: 0.2vh solid var(--neutral-100);
+
+  .card-body {
+    padding: 1vh;
+  }
+}
+
+.card-neutral-00 {
+  border-radius: 0.6vh;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  padding: 1vh;
+  background-color: var(--neutral-00);
+  border: 0.2vh solid var(--neutral-100);
+
+  .card-body {
+    padding: 1vh;
+  }
+}
+
+.card-neutral-00-border-none {
+  border-radius: 0.6vh;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  padding: 1vh;
+  background-color: var(--neutral-00);
+
+  .card-body {
+    padding: 1vh;
+  }
+}
+
+.sub-card-neutral-00 {
+    border-radius: 0.6vh;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    padding: 0.5vh;
+    background-color: var(--neutral-00);
+    border: 0.2vh solid var(--neutral-100);
+  
+    .card-body {
+      padding: 1vh;
+    }    
+}
+
+.border-attack{
+    border: 0.2vh solid var(--red-500);
+}
+
+.border-defend{
+    border: 0.2vh solid var(--green-500);
+}
+
+.max-height-card{
+    max-height: 40vh;
+    overflow-y: auto;
+    scrollbar-width: thin;
+}
+
+.asset-count-badge {
+    width: 35%;
+    display: flex;
+    justify-content: center;
+}
+
+.card-footer {
+  font-weight: 500;
+  color: var(--neutral-900);
+  font-size: var(--text-md);
+  padding: 0.5vh;
+  border-top: 0.2vh solid var(--neutral-100);
+
+  &:hover {
+    text-decoration: underline;
+    cursor: pointer;
+  }
+}
+
+.line {
+    background-color: var(--neutral-100);
+    width: 0.2vh
+  }
+
+.card-critical {
+  background-color: rgba(255, 65, 54, 0.1);
+  padding: 1vh;
+  border-bottom-left-radius: 0.8vh;
+  border-bottom-right-radius: 0.8vh;
+}
+
+.card-high {
+  background-color: rgba(208, 114, 0, 0.1);
+  padding: 1vh;
+  border-bottom-left-radius: 0.8vh;
+  border-bottom-right-radius: 0.8vh;
+}
+
+.card-medium {
+  background-color: rgba(38, 160, 75, 0.1);
+  padding: 1vh;
+  border-bottom-left-radius: 0.8vh;
+  border-bottom-right-radius: 0.8vh;
+}
+
+.card-low {
+  background-color: rgba(18, 117, 193, 0.1);
+  padding: 1vh;
+  border-bottom-left-radius: 0.8vh;
+  border-bottom-right-radius: 0.8vh;
+}
+ 
+.gauge-scanner {
+    max-height: 5rem;
+    width: 6rem;
+}
+
+::ng-deep .critical-bar .p-progressbar-value {
+  background-color: #EA011D !important;
+}
+
+::ng-deep .high-bar .p-progressbar-value {
+  background-color: #D07200 !important;
+}
+
+::ng-deep .medium-bar .p-progressbar-value {
+  background-color: #26A04B !important;
+}
+
+::ng-deep .low-bar .p-progressbar-value {
+  background-color: #188CE5 !important;
+}
+
+.gauge-scanner {
+  width: 80px;
+  height: 50px; /* half-circle gauge size */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.text-clickable {
+  cursor: pointer;
+  text-decoration: underline;
+  color: #007bff;
+}
+
+.text-clickable:hover {
+  color: #0056b3;
+}
+
+.card-transparent1 {
+  border-radius: 0vh;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  padding: 0vh;
+  background-color: var(--overlay-content-bg);
+  //border: 0.2vh solid var(--neutral-100);
+
+  .card-body {
+    padding: 0vh;
+  }
+}
+
+.status-compliance {
+  color: #ea011d;
+  padding: 2px 12px;
+    white-space: nowrap;
+    line-height: 1.2;
+    border-radius: 6px;
+    box-sizing: border-box;
+    border: 0.1vh solid var(--red-300);
+  box-shadow:
+    inset 0 0 8px rgba(255, 0, 0, 0.4);
+    width: auto;
+}
+
+.status-Maintainance {
+      padding: 2px 12px;
+    white-space: nowrap;
+    line-height: 1.2;
+    border-radius: 6px;
+    box-sizing: border-box;
+    border: 0.1vh solid var(--green-300);
+    box-shadow: inset 0 0 8px var(--green-400);
+    width: auto;
+}
+.horizontal-line {
+  background-color: var(--neutral-100);
+  height: 1px;
+  width: 100%;
+  // margin: 8px 0;  /* adds vertical breathing room */
+  // border: none;
+  display: block;
+  align-self: stretch;
+}

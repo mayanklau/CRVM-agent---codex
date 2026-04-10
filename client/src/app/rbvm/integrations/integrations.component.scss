@@ -1,0 +1,123 @@
+.sonar {
+  height: 1.5rem !important;
+  width: 1.5rem !important;
+}
+
+.vera {
+  height: 1.5rem !important;
+  width: 3rem !important;
+}
+
+.acu {
+  height: 1.5rem !important;
+  width: 2rem !important;
+  margin-bottom: 0.2rem;
+}
+
+.net {
+  height: 2rem !important;
+  width: 1.3rem !important;
+}
+
+.nikto {
+  height: 1.5rem !important;
+  width: 1.7rem !important;
+}
+
+.wire {
+  height: 1.5rem !important;
+  width: 2rem !important;
+}
+
+.solar {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.trip {
+  height: 1.5rem !important;
+  width: 3rem !important;
+}
+
+.gfi {
+  height: 0.8rem !important;
+  width: 1.7rem !important;
+}
+
+.tenable {
+  height: 1.5rem !important;
+  width: 1.5rem !important;
+}
+
+.qualys {
+  height: 1.5rem !important;
+  width: 1.5rem !important;
+}
+
+.rapid7 {
+  height: 1.3rem !important;
+  width: 1.4rem !important;
+}
+
+.assetHardware {
+  height: 1.1rem !important;
+  width: 1.5rem !important;
+}
+
+.okta {
+  height: 1.5rem !important;
+  width: 1.9rem !important;
+}
+
+.circle {
+  width: 2rem;
+  height: 2rem;
+  background-color: var(--neutral-100);
+  border-radius: 50%;
+}
+
+.min-height {
+  height: 76vh;
+  scrollbar-width: none;
+  overflow-x: auto;
+  overflow-y: auto;
+}
+
+.card-neutral-00 {
+  border-radius: 0.6vh;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  padding: 1vh;
+  background-color: var(--neutral-00);
+  border: 0.2vh solid var(--neutral-100);
+
+  .card-body {
+    padding: 1vh;
+  }
+}
+
+.card-overlay-content-bg {
+  border-radius: 0.6vh;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  padding: 1vh;
+  background-color: var(--overlay-content-bg);
+  border: 0.2vh solid var(--neutral-100);
+
+  .card-body {
+    padding: 1vh;
+  }
+}
+
+.card-neutral-25 {
+  border-radius: 0.6vh;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  padding: 1vh;
+  background-color: var(--neutral-25);
+  border: 0.2vh solid var(--neutral-100);
+
+  .card-body {
+    padding: 1vh;
+  }
+}

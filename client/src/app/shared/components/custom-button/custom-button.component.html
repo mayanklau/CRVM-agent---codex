@@ -1,0 +1,10 @@
+<button
+  pButton
+  class="btn"
+  [ngClass]="type"
+  [disabled]="disabled"
+  [attr.aria-label]="ariaLabel || label"
+  (click)="onClick()"
+>
+  <span class="d-flex align-items-center justify-content-center gap-1" > <i *ngIf="icon" [ngClass]="icon"></i> {{ label }} </span>
+</button>

@@ -1,0 +1,529 @@
+<div class="container-fluid">
+  <div class="row gx-2">
+    <div class="col-sm-6 col-md-6 col-lg-6 col-xl-6 d-flex">
+      <div class="row gx-2 gy-2 flex-fill">
+        <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+          <div class="card-transparent-no-border">
+            <div class="row gy-2">
+              <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                <div class="card-transparent-no-border bottom-border">
+                  <div class="row gx-2">
+                    <div class="col-sm-4 col-md-4 col-lg-4 col-xl-4">
+                      <div class="d-flex flex-row align-items-center">
+                        <div class="card-transparent-no-border w-98">
+                          <div class="d-flex flex-column text-center">
+                            <div class="value-text font-neutral-600">
+                              Total Assets
+                            </div>
+                            <div class="heading-text">
+                              {{ totalAssets.value }}
+                            </div>
+                          </div>
+                        </div>
+                        <div class="d-flex justify-content-end line-1"></div>
+                      </div>
+                    </div>
+                    <div class="col-sm-4 col-md-4 col-lg-4 col-xl-4">
+                      <div class="d-flex flex-row align-items-center">
+                        <div class="card-transparent-no-border w-98">
+                          <div class="d-flex flex-column text-center">
+                            <div class="value-text font-neutral-600">
+                              Total Asset Value
+                            </div>
+                            <div class="heading-text">
+                              $ {{ totalAssetValue.value | formatNumberShort }}
+                            </div>
+                          </div>
+                        </div>
+                        <div class="d-flex justify-content-end line-1"></div>
+                      </div>
+                    </div>
+                    <div class="col-sm-4 col-md-4 col-lg-4 col-xl-4">
+                      <div class="card-transparent-no-border w-98">
+                        <div class="d-flex flex-column text-center">
+                          <div class="value-text font-neutral-600">
+                            Security Cost
+                          </div>
+                          <div class="heading-text">
+                            $ {{ totalSecurityCost.value | formatNumberShort }}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                <div class="card-transparent-no-border bottom-border">
+                  <div class="row gx-2">
+                    <div class="col-sm-4 col-md-4 col-lg-4 col-xl-4">
+                      <div class="d-flex flex-row align-items-center">
+                        <div class="card-transparent-no-border w-98">
+                          <div class="d-flex flex-column text-center">
+                            <div class="value-text font-neutral-600">
+                              Weighted Cyber Risk
+                            </div>
+                            <div class="heading-text">
+                              {{ weightedRisk.value }}
+                            </div>
+                          </div>
+                        </div>
+                        <div class="d-flex justify-content-end line-1"></div>
+                      </div>
+                    </div>
+                    <div class="col-sm-4 col-md-4 col-lg-4 col-xl-4">
+                      <div class="d-flex flex-row align-items-center">
+                        <div class="card-transparent-no-border w-98">
+                          <div class="d-flex flex-column text-center">
+                            <div class="value-text font-neutral-600">
+                              Economic Capital
+                            </div>
+                            <div class="heading-text">
+                              $ {{ economicCapital.value | formatNumberShort }}
+                            </div>
+                          </div>
+                        </div>
+                        <div class="d-flex justify-content-end line-1"></div>
+                      </div>
+                    </div>
+                    <div class="col-sm-4 col-md-4 col-lg-4 col-xl-4">
+                      <div class="card-transparent-no-border w-98">
+                        <div class="d-flex flex-column text-center">
+                          <div class="value-text font-neutral-600">
+                            Operational Impact
+                          </div>
+                          <div class="heading-text">
+                            $ {{ opImpact.value | formatNumberShort }}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-md-6 col-lg-6 col-xl-6">
+          <div class="card-no-border-neutral-00 p-3">
+            <div class="d-flex flex-row justify-content-between">
+              <div class="heading-text">Total Controls</div>
+              <div class="heading-text">{{ totalControls }}</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-md-6 col-lg-6 col-xl-6">
+          <div class="card-no-border-neutral-00 p-3">
+            <div class="d-flex flex-row justify-content-between">
+              <div class="heading-text">Total Threats</div>
+              <div class="heading-text">{{ totalThreats }}</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-md-6 col-lg-6 col-xl-6">
+          <div class="card-gradient-red h-100 p-3 d-flex flex-column justify-content-between">
+            <div class="heading-text">
+              Quantitative Risk Score
+            </div>
+            <div echarts [options]="guageOption" class="gauge"></div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-md-6 col-lg-6 col-xl-6">
+          <div class="card-transparent h-100 p-4">
+            <div class="d-flex flex-column gap-2">
+              <div class="heading-text">
+                Resistance Strength
+              </div>
+              <div class="main-count-text mt-2">
+                {{ resistanceStrength.value }}
+              </div>
+              <div class="line-h w-100"></div>
+              <div class="card-neutral-200-rounded-border d-flex fit-content align-items-center justify-content-center pt-1 pb-1 pl-3 pr-3">
+                <div class="value-text">Recommendation</div>
+              </div>
+              <div class="value-text multi-line-text-ellipsis">
+                {{ resistanceStrength.recommendation }}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-md-6 col-lg-6 col-lg-6 d-flex">
+      <div class="row gx-2 gy-2 flex-fill d-flex">
+        <div class="col-sm-6 col-md-6 col-lg-6 col-lg-6 d-flex flex-grow-1">
+          <div class="card-transparent p-4 h-100">
+            <div class="d-flex flex-column gap-2">
+              <div class="heading-text">Cyber Value At Risk</div>
+              <div class="d-flex flex-row gap-2 mt-2 align-items-center">
+                <div class="card-transparant-border-600 d-flex fit-content justify-content-center align-items-center pt-1 pb-1 pl-3 pr-3">
+                  <div class="value-text">Before</div>
+                </div>
+                <div class="heading-text">$ {{ valRiskBefore.value | formatNumberShort }}</div>
+              </div>
+              <div class="card-neutral-25-no-border w-100">
+                <div class="value-text multi-line-text-ellipsis">
+                  Recommendation: {{ valRiskBefore.recommendation }}
+                </div>
+              </div>
+              <div class="d-flex flex-row gap-2 mt-2 align-items-center">
+                <div class="card-transparant-border-600 d-flex fit-content justify-content-center align-items-center pt-1 pb-1 pl-3 pr-3">
+                  <div class="value-text">After</div>
+                </div>
+                <div class="heading-text">$ {{ valRiskAfter.value | formatNumberShort }}</div>
+              </div>
+              <div class="card-neutral-25-no-border w-100">
+                <div class="value-text multi-line-text-ellipsis">
+                  Recommendation: {{ valRiskAfter.recommendation }}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-md-6 col-lg-6 col-lg-6 d-flex flex-grow-1">
+          <div class="card-transparent p-4">
+            <div class="d-flex flex-column gap-2">
+              <div class="heading-text">Annual Loss Expectancy</div>
+              <div class="d-flex flex-row gap-2 mt-2 align-items-center">
+                <div class="card-transparant-border-600 d-flex fit-content justify-content-center align-items-center pt-1 pb-1 pl-3 pr-3">
+                  <div class="value-text">Before</div>
+                </div>
+                <div class="heading-text">$ {{ aleBefore.value | formatNumberShort }}</div>
+              </div>
+              <div class="card-neutral-25-no-border w-100">
+                <div class="value-text multi-line-text-ellipsis">
+                  Recommendation: {{ aleBefore.recommendation }}
+                </div>
+              </div>
+              <div class="d-flex flex-row gap-2 mt-2 align-items-center">
+                <div class="card-transparant-border-600 d-flex fit-content justify-content-center align-items-center pt-1 pb-1 pl-3 pr-3">
+                  <div class="value-text">After</div>
+                </div>
+                <div class="heading-text">$ {{ aleAfter.value | formatNumberShort }}</div>
+              </div>
+              <div class="card-neutral-25-no-border w-100">
+                <div class="value-text multi-line-text-ellipsis">
+                  Recommendation: {{ aleAfter.recommendation }}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-sm-12 col-md-12 col-lg-12 col-lg-12 d-flex flex-grow-1">
+          <div class="card-transparent w-100 p-3">
+            <div class="row gx-2 gy-2">
+              <div class="col-sm-12 col-md-12 col-lg-12 col-lg-12">
+                <div class="heading-text">Asset Count By Risk Severity</div>
+              </div>
+              <div class="col-sm-6 col-md-6 col-lg-6 col-lg-6">
+                <div class="d-flex flex-row">
+                  <div class="w-99 d-flex flex-column gap-2">
+                    <div class="font-neutral-600 value-text">Pre Control</div>
+                    <div class="d-flex flex-row align-items-center">
+                      <div class="w-40"><div class="value-text">Critical</div></div>
+                      <div class="w-60">
+                        <div class="d-flex justify-content-center align-items-center">
+                          <div class="dot-card dot-critical"></div>
+                          <div class="dotted-line"></div>
+                          <div class="card-no-border-neutral-00 pl-3 pr-3 pd-1 pt-1">
+                            <div class="value-text">{{ preControlRisk.critical }}</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="d-flex flex-row align-items-center">
+                      <div class="w-40"><div class="value-text">High</div></div>
+                      <div class="w-60">
+                        <div class="d-flex justify-content-center align-items-center">
+                          <div class="dot-card dot-high"></div>
+                          <div class="dotted-line"></div>
+                          <div class="card-no-border-neutral-00 pl-3 pr-3 pd-1 pt-1">
+                            <div class="value-text">{{ preControlRisk.high }}</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="d-flex flex-row align-items-center">
+                      <div class="w-40"><div class="value-text">Medium</div></div>
+                      <div class="w-60">
+                        <div class="d-flex justify-content-center align-items-center">
+                          <div class="dot-card dot-medium"></div>
+                          <div class="dotted-line"></div>
+                          <div class="card-no-border-neutral-00 pl-3 pr-3 pd-1 pt-1">
+                            <div class="value-text">{{ preControlRisk.medium }}</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="d-flex flex-row align-items-center">
+                      <div class="w-40"><div class="value-text">Low</div></div>
+                      <div class="w-60">
+                        <div class="d-flex justify-content-center align-items-center">
+                          <div class="dot-card dot-low"></div>
+                          <div class="dotted-line"></div>
+                          <div class="card-no-border-neutral-00 pl-3 pr-3 pd-1 pt-1">
+                            <div class="value-text">{{ preControlRisk.low }}</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="w-1 right-border"></div>
+                </div>
+              </div>
+              <div class="col-sm-6 col-md-6 col-lg-6 col-lg-6 pl-3">
+                <div class="w-100 d-flex flex-column gap-2">
+                  <div class="font-neutral-600 value-text">Post Control</div>
+                  <div class="d-flex flex-row align-items-center">
+                    <div class="w-40"><div class="value-text">Critical</div></div>
+                    <div class="w-60">
+                      <div class="d-flex justify-content-center align-items-center">
+                        <div class="dot-card dot-critical"></div>
+                        <div class="dotted-line"></div>
+                        <div class="card-no-border-neutral-00 pl-3 pr-3 pd-1 pt-1">
+                          <div class="value-text">{{ postControlRisk.critical }}</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="d-flex flex-row align-items-center">
+                    <div class="w-40"><div class="value-text">High</div></div>
+                    <div class="w-60">
+                      <div class="d-flex justify-content-center align-items-center">
+                        <div class="dot-card dot-high"></div>
+                        <div class="dotted-line"></div>
+                        <div class="card-no-border-neutral-00 pl-3 pr-3 pd-1 pt-1">
+                          <div class="value-text">{{ postControlRisk.high }}</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="d-flex flex-row align-items-center">
+                    <div class="w-40"><div class="value-text">Medium</div></div>
+                    <div class="w-60">
+                      <div class="d-flex justify-content-center align-items-center">
+                        <div class="dot-card dot-medium"></div>
+                        <div class="dotted-line"></div>
+                        <div class="card-no-border-neutral-00 pl-3 pr-3 pd-1 pt-1">
+                          <div class="value-text">{{ postControlRisk.medium }}</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="d-flex flex-row align-items-center">
+                    <div class="w-40"><div class="value-text">Low</div></div>
+                    <div class="w-60">
+                      <div class="d-flex justify-content-center align-items-center">
+                        <div class="dot-card dot-low"></div>
+                        <div class="dotted-line"></div>
+                        <div class="card-no-border-neutral-00 pl-3 pr-3 pd-1 pt-1">
+                          <div class="value-text">{{ postControlRisk.low }}</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="container-fluid mt-2">
+  <div class="row gx-2 gy-2">
+    <div class="col-sm-3 col-md-3 col-lg-3 col-xl-3">
+      <div class="card-transparent h-100 p-3">
+        <div class="d-flex flex-column gap-2">
+          <div class="card-gradient-yellow fit-content d-flex align-items-center flex-row pt-1 pb-1 pl-3 pr-3 gap-2">
+            <div class="value-text pi pi-bolt"></div>
+            <div class="value-text">System Resilience</div>
+          </div>
+          <div class="value-text">Resilience Score</div>
+          <div class="d-flex flex-row align-items-center mt-2 mb-1">
+            <div class="main-count-text w-25">{{ resilience.value }}</div>
+            <div class="w-75">
+              <div class="flex-grow-1">
+                <p-progressBar 
+                  [value]="getProgressValue(resilience.value)" 
+                  [showValue]="false" 
+                  [style]="{ position: 'relative', height: '1.7vh', 'border-radius': '3rem' }" 
+                  tooltipStyleClass="custom-tooltip" 
+                  unit="" 
+                  ngClass="progress-res">
+                </p-progressBar>
+              </div>
+            </div>
+          </div>
+          <div class="line-h w-100"></div>
+          <div class="card-neutral-0-rounded-border d-flex fit-content align-items-center justify-content-center pt-1 pb-1 pl-3 pr-3">
+            <div class="value-text">Recommendation</div>
+          </div>
+          <div class="value-text multi-line-text-ellipsis">
+            {{ resilience.recommendation }}
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-3 col-md-3 col-lg-3 col-xl-3">
+      <div class="card-transparent h-100 p-3">
+        <div class="d-flex flex-column gap-2">
+          <div class="card-gradient-blue fit-content d-flex align-items-center flex-row pt-1 pb-1 pl-3 pr-3 gap-2">
+            <div class="value-text pi pi-wave-pulse"></div>
+            <div class="value-text">ARO</div>
+          </div>
+          <div class="value-text">Annual Rate Of Occurrence</div>
+          <div class="d-flex flex-row align-items-center mt-2 mb-1">
+            <div class="main-count-text w-25">{{ aro.value }}</div>
+            <div class="w-75">
+              <div class="flex-grow-1">
+                <p-progressBar 
+                  [value]="getProgressValue(aro.value)" 
+                  [showValue]="false" 
+                  [style]="{ position: 'relative', height: '1.7vh', 'border-radius': '3rem' }" 
+                  tooltipStyleClass="custom-tooltip" 
+                  unit="" 
+                  ngClass="progress-aro">
+                </p-progressBar>
+              </div>
+            </div>
+          </div>
+          <div class="line-h w-100"></div>
+          <div class="card-neutral-0-rounded-border d-flex fit-content align-items-center justify-content-center pt-1 pb-1 pl-3 pr-3">
+            <div class="value-text">Recommendation</div>
+          </div>
+          <div class="value-text multi-line-text-ellipsis">
+            {{ aro.recommendation }}
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-3 col-md-3 col-lg-3 col-xl-3">
+      <div class="card-transparent h-100 p-3">
+        <div class="d-flex flex-column gap-2">
+          <div class="card-gradient-green fit-content d-flex align-items-center flex-row pt-1 pb-1 pl-3 pr-3 gap-2">
+            <div class="value-text pi pi-wave-pulse"></div>
+            <div class="value-text">Return on Security Investment</div>
+          </div>
+          <div class="value-text">Average ROSI</div>
+          <div class="d-flex flex-row align-items-center mt-2 mb-1">
+            <div class="main-count-text w-25">{{ rosi.value }}</div>
+            <div class="w-75">
+              <div class="flex-grow-1">
+                <p-progressBar 
+                  [value]="getProgressValue(rosi.value)" 
+                  [showValue]="false" 
+                  [style]="{ position: 'relative', height: '1.7vh', 'border-radius': '3rem' }" 
+                  tooltipStyleClass="custom-tooltip" 
+                  unit="" 
+                  ngClass="progress-rosi">
+                </p-progressBar>
+              </div>
+            </div>
+          </div>
+          <div class="line-h w-100"></div>
+          <div class="card-neutral-0-rounded-border d-flex fit-content align-items-center justify-content-center pt-1 pb-1 pl-3 pr-3">
+            <div class="value-text">Recommendation</div>
+          </div>
+          <div class="value-text multi-line-text-ellipsis">
+            {{ rosi.recommendation }}
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-3 col-md-3 col-lg-3 col-xl-3">
+      <div class="card-transparent h-100 p-3">
+        <div class="d-flex flex-column gap-2">
+          <div class="card-gradient-red fit-content d-flex align-items-center flex-row pt-1 pb-1 pl-3 pr-3 gap-2">
+            <div class="value-text pi pi-exclamation-triangle"></div>
+            <div class="value-text">Breach Probability</div>
+          </div>
+          <div class="value-text">Cyber Breach Probability</div>
+          <div class="d-flex flex-row align-items-center mt-2 mb-1">
+            <div class="main-count-text w-25">{{ breachProbability.value }}</div>
+            <div class="w-75">
+              <div class="flex-grow-1">
+                <p-progressBar 
+                  [value]="getProgressValue(breachProbability.value)" 
+                  [showValue]="false" 
+                  [style]="{ position: 'relative', height: '1.7vh', 'border-radius': '3rem' }" 
+                  tooltipStyleClass="custom-tooltip" 
+                  unit="" 
+                  ngClass="progress-cbp">
+                </p-progressBar>
+              </div>
+            </div>
+          </div>
+          <div class="line-h w-100"></div>
+          <div class="card-neutral-0-rounded-border d-flex fit-content align-items-center justify-content-center pt-1 pb-1 pl-3 pr-3">
+            <div class="value-text">Recommendation</div>
+          </div>
+          <div class="value-text multi-line-text-ellipsis">
+            {{ breachProbability.recommendation }}
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-3 col-md-3 col-lg-3 col-xl-3">
+      <div class="card-transparent h-100 p-4">
+        <div class="d-flex flex-column gap-2">
+          <div class="heading-text">CSR (Cyber Security Saving ratio)</div>
+          <div class="main-count-text mt-2 mb-1">{{ csr.value }}</div>
+          <div class="line-h w-100"></div>
+          <div class="card-neutral-200-rounded-border d-flex fit-content align-items-center justify-content-center pt-1 pb-1 pl-3 pr-3">
+            <div class="value-text">Recommendation</div>
+          </div>
+          <div class="value-text multi-line-text-ellipsis">
+            {{ csr.recommendation }}
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-3 col-md-3 col-lg-3 col-xl-3">
+      <div class="card-transparent h-100 p-4">
+        <div class="d-flex flex-column gap-2">
+          <div class="heading-text">Total NPV (Net Present Value)</div>
+          <div class="main-count-text mt-2 mb-1">$ {{ npv.value | formatNumberShort }}</div>
+          <div class="line-h w-100"></div>
+          <div class="card-neutral-200-rounded-border d-flex fit-content align-items-center justify-content-center pt-1 pb-1 pl-3 pr-3">
+            <div class="value-text">Recommendation</div>
+          </div>
+          <div class="value-text multi-line-text-ellipsis">
+            {{ npv.recommendation }}
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-3 col-md-3 col-lg-3 col-xl-3">
+      <div class="card-transparent h-100 p-4">
+        <div class="d-flex flex-column gap-2">
+          <div class="heading-text">Total CPRE (Cyber Protection Service Exposure)</div>
+          <div class="main-count-text mt-2 mb-1">$ {{ cpre.value | formatNumberShort }}</div>
+          <div class="line-h w-100"></div>
+          <div class="card-neutral-200-rounded-border d-flex fit-content align-items-center justify-content-center pt-1 pb-1 pl-3 pr-3">
+            <div class="value-text">Recommendation</div>
+          </div>
+          <div class="value-text multi-line-text-ellipsis">
+            {{ cpre.recommendation }}
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-3 col-md-3 col-lg-3 col-xl-3">
+      <div class="card-transparent h-100 p-4">
+        <div class="d-flex flex-column gap-2">
+          <div class="heading-text">RAROC (Risk Adjusted Return on Capital)</div>
+          <div class="main-count-text mt-2 mb-1">{{ raroc.value }}</div>
+          <div class="line-h w-100"></div>
+          <div class="card-neutral-200-rounded-border d-flex fit-content align-items-center justify-content-center pt-1 pb-1 pl-3 pr-3">
+            <div class="value-text">Recommendation</div>
+          </div>
+          <div class="value-text multi-line-text-ellipsis">
+            {{ raroc.recommendation }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,345 @@
+<div class="tab-overflow">
+  <div class="d-flex ml-2">
+    <div class="large-text font-bold">Historical Statstics</div>
+  </div>
+  <div class="container-fluid">
+    <div class="row gx-2 gy-2">
+      <div class="col-md-2 col-lg-2 col-xl-2 col-sm-2">
+        <div class="d-flex flex-row align-items-start max-height-card">
+          <div class="flex-grow-1 gap-1">
+            <p-panelMenu [model]="tieredMenuItems"></p-panelMenu>
+          </div>
+        </div>
+        <button
+          class="mt-2 w-100"
+          [ngClass]="
+            currentView === 'dashboard'
+              ? 'ey-primary-button'
+              : 'ey-secondary-button'
+          "
+          (click)="toggleView()"
+          tabindex="0"
+          (keydown.enter)="toggleView()"
+        >
+          {{ currentView === "dashboard" ? "Scanner Results" : "Back" }}
+        </button>
+      </div>
+      <div class="col-md-10 col-lg-10 col-xl-10 col-sm-10">
+        <ng-container *ngIf="currentView === 'dashboard'">
+          <div class="row gx-0 gy-0 justify-content-center align-items-center">
+            <div class="col d-flex justify-content-center">
+              <div class="funnel-card cut-1 d-flex flex-column justify-content-center align-items-center text-center my-4" (click)="getTotalUploadedVulnList()"
+                (keydown.enter)="getTotalUploadedVulnList()">
+                <div class="fw-bold large-text">{{ totalVulnCount }}</div>
+                <div class="value-text font-neutral-300 fw-semibold mt-2 ">Total Vulnerabilities</div>
+              </div>
+            </div>
+            <div class="col d-flex justify-content-center">
+              <div class="funnel-card cut-2 d-flex flex-column justify-content-center align-items-center text-center my-4" (click)="getIndexedVulnList()"
+                (keydown.enter)="getIndexedVulnList()">
+                <div class="fw-bold large-text">{{ totalIndexedVulnCount }}</div>
+                <div class="value-text font-neutral-300 fw-semibold mt-2 ">Indexed Vulnerabilities</div>
+              </div>
+            </div>
+            <div class="col d-flex justify-content-center">
+              <div class="funnel-card cut-3 d-flex flex-column justify-content-center align-items-center text-center my-4" (click)="groupedVulnList()"
+                (keydown.enter)="groupedVulnList()">
+                <div class="fw-bold large-text">{{ groupedVulnCount }}</div>
+                <div class="value-text font-neutral-300 fw-semibold mt-2 ">Grouped Vulnerabilities</div>
+              </div>
+            </div>
+            <div class="col d-flex justify-content-center">
+              <div class="funnel-card cut-4 d-flex flex-column justify-content-center align-items-center text-center my-4" (click)="getAesList()"
+                (keydown.enter)="getAesList()">
+                <div class="fw-bold large-text">{{ aescount }}</div>
+                <div class="value-text font-neutral-300 fw-semibold mt-2">CPR Vulnerability</div>
+              </div>
+            </div>
+            <div class="col d-flex justify-content-center">
+              <div class="funnel-card-high-risk cut-5 d-flex flex-column justify-content-center align-items-center text-center text-white my-4" (click)="getPrioritizedAssetList()"
+                (keydown.enter)="getPrioritizedAssetList()">
+                <div class="fw-bold large-text">{{ prioritizedAssetCount }}</div>
+                <div class="value-text font-neutral-300 fw-semibold mt-2">High risk assets</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row gx-2">
+            <div class="col-md-7 col-lg-7 col-xl-7 col-sm-7">
+              <div class="row gx-2">
+                <div class="col-md-4 col-lg-4 col-sm-4">
+                  <div class="card-primary-no-border h-100 p-3">
+                    <div
+                      class=" d-flex value-text text-center align-items-center justify-content-center"
+                    >
+                      Vulnerability Discovery Score
+                    </div>
+                    <div
+                      class="position-relative d-flex justify-content-center align-items-center flex-grow-1 p-3"
+                    >
+                      <div
+                        echarts
+                        [options]="vulnguageOption"
+                        class="gauge"
+                      ></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-4 col-lg-4 col-sm-4">
+                  <div class="card-primary-no-border h-100 p-3">
+                    <div
+                      class="d-flex value-text text-center justify-content-center align-items-center"
+                    >
+                      Cytwin Score
+                    </div>
+                    <div
+                      class="position-relative d-flex justify-content-center align-items-center flex-grow-1 p-3"
+                    >
+                      <div
+                        echarts
+                        [options]="cytwinGuageOption"
+                        class="gauge"
+                      ></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-4 col-lg-4 col-sm-4">
+                  <div class="card-primary-no-border h-100 p-3">
+                  <div
+                    class="d-flex text-center value-text align-items-center justify-content-center"
+                  >
+                    Environment Score
+                  </div>
+                  <div
+                    class="position-relative d-flex flex-column justify-content-center align-items-center flex-grow-1 p-3"
+                  >
+                    <div
+                      echarts
+                      [options]="envguageOption"
+                      class="gauge"
+                    ></div>
+                  </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-5 col-lg-5 col-xl-5 col-sm-5">
+              <div class="card-transparent p-3 h-100 d-flex flex-column gap-2">
+                <div class="d-flex flex-row justify-content-between align-items-center">
+                  <div class="d-flex flex-row gap-1 align-items-center">
+                    <i class="fa-solid fa-gauge heading-text font-neutral-300"></i>
+                    <span class="heading-text">SLA Performance</span>
+                  </div>
+                  <div class="d-flex flex-column align-items-end">
+                    <span class="value-text">Total findings</span>
+                    <span class="heading-text">{{ totalFindings }}</span>
+                  </div>
+                </div>
+                <div class="row gx-2 p-1">
+                  <div class="col-md-4 col-lg-4">
+                    <div class="card-primary-no-border p-3 h-100 d-flex flex-column justify-content-center align-items-center">
+                      <i class="pi pi-times-circle p-2 font-red-300 border-none tag tag-failure mb-2"></i>
+                      <span class="value-text">Missed SLA</span>
+                      <span class="heading-text">{{ missedSlaData }}</span>
+                    </div>
+                  </div>
+                  <div class="col-md-4 col-lg-4">
+                    <div class="card-primary-no-border p-3 h-100 d-flex flex-column justify-content-center align-items-center">
+                      <i class="pi pi-check-circle p-2 font-green border-none tag tag-success mb-2"></i>
+                      <span class="value-text">Met SLA</span>
+                      <span class="heading-text">{{ metSlaData }}</span>
+                    </div>
+                  </div>
+                  <div class="col-md-4 col-lg-4">
+                    <div class="card-primary-no-border p-3 h-100 d-flex flex-column justify-content-center align-items-center">
+                      <i class="pi pi pi-exclamation-triangle p-2 border-none font-orange-400 tag tag-high mb-2"></i>
+                      <span class="value-text">Within SLA</span>
+                      <span class="heading-text">{{ findingUnderSla }}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row gx-2 mt-2">
+            <div class="col-md-4 col-lg-4 col-xl-4">
+              <div class="card-transparent p-3 gap-2 h-100">
+                <div class="heading-text">
+                  Scanner vulnerability by Severity
+                </div>
+
+                <div class="card-body">
+                  <div class="row gy-2">
+                    <div
+                      class="col-sm-12 col-md-12 col-lg-12 col-xl-12"
+                      *ngFor="let item of vulnBySeverity"
+                    >
+                      <p-progressBar
+                        [value]="getProgressForSeverity(item.Count)"
+                        [showValue]="false"
+                        [style]="{ position: 'relative', height: '0.5vh' }"
+                        [ngClass]="getSeverityBarClass(item.Severity)"
+                        unit=""
+                      >
+                      </p-progressBar>
+
+                      <div
+                        class="card-transparent-no-border p-2 d-flex justify-content-between align-items-center"
+                        role="button"
+                        (click)="getSeverityForVulnChart(item.Severity)"
+                        (keydown.enter)="
+                          getSeverityForVulnChart(item.Severity)
+                        "
+                      >
+                        <div class="heading-text">{{ item.Severity }}</div>
+
+                        <div class="value-text text-center">
+                          {{ item.Count }} vulnerabilities
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-8 col-lg-8 col-xl-8 col-sm-8">
+              <div class="card-primary p-3 h-100 d-flex flex-column justify-content-center">
+                <div class="heading-text text-center mb-3">
+                  Incident/Ticket
+                </div>
+                <div class="row gx-2 justify-content-center">
+                  <div class="col" *ngFor="let status of requestTicketStatusData">
+                    <div class="card-primary p-3 d-flex flex-column gap-1 w-100 rounded-3">
+                      <div class="heading-text mb-1 tag bg-neutral-50 p-2 fit-content rounded-3">
+                        <i 
+                          class="{{ getTicketIcon(status?.StatusName) }} " 
+                          [ngStyle]="{'color': getTicketColor(status?.StatusName)}">
+                        </i>
+                      </div>
+                      <div class="value-text">{{ status?.StatusName }}</div>
+                      <div class="large-text font-bold mb-1">{{ status?.Count }}</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </ng-container>
+
+        <ng-container *ngIf="currentView === 'alternate'">
+          <div class="container-fluid">
+            <div class="d-flex flex-row justify-content-between">
+              <div class="heading-text">
+                Current Scan Date:
+                <span class="pill bg-yellow value-text font-black">
+                  {{ scanDate | date: 'dd/MM/yyyy' }}
+                </span>
+              </div>
+              <div class="d-flex justify-content-end align-items-center">
+                <app-custom-button
+                  type="primary"
+                  label="Create Scan"
+                  (btnClick)="showPopupForScan()"
+                ></app-custom-button>
+              </div>
+            </div>
+            <div class="row gx-2">
+              <div class="col">
+                <div class="card-transparent h-100 p-3 d-flex flex-row gap-3">
+                  <div class="d-flex flex-column justify-content-between">
+                    <div class="heading-text">Total Vulnerabilities</div>
+                    <div class="d-flex flex-column gap-2">
+                      <span class="main-count-text">{{ totalVulnCount }}</span>
+                      <span class="sub-value-text">vulnerabilities</span>
+                    </div>
+                  </div>
+                  <div class="row gx-2">
+                    <div class="col" *ngFor="let vuln of originalVulnCount">
+                      <div
+                        class="card-transparent h-100 p-3 d-flex flex-column gap-2 min-width"
+                        [ngClass]="vuln.borderClass"
+                      >
+                        <span class="main-count-text">{{ vuln.value }}</span>
+                        <span class="sub-value-text">{{ vuln.label }}</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="row gx-2 mt-2">
+              <div class="heading-text">List of Scans</div>
+                <div class="row gx-2 gy-2">
+                  <div class="col-md-4 col-lg-4" *ngFor="let scan of scanList">
+                    <div class="card-transparent h-100 p-3">
+                    <div class="d-flex flex-column gap-1">
+                      <div class="d-flex flex-column gap-1">
+                        <div class="d-flex flex-row gap-1 align-items-center">
+                          <span class="pi pi-calendar heading-text font-neutral-300"></span>
+                          <span class="value-text w-60">{{ scan.ScanDate | date: 'dd/MM/yyyy' }}</span>
+                        </div>
+                        <!-- <span class="line-yellow"></span> -->
+                      </div>
+                      <div class="d-flex flex-row justify-content-between align-items-center">
+                        <span class="value-text w-40"><span class="pi pi-file value-text font-yellow mr-1"></span> File Name </span>
+                        <span class="value-text w-60">: {{ scan.Filename }}</span>
+                      </div>
+                      <div class="d-flex flex-row align-items-center">
+                        <span class="value-text w-40">Vulnerability Count :</span>
+                        <span class="value-text pill bg-red-400 fit-content pt-0 pb-0">{{ scan.VulnerabilityCount }}</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </ng-container>
+      </div>
+    </div>
+  </div>
+</div>
+
+<p-dialog
+  header="Run Scan"
+  [(visible)]="showScan"
+  [modal]="true"
+  [closable]="true"
+  [style]="{ width: '450px' }"
+>
+  <div class="container-fluid">
+    <div class="row mb-3">
+      <div class="col-md-12">
+        <label class="heading-text font-bold mb-2">Enter Subnets</label>
+        <input
+          pInputText
+          type="text"
+          placeholder="e.g., 10.0.0.0/24"
+        />
+      </div>
+    </div>
+    <div class="row mb-3">
+      <div class="col-md-12">
+        <label class="form-label fw-semibold mb-2">Upload Subnet File</label>
+        <div class="d-flex align-items-center gap-3">
+          <button
+            type="button"
+            class="ey-primary-button pointer d-flex flex-row align-items-center gap-2"
+          >
+            <i class="pi pi-plus-circle value-text font-black"></i>
+            <span class="value-text font-black">CSV</span>
+          </button>
+          <span class="text-muted small">No file chosen</span>
+        </div>
+      </div>
+    </div>
+    <div class="row mt-4">
+      <div class="col-12 d-flex justify-content-end gap-2">
+        <button class="ey-secondary-button">Cancel</button>
+        <button class="ey-primary-button">Run Scan</button>
+      </div>
+    </div>
+  </div>
+</p-dialog>

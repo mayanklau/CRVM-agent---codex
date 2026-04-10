@@ -1,0 +1,472 @@
+<div class="tab-overflow">
+  <div class="container-fluid">
+    <div class="row gx-2 gy-2">
+      <div class="col-md-12 col-xl-12 col-sm-12 col-lg-12">
+        <div class="d-flex flex-row justify-content-between">
+          <span class="large-text font-bold">
+            {{ isIpFiltered ? 'Cyber Risk Overview for IP: ' + ipAddress : 'Cyber Risk Overview (Global View)' }}
+          </span>
+          <div class="d-flex align-items-center">
+            <div
+              class="ey-search-container global-search"
+              [ngClass]="{ 'focused': isFocused, 'hovered': isHovered }"
+              (mouseenter)="isHovered = true"
+              (mouseleave)="isHovered = false"
+            >
+              <i class="pi pi-search ey-search-icon" (click)="onSearch()"></i>
+              <input
+                type="text"
+                [(ngModel)]="ipAddress"
+                (keyup.enter)="onSearch()"
+                (focus)="isFocused = true"
+                (blur)="isFocused = false"
+                placeholder="Enter IP Address"
+                class="ey-search-input"
+                style="padding-right: 1.8rem;"
+              />
+              <i
+              class="pi pi-times ey-clear-icon"
+              (click)="clearSearch()"
+              pTooltip="Clear and reset to global"
+              style="
+                cursor: pointer;
+                color: #aaa;
+              "
+              >
+              </i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="container-fluid mt-2">
+    <div class="row gx-2 gy-2">
+      <div class="col-lg-12 mb-2">
+          <div class="row gx-2 gy-2">
+            <div class="col-md-2-5">
+              <div class="card-border-left h-50 mb-2">
+                <div class="card-body">
+                  <div class="d-flex justify-content-between align-items-center">
+                    <span class="heading-text">
+                      {{ rosi.label }}
+                    </span>
+                    <i *ngIf="rosi.tooltip"
+                        pTooltip="{{ rosi.tooltip }}"
+                        class="pi pi-info-circle heading-text">
+                    </i>
+                  </div>
+                  <div class="value-text">{{rosi.full}}</div>
+                    <span class="main-count-text">
+                      {{ rosi.value}}
+                    </span>
+                  <div class="d-flex flex-row gap-2 align-items-stretch">
+                    <div
+                      class="d-flex flex-column"
+                      *ngIf="rosi.recommendation"
+                  
+                    >
+                      <div
+                        class="text-truncate multi-line-text-ellipsis lines-2 sub-value-text recommendation"
+                        [pTooltip]="rosi.recommendation"
+                      >
+                        {{
+                          getRecommendationTail(rosi.recommendation)
+                        }}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="card-border-left h-50 mb-2">
+                <div class="card-body">
+                  <div class="d-flex justify-content-between align-items-center">
+                    <span class="heading-text">{{ roiIndex.label }}</span>
+                    <i
+                    *ngIf="roiIndex.tooltip"
+                    pTooltip="{{ roiIndex.tooltip }}"
+                    class="pi pi-info-circle heading-text"
+                    >
+                    </i>
+                  </div>
+                  <div class="value-text">{{roiIndex.full}}</div>
+                  <div class="main-count-text ">{{ roiIndex.value | number:'1.2-2' }}</div>
+                  <div class="d-flex flex-row gap-2 align-items-stretch">
+                    <div class="d-flex flex-column" *ngIf="roiIndex.recommendation">
+                      <div
+                        class="text-truncate multi-line-text-ellipsis lines-2 sub-value-text recommendation"
+                        [pTooltip]="roiIndex.recommendation"
+                      >
+                        {{ getRecommendationTail(roiIndex.recommendation) }}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-2-5">
+              <div class="card-border-left mb-2 h-50">
+                <div class="card-body">
+                  <div class="d-flex justify-content-between align-items-center">
+                    <span class="heading-text">
+                      {{ raRosi.label }}
+                    </span>
+                    <i 
+                      *ngIf="raRosi.tooltip"
+                      pTooltip="{{ raRosi.tooltip }}"
+                      class="pi pi-info-circle heading-text"
+                      >
+                    </i>
+                  </div>
+                  <div class="value-text">{{raRosi.full}}</div>
+                    <span class="main-count-text">
+                      {{ raRosi.value  }}
+                    </span>
+                  <div class="d-flex flex-row gap-2 align-items-stretch">
+                    <div
+                      class="d-flex flex-column"
+                      *ngIf="raRosi.recommendation"
+                  
+                    >
+                      <div
+                        class="text-truncate multi-line-text-ellipsis lines-2 sub-value-text recommendation"
+                        [pTooltip]="raRosi.recommendation"
+                      >
+                        {{
+                          getRecommendationTail(raRosi.recommendation)
+                        }}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="card-border-left mb-2 h-50">
+                <div class="card-body">
+                  <div class="d-flex justify-content-between align-items-center">
+                    <span class="heading-text">{{ raroc.label }}</span>
+                    <i
+                    *ngIf="raroc.tooltip"
+                    pTooltip="{{ raroc.tooltip }}"
+                    class="pi pi-info-circle heading-text"
+                    >
+                    </i>
+                  </div>
+                  <div class="value-text">{{raroc.full}}</div>
+                  <div class="main-count-text ">{{ raroc.value}}</div>
+                  <div class="d-flex flex-row gap-2 align-items-stretch">
+                    <div class="d-flex flex-column" *ngIf="raroc.recommendation">
+                      <div
+                        class="text-truncate multi-line-text-ellipsis lines-2 sub-value-text recommendation"
+                        [pTooltip]="raroc.recommendation"
+                      >
+                        {{ getRecommendationTail(raroc.recommendation) }}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-2-5">
+              <div class="card-border-left mb-2 h-50">
+                <div class="card-body">
+                  <div class="d-flex justify-content-between align-items-center">
+                    <span class="heading-text">
+                      {{ cyRaroc.label }}
+                    </span>
+                    <i *ngIf="cyRaroc.tooltip"
+                        pTooltip="{{ cyRaroc.tooltip }}"
+                        class="pi pi-info-circle heading-text">
+                    </i>
+                  </div>
+                  <div class="value-text">{{cyRaroc.full}}</div>
+                    <span class="main-count-text">
+                      {{ cyRaroc.value }}
+                    </span>
+                  <div class="d-flex flex-row gap-2 align-items-stretch">
+                    <div
+                      class="d-flex flex-column"
+                      *ngIf="cyRaroc.recommendation"
+                  
+                    >
+                      <div
+                        class="text-truncate multi-line-text-ellipsis lines-2 sub-value-text recommendation"
+                        [pTooltip]="cyRaroc.recommendation"
+                      >
+                        {{
+                          getRecommendationTail(cyRaroc.recommendation)
+                        }}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="card-border-left mb-2 h-50">
+                <div class="card-body">
+                  <div class="d-flex justify-content-between align-items-center">
+                    <span class="heading-text">{{ scoi.label }}</span>
+                    <i
+                    *ngIf="scoi.tooltip"
+                    pTooltip="{{ scoi.tooltip }}"
+                    class="pi pi-info-circle heading-text"
+                    >
+                    </i>
+                  </div>
+                  <div class="value-text">{{scoi.full}}</div>
+                  <div class="main-count-text ">{{ scoi.value }}</div>
+                  <div class="d-flex flex-row gap-2 align-items-stretch">
+                    <div class="d-flex flex-column" *ngIf="scoi.recommendation">
+                      <div
+                        class="text-truncate multi-line-text-ellipsis lines-2 sub-value-text recommendation"
+                        [pTooltip]="scoi.recommendation"
+                      >
+                        {{ getRecommendationTail(scoi.recommendation) }}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-2-5">
+              <div class="card-border-left mb-2 h-50">
+                <div class="card-body">
+                  <div class="d-flex justify-content-between align-items-center">
+                    <span class="heading-text">
+                      {{ valRiskBefore.label }}
+                    </span>
+                    <i 
+                      *ngIf="valRiskBefore.tooltip"
+                      pTooltip="{{ valRiskBefore.tooltip }}"
+                      class="pi pi-info-circle heading-text"
+                      >
+                    </i>
+                  </div>
+                  <div class="value-text">{{valRiskBefore.full}}</div>
+                    <span class="main-count-text">
+                      {{ valRiskBefore.value }}
+                    </span>
+                  <div class="d-flex flex-row gap-2 align-items-stretch">
+                    <div
+                      class="d-flex flex-column"
+                      *ngIf="valRiskBefore.recommendation"
+                  
+                    >
+                      <div
+                        class="text-truncate multi-line-text-ellipsis lines-2 sub-value-text recommendation"
+                        [pTooltip]="valRiskBefore.recommendation"
+                      >
+                        {{
+                          getRecommendationTail(valRiskBefore.recommendation)
+                        }}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="card-border-left mb-2 h-50">
+                <div class="card-body">
+                  <div class="d-flex justify-content-between align-items-center">
+                    <span class="heading-text">{{ valRiskAfter.label }}</span>
+                    <i
+                    *ngIf="valRiskAfter.tooltip"
+                    pTooltip="{{ valRiskAfter.tooltip }}"
+                    class="pi pi-info-circle heading-text"
+                    >
+                    </i>
+                  </div>
+                  <div class="value-text">{{valRiskAfter.full}}</div>
+                  <div class="main-count-text ">{{ valRiskAfter.value}}</div>
+                  <div class="d-flex flex-row gap-2 align-items-stretch">
+                    <div class="d-flex flex-column" *ngIf="valRiskAfter.recommendation">
+                      <div
+                        class="text-truncate multi-line-text-ellipsis lines-2 sub-value-text recommendation"
+                        [pTooltip]="valRiskAfter.recommendation"
+                      >
+                        {{ getRecommendationTail(valRiskAfter.recommendation) }}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-2-5">
+              <div class="card-border-left mb-2 h-50">
+                <div class="card-body">
+                  <div class="d-flex justify-content-between align-items-center">
+                    <span class="heading-text">
+                      {{ weightedRisk.label }}
+                    </span>
+                    <i *ngIf="weightedRisk.tooltip"
+                        pTooltip="{{ weightedRisk.tooltip }}"
+                        class="pi pi-info-circle heading-text">
+                    </i>
+                  </div>
+                  <div class="value-text">{{weightedRisk.full}}</div>
+                    <span class="main-count-text">
+                      {{ weightedRisk.value }}
+                    </span>
+                  <div class="d-flex flex-row gap-2 align-items-stretch">
+                    <div
+                      class="d-flex flex-column"
+                      *ngIf="weightedRisk.recommendation"
+                  
+                    >
+                      <div
+                        class="text-truncate multi-line-text-ellipsis lines-2 sub-value-text recommendation"
+                        [pTooltip]="weightedRisk.recommendation"
+                      >
+                        {{
+                          getRecommendationTail(weightedRisk.recommendation)
+                        }}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="card-border-left mb-2 h-50">
+                <div class="card-body">
+                  <div class="d-flex justify-content-between align-items-center">
+                    <span class="heading-text">{{ savingRatio.label }}</span>
+                    <i
+                    *ngIf="savingRatio.tooltip"
+                    pTooltip="{{ savingRatio.tooltip }}"
+                    class="pi pi-info-circle heading-text"
+                    >
+                    </i>
+                  </div>
+                  <div class="value-text">{{savingRatio.full}}</div>
+                  <div class="main-count-text ">{{ savingRatio.value}}</div>
+                  <div class="d-flex flex-row gap-2 align-items-stretch">
+                    <div class="d-flex flex-column" *ngIf="savingRatio.recommendation">
+                      <div
+                        class="text-truncate multi-line-text-ellipsis lines-2 sub-value-text recommendation"
+                        [pTooltip]="savingRatio.recommendation"
+                      >
+                        {{ getRecommendationTail(savingRatio.recommendation) }}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+      </div>
+    </div>
+  </div>
+  <div class="container-fluid mt-2">
+    <div class="row gx-2 gy-2">
+      <div class="col-lg-7">
+        <div class="row gx-2 gy-2">
+          <div class="col-lg-4 d-flex flex-column gap-1">
+            <div class="card-border-left mb-1 h-50">
+              <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                  <span class="heading-text">{{ riskScore.label }}</span>
+                  <i
+                  *ngIf="riskScore.tooltip"
+                  pTooltip="{{ riskScore.tooltip }}"
+                  class="pi pi-info-circle heading-text"
+                  >
+                  </i>
+                </div>
+                <div class="main-count-text ">{{ riskScore.value  }}</div>
+                <div class="d-flex flex-row gap-2 align-items-stretch">
+                  <div class="d-flex flex-column" *ngIf="riskScore.recommendation">
+                    <div
+                      class="text-truncate multi-line-text-ellipsis lines-2 sub-value-text recommendation"
+                      [pTooltip]="riskScore.recommendation"
+                    >
+                      {{ getRecommendationTail(riskScore.recommendation) }}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card-border-left mb-1 h-50">
+              <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                  <span class="heading-text">{{ sie.label }}</span>
+                  <i
+                  *ngIf="sie.tooltip"
+                  pTooltip="{{ sie.tooltip }}"
+                  class="pi pi-info-circle heading-text"
+                  >
+                  </i>
+                </div>
+                <div class="value-text">{{sie.full}}</div>
+                <div class="main-count-text ">{{ sie.value | number:'1.2-2' }}</div>
+                <div class="d-flex flex-row gap-2 align-items-stretch">
+                  <div class="d-flex flex-column" *ngIf="sie.recommendation">
+                    <div
+                      class="text-truncate multi-line-text-ellipsis lines-2 sub-value-text recommendation"
+                      [pTooltip]="sie.recommendation"
+                    >
+                      {{ getRecommendationTail(sie.recommendation) }}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card-border-left h-50">
+              <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                  <span class="heading-text">{{ resilience.label }}</span>
+                  <i
+                  *ngIf="resilience.tooltip"
+                  pTooltip="{{ resilience.tooltip }}"
+                  class="pi pi-info-circle heading-text"
+                  >
+                  </i>
+                </div>
+                <div class="main-count-text ">{{ resilience.value | number:'1.2-2' }}</div>
+                <div class="d-flex flex-row gap-2 align-items-stretch">
+                  <div class="d-flex flex-column" *ngIf="resilience.recommendation">
+                    <div
+                      class="text-truncate multi-line-text-ellipsis lines-2 sub-value-text recommendation"
+                      [pTooltip]="resilience.recommendation"
+                    >
+                      {{ getRecommendationTail(resilience.recommendation) }}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-8">
+            <div class="card-primary h-100">
+              <span class="heading-text mb-2">SIE Over Time</span>
+              <div
+                class="card-body d-flex align-items-center"
+              >
+                <p-chart
+                  type="line"
+                  [data]="sieOverTimeData"
+                  [options]="sieOverTimeOptions"
+                  style="width: 100%;"
+                  height="36vh"
+                >
+                </p-chart>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <div class="card-primary h-100">
+          <span class="heading-text mb-2">Resilience by Category</span>
+          <div
+            class="card-body d-flex flex-row justify-content-between align-items-center"
+          >
+            <p-chart
+              type="bar"
+              [data]="resilienceByCategoryData"
+              [options]="resilienceByCategoryOptions"
+              style="width: 100%;"
+              height="36vh"
+            >
+            </p-chart>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

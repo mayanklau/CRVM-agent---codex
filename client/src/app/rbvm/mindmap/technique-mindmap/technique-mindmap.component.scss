@@ -1,0 +1,30 @@
+.node circle {
+    fill: #fff;
+    stroke: steelblue;
+    stroke-width: 3px;
+  }
+  
+  .node text {
+    font-size: 16px; /* Increase text size */
+    fill: white; /* Set text color to white */
+    text-anchor: middle; /* Align text in the center */
+  }
+  
+  .link {
+    fill: none;
+    stroke: #ccc;
+    stroke-width: 2px;
+  }
+  
+  .grid line {
+    stroke: lightgrey;
+    stroke-opacity: 0.7;
+    shape-rendering: crispEdges;
+  }
+  
+  /* Mindmap2Component CSS */
+.arrow {
+  fill: #333; /* Arrow color */
+  cursor: pointer;
+  user-select: none; /* Prevent text selection */
+}

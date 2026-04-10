@@ -1,0 +1,15 @@
+
+.tab-section-container {
+  position: relative;
+}
+
+.right-action-btn {
+  position: absolute;
+  top: 0.25rem;  
+  right: 5.25rem;   
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+ 

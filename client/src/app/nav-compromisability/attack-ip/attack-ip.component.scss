@@ -1,0 +1,191 @@
+.code-snippet {
+  color: var(--green-100);
+  font-family: monospace;
+  font-size: 0.5rem;
+  padding: 0.5vh;
+  border-radius: 0.5vh;
+  overflow-x: auto;
+  max-height: 30vh;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  margin-top: 0.5vh;
+  margin-bottom: 0;
+}
+
+.ey-search-container {
+  border-radius: 0.3rem;
+  background-color: var(--neutral-00);
+  border: 1px solid var(--neutral-200);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  padding: 0.3rem;
+
+  &.hovered {
+    border-color: var(--neutral-100);
+    background-color: var(--neutral-25);
+
+    .ey-search-icon {
+      color: var(--text-color);
+      font-size: var(--text-md1);
+    }
+
+    .ey-search-input::placeholder {
+      color: var(--text-color);
+    }
+  }
+}
+
+.ey-search-input {
+  background: transparent;
+  border: none;
+  color: var(--text-color);
+  font-size: var(--text-md1);
+  outline: none;
+
+  &::placeholder {
+    color: var(--text-color);
+    opacity: 0.7;
+    transition: color 0.25s ease;
+  }
+}
+
+.parent-container {
+  width: 100%;
+  height: 20vh;
+  overflow: hidden;
+  position: relative;
+  background-color: var(--overlay-content-bg);
+}
+
+#graph-container {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  background-color: var(--dcontent);
+}
+
+.card-transparent {
+  background-color: var(--overlay-content-bg);
+  padding: 1vh;
+  border-radius: 0.6vh;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+
+  .card-body {
+    padding: 1vh;
+  }
+}
+
+.card-neutral-25 {
+  background-color: var(--neutral-25);
+  padding: 1vh;
+  border-radius: 0.6vh;
+  border: 0.2vh solid var(--neutral-100);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+
+  .card-body {
+    padding: 1vh;
+  }
+}
+
+.card-neutral-00 {
+  background-color: var(--neutral-00);
+  padding: 1vh;
+  border-radius: 0.6vh;
+  border: 0.2vh solid var(--neutral-25);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+
+  .card-body {
+    padding: 1vh;
+  }
+}
+
+.card-neutral-50 {
+  background-color: var(--neutral-50);
+  padding: 1vh;
+  border-radius: 0.6vh;
+  border: 0.2vh solid var(--neutral-100);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+
+  .card-body {
+    padding: 1vh;
+  }
+}
+
+.card-dark {
+  background-color: var(--dcontent);
+  padding: 1vh;
+  border-radius: 0.6vh;
+  border: 0.2vh solid var(--neutral-25);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+
+  .card-body {
+    padding: 1vh;
+  }
+}
+
+.sub-card-neutral-00 {
+    border-radius: 0.6vh;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    padding: 0.5vh;
+    background-color: var(--neutral-00);
+    border: 0.2vh solid var(--neutral-100);
+  
+    .card-body {
+      padding: 1vh;
+    }    
+}
+
+.ip-card {
+  background-color: var(--blue-800);
+  padding: 1vh;
+  border-radius: 0.6vh;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+
+  .card-body {
+    padding: 1vh;
+  }
+}
+
+.exploitable-card {
+  background-color: black;
+}
+
+.max-height-card{
+    max-height: 38vh;
+    overflow-y: auto;
+    scrollbar-width: thin;
+}
+
+.card-neutral-00-border-none {
+  border-radius: 0.6vh;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  padding: 1vh;
+  background-color: var(--neutral-00);
+
+  .card-body {
+    padding: 1vh;
+  }
+}
+
+.attack{
+  background-color: var(--red-400);
+  border-radius: 50%;
+  width: 0.3rem;
+  height: 0.3rem;
+}
+
+.defend{
+  background-color: var(--green-400);
+  border-radius: 50%;
+  width: 0.3rem;
+  height: 0.3rem;
+}
+
+.max-height-attack{
+  max-height: 17vh;
+  scrollbar-width: thin;
+  overflow-y: auto;
+} 

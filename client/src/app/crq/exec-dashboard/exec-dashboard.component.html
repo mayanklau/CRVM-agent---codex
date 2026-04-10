@@ -1,0 +1,1186 @@
+<div class="container-fluid">
+  <div class="d-flex flex-row justify-content-between">
+    <div class="large-text font-bold">CyVaR Trends</div>
+    <button
+      pButton
+      type="button"
+      [label]="showAssumptions ? 'Hide Considerations' : 'View Considerations'"
+      class="ey-primary-button"
+      (click)="toggleAssumptions()"
+    ></button>
+  </div>
+  <div *ngIf="showAssumptions" class="mt-3 card-primary p-3">
+    <div class="heading-text font-secondary font-bold mb-2">
+      Considerations Made
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+      <span
+        *ngFor="let item of assumptions"
+        class="pill bg-neutral-50 heading-text"
+      >
+        {{ item.FieldName }}: {{ item.FieldValue }}
+      </span>
+    </div>
+  </div>
+</div>
+
+<!-- <div class="container-fluid mt-2">
+  <div class="row gx-2 mt-2">
+    <div class="col-md-3 col-lg-3">
+      <div
+        class="card-primary position-relative h-100 p-3 d-flex flex-column"
+      >
+        <div
+          class="border-right position-absolute top-50 translate-middle-y end-0 border-blue-500 h-40"
+        ></div>
+        <span class="value-text font-secondary h-70"
+          >Total Cyber Value At Risk ( CyVaR )</span
+        >
+        <span class="main-count-text h-30">$18.5M</span>
+      </div>
+    </div>
+    <div class="col-md-3 col-lg-3">
+      <div
+        class="card-primary position-relative h-100 p-3 d-flex flex-column"
+      >
+        <div
+          class="border-right position-absolute top-50 translate-middle-y end-0 border-purple-500 h-40"
+        ></div>
+        <span class="value-text font-secondary h-70"
+          >Annual Loss Expectancy ( ALE )</span
+        >
+        <span class="main-count-text h-30">$8.88M</span>
+      </div>
+    </div>
+    <div class="col-md-3 col-lg-3">
+      <div
+        class="card-primary position-relative h-100 p-3 d-flex flex-column"
+      >
+        <div
+          class="border-right position-absolute top-50 translate-middle-y end-0 border-orange-500 h-40"
+        ></div>
+        <span class="value-text font-secondary h-70"
+          >Return On Security Investment ( ROSI )</span
+        >
+        <span class="main-count-text h-30">201.3%</span>
+      </div>
+    </div>
+    <div class="col-md-3 col-lg-3">
+      <div
+        class="card-primary h-100 position-relative p-3 d-flex flex-column"
+      >
+        <div
+          class="border-right position-absolute top-50 translate-middle-y end-0 border-maroon-500 h-40"
+        ></div>
+        <span class="value-text font-secondary h-70"
+          >Annual Rate Of Occurance</span
+        >
+        <span class="main-count-text h-30">3</span>
+      </div>
+    </div>
+  </div>
+  <div class="row gx-2 mt-2">
+    <div class="col-md-6 col-lg-6 col-xl-6 col-sm-6">
+      <div
+        class="card-transparent p-3 h-100 d-flex flex-column justify-content-between"
+      >
+        <div class="d-flex flex-column justify-content-between">
+          <div class="position-relative mt-2">
+            <div echarts [options]="cyvarBefore" class="chart"></div>
+            <button
+              pButton
+              type="button"
+              icon="pi pi-external-link"
+              class="ey-tertiary-button position-absolute top-0 end-0 mt-1 me-1"
+              (click)="
+                openMaximizedEChart('CyVaR Before Controls', cyvarBefore)
+              "
+              title="Maximize Chart"
+            ></button>
+          </div>
+        </div>
+        <div class="d-flex flex-column gap-2 mt-2">
+          <div class="card-neutral-50-no-border fit-content">
+            <span class="value-text"
+              >Cyber Value at Risk (CyVaR) against Risk Appetite - Before
+              Controls</span
+            >
+          </div>
+          <div class="sub-value-text">
+            The Loss Exceedance Curve (LEC) represents CyVaR before controls are
+            applied. It shows the probability that cyber losses will equal or
+            exceed different amounts.
+          </div>
+          <div class="line-neutral-25"></div>
+          <div
+            class="font-blue font-bold value-text pointer"
+            (click)="openTakeaways('CyVaR Before', cyVarbefore)"
+          >
+            View Key Takeaways >>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-6 col-xl-6 col-sm-6">
+      <div
+        class="card-transparent p-3 h-100 d-flex flex-column justify-content-between"
+      >
+        <div class="d-flex flex-column justify-content-between">
+          <div class="position-relative mt-2">
+            <div echarts [options]="cyvarAfter" class="chart"></div>
+            <button
+              pButton
+              type="button"
+              icon="pi pi-external-link"
+              class="ey-tertiary-button position-absolute top-0 end-0 mt-1 me-1"
+              (click)="openMaximizedEChart('CyVaR After Controls', cyvarAfter)"
+              title="Maximize Chart"
+            ></button>
+          </div>
+        </div>
+        <div class="d-flex flex-column gap-2 mt-2">
+          <div class="card-neutral-50-no-border fit-content">
+            <span class="value-text"
+              >Cyber Value at Risk (CyVaR) against Risk Appetite - After
+              Controls</span
+            >
+          </div>
+          <div class="sub-value-text">
+            The Loss Exceedance Curve (LEC) represents CyVaR after controls are
+            applied. The curve shows the probability that cyber losses will
+            equal or exceed different amounts.
+          </div>
+          <div class="line-neutral-25"></div>
+          <div
+            class="font-blue font-bold value-text pointer"
+            (click)="openTakeaways('CyVaR After', cyVarafter)"
+          >
+            View Key Takeaways >>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row gx-2 mt-2">
+    <div class="col-md-6 col-lg-6">
+      <div
+        class="card-transparent p-3 h-100 d-flex flex-column justify-content-between"
+      >
+        <div class="position-relative mt-2">
+          <div echarts [options]="rosiOptions" class="chart"></div>
+          <button
+            pButton
+            type="button"
+            icon="pi pi-external-link"
+            class="ey-tertiary-button position-absolute top-0 end-0 mt-1 me-1"
+            (click)="
+              openMaximizedEChart('Return on Security Investments', rosiOptions)
+            "
+            title="Maximize Chart"
+          ></button>
+        </div>
+        <div class="d-flex flex-column gap-2 mt-2">
+          <div class="card-neutral-50-no-border fit-content">
+            <span class="value-text">Return on Security Investments</span>
+          </div>
+          <div class="sub-value-text">
+            ROSI is the classic formula for evaluating the financial
+            effectiveness of cybersecurity investments. It calculates the
+            savings achieved through risk reduction and compares them to the
+            cost of implementing security controls.
+          </div>
+          <div class="line-neutral-25"></div>
+          <div
+            class="font-blue font-bold value-text pointer"
+            (click)="
+              openTakeaways('Return on Security Investments', rosiKeyTakeaway)
+            "
+          >
+            View Key Takeaways >>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-6">
+      <div
+        class="card-transparent p-3 h-100 d-flex flex-column justify-content-between"
+      >
+        <div
+          class="d-flex flex-column justify-content-between align-items-stretch"
+        >
+          <div class="position-relative mt-2">
+            <div echarts [options]="aleComparisonData" class="chart"></div>
+            <button
+              pButton
+              type="button"
+              icon="pi pi-external-link"
+              class="ey-tertiary-button position-absolute top-0 end-0 mt-1 me-1"
+              (click)="
+                openMaximizedEChart(
+                  'ALE vs Risk Appetite and Economic Capital',
+                  aleComparisonData
+                )
+              "
+              title="Maximize Chart"
+            ></button>
+          </div>
+        </div>
+
+        <div class="d-flex flex-column gap-2">
+          <div class="card-neutral-50-no-border fit-content">
+            <span class="value-text"
+              >ALE vs Risk Appetite and Economic Capital</span
+            >
+          </div>
+          <div class="sub-value-text">
+            These metrics help organizations quantify risks, decide which
+            threats to mitigate versus accept, and ensure sufficient capital
+            buffers for financial resilience against cyberattacks.
+          </div>
+          <div class="line-neutral-25"></div>
+          <div
+            class="font-blue font-bold value-text pointer"
+            (click)="
+              openTakeaways(
+                'ALE vs Risk Appetite and Economic Capital',
+                aleComparisonTakeaways
+              )
+            "
+          >
+            View Key Takeaways >>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row gx-2 mt-2">
+    <div class="col-md-6 col-lg-6">
+      <div
+        class="card-transparent p-3 h-100 d-flex flex-column justify-content-between"
+      >
+        <div class="position-relative mt-2">
+          <div echarts [options]="aleData" class="chart"></div>
+          <button
+            pButton
+            type="button"
+            icon="pi pi-external-link"
+            class="ey-tertiary-button position-absolute top-0 end-0 mt-1 me-1"
+            (click)="
+              openMaximizedEChart('Annual Loss Expectancy ( ALE )', aleData)
+            "
+            title="Maximize Chart"
+          ></button>
+        </div>
+        <div class="d-flex flex-column gap-2 mt-2">
+          <div class="card-neutral-50-no-border fit-content">
+            <span class="value-text">Annual Loss Expectancy ( ALE )</span>
+          </div>
+          <div class="sub-value-text">
+            ALE estimates the expected yearly financial loss from a specific
+            type of cyber incident. It multiplies the Single Loss Expectancy
+            (SLE), which is the estimated cost of one breach, by the Annual Rate
+            of Occurrence (ARO), the likelihood of that breach happening in a
+            year.
+          </div>
+          <div class="line-neutral-25"></div>
+          <div
+            class="font-blue font-bold value-text pointer"
+            (click)="
+              openTakeaways('Annual Loss Expectancy ( ALE )', aleTakeaways)
+            "
+          >
+            View Key Takeaways >>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-6">
+      <div
+        class="card-transparent p-3 h-100 d-flex flex-column justify-content-between"
+      >
+        <div class="position-relative">
+          <div echarts [options]="cyberRiskOptions" class="chart"></div>
+          <button
+            pButton
+            type="button"
+            icon="pi pi-external-link"
+            class="ey-tertiary-button position-absolute top-0 end-0 mt-1 me-1"
+            (click)="
+              openMaximizedEChart(
+                'Cyber Risk Posture - Before and After Security Controls',
+                cyberRiskOptions
+              )
+            "
+            title="Maximize Chart"
+          ></button>
+        </div>
+
+        <div class="d-flex flex-column gap-2 mt-2">
+          <div class="card-neutral-50-no-border fit-content">
+            <span class="value-text"
+              >Cyber Risk Posture - Before and After Security Controls
+            </span>
+          </div>
+          <div class="sub-value-text">
+            The Risk Score/QRS, Reduced Risk Score, and Resistance Strength
+            chart illustrates the reduction in inherent risk achieved through
+            security controls.
+          </div>
+          <div class="line-neutral-25"></div>
+          <div
+            class="font-blue font-bold value-text pointer"
+            (click)="
+              openTakeaways(
+                'Cyber Risk Posture - Before and After Security Controls',
+                cyberRiskPosture
+              )
+            "
+          >
+            View Key Takeaways >>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> -->
+
+<div class="container-fluid">
+  <div class="row gx-4 mt-2">
+    <div class="col-md-3 col-lg-3">
+      <div class="card-primary h-100 p-3">
+        <div class="d-flex flex-row justify-content-between align-items-start">
+          <div class="d-flex flex-column gap-3 mt-3">
+            <span class="main-count-text">$18.15M</span>
+            <div class="d-flex flex-column">
+              <span class="value-text"
+                >Total Cyber Value at Risk ( CyVaR )</span
+              >
+              <span class="value-text font-neutral-500"
+                >Max potential loss before controls</span
+              >
+            </div>
+          </div>
+          <div
+            class="d-flex align-items-center justify-content-center card-icon border-purple-700 bg-purple-900"
+          >
+            <i class="pi pi-dollar large-text font-purple-400 font-bold"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3 col-lg-3">
+      <div class="card-primary h-100 p-3">
+        <div class="d-flex flex-row justify-content-between align-items-start">
+          <div class="d-flex flex-column gap-3 mt-3">
+            <span class="main-count-text">$8.88M</span>
+            <div class="d-flex flex-column">
+              <span class="value-text">Annual Loss Expectancy ( ALE )</span>
+              <span class="value-text font-neutral-500"
+                >Maximum potential annual loss</span
+              >
+            </div>
+          </div>
+          <div
+            class="d-flex align-items-center justify-content-center card-icon border-blue-700 bg-blue-900"
+          >
+            <i class="pi pi-shield large-text font-blue-400 font-bold"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3 col-lg-3">
+      <div class="card-primary h-100 p-3">
+        <div class="d-flex flex-row justify-content-between align-items-start">
+          <div class="d-flex flex-column gap-3 mt-3">
+            <span class="main-count-text">3</span>
+            <div class="d-flex flex-column">
+              <span class="value-text">Annual Rate Of Occurance ( ARO )</span>
+              <span class="value-text font-neutral-500"
+                >Expected incidents per year</span
+              >
+            </div>
+          </div>
+          <div
+            class="d-flex align-items-center justify-content-center card-icon border-orange-700 bg-orange-900"
+          >
+            <i class="pi pi-chart-bar large-text font-orange-400 font-bold"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3 col-lg-3">
+      <div class="card-primary card-gradient border-green-500 h-100 p-3">
+        <div class="d-flex flex-row justify-content-between align-items-start">
+          <div class="d-flex flex-column gap-3 mt-3">
+            <span class="main-count-text">201.3%</span>
+            <div class="d-flex flex-column">
+              <span class="value-text"
+                >Return on Security Investment ( ROSI )</span
+              >
+              <span class="value-text font-neutral-500"
+                >Security investment efficiency</span
+              >
+            </div>
+          </div>
+          <div
+            class="d-flex align-items-center justify-content-center card-icon border-green-50 bg-green-300"
+          >
+            <img
+              src="assets/icons/trend-up-svgrepo-com.svg"
+              class="icon-svg-small"
+              alt="trend-up-icon"
+              aria-hidden="true"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="container-fluid mt-2">
+    <div class="card-transparent p-3">
+      <span class="heading-text mb-2">Risk Calculation Flow</span>
+      <div class="row gx-2 align-items-center">
+        <div class="col">
+          <div class="card-primary h-100 d-flex flex-column justify-content-between align-items-center p-3">
+            <span class="heading-text">
+              SLE
+            </span>
+            <span class="heading-text font-neutral-500">
+              Cost per Incident
+            </span>
+          </div>
+        </div>
+        <div class="col-auto">
+          <i class="fa fa-solid fa-caret-right heading-text font-yellow"></i>
+        </div>
+        <div class="col">
+          <div class="card-primary h-100 d-flex flex-column justify-content-between align-items-center p-3">
+            <span class="heading-text">
+              ARO
+            </span>
+            <span class="heading-text font-neutral-500">
+              Incidents/year
+            </span>
+          </div>
+        </div>
+        <div class="col-auto">
+          <i class="fa fa-solid fa-caret-right heading-text font-yellow"></i>
+        </div>
+        <div class="col">
+          <div class="card-primary h-100 d-flex flex-column justify-content-between align-items-center p-3">
+            <span class="heading-text">
+              ALE
+            </span>
+            <span class="heading-text font-neutral-500">
+              Annual loss
+            </span>
+          </div>
+        </div>
+        <div class="col-auto">
+          <i class="fa fa-solid fa-caret-right heading-text font-yellow"></i>
+        </div>
+        <div class="col">
+          <div class="card-primary h-100 d-flex flex-column justify-content-between align-items-center p-3">
+            <span class="heading-text">
+              Total Org Risk
+            </span>
+            <span class="heading-text font-neutral-500">
+              Aggregated
+            </span>
+          </div>
+        </div>
+        <div class="col-auto">
+          <i class="fa fa-solid fa-caret-right heading-text font-yellow"></i>
+        </div>
+        <div class="col">
+          <div class="card-primary h-100 d-flex flex-column justify-content-between align-items-center p-3">
+            <span class="heading-text">
+              CyVaR
+            </span>
+            <span class="heading-text font-neutral-500">
+              Max expected
+            </span>
+          </div>
+        </div>
+        <div class="col-auto">
+          <i class="fa fa-solid fa-caret-right heading-text font-yellow"></i>
+        </div>
+        <div class="col">
+          <div class="card-primary h-100 d-flex flex-column justify-content-between align-items-center p-3">
+            <span class="heading-text">
+              Total Cost
+            </span>
+            <span class="heading-text font-neutral-500">
+              Investment
+            </span>
+          </div>
+        </div>
+        <div class="col-auto ">
+          <i class="fa fa-solid fa-caret-right heading-text font-yellow"></i>
+        </div>
+        <div class="col">
+          <div class="card-primary h-100 d-flex flex-column justify-content-between align-items-center p-3">
+            <span class="heading-text">
+              ROSI
+            </span>
+            <span class="heading-text font-neutral-500">
+              ROI %
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+</div>
+
+<div class="container-fluid mt-2">
+  <div class="card-transparent p-4">
+    <div class="d-flex flex-column">
+      <span class="heading-text">CyVaR vs Risk Appetite</span>
+      <span class="value-text font-neutral-500"
+        >Loss Exceedance Curves - Before and After Controls</span
+      >
+    </div>
+    <div class="row gx-3 mt-2">
+      <div class="col-md-6 col-lg-6">
+        <div class="d-flex flex-column gap-2">
+          <div class="d-flex flex-row gap-2 align-items-center">
+            <span class="rect bg-red-500"></span>
+            <span class="heading-text">Before Controls</span>
+          </div>
+          <div class="card-primary rounded-3 mt-1">
+            <div class="position-relative mt-2">
+              <div echarts [options]="cyvarBefore" class="chart"></div>
+              <button
+                pButton
+                type="button"
+                icon="fa fa-solid fa-expand"
+                class="ey-primary-button position-absolute top-0 end-0 mt-1 me-1"
+                (click)="
+                  openMaximizedEChart('CyVaR Before Controls', cyvarBefore)
+                "
+                title="Maximize Chart"
+              ></button>
+            </div>
+          </div>
+          <div class="card-secondary border-purple-700 p-2-5 max-height-key">
+            <div class="d-flex flex-row gap-2 align-items-center">
+              <i
+                class="pi pi-exclamation-circle heading-text font-purple-400 ml-2 mr-2"
+              ></i>
+              <div class="d-flex flex-column">
+                <span class="value-text">Key Takeaways</span>
+                <ul class="value-text font-neutral-500">
+                  <li>
+                    CyVaR before applying controls shows expected losses in the
+                    $75-82M range, consistently breaching all appetite
+                    thresholds and exceeding the $70M economic capital buffer.
+                  </li>
+                  <li>
+                    Appetite levels are unrealistically low compared with
+                    modelled exposure, and the current capital is insufficient
+                    against modelled outcomes.
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div
+            class="d-flex flex-row gap-2 align-items-center justify-content-center p-2"
+          >
+            <span class="value-text">Mean Loss</span>
+            <span class="tag tag-label sub-value-text"
+              >${{ cyvarBeforeData?.mean_loss | number : "1.2-2" }}M</span
+            >
+          </div>
+          <div class="card-transparent">
+            <div class="row gx-2" *ngIf="cyvarBeforeData">
+              <div
+                class="col-md-4"
+                *ngFor="let p of cyvarBeforeData.percentiles; let i = index"
+              >
+                <div
+                  class="d-flex flex-row gap-2 align-items-center justify-content-center"
+                >
+                  <span class="value-text">{{ p }}th Percentile</span>
+                  <span class="tag tag-failure sub-value-text"
+                    >${{
+                      cyvarBeforeData.var_values[i] | number : "1.2-2"
+                    }}M</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-6">
+        <div class="d-flex flex-column gap-2">
+          <div class="d-flex flex-row gap-2 align-items-center">
+            <span class="rect bg-green-500"></span>
+            <span class="heading-text">After Controls</span>
+          </div>
+          <div class="card-primary rounded-3 mt-1">
+            <div class="position-relative mt-2">
+              <div echarts [options]="cyvarAfter" class="chart"></div>
+              <button
+                pButton
+                type="button"
+                icon="fa fa-solid fa-expand"
+                class="ey-primary-button position-absolute top-0 end-0 mt-1 me-1"
+                (click)="
+                  openMaximizedEChart('CyVaR After Controls', cyvarAfter)
+                "
+                title="Maximize Chart"
+              ></button>
+            </div>
+          </div>
+          <div class="card-secondary border-purple-700 p-2-5 max-height-key">
+            <div class="d-flex flex-row gap-2 align-items-center">
+              <i
+                class="pi pi-exclamation-circle heading-text font-purple-400 ml-2 mr-2"
+              ></i>
+              <div class="d-flex flex-column">
+                <span class="value-text">Key Takeaways</span>
+                <ul class="value-text font-neutral-500">
+                  <li>
+                    Modelled cyber losses typically fall between the Low and
+                    Medium appetite thresholds, with occasional breaches of the
+                    High threshold. All losses remain far below the $70M
+                    economic capital buffer.
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div
+            class="d-flex flex-row gap-2 align-items-center justify-content-center p-2"
+          >
+            <span class="value-text">Mean Loss</span>
+            <span class="tag tag-label sub-value-text"
+              >${{ cyvarAfterData?.mean_loss | number : "1.2-2" }}M</span
+            >
+          </div>
+          <div class="card-transparent">
+            <div class="row gx-2" *ngIf="cyvarAfterData">
+              <div
+                class="col-md-4"
+                *ngFor="let p of cyvarAfterData.percentiles; let i = index"
+              >
+                <div
+                  class="d-flex flex-row gap-2 align-items-center justify-content-center"
+                >
+                  <span class="value-text">{{ p }}th Percentile</span>
+                  <span class="tag tag-success sub-value-text"
+                    >${{
+                      cyvarAfterData.var_values[i] | number : "1.2-2"
+                    }}M</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container-fluid mt-2">
+  <div class="card-transparent p-4">
+    <div class="d-flex flex-row justify-content-between align-items-center">
+      <div class="d-flex flex-column">
+        <span class="heading-text">Return On Security Investment ( ROSI )</span>
+        <span class="value-text font-neutral-500"
+          >Annual Loss Expectancy (ALE) - Before vs After Controls</span
+        >
+      </div>
+      <div
+        class="card-primary bg-green-900 border-green-500 h-100 p-2 d-flex flex-column"
+      >
+        <span class="heading-text">Annual Security Investment</span>
+        <span class="heading-text">$11.9M</span>
+      </div>
+    </div>
+    <div class="row gx-2 mt-2">
+      <div class="col-md-6">
+        <div class="card-primary rounded-3 h-100">
+          <div class="position-relative mt-2">
+            <div echarts [options]="rosiOptions" class="chart"></div>
+            <button
+              pButton
+              type="button"
+              icon="fa fa-solid fa-expand"
+              class="ey-primary-button position-absolute top-0 end-0 mt-1 me-1"
+              (click)="
+                openMaximizedEChart(
+                  'Return on Security Investments',
+                  rosiOptions
+                )
+              "
+              title="Maximize Chart"
+            ></button>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="row gx-2">
+          <div class="col-md-4 col-lg-4">
+            <div class="card-transparent h-100 p-3">
+              <div class="d-flex flex-column gap-2">
+                <span class="heading-text">ARO = 3</span>
+                <span class="heading-text font-neutral-500">Net Benefit</span>
+                <span class="large-text">$23.7M</span>
+                <div class="line"></div>
+                <span class="heading-text font-neutral-500">ROSI %</span>
+                <span class="large-text">201%</span>
+                <div
+                  class="d-flex flex-row justify-content-between align-items-center"
+                >
+                  <span class="value-text">Before Controls</span>
+                  <span class="tag tag-failure sub-value-text">$13,329.51</span>
+                </div>
+                <div
+                  class="d-flex flex-row justify-content-between align-items-center"
+                >
+                  <span class="value-text">After Controls</span>
+                  <span class="tag tag-success sub-value-text">$10,222.71</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4 col-lg-4">
+            <div class="card-transparent h-100 p-3">
+              <div class="d-flex flex-column gap-2">
+                <span class="heading-text">ARO = 3</span>
+                <span class="heading-text font-neutral-500">Net Benefit</span>
+                <span class="large-text">$23.7M</span>
+                <div class="line"></div>
+                <span class="heading-text font-neutral-500">ROSI %</span>
+                <span class="large-text">201%</span>
+                <div
+                  class="d-flex flex-row justify-content-between align-items-center"
+                >
+                  <span class="value-text">Before Controls</span>
+                  <span class="tag tag-failure sub-value-text">$13,329.51</span>
+                </div>
+                <div
+                  class="d-flex flex-row justify-content-between align-items-center"
+                >
+                  <span class="value-text">After Controls</span>
+                  <span class="tag tag-success sub-value-text">$10,222.71</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4 col-lg-4">
+            <div class="card-transparent h-100 p-3">
+              <div class="d-flex flex-column gap-2">
+                <span class="heading-text">ARO = 3</span>
+                <span class="heading-text font-neutral-500">Net Benefit</span>
+                <span class="large-text">$23.7M</span>
+                <div class="line"></div>
+                <span class="heading-text font-neutral-500">ROSI %</span>
+                <span class="large-text">201%</span>
+                <div
+                  class="d-flex flex-row justify-content-between align-items-center"
+                >
+                  <span class="value-text">Before Controls</span>
+                  <span class="tag tag-failure sub-value-text">$13,329.51</span>
+                </div>
+                <div
+                  class="d-flex flex-row justify-content-between align-items-center"
+                >
+                  <span class="value-text">After Controls</span>
+                  <span class="tag tag-success sub-value-text">$10,222.71</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="row gx-2">
+          <div class="col-md-12 col-lg-12">
+            <div
+              class="card-secondary border-green-700 p-2-5 mt-2 max-height-key"
+            >
+              <div class="d-flex flex-row gap-2 align-items-center">
+                <i
+                  class="pi pi-exclamation-circle heading-text font-green-400 ml-2 mr-2"
+                ></i>
+                <div class="d-flex flex-column">
+                  <span class="value-text">Key Takeaways</span>
+                  <ul class="value-text font-neutral-500">
+                    <li>
+                      Implementation of security controls significantly reduces
+                      expected losses while delivering strong positive ROI
+                      across all ARO scenarios (3, 5, 7).
+                    </li>
+                    <li>
+                      Even after accounting for annualized security costs, net
+                      benefits remain substantial, confirming the controls are
+                      highly cost-effective.
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container-fluid mt-2">
+  <div class="row gx-2">
+    <div class="col-md-6 col-lg-6">
+      <div class="card-transparent p-4 h-100">
+        <div class="d-flex flex-column">
+          <span class="heading-text"
+            >ALE vs Risk Appetite & Economic Capital</span
+          >
+          <span class="value-text font-neutral-500"
+            >Residual Annual Loss Expectancy After Controls</span
+          >
+        </div>
+        <div class="row gx-2 mt-2">
+          <div class="col-md-12">
+            <div class="card-primary rounded-3 h-100 w-100 p-3">
+              <div class="position-relative mt-2 d-flex justify-content-center">
+                <div
+                  echarts
+                  [options]="aleComparisonData"
+                  class="chart min-height-ale"
+                ></div>
+                <button
+                  pButton
+                  type="button"
+                  icon="fa fa-solid fa-expand"
+                  class="ey-primary-button position-absolute top-0 end-0 mt-1 me-1"
+                  (click)="
+                    openMaximizedEChart(
+                      'ALE vs Risk Appetite and Economic Capital',
+                      aleComparisonData
+                    )
+                  "
+                  title="Maximize Chart"
+                ></button>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-12">
+            <div class="row gx-2 mt-2">
+              <div class="col-md-3 col-lg-3">
+                <div class="card-primary bg-maroon-800 border-maroon-600 p-2 d-flex flex-column gap-2 justify-content-center align-items-center">
+                  <span class="heading-text">Economic Capital</span>
+                  <span class="heading-text">{{ aleAppetite?.limits?.economic_capital}}</span>
+                </div>
+              </div>
+              <div class="col-md-3 col-lg-3">
+                <div class="card-primary p-2 d-flex flex-column gap-2 h-100 justify-content-center align-items-center">
+                  <span class="heading-text">High Appetite</span>
+                  <span class="heading-text">{{ aleAppetite?.limits?.risk_appetites?.['High Appetite (12%)'] }}</span>
+                </div>
+              </div>
+              <div class="col-md-3 col-lg-3">
+                <div class="card-primary p-2 d-flex flex-column gap-2 h-100 justify-content-center align-items-center">
+                  <span class="heading-text">Medium Appetite</span>
+                  <span class="heading-text">{{ aleAppetite?.limits?.risk_appetites?.['Medium Appetite (8%)'] }}</span>
+                </div>
+              </div>
+              <div class="col-md-3 col-lg-3">
+                <div class="card-primary p-2 d-flex flex-column gap-2 h-100 justify-content-center align-items-center">
+                  <span class="heading-text">Low Appetite</span>
+                  <span class="heading-text">{{ aleAppetite?.limits?.risk_appetites?.['Low Appetite (4%)'] }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-12">
+            <div class="card-secondary border-orange-700 p-2-5 mt-2">
+              <div class="d-flex flex-row gap-2 align-items-center">
+                <i
+                  class="pi pi-exclamation-circle heading-text font-orange-400 ml-2 mr-2"
+                ></i>
+                <div class="d-flex flex-column">
+                  <span class="value-text">Key Takeaways</span>
+                  <ul class="value-text font-neutral-500">
+                    <li>
+                      Controls Significantly Reduce Annualized Loss Exposure, Bringing Risk Within Appetite Levels.
+                    </li>
+                    <li>
+                      Security controls significantly reduce financial risk exposure.
+                    </li>
+                    <li>
+                      Residual ALE remains comfortably within appetite and economic capital, validating control effectiveness.
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-6">
+      <div class="card-transparent p-4 h-100">
+          <span class="heading-text"
+            >Annual Loss Expectancy ( ALE )</span
+          >
+        <div class="row gx-2 mt-2">
+          <div class="col-md-12">
+            <div class="card-primary rounded-3 h-100 w-100 p-3">
+              <div class="position-relative mt-2 d-flex justify-content-center">
+                <div echarts [options]="aleData" class="chart"></div>
+                <button
+                  pButton
+                  type="button"
+                  icon="fa fa-solid fa-expand"
+                  class="ey-primary-button position-absolute top-0 end-0 mt-1 me-1"
+                  (click)="
+                    openMaximizedEChart('Annual Loss Expectancy ( ALE )', aleData)
+                  "
+                  title="Maximize Chart"
+                ></button>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-12">
+            <div class="row gx-2 mt-2">
+              <div class="col-md-6 col-lg-6">
+                <div class="card-primary p-2 d-flex flex-column gap-2 h-100 justify-content-center align-items-center">
+                  <span class="heading-text">SLE Before</span>
+                  <span class="heading-text">{{ ale?.SLE_before}}</span>
+                </div>
+              </div>
+              <div class="col-md-6 col-lg-6">
+                <div class="card-primary p-2 d-flex flex-column gap-2 h-100 justify-content-center align-items-center">
+                  <span class="heading-text">SLE After</span>
+                  <span class="heading-text">{{ ale?.SLE_after }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-12">
+            <div class="card-secondary border-orange-700 p-2-5 mt-2">
+              <div class="d-flex flex-row gap-2 align-items-center">
+                <i
+                  class="pi pi-exclamation-circle heading-text font-orange-400 ml-2 mr-2"
+                ></i>
+                <div class="d-flex flex-column">
+                  <span class="value-text">Key Takeaways</span>
+                  <ul class="value-text font-neutral-500">
+                    <li>
+                      Controls reduces ALE by ~75-80% Across All Incident Frequency Scenarios.
+                    </li>
+                    <li>
+                      Regardless of incident frequency, controls consistently drive down exposure to one-fifth of original risk—demonstrating strong resilience and ROI.'
+                    </li>
+                    <li>
+                      Residual ALE remains comfortably within appetite and economic capital, validating control effectiveness.
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container-fluid mt-2">
+  <div class="card-transparent p-4">
+    <span class="heading-text"
+      >Cyber Risk Posture - Before and After Controls</span
+    >
+    <div class="row gx-2 mt-2">
+      <div class="col-md-6">
+        <div class="card-primary rounded-3 h-100 w-100 p-3">
+          <div class="position-relative">
+            <div echarts [options]="cyberRiskOptions" class="chart"></div>
+            <button
+              pButton
+              type="button"
+              icon="fa fa-solid fa-expand"
+              class="ey-primary-button position-absolute top-0 end-0 mt-1 me-1"
+              (click)="
+                openMaximizedEChart(
+                  'Cyber Risk Posture - Before and After Security Controls',
+                  cyberRiskOptions
+                )
+              "
+              title="Maximize Chart"
+            ></button>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="row gx-2 gy-2">
+          <div class="col-md-8">
+            <div
+              class="card-transparent p-3 d-flex flex-row justify-content-between mb-2"
+            >
+              <div
+                class="d-flex flex-column gap-1 align-items-center justify-content-center"
+              >
+                <span class="heading-text">Inherent Risk</span>
+                <span class="large-text">{{ this.cyberRisk?.risk_score }}</span>
+              </div>
+              <div
+                class="circle bg-green-900 border-green-500 p-2 d-flex align-items-center justify-content-center"
+              >
+                <img
+                  src="assets/icons/trend-down-svgrepo-com.svg"
+                  class="icon-svg-small"
+                  alt="trend-up-icon"
+                  aria-hidden="true"
+                />
+              </div>
+              <div
+                class="d-flex flex-column gap-1 align-items-center justify-content-center"
+              >
+                <span class="heading-text">Residual Risk Score</span>
+                <span class="large-text">{{
+                  this.cyberRisk?.reduced_risk
+                }}</span>
+              </div>
+            </div>
+            <div class="card-transparent p-3">
+              <span class="heading-text">Risk Reduction Visual</span>
+              <div class="progress">
+                <div
+                  class="progress-bar bg-green-500"
+                  role="progressbar"
+                  [style.width.%]="this.cyberRisk?.reduced_risk * 100"
+                >
+                  {{ format(cyberRisk?.reduced_risk) }}
+                </div>
+                <div
+                  class="progress-bar bg-red-800"
+                  role="progressbar"
+                  [style.width.%]="reduced * 100"
+                >
+                  {{ format(cyberRisk?.risk_score) }}
+                </div>
+                <div
+                  class="progress-bar bg-neutral-50"
+                  role="progressbar"
+                  [style.width.%]="gray * 100"
+                ></div>
+              </div>
+              <div class="d-flex justify-content-between mt-2 text-muted small">
+                <div class="d-flex flex-column gap-1 align-items-center">
+                  <span class="heading-text">0.0</span>
+                  <span class="value-text">(No Risk)</span>
+                </div>
+                <span class="heading-text"
+                  >{{ reducedPercent }}% Reduction</span
+                >
+                <div class="d-flex flex-column gap-1 align-items-center">
+                  <span class="heading-text">1.0</span>
+                  <span class="value-text">(Max Risk)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div
+              echarts
+              [options]="riskGaugeOption"
+              class="chart-gauge mt-5"
+            ></div>
+          </div>
+          <span class="heading-text">Key Metrics</span>
+          <div class="col-md-12">
+            <div class="row gx-2">
+              <div class="col-md-3">
+                <div
+                  class="card-primary d-flex flex-column justify-content-between p-2 h-100"
+                >
+                  <span class="value-text">Risk Score ( After Controls )</span>
+                  <span class="value-text">{{
+                    this.cyberRisk?.risk_score
+                  }}</span>
+                </div>
+              </div>
+              <div class="col-md-3">
+                <div
+                  class="card-primary d-flex flex-column justify-content-between p-2 h-100"
+                >
+                  <span class="value-text">Risk Appetite</span>
+                  <span class="value-text">{{
+                    this.cyberRisk?.risk_appetite
+                  }}</span>
+                </div>
+              </div>
+              <div class="col-md-3">
+                <div
+                  class="card-primary d-flex flex-column justify-content-between p-2 h-100"
+                >
+                  <span class="value-text">Resistance Strength</span>
+                  <span class="value-text">{{
+                    this.cyberRisk?.resistance_strength
+                  }}</span>
+                </div>
+              </div>
+              <div class="col-md-3">
+                <div
+                  class="card-primary d-flex flex-column justify-content-between p-2 h-100"
+                >
+                  <span class="value-text">Annual Rate Of Occurance</span>
+                  <span class="value-text">{{ this.cyberRisk?.aro_value }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-12">
+            <div
+              class="card-transparent d-flex flex-column flex-fill h-100 p-3"
+            >
+              <span class="value-text mb-3">Key Takeaways</span>
+              <ul class="value-text font-neutral-500">
+                <li>
+                  Security controls reduce inherent risk by ~80% (0.73 → 0.146).
+                </li>
+                <li>
+                  Residual risk (0.146) is below the risk threshold (0.20) — posture is acceptable'
+                </li>
+                <li>
+                  Current investments are delivering strong protection and do not require immediate uplift.
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<p-dialog
+  header="{{ maximizedChartTitle }}"
+  [(visible)]="displayMaximized"
+  [modal]="true"
+  [style]="{ width: '70vw' }"
+  [baseZIndex]="10000"
+  [closable]="true"
+  [draggable]="false"
+  [resizable]="false"
+>
+  <div class="p-3">
+    <div echarts [options]="maximizedChartOptions" class="chart"></div>
+  </div>
+</p-dialog>
+
+<p-dialog
+  header="{{ dialogTitle }}"
+  [(visible)]="showDialog"
+  [modal]="true"
+  [style]="{ width: '40vw' }"
+>
+  <ul>
+    <li *ngFor="let k of dialogTakeaways">{{ k }}</li>
+  </ul>
+</p-dialog>

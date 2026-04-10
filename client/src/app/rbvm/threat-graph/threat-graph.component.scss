@@ -1,0 +1,154 @@
+::ng-deep .container {
+  display: flex;
+  height: 100vh;
+  overflow: hidden; /* Prevent page from scrolling */
+  background-color: transparent;
+}
+
+::ng-deep .graph-container {
+  flex-grow: 1;
+  height: 100vh; /* Full height */
+  position: relative;
+  background-color: transparent;
+}
+
+::ng-deep .sidebar {
+  width: 180px; /* Thinner sidebar */
+  padding: 10px;
+  background-color: transparent; /* Darker charcoal shade */
+  overflow-y: auto; /* Add scroll functionality */
+  height: 100vh; /* Full height */
+  color: #fff;
+}
+
+.filter-section {
+  margin-bottom: 10px; /* Adjusted to be more compact */
+}
+
+label {
+  color: #fff;
+  display: block;
+  font-size: 11px;
+}
+
+select,
+input[type="date"],
+input[type="time"],
+input[type="text"],
+input[type="number"] {
+  display: block;
+  margin-top: 5px;
+  width: 100%;
+  padding: 5px; /* Adjusted to be more compact */
+  border-radius: 4px;
+  border: 1px solid #555; /* Slightly lighter gray */
+  background-color: #3b3b3b; /* Darker gray for inputs */
+  color: #fff;
+  font-size: 12px; /* Adjusted to be more compact */
+}
+
+button {
+  margin-top: 10px;
+  padding: 10px;
+  color: white;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+  font-size: 14px;
+  border-radius: 4px;
+  transition: background-color 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.apply-button {
+  background-color: #4caf50;
+}
+
+.apply-button:hover {
+  background-color: #45a049;
+}
+
+.reset-button {
+  background-color: #f44336;
+}
+
+.reset-button:hover {
+  background-color: #e53935;
+}
+
+.zoom-button {
+  background-color: #2196f3;
+}
+
+.zoom-button:hover {
+  background-color: #1e88e5;
+}
+
+button i {
+  margin-right: 8px;
+}
+
+.tooltip::after {
+  content: attr(title);
+  position: absolute;
+  bottom: 125%; /* Position above the button */
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #000;
+  color: #fff;
+  padding: 5px;
+  border-radius: 4px;
+  white-space: nowrap;
+  display: none;
+  z-index: 10;
+  font-size: 12px;
+  line-height: 1.2;
+}
+
+.tooltip:hover::after {
+  display: block;
+}
+
+.legend {
+  position: absolute;
+  bottom: 20px;
+  right: 200px; /* Adjusted to be to the left of the filter sidebar */
+  background: rgba(43, 43, 43, 0.8);
+  padding: 10px;
+  border-radius: 5px;
+  color: #fff;
+  font-size: 12px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 5px;
+  margin-right: 10px;
+}
+
+.legend-color {
+  width: 15px;
+  height: 15px;
+  margin-right: 5px;
+  border-radius: 50%;
+}
+
+.legend-color.ip {
+  background-color: #d62728; /* Red for IP */
+}
+
+.legend-color.os {
+  background-color: #1f77b4; /* Blue for OS */
+}
+
+.legend-color.hardware {
+  background-color: #ff7f0e; /* Orange for Hardware */
+}
+
+.legend-color.software {
+  background-color: #2ca02c; /* Green for Software */
+}

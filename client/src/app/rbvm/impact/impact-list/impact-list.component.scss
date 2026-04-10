@@ -1,0 +1,49 @@
+.low {
+  color: rgb(229, 195, 84);
+}
+
+.moderate {
+  color: rgb(239, 141, 61);
+}
+
+.high {
+  color: rgb(167, 1, 1);
+}
+
+.very-high {
+  color: rgb(254, 1, 1);
+}
+
+.button {
+  width: 2vw;
+  height: 2vh;
+  background-color: var(--button-color);
+  border-color: var(--ey-yellow);
+  color: var(--text-color);
+  text-align: center;
+}
+
+.undo {
+  font-size: var(--text-md);
+  color: black;
+  text-align: center;
+}
+
+.errorMessage {
+  font-size: 1.5vh;
+  color: rgb(255, 0, 0);
+  font-weight: bold;
+  text-align: center;
+  padding: 3vh;
+}
+
+.close-icon {
+  color: #ec3939;
+  transition: all 0.3s ease;
+  font-size: 3vh;
+  margin: 1vh 0vh 1vh 0.5vh;
+}
+
+.close-icon:hover {
+  text-shadow: 0 0 0.5vh #be3838, 0 0 0.5vh #be3838, 0 0 2vh #be3837;
+}

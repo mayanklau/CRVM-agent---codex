@@ -1,0 +1,21 @@
+<div class="container-fluid">
+  <div class="row gx-2 gy-2">
+    <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+      <div class="row gy-2">
+        <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12 d-flex justify-content-end">
+          <button class="ey-primary-button" (click)="calculateCytwinScore()">
+            Calculate CPR Score
+          </button>
+        </div>
+        <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+          <div #chartContainer class="chart-container-calc">
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+      <div #cytwinContainer class="cytwin-container-calc">
+      </div>
+    </div>
+  </div>
+</div>

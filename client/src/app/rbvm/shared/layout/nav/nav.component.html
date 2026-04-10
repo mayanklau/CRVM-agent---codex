@@ -1,0 +1,38 @@
+<p-sidebar
+    [visible]="showSidebar"
+    position="left"
+    [showCloseIcon]="false"
+    styleClass="np-menubar"
+    [modal]="false"
+  >
+    <div class="icon-menu">
+      <div class="sidebar">
+        <ul>
+          <li *ngFor="let item of items">
+            <div
+              class="menu-item"
+              [ngClass]="{ active: isActive(item) }"
+              tabindex="0"
+              (keydown.enter)="onItemClick(item)"
+              (click)="onItemClick(item)"
+            >
+              <span>{{ item.label }}</span>
+              <span *ngIf="item.items?.length" class="arrow">
+                {{ item.expanded ? "▲" : "▼" }}
+              </span>
+            </div>
+            <ul *ngIf="item.items?.length && item.expanded" class="sub-menu">
+              <li
+                *ngFor="let subItem of item.items"
+                class="sub-menu-item"
+                [ngClass]="{ active: isActive(subItem) }"
+                (click)="onSubItemClick(subItem, $event)"
+              >
+                {{ subItem.label }}
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+</p-sidebar>

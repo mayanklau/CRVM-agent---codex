@@ -1,0 +1,84 @@
+<!-- scandetailsuser.component.html -->
+
+<div class="scandetailsuser-container">
+  <!-- Loader -->
+  <p-progressSpinner
+    *ngIf="loading"
+    strokeWidth="2"
+    styleClass="overlay"
+  ></p-progressSpinner>
+
+  <!-- TabView for displaying Scan Details -->
+  <p-tabView>
+    <!-- Scan Details Tab -->
+    <p-tabPanel header="Scan Details">
+      <div class="scan-cards">
+        <!-- Loop through userScans array and create a card for each scan -->
+        <div *ngFor="let scan of userScans" class="scan-card">
+          <div class="scan-card-content">
+            <div class="zone-number">
+              {{ scan.zoneNumber }}
+              <!-- Display different logos based on the scanner type -->
+              <div *ngIf="scan.scanner === 'tenable'">
+                <img src="assets/images/tenable1.png" class="zone-logo" />
+              </div>
+              <div *ngIf="scan.scanner === 'grype'">
+                <img src="assets/images/grype1.png" class="zone-logo" />
+              </div>
+              <div *ngIf="scan.scanner === 'qualys'">
+                <img src="assets/images/qualys1.png" class="zone-logo" />
+              </div>
+            </div>
+            <div class="date-of-scan">
+              <p>Date of Ingestion</p>
+              <p>{{ scan.dateOfScan | date : "yyyy-MM-dd" }}</p>
+            </div>
+            <div class="request-id">
+              <p>Request ID</p>
+              <p>{{ scan.requestId }}</p>
+            </div>
+            <div class="requester-email">
+              <p>Requester Email</p>
+              <p>{{ scan.requesterEmail }}</p>
+            </div>
+            <div class="view-details">
+              <!-- Link to view scan details, triggering the showScanDetails method -->
+              <p>
+                <a
+                  style="cursor: pointer; color: #00aaff"
+                  (click)="showScanDetails(scan)"
+                >
+                  View Details
+                </a>
+              </p>
+            </div>
+            <div class="scan-status">
+              <!-- Display status with corresponding icons based on the scan status -->
+              <ng-container [ngSwitch]="scan.status">
+                <span *ngSwitchCase="'Approved'" class="status-approved">
+                  Approved
+                  <i class="fa-solid fa-check-circle" style="color: green"></i>
+                </span>
+                <span *ngSwitchCase="'Pending'" class="status-pending">
+                  Pending
+                  <i class="fa-solid fa-clock" style="color: yellow"></i>
+                </span>
+                <span *ngSwitchCase="'Rejected'" class="status-rejected">
+                  Rejected
+                  <i class="fa-solid fa-times-circle" style="color: red"></i>
+                </span>
+                <span *ngSwitchDefault class="status-unknown">
+                  Unknown
+                  <i
+                    class="fa-solid fa-question-circle"
+                    style="color: gray"
+                  ></i>
+                </span>
+              </ng-container>
+            </div>
+          </div>
+        </div>
+      </div>
+    </p-tabPanel>
+  </p-tabView>
+</div>

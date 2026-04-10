@@ -1,0 +1,662 @@
+<!-- ───────────────── MAIN TABLE VIEW ───────────────── -->
+<ng-container *ngIf="!showAddDiscover">
+  <!-- Top Summary Cards -->
+  <div class="container-fluid">
+    <div class="row gx-2">
+      <!-- <div class="col-md-2-5">
+        <div
+          class="card-primary h-100 p-3 d-flex flex-row justify-content-between align-items-center"
+        >
+          <div class="d-flex flex-column">
+            <span class="heading-text">Total Devices</span>
+            <ng-container *ngIf="!countsLoading; else dash">{{
+              cardCounts.TotalDevices
+            }}</ng-container>
+          </div>
+          <div class="tag tag-teal">
+            <i class="pi pi-desktop heading-text font-teal-400"></i>
+          </div>
+        </div>
+      </div> -->
+
+      <!-- Live -->
+      <!-- <div class="col-md-2-5">
+        <div class="card-primary h-100 p-3 d-flex flex-row justify-content-between align-items-center">
+
+          <div class="d-flex flex-column">
+            <span class="heading-text">Live</span>
+            <span class="main-count-text">
+              <ng-container *ngIf="!countsLoading; else dash">{{ cardCounts.Live }}</ng-container>
+            </span>
+          </div>
+          <div class="tag tag-success">
+            <i class="pi pi-sort-up-fill heading-text font-green-400"></i>
+          </div>
+        </div>
+      </div> -->
+
+      <div class="col-md-4">
+        <div
+          class="card-primary h-100 p-3 d-flex flex-row justify-content-between align-items-center"
+        >
+          <div class="d-flex flex-column">
+            <span class="heading-text">IP</span>
+            <span class="main-count-text">
+              <ng-container *ngIf="!countsLoading; else dash">{{
+                cardCounts.IpCount
+              }}</ng-container>
+            </span>
+          </div>
+          <div class="tag tag-purple">
+            <i class="pi pi-wifi heading-text font-red-400"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- MACs -->
+      <div class="col-md-4">
+        <div
+          class="card-primary h-100 p-3 d-flex flex-row justify-content-between align-items-center"
+        >
+          <div class="d-flex flex-column">
+            <span class="heading-text">MAC</span>
+            <span class="main-count-text">
+              <ng-container *ngIf="!countsLoading; else dash">{{
+                cardCounts.MacCount
+              }}</ng-container>
+            </span>
+          </div>
+          <div class="tag tag-blue bg-blue-900">
+            <i class="pi pi-sitemap heading-text font-blue-400"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hostnames -->
+      <div class="col-md-4">
+        <div
+          class="card-primary h-100 p-3 d-flex flex-row justify-content-between align-items-center"
+        >
+          <div class="d-flex flex-column">
+            <span class="heading-text">Hostnames</span>
+            <span class="main-count-text">
+              <ng-container *ngIf="!countsLoading; else dash">{{
+                cardCounts.Hostnames
+              }}</ng-container>
+            </span>
+          </div>
+          <div class="tag tag-high">
+            <i class="pi pi-server heading-text font-orange-400"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- reusable loading dash -->
+    <ng-template #dash>—</ng-template>
+
+    <div class="d-flex justify-content-end mt-3 mb-3">
+      <app-custom-button
+        type="primary"
+        label="Add discovery"
+        (click)="showAddDiscover = true"
+      ></app-custom-button>
+    </div>
+  </div>
+
+  <!-- Asset Table — same structure as switch-discovery -->
+  <div class="tab-overflow">
+    <div class="container-fluid mt-2">
+      <div class="mb-3">
+        <div
+          class="mb-2 d-flex flex-row align-items-center justify-content-between gap-2"
+        >
+          <span class="large-text font-bold">Consolidated Asset View</span>
+          <div class="d-flex align-items-center">
+            <div
+              class="ey-search-container d-flex flex-row"
+              [ngClass]="{ focused: isFocused, hovered: isHovered }"
+              (mouseenter)="isHovered = true"
+              (mouseleave)="isHovered = false"
+            >
+              <i class="pi pi-search ey-search-icon"></i>
+              <input
+                type="text"
+                [(ngModel)]="searchQuery"
+                (focus)="isFocused = true"
+                (blur)="isFocused = false"
+                (keyup.enter)="onSearch()"
+                (input)="onSearchInput()"
+                placeholder="Search all fields"
+                class="ey-search-input"
+                style="padding-right: 1.8rem"
+              />
+              <i
+                class="pi pi-times ey-clear-icon d-flex justify-content-end align-items-center mr-1"
+                (click)="searchQuery ? onClearSearch() : null"
+                *ngIf="searchQuery"
+                style="cursor: pointer; color: #aaa"
+              ></i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div (scroll)="onScroll($event)" class="scroll-div">
+        <p-table
+          [value]="filteredData"
+          [responsive]="false"
+          responsiveLayout="scroll"
+        >
+          <ng-template pTemplate="header">
+            <tr>
+              <th
+                class="position-relative"
+                [ngClass]="{
+                  'sortable-header': isSortableColumn('Location'),
+                }"
+              >
+                <div class="d-flex gap-1 align-items-center">
+                  <span class="pointer" (click)="toggleLocationFilter($event)">
+                    Location
+                  </span>
+                  <span
+                    class="pointer"
+                    (click)="
+                      isSortableColumn('Location')
+                        ? toggleSort(
+                            getSortFieldCode('Location'),
+                            $event
+                          )
+                        : null
+                    "
+                  >
+                    <ng-container *ngIf="isSortableColumn('Location')">
+                      <i
+                        *ngIf="
+                          sortField === 'Location' && sortOrder === 'ASC'
+                        "
+                        class="pi pi-chevron-up"
+                      ></i>
+                      <i
+                        *ngIf="
+                          sortField === 'Location' && sortOrder === 'DESC'
+                        "
+                        class="pi pi-chevron-down"
+                      ></i>
+                      <div
+                        *ngIf="
+                          sortField !== 'Location' ||
+                          (!sortField && !sortOrder)
+                        "
+                        class="default-sort-icons"
+                      >
+                        <i class="pi pi-chevron-up"></i>
+                        <i class="pi pi-chevron-down"></i>
+                      </div>
+                    </ng-container>
+                  </span>
+                  <img
+                    src="assets/icons/filter-icon.png"
+                    alt="Filter"
+                    class="filter-icon pointer"
+                    (click)="toggleLocationFilter($event)"
+                    title="Toggle Filter"
+                  />
+                </div>
+                <div
+                  *ngIf="showLocationFilterMenu"
+                  class="location-filter-menu"
+                  (mouseenter)="$event.stopPropagation()"
+                  (mouseleave)="$event.stopPropagation()"
+                >
+                  <div
+                    class="filter-option"
+                    *ngFor="let loc of locations"
+                    (click)="selectLocation(loc.value, $event)"
+                  >
+                    {{ loc.label }}
+                  </div>
+                  <div
+                    class="filter-option border-top d-flex align-items-center justify-content-between"
+                    (click)="clearLocationFilter($event)"
+                    *ngIf="locationFilter"
+                  >
+                    Clear Filter
+                    <i
+                      class="pi pi-times"
+                      style="color: #f44336; font-size: 0.9rem"
+                    ></i>
+                  </div>
+                </div>
+              </th>
+
+              <th
+                [ngClass]="{
+                  'sortable-header pointer': isSortableColumn('Switch IP'),
+                }"
+                (click)="
+                  isSortableColumn('Switch IP')
+                    ? toggleSort(getSortFieldCode('Switch IP'), $event)
+                    : null
+                "
+              >
+                <div class="d-flex gap-1 align-items-center">
+                  Switch IP
+                  <ng-container *ngIf="isSortableColumn('Switch IP')">
+                    <i
+                      *ngIf="sortField === 'SwitchIp' && sortOrder === 'ASC'"
+                      class="pi pi-chevron-up"
+                    ></i>
+                    <i
+                      *ngIf="sortField === 'SwitchIp' && sortOrder === 'DESC'"
+                      class="pi pi-chevron-down"
+                    ></i>
+                    <div
+                      *ngIf="
+                        sortField !== 'SwitchIp' || (!sortField && !sortOrder)
+                      "
+                      class="default-sort-icons"
+                    >
+                      <i class="pi pi-chevron-up"></i
+                      ><i class="pi pi-chevron-down"></i>
+                    </div>
+                  </ng-container>
+                </div>
+              </th>
+
+              <th
+                [ngClass]="{
+                  'sortable-header pointer': isSortableColumn(
+                    'Connected Device IP'
+                  ),
+                }"
+                (click)="
+                  isSortableColumn('Connected Device IP')
+                    ? toggleSort(
+                        getSortFieldCode('Connected Device IP'),
+                        $event
+                      )
+                    : null
+                "
+              >
+                <div class="d-flex gap-1 align-items-center">
+                  Connected Device IP
+                  <ng-container *ngIf="isSortableColumn('Connected Device IP')">
+                    <i
+                      *ngIf="
+                        sortField === 'ConnectedDeviceIp' && sortOrder === 'ASC'
+                      "
+                      class="pi pi-chevron-up"
+                    ></i>
+                    <i
+                      *ngIf="
+                        sortField === 'ConnectedDeviceIp' &&
+                        sortOrder === 'DESC'
+                      "
+                      class="pi pi-chevron-down"
+                    ></i>
+                    <div
+                      *ngIf="
+                        sortField !== 'ConnectedDeviceIp' ||
+                        (!sortField && !sortOrder)
+                      "
+                      class="default-sort-icons"
+                    >
+                      <i class="pi pi-chevron-up"></i
+                      ><i class="pi pi-chevron-down"></i>
+                    </div>
+                  </ng-container>
+                </div>
+              </th>
+
+              <th
+                [ngClass]="{
+                  'sortable-header pointer': isSortableColumn('MAC Address'),
+                }"
+                (click)="
+                  isSortableColumn('MAC Address')
+                    ? toggleSort(getSortFieldCode('MAC Address'), $event)
+                    : null
+                "
+              >
+                <div class="d-flex gap-1 align-items-center">
+                  MAC Address
+                  <ng-container *ngIf="isSortableColumn('MAC Address')">
+                    <i
+                      *ngIf="sortField === 'Mac' && sortOrder === 'ASC'"
+                      class="pi pi-chevron-up"
+                    ></i>
+                    <i
+                      *ngIf="sortField === 'Mac' && sortOrder === 'DESC'"
+                      class="pi pi-chevron-down"
+                    ></i>
+                    <div
+                      *ngIf="sortField !== 'Mac' || (!sortField && !sortOrder)"
+                      class="default-sort-icons"
+                    >
+                      <i class="pi pi-chevron-up"></i
+                      ><i class="pi pi-chevron-down"></i>
+                    </div>
+                  </ng-container>
+                </div>
+              </th>
+
+              <th
+                [ngClass]="{
+                  'sortable-header pointer': isSortableColumn('Hostname'),
+                }"
+                (click)="
+                  isSortableColumn('Hostname')
+                    ? toggleSort(getSortFieldCode('Hostname'), $event)
+                    : null
+                "
+              >
+                <div class="d-flex gap-1 align-items-center">
+                  Hostname
+                  <ng-container *ngIf="isSortableColumn('Hostname')">
+                    <i
+                      *ngIf="sortField === 'Hostname' && sortOrder === 'ASC'"
+                      class="pi pi-chevron-up"
+                    ></i>
+                    <i
+                      *ngIf="sortField === 'Hostname' && sortOrder === 'DESC'"
+                      class="pi pi-chevron-down"
+                    ></i>
+                    <div
+                      *ngIf="
+                        sortField !== 'Hostname' || (!sortField && !sortOrder)
+                      "
+                      class="default-sort-icons"
+                    >
+                      <i class="pi pi-chevron-up"></i
+                      ><i class="pi pi-chevron-down"></i>
+                    </div>
+                  </ng-container>
+                </div>
+              </th>
+
+              <th
+                [ngClass]="{
+                  'sortable-header pointer': isSortableColumn('Vendor'),
+                }"
+                (click)="
+                  isSortableColumn('Vendor')
+                    ? toggleSort(getSortFieldCode('Vendor'), $event)
+                    : null
+                "
+              >
+                <div class="d-flex gap-1 align-items-center">
+                  Vendor
+                  <ng-container *ngIf="isSortableColumn('Vendor')">
+                    <i
+                      *ngIf="sortField === 'Vendor' && sortOrder === 'ASC'"
+                      class="pi pi-chevron-up"
+                    ></i>
+                    <i
+                      *ngIf="sortField === 'Vendor' && sortOrder === 'DESC'"
+                      class="pi pi-chevron-down"
+                    ></i>
+                    <div
+                      *ngIf="
+                        sortField !== 'Vendor' || (!sortField && !sortOrder)
+                      "
+                      class="default-sort-icons"
+                    >
+                      <i class="pi pi-chevron-up"></i
+                      ><i class="pi pi-chevron-down"></i>
+                    </div>
+                  </ng-container>
+                </div>
+              </th>
+
+              <th
+                [ngClass]="{
+                  'sortable-header pointer': isSortableColumn('Category'),
+                }"
+                (click)="
+                  isSortableColumn('Category')
+                    ? toggleSort(getSortFieldCode('Category'), $event)
+                    : null
+                "
+              >
+                <div class="d-flex gap-1 align-items-center">
+                  Category
+                  <ng-container *ngIf="isSortableColumn('Category')">
+                    <i
+                      *ngIf="sortField === 'Category' && sortOrder === 'ASC'"
+                      class="pi pi-chevron-up"
+                    ></i>
+                    <i
+                      *ngIf="sortField === 'Category' && sortOrder === 'DESC'"
+                      class="pi pi-chevron-down"
+                    ></i>
+                    <div
+                      *ngIf="
+                        sortField !== 'Category' || (!sortField && !sortOrder)
+                      "
+                      class="default-sort-icons"
+                    >
+                      <i class="pi pi-chevron-up"></i
+                      ><i class="pi pi-chevron-down"></i>
+                    </div>
+                  </ng-container>
+                </div>
+              </th>
+            </tr>
+          </ng-template>
+
+          <ng-template pTemplate="body" let-item>
+            <tr>
+              <td>{{ item.Location }}</td>
+              <td>{{ item.SwitchIp }}</td>
+              <td>{{ item.ConnectedDeviceIp }}</td>
+              <td>{{ item.Mac }}</td>
+              <td>{{ item.Hostname }}</td>
+              <td>{{ item.Vendor }}</td>
+              <td>{{ item.Category }}</td>
+            </tr>
+          </ng-template>
+
+          <ng-template pTemplate="emptymessage">
+            <tr>
+              <td colspan="7" class="text-center p-4">
+                <div class="value-text">No asset discovery data found</div>
+              </td>
+            </tr>
+          </ng-template>
+        </p-table>
+      </div>
+    </div>
+  </div>
+</ng-container>
+
+<!-- ───────────────── SELECT DISCOVERY TYPE ───────────────── -->
+<ng-container *ngIf="showAddDiscover && !activeDiscoveryView">
+  <div class="container-fluid">
+    <div class="d-flex justify-content-end gap-2 mb-3">
+      <app-custom-button
+        type="secondary"
+        label="Back"
+        icon="pi pi-arrow-left"
+        (btnClick)="goBackToTable()"
+      ></app-custom-button>
+    </div>
+
+    <div class="text-center mb-3">
+      <h2 class="disc-title mb-2">Select Discovery Type</h2>
+      <p class="value-text font-secondary mx-auto disc-subtitle">
+        Choose the method for identifying network assets. Each approach offers
+        unique benefits for different security and operational requirements.
+      </p>
+    </div>
+
+    <div class="row gx-4 gy-4 justify-content-center">
+      <!-- Active Discovery -->
+      <div class="col-md-4">
+        <div class="disc-card disc-card--active h-100">
+          <div class="p-4 d-flex flex-column gap-3 flex-grow-1">
+            <div class="disc-icon-box disc-icon-box--active">
+              <i class="pi pi-compass"></i>
+            </div>
+            <span class="large-text font-semibold">Active Discovery</span>
+            <p class="value-text font-secondary mb-2">
+              Actively probe the network to identify devices, services, and
+              vulnerabilities. This method provides real-time, detailed data but
+              may increase network traffic.
+            </p>
+            <app-custom-button
+              type="secondary"
+              icon="pi pi-arrow-right"
+              label="Active Discovery"
+              iconPos="right"
+              styleClass="w-100"
+              (btnClick)="selectDiscovery('active')"
+            ></app-custom-button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Passive Discovery -->
+      <div class="col-md-4">
+        <div class="disc-card disc-card--passive h-100">
+          <div class="p-4 d-flex flex-column gap-3 flex-grow-1">
+            <div class="disc-icon-box disc-icon-box--passive">
+              <i class="pi pi-eye"></i>
+            </div>
+            <span class="large-text font-semibold">Passive Discovery</span>
+            <p class="value-text font-secondary mb-2">
+              Monitor network traffic without sending probes to identify
+              connected assets. This non-intrusive method is ideal for sensitive
+              environments and ensures zero operational impact.
+            </p>
+            <app-custom-button
+              type="secondary"
+              icon="pi pi-arrow-right"
+              label="Passive Discovery"
+              iconPos="right"
+              styleClass="w-100"
+              (btnClick)="selectDiscovery('passive')"
+            ></app-custom-button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</ng-container>
+
+<!-- ───────────────── ACTIVE / PASSIVE SECTION ───────────────── -->
+<ng-container *ngIf="showAddDiscover && activeDiscoveryView">
+  <!-- Traffic Monitor (common for both) -->
+  <!-- <div class="container-fluid">
+    <div class="row gx-3">
+
+      <div class="d-flex justify-content-end gap-2 mb-2">
+        <app-custom-button
+          type="secondary"
+          label="Back"
+          icon="pi pi-arrow-left"
+          (btnClick)="goBackToCards()"
+        ></app-custom-button>
+      </div>
+      <div class="col-md-4">
+        <div class="d-flex flex-row gap-2 align-items-center mt-5 ml-3">
+          <span class="tag tag-blue">
+            <i class="pi pi-chart-line font-blue"></i>
+          </span>
+          <div class="d-flex flex-column gap-1">
+            <div class="d-flex align-items-center gap-2">
+              <span class="font-text">Traffic Monitor</span>
+              <span class="live-dot"></span>
+            </div>
+            <span class="heading-text">
+              Live Discovery Activity - SPAN/TAP + active scan telemetry
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-8">
+        <div class="card-primary p-2 mt-2 mb-1">
+          <p-divider></p-divider>
+          <div class="row gx-2">
+
+            <div class="col-md-6">
+              <div class="card-transparent h-100 p-3">
+                <div class="d-flex justify-content-between align-items-center">
+                  <span class="sub-value-text font-secondary d-flex align-items-center gap-1">
+                    <span class="ind-dot ind-green"></span>
+                    SPAN / TAP — Passive Packets/s
+                  </span>
+                  <span class="stat-val stat-val-green">{{ spanValue }}</span>
+                </div>
+                <p-chart
+                  type="line"
+                  [data]="spanChartData"
+                  [options]="spanChartOptions"
+                  height="88px"
+                ></p-chart>
+                <div class="d-flex justify-content-between mt-1">
+                  <span class="sub-value-text font-secondary">
+                    AVG&nbsp;<span class="font-semibold">{{ spanAvg }}</span>
+                  </span>
+                  <span class="sub-value-text font-secondary">
+                    PEAK&nbsp;<span class="font-semibold">{{ spanPeak }}</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+
+           
+            <div class="col-md-6">
+              <div class="card-transparent h-100 p-3">
+                <div class="d-flex justify-content-between align-items-center">
+                  <span class="sub-value-text font-secondary d-flex align-items-center gap-1">
+                    <span class="ind-dot ind-blue"></span>
+                    Active Discovery — Probes/s
+                  </span>
+                  <span class="stat-val stat-val-blue">{{ probeValue }}</span>
+                </div>
+                <p-chart
+                  type="line"
+                  [data]="probeChartData"
+                  [options]="probeChartOptions"
+                  height="88px"
+                ></p-chart>
+                <div class="d-flex justify-content-between mt-1">
+                  <span class="sub-value-text font-secondary">
+                    AVG&nbsp;<span class="font-semibold">{{ probeAvg }}</span>
+                  </span>
+                  <span class="sub-value-text font-secondary">
+                    PEAK&nbsp;<span class="font-semibold">{{ probePeak }}</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div> -->
+
+  <div class="d-flex justify-content-end gap-2 mb-2">
+    <app-custom-button
+      type="secondary"
+      label="Back"
+      icon="pi pi-arrow-left"
+      (btnClick)="goBackToCards()"
+    ></app-custom-button>
+  </div>
+  <!-- Dynamic View -->
+  <div class="container-fluid mt-3">
+    <ng-container *ngIf="activeDiscoveryView === 'active'">
+      <app-active-iot-discovery></app-active-iot-discovery>
+    </ng-container>
+
+    <ng-container *ngIf="activeDiscoveryView === 'passive'">
+      <app-passive-iot-discovery></app-passive-iot-discovery>
+    </ng-container>
+  </div>
+</ng-container>

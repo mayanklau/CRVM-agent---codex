@@ -1,0 +1,25 @@
+<div class="container">
+  <div *ngIf="nodes.length" class="left-sidebar">
+    <h3>Graph Details</h3>
+    <ul>
+      <li *ngFor="let node of nodes">
+        <div class="flex">
+          <img [src]="node.img.src" alt="icon" />
+          <span class="align-content-center">{{ node.label }}</span>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <div id="graph" class="graph-container"></div>
+
+  <div *ngIf="showSidebar" class="right-sidebar">
+    <button class="close-btn" (click)="closeSidebar()">X</button>
+    <h3>Node Details</h3>
+    <p><strong>ID:</strong> {{ nodeDetails.id }}</p>
+    <p><strong>Label:</strong> {{ nodeDetails.label }}</p>
+    <p><strong>IP Address:</strong> {{ nodeDetails.IpAddress }}</p>
+    <p><strong>Type:</strong> {{ nodeDetails.type }}</p>
+    <p><strong>Additional Info:</strong> {{ nodeDetails.info }}</p>
+  </div>
+</div>

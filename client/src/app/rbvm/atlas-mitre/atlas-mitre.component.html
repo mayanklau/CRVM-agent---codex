@@ -1,0 +1,199 @@
+<ng-container *ngIf="chartData?.length">
+  <div class="sc-card">
+    <div class="flex flex-row gdownload-container gap-1 "(click)="downloadAMPDF()">
+      <div class="gdownload-holder">
+        <i class="pi pi-download gdownload-btn"></i>
+      </div>
+      <div class="flex justify-content-center font-medium"></div>
+    </div>
+  </div>
+
+<div class="tab-overflow">
+  <div class="grid">
+    <div class="col col-margin" id="AM1">
+      <div class="grid">
+        <div class="col col-margin">
+          <div class="headingcard">
+            <div class="headinglabel">Reconnaissance</div>
+          </div>
+          <div *ngIf="chartData?.length" class="flex">
+            <div class="col" display="inline-block">
+              <ng-container *ngFor="let data of chartData; let i = index">
+                <ng-container *ngIf="data['tacticName'] === 'Reconnaissance'">
+                  <app-atlas-node *ngIf="data" [data]="data"></app-atlas-node>
+                </ng-container>
+              </ng-container>
+            </div>
+          </div>
+        </div>
+
+        <div class="col col-margin">
+          <div class="headingcard">
+            <div class="headinglabel">Resource Development</div>
+          </div>
+          <div *ngIf="chartData?.length" class="flex">
+            <div class="col" display="inline-block">
+              <ng-container *ngFor="let data of chartData">
+                <ng-container
+                  *ngIf="data['tacticName'] === 'Resource Development'"
+                >
+                  <app-atlas-node *ngIf="data" [data]="data"></app-atlas-node>
+                </ng-container>
+              </ng-container>
+            </div>
+          </div>
+        </div>
+
+        <div class="col col-margin">
+          <div class="headingcard">
+            <div class="headinglabel">Initial Access</div>
+          </div>
+          <div *ngIf="chartData?.length" class="flex">
+            <div class="col" display="inline-block">
+              <ng-container *ngFor="let data of chartData">
+                <ng-container *ngIf="data['tacticName'] === 'Initial Access'">
+                  <app-atlas-node *ngIf="data" [data]="data"></app-atlas-node>
+                </ng-container>
+              </ng-container>
+            </div>
+          </div>
+        </div>
+        <div class="col col-margin">
+          <div class="headingcard">
+            <div class="headinglabel">ML Model Access</div>
+          </div>
+          <div *ngIf="chartData?.length" class="flex">
+            <div class="col" display="inline-block">
+              <ng-container *ngFor="let data of chartData">
+                <ng-container *ngIf="data['tacticName'] === 'ML Model Access'">
+                  <app-atlas-node *ngIf="data" [data]="data"></app-atlas-node>
+                </ng-container>
+              </ng-container>
+            </div>
+          </div>
+        </div>
+
+        <div class="col col-margin">
+          <div class="headingcard">
+            <div class="headinglabel">Execution</div>
+          </div>
+          <div *ngIf="chartData?.length" class="flex">
+            <div class="col" display="inline-block">
+              <ng-container *ngFor="let data of chartData; let i = index">
+                <ng-container *ngIf="data['tacticName'] === 'Execution'">
+                  <app-atlas-node *ngIf="data" [data]="data"></app-atlas-node>
+                </ng-container>
+              </ng-container>
+            </div>
+          </div>
+        </div>
+        <div class="col col-margin">
+          <div class="headingcard">
+            <div class="headinglabel">Persistence</div>
+          </div>
+          <div *ngIf="chartData?.length" class="flex">
+            <div class="col" display="inline-block">
+              <ng-container *ngFor="let data of chartData; let i = index">
+                <ng-container *ngIf="data['tacticName'] === 'Persistence'">
+                  <app-atlas-node *ngIf="data" [data]="data"></app-atlas-node>
+                </ng-container>
+              </ng-container>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col col-margin" id="AM2">
+      <div class="grid">
+        <div class="col col-margin">
+          <div class="headingcard">
+            <div class="headinglabel">Defence Evasion</div>
+          </div>
+          <div *ngIf="chartData?.length" class="flex">
+            <div class="col" display="inline-block">
+              <ng-container *ngFor="let data of chartData; let i = index">
+                <ng-container *ngIf="data['tacticName'] === 'Defense Evasion'">
+                  <app-atlas-node *ngIf="data" [data]="data"></app-atlas-node>
+                </ng-container>
+              </ng-container>
+            </div>
+          </div>
+        </div>
+        <div class="col col-margin">
+          <div class="headingcard">
+            <div class="headinglabel">Discovery</div>
+          </div>
+          <div *ngIf="chartData?.length" class="flex">
+            <div class="col" display="inline-block">
+              <ng-container *ngFor="let data of chartData; let i = index">
+                <ng-container *ngIf="data['tacticName'] === 'Discovery'">
+                  <app-atlas-node *ngIf="data" [data]="data"></app-atlas-node>
+                </ng-container>
+              </ng-container>
+            </div>
+          </div>
+        </div>
+
+        <div class="col col-margin">
+          <div class="headingcard">
+            <div class="headinglabel">Collection</div>
+          </div>
+          <div *ngIf="chartData?.length" class="flex">
+            <div class="col" display="inline-block">
+              <ng-container *ngFor="let data of chartData; let i = index">
+                <ng-container *ngIf="data['tacticName'] === 'Collection'">
+                  <app-atlas-node *ngIf="data" [data]="data"></app-atlas-node>
+                </ng-container>
+              </ng-container>
+            </div>
+          </div>
+        </div>
+        <div class="col col-margin">
+          <div class="headingcard">
+            <div class="headinglabel">ML Attack Staging</div>
+          </div>
+          <div *ngIf="chartData?.length" class="flex">
+            <div class="col" display="inline-block">
+              <ng-container *ngFor="let data of chartData; let i = index">
+                <ng-container
+                  *ngIf="data['tacticName'] === 'ML Attack Staging'"
+                >
+                  <app-atlas-node *ngIf="data" [data]="data"></app-atlas-node>
+                </ng-container>
+              </ng-container>
+            </div>
+          </div>
+        </div>
+        <div class="col col-margin">
+          <div class="headingcard">
+            <div class="headinglabel">Exfiltration</div>
+          </div>
+          <div *ngIf="chartData?.length" class="flex">
+            <div class="col" display="inline-block">
+              <ng-container *ngFor="let data of chartData; let i = index">
+                <ng-container *ngIf="data['tacticName'] === 'Exfiltration'">
+                  <app-atlas-node *ngIf="data" [data]="data"></app-atlas-node>
+                </ng-container>
+              </ng-container>
+            </div>
+          </div>
+        </div>
+        <div class="col col-margin">
+          <div class="headingcard">
+            <div class="headinglabel">Impact</div>
+          </div>
+          <div *ngIf="chartData?.length" class="flex">
+            <div class="col" display="inline-block">
+              <ng-container *ngFor="let data of chartData; let i = index">
+                <ng-container *ngIf="data['tacticName'] === 'Impact'">
+                  <app-atlas-node *ngIf="data" [data]="data"></app-atlas-node>
+                </ng-container>
+              </ng-container>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div></div></div>
+
+</ng-container>
+<p-toast key="downloadToast" position="top-right"></p-toast>

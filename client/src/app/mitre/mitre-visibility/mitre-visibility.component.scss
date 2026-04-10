@@ -1,0 +1,28 @@
+:host ::ng-deep .p-tabview-nav {
+    // background-color: #3f51b5; /* Blue background for tabs */
+    color: white;
+  }
+  
+//   :host ::ng-deep .p-tabview-selected {
+//     background-color: #303f9f; /* Darker blue for selected tab */
+//   }
+  
+//   h2 {
+//     color: #303f9f;
+//     margin-bottom: 8px;
+//   }
+
+// #attackPathSvgContainer {
+//     width: 100%;
+//     height: 600px;
+//     overflow: hidden;
+//     display: flex;
+//     justify-content: center;
+//     align-items: center;
+//     background-color: transparent; // Transparent background to match page
+//   }
+  
+  .critical-severity {
+    color: red;
+    font-weight: bold;
+  }

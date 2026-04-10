@@ -1,0 +1,9 @@
+.sort-control {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+::ng-deep .p-dropdown {
+  min-width: 10rem;
+}

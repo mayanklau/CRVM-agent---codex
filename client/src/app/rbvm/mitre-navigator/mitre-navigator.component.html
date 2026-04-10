@@ -1,0 +1,90 @@
+    <div class="sc-card">
+      <div class="d-flex flex-row gdownload-container gap-1" (click)="downloadpage()">
+        <div class="gdownload-holder">
+          <i class="pi pi-download gdownload-btn"></i>
+        </div>
+        <div class="flex justify-content-center font-medium"></div>
+      </div>
+    </div>
+<div class="tab-overflow">
+  <div class="container-fluid">
+    <div id="CREF">
+    <div class="d-flex justify-content-center mb-3">
+      <div class="card-neutral-25 p-2 px-4 fit-content">
+        <span class="large-text">Navigator</span>
+      </div>
+    </div>
+    <span class="large-text d-flex justify-content-center mb-2">Goals</span>
+    <div class="row gx-2 mb-4">
+      <div class="col-6 col-md-3 col-lg-3 mb-2">
+        <div class="card-neutral-00 h-100 p-2 d-flex flex-column"
+            pTooltip="Maintain a state of informed preparedness for adversity."
+            tooltipPosition="top">
+          <div class="heading-text text-center">Anticipate</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3 col-lg-3 mb-2">
+        <div class="card-neutral-00 h-100 p-2"
+            pTooltip="Continue essential mission or business functions despite adversity."
+            tooltipPosition="top">
+          <div class="heading-text text-center">Withstand</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3 col-lg-3 mb-2">
+        <div class="card-neutral-00 h-100 p-2"
+            pTooltip="Restore mission or business functions during and after adversity."
+            tooltipPosition="top">
+          <div class="heading-text text-center">Recover</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3 col-lg-3 mb-2">
+        <div class="card-neutral-00 h-100 p-2"
+            pTooltip="Modify mission or business functions and/or supporting capabilities."
+            tooltipPosition="top">
+          <div class="heading-text text-center">Adapt</div>
+        </div>
+      </div>
+    </div>
+    <span class="large-text d-flex justify-content-center mb-2">Objectives</span>
+
+    <div class="row gx-2 gy-2 mb-4">
+      <div class="col"
+          *ngFor="let obj of objective">
+        <div class="card-neutral-00 p-2 text-center"
+            [pTooltip]="obj.headingTooltip"
+            tooltipPosition="top">
+          {{ obj.heading }}
+        </div>
+      </div>
+    </div>
+    <span class="large-text d-flex justify-content-center mb-2">Techniques</span>
+
+    <div class="row gx-2 gy-2">
+      <div class="col-6 col-md-4 col-lg-2"
+          *ngFor="let card of cardData">
+
+        <div class="card-transparent p-2 d-flex flex flex-column">
+          <div class="card-blue-700 mb-2 p-2"
+              [pTooltip]="card.headingTooltip"
+              tooltipPosition="top">
+            <div class="heading-text text-center">
+              {{ card.heading }}
+            </div>
+          </div>
+          <div class="d-flex flex-column gap-2">
+            <div class="value-text card-neutral-25 p-2 text-center"
+                *ngFor="let item of card.items"
+                [pTooltip]="item.tooltip"
+                tooltipPosition="top">
+              {{ item.label }}
+            </div>
+          </div>  
+
+        </div>
+
+      </div>
+    </div>
+   </div>
+  </div>
+</div>
+<p-toast key="downloadToast" position="top-right"></p-toast>

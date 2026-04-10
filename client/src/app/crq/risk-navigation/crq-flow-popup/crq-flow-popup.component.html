@@ -1,0 +1,50 @@
+<div class="card-transparent d-flex justify-content-center align-items-center">
+    <span class="heading-text text-center">{{ currentOutputLabel }}</span>
+</div>
+<div class="card-primary p-3 mt-2">
+    <div class="card-body">
+        <div *ngFor="let input of visibleInputs" class="row gx-2 align-items-center">
+            <div class="col-lg-6 col-md-6">
+                <span class="heading-text">{{ input.label }}</span>
+            </div>
+    
+            <div *ngIf="input.field === 'dropdown'" class="col-lg-6 col-md-6 input-field mt-2">
+                <p-dropdown [(ngModel)]="inputValues[input.id]" [options]="getDropdownOptions(input.range!)"
+                    optionLabel="label" optionValue="value" [style]="{ width: '100%' }"></p-dropdown>
+            </div>
+    
+            <div *ngIf="input.field === 'currency'" class="col-lg-6 col-md-6 input-field mt-2">
+                <p-inputNumber  [name]="input.id"  [(ngModel)]="inputValues[input.id]" mode="currency" currency="USD" locale="en-US"
+                    [style]="{ width: '100%' }"></p-inputNumber>
+            </div>
+    
+            <div *ngIf="input.field === 'number'" class="col-lg-6 col-md-6 input-field mt-2">
+                <div class="d-flex align-items-center">
+                    <p-inputNumber [name]="input.id" [(ngModel)]="inputValues[input.id]" [style]="{ width: '100%' }"></p-inputNumber>
+                    <span *ngIf="input.unit" class="ms-2">{{ input.unit }}</span>
+                </div>
+            </div>
+    
+            <div *ngIf="input.field === 'slider'" class="col-lg-6 col-md-6 input-field mt-2">
+                <div class="d-flex align-items-center">
+                    <p-slider [(ngModel)]="inputValues[input.id]" [min]="getSliderRange(input.range!).min"
+                        [max]="getSliderRange(input.range!).max" [step]="0.1" class="w-100 mx-3"></p-slider>
+    
+                    <span class="slider-value">
+                        {{ inputValues[input.id] | number: '1.1-1' }}
+                    </span>
+                </div>
+            </div>
+        </div>
+    
+        <div class="d-flex flex-row gap-2 justify-content-center align-items-center mt-2">
+            <div class="heading-text">Calculated {{ currentOutputLabel }} :</div>
+            <div class="card-neutral-100">{{ getFormattedScore() }}</div>
+        </div>
+
+    
+        <div class="d-flex justify-content-center align-items-center mt-2">
+            <button class="ey-primary-button" label="Calculate" (click)="calculate()">Calculate</button>
+        </div>
+    </div>
+</div>

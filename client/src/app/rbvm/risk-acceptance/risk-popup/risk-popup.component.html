@@ -1,0 +1,145 @@
+<div class="container-fluid mb-3">
+  <div class="row gx-2 gy-2 align-items-center">
+    <div class="col-md-auto">
+      <strong>Accept Risk for :</strong>
+    </div>
+
+    <div class="col-md-auto" (click)="changeDisplay()">
+      <div class="form-check">
+        <p-radioButton
+          value="vulnerability"
+          [(ngModel)]="riskAcceptedFor"
+          inputId="vulnerability"
+        ></p-radioButton>
+        <label for="vulnerability" class="ms-2">Vulnerability</label>
+      </div>
+    </div>
+
+    <div class="col-md-auto" (click)="changeDisplay()">
+      <div class="form-check">
+        <p-radioButton
+          value="ip"
+          [(ngModel)]="riskAcceptedFor"
+          inputId="ip"
+        ></p-radioButton>
+        <label for="ip" class="ms-2">IP Address</label>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <p-dropdown
+        [options]="approver"
+        optionLabel="name"
+        optionValue="value"
+        [(ngModel)]="dropdownVal"
+        class="w-100"
+        placeholder="Select Approver"
+        autoWidth="false"
+      ></p-dropdown>
+    </div>
+  </div>
+</div>
+
+<div class="container-fluid mb-3">
+  <div class="row gx-2 gy-2 align-items-center text-center fw-bold border-bottom pb-2">
+    <div class="col-md-2">
+      IP Address
+    </div>
+    <div
+      *ngIf="riskAcceptedFor === 'vulnerability'"
+      class="col-md-3"
+    >
+      Vulnerability Title
+    </div>
+    <div class="col-md-2">
+      Start Date
+    </div>
+    <div class="col-md-2">
+      End Date
+    </div>
+    <div class="col-md-3">
+      Reason
+    </div>
+  </div>
+  <form
+    [formGroup]="riskAcceptedFor === 'ip' ? ipForm : vulnForm"
+    (ngSubmit)="submit()"
+  >
+    <ng-container *ngIf="details?.length">
+      <div formArrayName="records">
+        <div *ngFor="let data of records.controls; let idx = index" [formGroupName]="idx" class="row gx-2 gy-2 align-items-center mt-3">
+          <div class="col-md-2 text-center">
+            {{ display(data, "ipAddress") }}
+          </div>
+          <div
+            *ngIf="riskAcceptedFor === 'vulnerability'"
+            class="col-md-3 text-center"
+          >
+            {{ display(data, "vulnerabilityTitle") }}
+          </div>
+          <div class="col-md-2">
+            <p-calendar
+              [showIcon]="true"
+              placeholder="Start Date"
+              formControlName="startDate"
+              [minDate]="minStartDate"
+              [maxDate]="data.get('endDate')?.value"
+              class="w-100"
+              appendTo="body"
+            ></p-calendar>
+            <small
+              *ngIf="submitted && data.get('startDate')?.hasError('required')"
+              class="text-danger"
+            >
+              Start Date is Mandatory
+            </small>
+          </div>
+          <div class="col-md-2">
+            <p-calendar
+              [showIcon]="true"
+              placeholder="End Date"
+              formControlName="endDate"
+              [minDate]="data.get('startDate')?.value"
+              class="w-100"
+              appendTo="body"
+            ></p-calendar>
+            <small
+              *ngIf="submitted && data.get('endDate')?.hasError('required')"
+              class="text-danger"
+            >
+              End Date is Mandatory
+            </small>
+          </div>
+          <div class="col-md-3">
+            <input
+              pInputText
+              placeholder="Reason"
+              formControlName="reason"
+              class="form-control"
+            />
+            <small
+              *ngIf="submitted && data.get('reason')?.hasError('required')"
+              class="text-danger"
+            >
+              Reason is Mandatory
+            </small>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+  </form>
+</div>
+<div class="container-fluid mt-3">
+  <div class="row">
+    <div class="col-md-12 text-center">
+      <button
+        pButton
+        type="button"
+        class="btn btn-secondary"
+        (click)="submit()"
+      >
+        Send For Approval
+      </button>
+    </div>
+  </div>
+</div>

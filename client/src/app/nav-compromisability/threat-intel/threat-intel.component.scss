@@ -1,0 +1,112 @@
+.malwareType {
+  background-color: var(--neutral-00);
+  border-radius: 0.5vh;
+  border: 0.2vh solid var(--blue-500);
+  color: var(--blue-500);
+  padding: 0.5vh;
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  justify-content: center;
+}
+
+.malwareStatus {
+  background-color: var(--neutral-25);
+  border-radius: 0.5vh;
+  border: 0.2vh solid var(--ey-yellow);
+  color: var(--ey-yellow);
+  padding: 0.5vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.area-options-bar{
+  background-color: var(--purple-500);
+  min-width: 1.5vw;
+  height: 0.5vh;
+}
+
+.card-neutral-25 {
+  border-radius: 0.6vh;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  padding: 1vh;
+  background-color: var(--neutral-25);
+  border: 0.2vh solid var(--neutral-100);
+
+  .card-body {
+    padding: 1vh;
+  }
+}
+
+.card-gradient {
+  border-radius: 0.6vh;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  padding: 1vh;
+  background-image: linear-gradient(90deg, var(--neutral-25), var(--neutral-00));
+  border: 0.2vh solid var(--neutral-100);
+
+  .card-body {
+    padding: 1vh;
+  }
+}
+
+
+.card-neutral-00 {
+  border-radius: 0.6vh;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  padding: 1vh;
+  background-color: var(--neutral-00);
+  border: 0.2vh solid var(--neutral-100);
+
+  .card-body {
+    padding: 1vh;
+  }
+
+}
+
+.trend-container{
+  background-color: var(--green-900);
+  color: var(--green-400);
+  padding: 0.5vh;
+  border-radius: 0.5vh;
+}
+
+#heatmap-container {
+  width: 100%;
+  height: 100%;
+  min-height: 40vh;
+  position: relative;
+}
+svg.svg-content-responsive {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.dashboard-icon {
+  background-color: var(--neutral-100);
+  padding: 1vh;
+  color: var(--text-color);
+  display: flex;
+  font-size: var(--text-md1);
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  min-width: 2.1vw;
+  max-height: 5vh;
+}
+
+.threat-icon{
+  width: 3vh;
+  height: 3vh;
+}
+
+.max-height-card{
+  max-height: 38vh;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}

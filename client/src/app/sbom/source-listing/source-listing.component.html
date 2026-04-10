@@ -1,0 +1,251 @@
+<div *ngIf="!showInventoryOverview">
+  <div class="container-fluid">
+    <div class="row gx-2 align-items-center mb-2">
+      <div class="col-md-7">
+        <p-breadcrumb
+          *ngIf="showBreadcrumbs && items.length"
+          [model]="items"
+        ></p-breadcrumb>
+      </div>
+      <div class="col-md-5 d-flex justify-content-end align-items-center">
+        <button
+          pButton
+          type="button"
+          class="custombutton1"
+          (click)="openAddIntegrationDialog()"
+        >
+          Add Source Configuration
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="container-fluid mt-2">
+    <p-table
+      [value]="listData"
+      responsiveLayout="scroll"
+      [resizableColumns]="true"
+      [paginator]="true"
+      [rows]="pageSize"
+      [totalRecords]="totalRecords"
+      [scrollable]="true"
+      scrollHeight="70vh"
+      [showCurrentPageReport]="true"
+      currentPageReportTemplate="{first} - {last} of {totalRecords}"
+      [rowsPerPageOptions]="[10, 17, 25, 50]"
+      [lazy]="true"
+      (onPage)="onPageChange($event)"
+      [loading]="loading"
+    >
+      <ng-template pTemplate="header">
+        <tr>
+          <th
+            *ngFor="let header of model['sourceList'].tableHeaders"
+            pResizableColumn
+            class="sticky-header"
+          >
+            {{ header.tableHeader }}
+          </th>
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="body" let-item>
+        <tr>
+          <td *ngFor="let col of model['sourceList'].tableDetails">
+            {{ item[col.tableDetail] }}
+          </td>
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="emptymessage">
+        <tr>
+          <td
+            [attr.colspan]="model['sourceList'].tableHeaders.length"
+            class="text-center"
+          >
+            No records found
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+
+  <p-toast key="exportToast" position="top-right"></p-toast>
+</div>
+
+<div *ngIf="showInventoryOverview">
+  <app-sbom></app-sbom>
+</div>
+
+<p-dialog
+  [draggable]="false"
+  [header]="
+    showVcsForm ? selectedVcs + ' Configuration' : 'Add Version Control Systems'
+  "
+  [modal]="true"
+  [(visible)]="showAddIntegrationDialog"
+  class="add-source vcs-dialog"
+  [ngClass]="{ 'vcs-narrow': showVcsForm, 'vcs-wide': !showVcsForm }"
+  (onHide)="closeVcsModal()"
+>
+  <div *ngIf="!showVcsForm" class="vcs-selection">
+    <div class="vcs-card-row">
+      <div
+        *ngFor="let vcs of vcsTypes"
+        class="vcs-card"
+        (click)="selectVcs(vcs.name)"
+      >
+        <div class="vcs-icon">
+          <img
+            [src]="vcs.icon"
+            [alt]="vcs.name + ' logo'"
+            class="vcs-icon-img"
+          />
+        </div>
+        <p class="vcs-name">{{ vcs.name }}</p>
+      </div>
+    </div>
+  </div>
+
+  <form
+    *ngIf="showVcsForm"
+    [formGroup]="vcsForm"
+    (ngSubmit)="onVcsSubmit()"
+    class="vcs-form"
+  >
+    <div class="vcs-form-header">
+      <div class="vcs-form-icon">
+        <img
+          *ngIf="selectedVcsIcon"
+          [src]="selectedVcsIcon"
+          [alt]="selectedVcs + ' logo'"
+          class="vcs-icon-img"
+        />
+      </div>
+      <h3 class="vcs-form-title">{{ selectedVcs }}</h3>
+    </div>
+
+    <div class="vcs-form-grid">
+      <ng-container
+        *ngIf="selectedVcs !== 'Local Repository'; else localRepoFields"
+      >
+        <div class="vcs-field">
+          <label for="token"
+            >Access Token <span class="vcs-required">*</span></label
+          >
+          <input
+            type="password"
+            id="token"
+            formControlName="token"
+            pInputText
+            placeholder="Enter your personal access token"
+          />
+          <div
+            *ngIf="submitted && vcsForm.get('token')?.hasError('required')"
+            class="vcs-error-message"
+          >
+            Access Token is required
+          </div>
+        </div>
+
+        <div class="vcs-field">
+          <label for="repoUrl"
+            >Repository URL <span class="vcs-required">*</span></label
+          >
+          <input
+            type="text"
+            id="repoUrl"
+            formControlName="repoUrl"
+            pInputText
+            placeholder="Enter the repository URL"
+          />
+          <div
+            *ngIf="submitted && vcsForm.get('repoUrl')?.hasError('required')"
+            class="vcs-error-message"
+          >
+            Repository URL is required
+          </div>
+        </div>
+
+        <div class="vcs-field">
+          <label for="username"
+            >Service Account Username <span class="vcs-required">*</span></label
+          >
+          <input
+            type="text"
+            id="username"
+            formControlName="username"
+            pInputText
+            placeholder="Username"
+          />
+          <div
+            *ngIf="submitted && vcsForm.get('username')?.hasError('required')"
+            class="vcs-error-message"
+          >
+            username is required
+          </div>
+        </div>
+
+        <div class="vcs-field">
+          <label for="sourceType">Service Account Password</label>
+          <input
+            type="password"
+            id="password"
+            formControlName="password"
+            pInputText
+            placeholder="Password"
+          />
+        </div>
+      </ng-container>
+
+      <ng-template #localRepoFields>
+        <div class="vcs-field">
+          <label for="localPath"
+            >Local Repository Path <span class="vcs-required">*</span></label
+          >
+          <input
+            type="text"
+            id="localPath"
+            formControlName="localPath"
+            pInputText
+            placeholder="e.g. /var/repos/my-app or C:\Repos\my-app"
+          />
+          <div
+            *ngIf="submitted && vcsForm.get('localPath')?.hasError('required')"
+            class="vcs-error-message"
+          >
+            Local repository path is required
+          </div>
+        </div>
+      </ng-template>
+    </div>
+
+    <div class="vcs-actions">
+      <button
+        type="button"
+        pButton
+        icon="pi pi-arrow-left"
+        label="Back"
+        (click)="backToSelection()"
+        class="vcs-btn-secondary"
+      ></button>
+      <button
+        type="button"
+        pButton
+        icon="pi pi-times"
+        label="Cancel"
+        (click)="closeVcsModal()"
+        class="vcs-btn-secondary"
+      ></button>
+      <button
+        type="submit"
+        pButton
+        icon="pi pi-check"
+        label="Add Sources"
+        [disabled]="vcsForm.invalid"
+        class="vcs-btn-primary"
+      ></button>
+    </div>
+  </form>
+</p-dialog>
+
+<p-toast position="top-right"></p-toast>

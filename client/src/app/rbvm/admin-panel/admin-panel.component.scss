@@ -1,0 +1,60 @@
+
+::ng-deep .ticket {
+  font-size: var(--text-md);
+}
+
+::ng-deep .ticket:hover {
+  font-size: var(--text-md);
+  color: var(--ey-yellow);
+}
+
+::ng-deep .p-button.p-button-icon-only {
+  padding: 1vh;
+  border-radius: 0vh;
+  background-color: transparent;
+  border: none;
+}
+
+::ng-deep .p-button .p-button-label {
+  font-size: var(--text-md1);
+  font-weight: 300;
+}
+
+.blue{
+  background-color: var(--blue-500);
+  border-radius: 50%;
+  width: 1vh;
+  height: 1vh;
+}
+
+.red{
+  background-color: var(--red-500);
+  border-radius: 50%;
+  width: 1vh;
+  height: 1vh;
+}
+
+.neutral{
+  background-color: var(--neutral-600);
+  border-radius: 50%;
+  width: 1vh;
+  height: 1vh;
+}
+
+.green{
+  background-color: var(--green-500);
+  border-radius: 50%;
+  width: 1vh;
+  height: 1vh;
+}
+
+.checkbox-disabled {
+  pointer-events: none;  
+  opacity: 0.5;           
+}
+
+.sc-card {
+  top: 10vh;
+  position: fixed;
+  right: 4.6vh;
+}

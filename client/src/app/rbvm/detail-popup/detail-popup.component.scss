@@ -1,0 +1,25 @@
+.p-datatable > .p-datatable-wrapper {
+  overflow: auto;
+  min-height: 50vh !important;
+}
+
+.canvas {
+  height: 250px !important;
+  width: 250px !important;
+}
+
+canvas {
+  height: 250px !important;
+  width: 250px !important;
+}
+
+.truncate-description {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 70vh; // Adjust based on your column width
+}
+
+.underlineOnHover:hover {
+  text-decoration: underline;
+}

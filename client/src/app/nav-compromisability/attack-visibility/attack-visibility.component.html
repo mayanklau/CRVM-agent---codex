@@ -1,0 +1,206 @@
+<div class="sc-card">
+  <button
+    pButton
+    type="button"
+    icon="pi pi-download"
+    class="download-button"
+    (click)="downloadpage()"
+  ></button>
+</div>
+
+
+<div class="tab-overflow">
+  <div id="attack-visibility">
+    <div class="flex flex-column gap-1" style="margin-top: 1vh">
+      <div class="flex flex-row justify-content-between">
+        <div class="wid1 col-2">
+          <div class="card-heading-text">Total Assets By Severity</div>
+          <div class="flex flex-row justify-content-between">
+            <div class="card-data flex flex-row mt-1">
+              <div class="circle mr-1">
+                <div class="text">28</div>
+              </div>
+              <div class="text1">/ 48</div>
+            </div>
+          </div>
+        </div>
+        <div class="wid1 col-2">
+          <div class="card-heading-text">Crown Jewels By Severity</div>
+          <div class="flex flex-row justify-content-between">
+            <div class="card-data flex flex-row mt-1">
+              <div class="circle mr-1">
+                <div class="text">15</div>
+              </div>
+              <div class="text1">/ 19</div>
+            </div>
+          </div>
+        </div>
+        <div class="wid1 col-2">
+          <div class="card-heading-text">MTTC</div>
+          <div class="flex flex-row justify-content-between">
+            <div class="card-data">
+              {{ globalMttc }}
+            </div>
+          </div>
+        </div>
+        <div class="wid1 col-2">
+          <div class="card-heading-text">MTTD</div>
+          <div class="flex flex-row justify-content-between">
+            <div class="card-data">00:43:23</div>
+          </div>
+        </div>
+        <div class="wid1 col-2">
+          <div class="card-heading-text">MTTR</div>
+          <div class="flex flex-row justify-content-between">
+            <div class="card-data">01:21:56</div>
+          </div>
+        </div>
+      </div>
+      <div class="flex flex-row justify-content-between gap-1">
+        <div class="asset-card col-4">
+          <div class="card-heading-text">Assets By Classification</div>
+          <div
+            class="flex justify-content-center align-items-center flex-column mb-4"
+          >
+            <p-chart
+              type="doughnut"
+              [data]="data"
+              height="25vh"
+              width="23vw"
+              [options]="pieoptions"
+            ></p-chart>
+            <div class="flex flex-column justify-content-center">
+              <div class="flex flex-row justify-content-center gap-8 mb-3">
+                <div class="text">Endpoints</div>
+                <div class="text">850/1928</div>
+              </div>
+              <div class="flex flex-row justify-content-between gap-8 mb-3">
+                <div class="text">Servers</div>
+                <div class="text">25/152</div>
+              </div>
+              <div class="flex flex-row justify-content-between gap-8 mb-3">
+                <div class="text">DB</div>
+                <div class="text">10/100</div>
+              </div>
+              <div class="flex flex-row justify-content-between gap-8 mb-3">
+                <div class="text">Applications</div>
+                <div class="text">55/200</div>
+              </div>
+              <div class="flex flex-row justify-content-between gap-8 mb-3">
+                <div class="text">Switches</div>
+                <div class="text">2/25</div>
+              </div>
+              <div class="flex flex-row justify-content-between gap-8 mb-3">
+                <div class="text">Routers</div>
+                <div class="text">1/10</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="asset-card col-8">
+          <div class="flex justify-content-between align-items-center">
+            <div class="flex align-items-center">
+              <span
+                class="widget-toggle"
+                [class.active]="selectedMode === 'Trending'"
+                (click)="toggleViewAll()"
+              >
+                Trending Vulnerabilities
+              </span>
+              <span
+                class="widget-toggle"
+                [class.active]="selectedMode === 'All'"
+                (click)="toggleViewAll()"
+              >
+                All Vulnerabilities
+              </span>
+            </div>
+          </div>
+          <div class="margin-sm padding-top-md">
+            <div [@toggleHeight]="isViewAll ? 'expanded' : 'collapsed'">
+              <p-table
+                [value]="isViewAll ? compromisabilityData : limitedData"
+                [paginator]="isViewAll"
+                [rows]="15"
+                [scrollable]="isViewAll"
+                [scrollHeight]="isViewAll ? '45vh' : '45vh'"
+              >
+                <ng-template pTemplate="header">
+                  <tr>
+                    <th class="description-column">Vulnerability</th>
+                    <th class="cve-column">CVE Id</th>
+                    <th class="exploitability-column">
+                      Exploitability Code Availability
+                    </th>
+                    <th>Affected Assets</th>
+                  </tr>
+                </ng-template>
+                <ng-template let-row pTemplate="body">
+                  <tr>
+                    <td class="description-column">
+                      <div
+                        [ngClass]="{
+                          'truncate-description': row.Description?.length >= 150
+                        }"
+                        [pTooltip]="row.Description"
+                        [tooltipDisabled]="row.Description?.length < 150"
+                        tooltipPosition="top"
+                      >
+                        {{ row.Description }}
+                      </div>
+                    </td>
+                    <td class="cve-column">{{ row.CveId }}</td>
+                    <td class="exploitability-column">
+                      {{ row.ExploitDbAvailability }}
+                      <i
+                        *ngIf="row.ExploitDbAvailability === 'Yes'"
+                        class="fa fa-info-circle pointer"
+                        aria-hidden="true"
+                        (click)="showExploitpopup(row.CveId)"
+                      ></i>
+                    </td>
+                    <td>
+                      <div class="chip-container margin-top-sm">
+                        <span
+                          *ngFor="let asset of row['AffectedAssets'].split(',')"
+                        >
+                          <span
+                            class="chip pointer"
+                            (click)="showIpDetailpopup(asset)"
+                            >{{ asset }}</span
+                          >
+                        </span>
+                      </div>
+                    </td>
+                  </tr>
+                </ng-template>
+              </p-table>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="flex flex-row justify-content-center">
+        <div class="asset-card col-12">
+          <div class="card-heading-text">Assets with Visibility Gaps</div>
+          <div class="margin-sm padding-top-md">
+            <p-table>
+              <ng-template pTemplate="header">
+                <tr>
+                  <th>IP Address</th>
+                  <th>Asset Category</th>
+                  <th>Location</th>
+                  <th>Vulnerability</th>
+                  <th>TTP's Category</th>
+                </tr>
+              </ng-template>
+              <ng-template let-row pTemplate="body">
+                <tr></tr>
+              </ng-template>
+            </p-table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+</div>

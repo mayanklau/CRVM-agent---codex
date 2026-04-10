@@ -1,0 +1,1408 @@
+<!-- <div class="container-fluid">
+  <div class="row gx-2 gy-2">
+    <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+      <div class="d-flex flex-row justify-content-between">
+        <div class="d-flex flex-row gap-2 align-items-center">
+          <img src="assets/icons/server-blue.svg" class="image-size" alt="Server Image" />
+          <div class="d-flex flex-column justify-content-start">
+            <div class="main-count-text">
+              CSPM
+            </div>
+            <div class="d-flex flex-row gap-2 align-items-center">
+              <div class="card-blue-900 pt-1 pb-1 pl-3 pr-3">
+                <div class="value-text">
+                  Windows
+                </div>
+              </div>
+              <div class="line-vr1"></div>
+              <div class="round-blue-400"></div>
+              <div class="heading-text">
+                10.20.40.102
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="d-flex flex-column justify-content-end gap-2">
+          <div class="d-flex justify-content-end">
+            <div class="w-50 card-neutral-00-no-border-more-rad br-active d-flex align-items-center justify-content-center">
+              <div class="value-text">
+                SSH Active
+              </div>
+            </div>
+          </div>
+          <div class="heading-text">
+            MAC : 00:0C:29:29:C9:6B
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+      <div class="tab-container p-1">
+        <ul class="nav nav-pills justify-content-between">
+          <li class="nav-item" *ngFor="let tab of tabs">
+            <button
+              class="nav-link heading-text fw-bold"
+              [class.active]="activeTab === tab.key"
+              (click)="activeTab = tab.key">
+              {{ tab.label }}
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="container-fluid">
+  <div class="row gx-2 gy-2">
+    <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+      <ng-container [ngSwitch]="activeTab">
+        <div *ngSwitchCase="'details'">
+          <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+            <div class="row gx-2 gy-2">
+              <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                <div class="d-flex align-items-center w-100 section-divider my-4">
+                  <span class="heading-text pr-1 pl-1">SYSTEM INFORMATION</span>
+                </div>
+              </div>
+              <div class="col-sm-4 col-md-4 col-lg-4 col-xl-4">
+                <div class="card-transparent p-2 h-100">
+                  <div class="d-flex justify-content-start flex-column gap-2">
+                    <div class="heading-text font-neutral-500">
+                      Serial Number
+                    </div>
+                    <div class="heading-text">
+                      0BD12378
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-4 col-md-4 col-lg-4 col-xl-4">
+                <div class="card-transparent p-2 h-100">
+                  <div class="d-flex justify-content-start flex-column gap-2">
+                    <div class="heading-text font-neutral-500">
+                      Manufacturer
+                    </div>
+                    <div class="heading-text">
+                      VMware, Inc.
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-4 col-md-4 col-lg-4 col-xl-4">
+                <div class="card-transparent p-2 h-100">
+                  <div class="d-flex justify-content-start flex-column gap-2">
+                    <div class="heading-text font-neutral-500">
+                      Model
+                    </div>
+                    <div class="heading-text">
+                      VMware20.1
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-4 col-md-4 col-lg-4 col-xl-4">
+                <div class="card-transparent p-2 h-100">
+                  <div class="d-flex justify-content-start flex-column gap-2">
+                    <div class="heading-text font-neutral-500">
+                      System Type
+                    </div>
+                    <div class="heading-text">
+                      Physical/PC
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-4 col-md-4 col-lg-4 col-xl-4">
+                <div class="card-transparent p-2 h-100">
+                  <div class="d-flex justify-content-start flex-column gap-2">
+                    <div class="heading-text font-neutral-500">
+                      Bios Version
+                    </div>
+                    <div class="heading-text">
+                      VMW201.00V.20848..
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-4 col-md-4 col-lg-4 col-xl-4">
+                <div class="card-transparent p-2 h-100">
+                  <div class="d-flex justify-content-start flex-column gap-2">
+                    <div class="heading-text font-neutral-500">
+                      Architecture
+                    </div>
+                    <div class="heading-text">
+                      64-bit
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                <div class="d-flex align-items-center w-100 section-divider my-4">
+                  <span class="heading-text pr-2 pl-2">OPERATING SYSTEM</span>
+                </div>
+              </div>
+              <div class="col-sm-4 col-md-4 col-lg-4 col-xl-4">
+                <div class="card-transparent p-2 h-100">
+                  <div class="d-flex justify-content-start flex-column gap-2">
+                    <div class="heading-text font-neutral-500">
+                      OS Distribution
+                    </div>
+                    <div class="heading-text">
+                      Microsoft Windows S..
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-4 col-md-4 col-lg-4 col-xl-4">
+                <div class="card-transparent p-2 h-100">
+                  <div class="d-flex justify-content-start flex-column gap-2">
+                    <div class="heading-text font-neutral-500">
+                      OS Version
+                    </div>
+                    <div class="heading-text">
+                      10.0.20348.0
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-4 col-md-4 col-lg-4 col-xl-4">
+                <div class="card-transparent p-2 h-100">
+                  <div class="d-flex justify-content-start flex-column gap-2">
+                    <div class="heading-text font-neutral-500">
+                      Kernel
+                    </div>
+                    <div class="heading-text">
+                      10.0.20348.0
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div *ngSwitchCase="'hardware'">
+          <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12 mt-2">
+            <div class="row gx-2 gy-2">
+              <div class="col-sm-4 col-md-4 col-lg-4 col-xl-4">
+                <div class="card-transparent p-2 h-100">
+                  <div class="d-flex flex-row gap-3">
+                    <div class="d-flex justify-content-center align-items-center">
+                      <div class="tag tag-blue fit-content d-flex justify-content-center align-items-center pt-1 pb-1 pr-2 pl-2">
+                         <span class="heading-text fa fa-solid fa-microchip font-blue-400"></span>
+                      </div>
+                    </div>
+                    <div class="d-flex justify-content-start flex-column gap-1">
+                      <div class="heading-text font-neutral-500">
+                        CPU Cores
+                      </div>
+                      <div class="heading-text">
+                        10
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-4 col-md-4 col-lg-4 col-xl-4">
+                <div class="card-transparent p-2 h-100">
+                  <div class="d-flex flex-row gap-3">
+                    <div class="d-flex justify-content-center align-items-center">
+                      <div class="tag tag-success fit-content d-flex justify-content-center align-items-center pt-1 pb-1 pr-2 pl-2">
+                         <span class="heading-text pi pi-wave-pulse font-green-200"></span>
+                      </div>
+                    </div>
+                    <div class="d-flex justify-content-start flex-column gap-1">
+                      <div class="heading-text font-neutral-500">
+                        Running Processes
+                      </div>
+                      <div class="heading-text">
+                        141
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-4 col-md-4 col-lg-4 col-xl-4">
+                <div class="card-transparent p-2 h-100">
+                  <div class="d-flex flex-row gap-3">
+                    <div class="d-flex justify-content-center align-items-center">
+                      <div class="tag tag-purple fit-content d-flex justify-content-center align-items-center pt-1 pb-1 pr-2 pl-2">
+                         <span class="heading-text pi pi-stopwatch font-purple-400"></span>
+                      </div>
+                    </div>
+                    <div class="d-flex justify-content-start flex-column gap-1">
+                      <div class="heading-text font-neutral-500">
+                        Uptime
+                      </div>
+                      <div class="heading-text">
+                        37d 2h
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                <div class="card-transparent p-3 h-100">
+                  <div class="d-flex justify-content-between">
+                    <div class="heading-text font-neutral-500">
+                      Processor Model
+                    </div>
+                    <div class="heading-text">
+                      INTEL(R) XEON(R) PLATINUM 8592+
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-6 col-md-6 col-lg-6 col-xl-6">
+                <div class="card-transparent p-3 h-100">
+                  <div class="d-flex flex-column gap-2">
+                    <div class="heading-text font-neutral-500">
+                      Processor Model
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center">
+                      <div class="heading-text">
+                        20GB
+                      </div>
+                      <div class="value-text">
+                        20480 MB
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-6 col-md-6 col-lg-6 col-xl-6">
+                <div class="card-transparent p-3 h-100">
+                  <div class="d-flex justify-content-between align-items-center">
+                    <div class="d-flex flex-column gap-2">
+                      <div class="heading-text font-neutral-500">
+                        Boot Time
+                      </div>
+                      <div class="heading-text">
+                        12/12/2025
+                      </div>
+                    </div>
+                    <div class="heading-text pi pi-power-off font-green-200"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div *ngSwitchCase="'storage'">
+          <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12 mt-2">
+            <div class="row gx-2 gy-2">
+              <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                <div class="card-transparent p-3 h-100">
+                  <div class="d-flex justify-content-between">
+                    <div class="d-flex flex-row gap-2 align-items-center">
+                      <div class="tag tag-purple fit-content d-flex justify-content-center align-items-center pt-1 pb-1 pr-2 pl-2">
+                         <span class="heading-text pi pi-sitemap font-purple-400"></span>
+                      </div>
+                      <div class="heading-text font-neutral-500">
+                        Network Interface
+                      </div>
+                    </div>
+                    <div class="heading-text">
+                      10.20.40.102
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                <div class="d-flex flex-row justify-content-start align-items-center gap-2">
+                  <div class="heading-text pi pi-server font-neutral-500"></div>
+                  <div class="heading-text font-neutral-500">
+                    Disk Usage
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                <div class="card-transparent p-3 h-100">
+                  <div class="row gx-2 gy-2">
+                    <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                      <div class="d-flex justify-content-between">
+                        <div class="heading-text font-neutral-500">
+                          Storage Utilization
+                        </div>
+                        <div class="d-flex flex-row gap-2 w-50 justify-content-end">
+                          <div class="w-80 d-flex justify-content-center align-items-center">
+                            <div class="flex-grow-1">
+                              <p-progressBar
+                                [value]="30"
+                                [showValue]="false"
+                                [style]="{ position: 'relative', height: '0.6vh', 'border-radius': '2rem'}"
+                                tooltipStyleClass="custom-tooltip"
+                                unit=""
+                                ngClass="progress-res"
+                              >
+                              </p-progressBar>
+                            </div>
+                          </div>
+                          <div class="heading-text">
+                            9.9%
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                      <div class="row gx-2 gy-2">
+                        <div class="col-sm-4 col-md-4 col-lg-4 col-xl-4">
+                          <div class="card-neutral-00 h-100">
+                            <div class="d-flex flex-column gap-2 justify-content-center align-items-center">
+                              <div class="value-text">
+                                Total
+                              </div>
+                              <div class="value-text font-neutral-500">
+                                199.37GB
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="col-sm-4 col-md-4 col-lg-4 col-xl-4">
+                          <div class="card-neutral-00 h-100">
+                            <div class="d-flex flex-column gap-2 justify-content-center align-items-center">
+                              <div class="value-text">
+                                Used
+                              </div>
+                              <div class="value-text font-neutral-500">
+                                19.72GB
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="col-sm-4 col-md-4 col-lg-4 col-xl-4">
+                          <div class="card-green-900 h-100">
+                            <div class="d-flex flex-column gap-2 justify-content-center align-items-center">
+                              <div class="value-text">
+                                Free
+                              </div>
+                              <div class="value-text font-neutral-500">
+                                179.65GB
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div *ngSwitchCase="'users'">
+          <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12 mt-2">
+            <div class="row gx-2 gy-2">
+              <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                <div class="d-flex gap-2 flex-row align-items-center">
+                  <div class="heading-text pi pi-users font-neutral-500"></div>
+                  <div class="heading-text">
+                    Active Users
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-3 col-md-3 col-lg-3 col-xl-3">
+                <div class="card-transparent p-2 h-100">
+                  <div class="d-flex justify-content-start flex-column gap-2">
+                    <div class="heading-text font-neutral-500">
+                      Logged In Users
+                    </div>
+                    <div class="heading-text">
+                      root
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-3 col-md-3 col-lg-3 col-xl-3">
+                <div class="card-transparent p-2 h-100">
+                  <div class="d-flex justify-content-start flex-column gap-2">
+                    <div class="heading-text font-neutral-500">
+                      Last Logged In
+                    </div>
+                    <div class="heading-text">
+                      root
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-3 col-md-3 col-lg-3 col-xl-3">
+                <div class="card-transparent p-2 h-100">
+                  <div class="d-flex justify-content-start flex-column gap-2">
+                    <div class="heading-text font-neutral-500">
+                      Privileged Users
+                    </div>
+                    <div class="heading-text">
+                      0
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-3 col-md-3 col-lg-3 col-xl-3">
+                <div class="card-transparent p-2 h-100">
+                  <div class="d-flex justify-content-start flex-column gap-2">
+                    <div class="heading-text font-neutral-500">
+                      Non-Privileged Users
+                    </div>
+                    <div class="heading-text">
+                      0
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                <div class="d-flex flex-row justify-content-between align-items-center">
+                  <div class="d-flex align-items-center justify-content-center gap-2">
+                    <div class="heading-text pi pi-box font-neutral-500"></div>
+                    <div class="heading-text">
+                      Installed Packages
+                    </div>
+                  </div>
+                  <div class="card-blue-900 d-flex justify-content-end pt-1 pb-1 pl-2 pr-2">
+                    <div class="value-text">
+                      12 total
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                <div class="d-flex gap-1 flex-column max-height-card mh-25">
+                  <div class="card-transparent p-2 h-100 w-100">
+                    <div class="heading-text">
+                      Microsoft Edge
+                    </div>
+                  </div>
+                  <div class="card-transparent p-2 h-100 w-100">
+                    <div class="heading-text">
+                      Google Chrome
+                    </div>
+                  </div>
+                  <div class="card-transparent p-2 h-100 w-100">
+                    <div class="heading-text">
+                      Microsoft Visual C++ 2022 X86 Additional Runtime - 14.32.31326
+                    </div>
+                  </div>
+                  <div class="card-transparent p-2 h-100 w-100">
+                    <div class="heading-text">
+                      Microsoft Visual C++ 2022 X86 Minimum Runtime - 14.32.31326
+                    </div>
+                  </div>
+                  <div class="card-transparent p-2 h-100 w-100">
+                    <div class="heading-text">
+                      Microsoft Edge
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                <div class="d-flex flex-row align-items-center gap-2">
+                  <div class="heading-text pi pi-box font-neutral-500"></div>
+                  <div class="heading-text">
+                    Major Installed Packages
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                <div class="d-flex gap-1 flex-column max-height-card mh-25">
+                  <div class="card-transparent p-2 h-100 w-100">
+                    <div class="heading-text">
+                      Microsoft Visual C++ 2022 X64 Additional Runtime - 14.32.31326 14.32.31326
+                    </div>
+                  </div>
+                  <div class="card-transparent p-2 h-100 w-100">
+                    <div class="heading-text">
+                      MySQL Server 8.0 8.0.43
+                    </div>
+                  </div>
+                  <div class="card-transparent p-2 h-100 w-100">
+                    <div class="heading-text">
+                      Microsoft Visual C++ 2022 X64 Minimum Runtime - 14.32.31326 14.32.31326
+                    </div>
+                  </div>
+                  <div class="card-transparent p-2 h-100 w-100">
+                    <div class="heading-text">
+                      Google Chrome 143.0.7499.193
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div *ngSwitchCase="'patching'">
+          <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12 mt-2">
+            <div class="row gx-2 gy-2">
+              <div class="col-sm-4 col-md-4 col-lg-4 col-xl-4">
+                <div class="card-transparent p-2 h-100">
+                  <div class="d-flex justify-content-start flex-column gap-2">
+                    <div class="heading-text font-neutral-500">
+                      Required Patches
+                    </div>
+                    <div class="heading-text">
+                      5
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-4 col-md-4 col-lg-4 col-xl-4">
+                <div class="card-transparent p-2 h-100">
+                  <div class="d-flex justify-content-start flex-column gap-2">
+                    <div class="heading-text font-neutral-500">
+                      Successful
+                    </div>
+                    <div class="heading-text">
+                      0
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-4 col-md-4 col-lg-4 col-xl-4">
+                <div class="card-transparent p-2 h-100">
+                  <div class="d-flex justify-content-start flex-column gap-2">
+                    <div class="heading-text font-neutral-500">
+                      Failed
+                    </div>
+                    <div class="heading-text">
+                      5
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                <div class="card-transparent p-2 h-100">
+                  <div class="d-flex justify-content-start flex-column gap-2">
+                    <div class="d-flex flex-row justify-content-between">
+                      <div class="heading-text font-neutral-500">
+                        Last Patch Update
+                      </div>
+                      <div class="heading-text font-neutral-500">
+                        Last Scan
+                      </div>
+                    </div>
+                    <div class="d-flex flex-row justify-content-between">
+                      <div class="heading-text ">
+                        3/3/2022, 12:00:00 AM
+                      </div>
+                      <div class="heading-text">
+                        2026-01-18 12:58:22
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                <div class="d-flex gap-2 flex-row align-items-center">
+                  <div class="heading-text fa fa-solid fa-arrow-trend-up font-neutral-500"></div>
+                  <div class="heading-text font-neutral-500">
+                    Packages Requiring Update
+                  </div>
+                  <div class="heading-text font-neutral-500">
+                    (5)
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                <div class="d-flex gap-1 flex-column max-height-card mh-25">
+                  <div class="card-transparent p-2 h-100 w-100">
+                    <div class="d-flex justify-content-between flex-row">
+                      <div class="d-flex gap-2 align-items-center">
+                        <div class="heading-text pi pi-exclamation-triangle font-caution"></div>
+                        <div class="heading-text">
+                          Microsoft Visual C++ 2022 X64 Additional Runtime - 14.32.31326 14.32.31326
+                        </div>
+                      </div>
+                      <div class="d-flex align-items-center justify-content-center card-transparent-no-border border-orange-400 pr-2 pl-2 pt-1 pb-1">
+                        <div class="value-text">
+                          Pending
+                        </div>
+                      </div>  
+                    </div>
+                  </div>
+                  <div class="card-transparent p-2 h-100 w-100">
+                    <div class="d-flex justify-content-between flex-row">
+                      <div class="d-flex gap-2 align-items-center">
+                        <div class="heading-text pi pi-exclamation-triangle font-caution"></div>
+                        <div class="heading-text">
+                          Microsoft Visual C++ 2022 X64 Additional Runtime - 14.32.31326 14.32.31326
+                        </div>
+                      </div>
+                      <div class="d-flex align-items-center justify-content-center card-transparent-no-border border-orange-400 pr-2 pl-2 pt-1 pb-1">
+                        <div class="value-text">
+                          Pending
+                        </div>
+                      </div>  
+                    </div>
+                  </div>
+                  <div class="card-transparent p-2 h-100 w-100">
+                    <div class="d-flex justify-content-between flex-row">
+                      <div class="d-flex gap-2 align-items-center">
+                        <div class="heading-text pi pi-exclamation-triangle font-caution"></div>
+                        <div class="heading-text">
+                          Microsoft Visual C++ 2022 X64 Additional Runtime - 14.32.31326 14.32.31326
+                        </div>
+                      </div>
+                      <div class="d-flex align-items-center justify-content-center card-transparent-no-border border-orange-400 pr-2 pl-2 pt-1 pb-1">
+                        <div class="value-text">
+                          Pending
+                        </div>
+                      </div>  
+                    </div>
+                  </div>
+                  <div class="card-transparent p-2 h-100 w-100">
+                    <div class="d-flex justify-content-between flex-row">
+                      <div class="d-flex gap-2 align-items-center">
+                        <div class="heading-text pi pi-exclamation-triangle font-caution"></div>
+                        <div class="heading-text">
+                          Microsoft Visual C++ 2022 X64 Additional Runtime - 14.32.31326 14.32.31326
+                        </div>
+                      </div>
+                      <div class="d-flex align-items-center justify-content-center card-transparent-no-border border-orange-400 pr-2 pl-2 pt-1 pb-1">
+                        <div class="value-text">
+                          Pending
+                        </div>
+                      </div>  
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                <div class="d-flex gap-1 flex-column max-height-card mh-25">
+                  <div class="card-transparent border-red-800 bg-red-05 p-2 h-100 w-100">
+                    <div class="d-flex flex-row justify-content-between align-items-center">
+                      <div class="d-flex flex-row gap-2 align-items-center">
+                        <span class="pi pi-exclamation-triangle font-red large-text"></span>
+                        <div class="d-flex flex-column gap-1">
+                          <span class="value-text">Access is denied (0x80070005)</span>
+                          <span class="value-text">Remediation: Ensure Windows Update service is running...</span>
+                        </div>
+                      </div>
+                      <span class="tag tag-failure heading-tex">system_error</span>
+                    </div>
+                  </div>
+                  <div class="card-transparent border-red-800 bg-red-05 p-2 h-100 w-100">
+                    <div class="d-flex flex-row justify-content-between align-items-center">
+                      <div class="d-flex flex-row gap-2 align-items-center">
+                        <span class="pi pi-exclamation-triangle font-red large-text"></span>
+                        <div class="d-flex flex-column gap-1">
+                          <span class="value-text">Access is denied (0x80070005)</span>
+                          <span class="value-text">Remediation: Ensure Windows Update service is running...</span>
+                        </div>
+                      </div>
+                      <span class="tag tag-failure heading-tex">system_error</span>
+                    </div>
+                  </div>
+                  <div class="card-transparent border-red-800 bg-red-05 p-2 h-100 w-100">
+                    <div class="d-flex flex-row justify-content-between align-items-center">
+                      <div class="d-flex flex-row gap-2 align-items-center">
+                        <span class="pi pi-exclamation-triangle font-red large-text"></span>
+                        <div class="d-flex flex-column gap-1">
+                          <span class="value-text">Access is denied (0x80070005)</span>
+                          <span class="value-text">Remediation: Ensure Windows Update service is running...</span>
+                        </div>
+                      </div>
+                      <span class="tag tag-failure heading-tex">system_error</span>
+                    </div>
+                  </div>
+                  <div class="card-transparent border-red-800 bg-red-05 p-2 h-100 w-100">
+                    <div class="d-flex flex-row justify-content-between align-items-center">
+                      <div class="d-flex flex-row gap-2 align-items-center">
+                        <span class="pi pi-exclamation-triangle font-red large-text"></span>
+                        <div class="d-flex flex-column gap-1">
+                          <span class="value-text">Access is denied (0x80070005)</span>
+                          <span class="value-text">Remediation: Ensure Windows Update service is running...</span>
+                        </div>
+                      </div>
+                      <span class="tag tag-failure heading-tex">system_error</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </ng-container>
+    </div>
+  </div>
+</div> -->
+
+<div class="container-fluid">
+  <div class="row gx-2 gy-2">
+    <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+      <div class="d-flex flex-row justify-content-between">
+        <div class="d-flex flex-row gap-2 align-items-center">
+          <img src="assets/icons/server-blue.svg" class="image-size" alt="Server Image" />
+          <div class="d-flex flex-column justify-content-start">
+            <div class="main-count-text">
+              {{ systemData?.Hostname }}
+            </div>
+            <div class="d-flex flex-row gap-2 align-items-center">
+              <div class="card-blue-900 pt-1 pb-1 pl-3 pr-3">
+                <div class="value-text">
+                  {{ systemData?.OsFamily }}
+                </div>
+              </div>
+              <div class="line-vr1"></div>
+              <div class="round-blue-400"></div>
+              <div class="heading-text">
+                {{ systemData?.IpAddress }}
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="d-flex flex-column justify-content-end gap-2">
+          <div class="d-flex justify-content-end">
+            <div class="w-50 card-neutral-00-no-border-more-rad d-flex align-items-center justify-content-center" [class.br-active]="isSshActive()" [class.br-inactive]="!isSshActive()">
+              <div class="value-text">
+                {{ isSshActive() ? 'SSH Active' : 'SSH Inactive' }}
+              </div>
+            </div>
+          </div>
+          <div class="heading-text">
+            MAC : {{ systemData?.MacAddress }}
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+      <div class="tab-container p-1">
+        <ul class="nav nav-pills justify-content-between">
+          <li class="nav-item" *ngFor="let tab of tabs">
+            <button
+              class="nav-link heading-text fw-bold"
+              [class.active]="activeTab === tab.key"
+              (click)="activeTab = tab.key">
+              {{ tab.label }}
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="container-fluid" >
+  <div class="row gx-2 gy-2">
+    <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+      <ng-container [ngSwitch]="activeTab">
+        <div *ngSwitchCase="'details'">
+          <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+            <div class="row gx-2 gy-2">
+              <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                <div class="d-flex align-items-center w-100 section-divider my-4">
+                  <span class="heading-text pr-1 pl-1">SYSTEM INFORMATION</span>
+                </div>
+              </div>
+              <div class="col-sm-4 col-md-4 col-lg-4 col-xl-4">
+                <div class="card-transparent p-2 h-100">
+                  <div class="d-flex justify-content-start flex-column gap-2">
+                    <div class="heading-text font-neutral-500">
+                      Serial Number
+                    </div>
+                    <div class="heading-text">
+                      {{ systemData?.SerialNumber }}
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-4 col-md-4 col-lg-4 col-xl-4">
+                <div class="card-transparent p-2 h-100">
+                  <div class="d-flex justify-content-start flex-column gap-2">
+                    <div class="heading-text font-neutral-500">
+                      Manufacturer
+                    </div>
+                    <div class="heading-text">
+                      {{ systemData?.Manufacturer }}
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-4 col-md-4 col-lg-4 col-xl-4">
+                <div class="card-transparent p-2 h-100">
+                  <div class="d-flex justify-content-start flex-column gap-2">
+                    <div class="heading-text font-neutral-500">
+                      Model
+                    </div>
+                    <div class="heading-text">
+                      {{ systemData?.Model }}
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-4 col-md-4 col-lg-4 col-xl-4">
+                <div class="card-transparent p-2 h-100">
+                  <div class="d-flex justify-content-start flex-column gap-2">
+                    <div class="heading-text font-neutral-500">
+                      System Type
+                    </div>
+                    <div class="heading-text">
+                      {{ systemData?.SystemType }}
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-4 col-md-4 col-lg-4 col-xl-4">
+                <div class="card-transparent p-2 h-100">
+                  <div class="d-flex justify-content-start flex-column gap-2">
+                    <div class="heading-text font-neutral-500">
+                      Bios Version
+                    </div>
+                    <div class="heading-text">
+                      {{ systemData?.BiosVersion }}
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-4 col-md-4 col-lg-4 col-xl-4">
+                <div class="card-transparent p-2 h-100">
+                  <div class="d-flex justify-content-start flex-column gap-2">
+                    <div class="heading-text font-neutral-500">
+                      Architecture
+                    </div>
+                    <div class="heading-text">
+                      {{ systemData?.Architecture }}
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                <div class="d-flex align-items-center w-100 section-divider my-4">
+                  <span class="heading-text pr-2 pl-2">OPERATING SYSTEM</span>
+                </div>
+              </div>
+              <div class="col-sm-4 col-md-4 col-lg-4 col-xl-4">
+                <div class="card-transparent p-2 h-100">
+                  <div class="d-flex justify-content-start flex-column gap-2">
+                    <div class="heading-text font-neutral-500">
+                      OS Distribution
+                    </div>
+                    <div class="heading-text">
+                      {{ systemData?.OsDistribution }}
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-4 col-md-4 col-lg-4 col-xl-4">
+                <div class="card-transparent p-2 h-100">
+                  <div class="d-flex justify-content-start flex-column gap-2">
+                    <div class="heading-text font-neutral-500">
+                      OS Version
+                    </div>
+                    <div class="heading-text">
+                      {{ systemData?.OsVersion }}
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-4 col-md-4 col-lg-4 col-xl-4">
+                <div class="card-transparent p-2 h-100">
+                  <div class="d-flex justify-content-start flex-column gap-2">
+                    <div class="heading-text font-neutral-500">
+                      Kernel
+                    </div>
+                    <div class="heading-text">
+                      {{ systemData?.Kernel }}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div *ngSwitchCase="'hardware'">
+          <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12 mt-2">
+            <div class="row gx-2 gy-2">
+              <div class="col-sm-4 col-md-4 col-lg-4 col-xl-4">
+                <div class="card-transparent p-2 h-100">
+                  <div class="d-flex flex-row gap-3">
+                    <div class="d-flex justify-content-center align-items-center">
+                      <div class="tag tag-blue fit-content d-flex justify-content-center align-items-center pt-1 pb-1 pr-2 pl-2">
+                         <span class="heading-text fa fa-solid fa-microchip font-blue-400"></span>
+                      </div>
+                    </div>
+                    <div class="d-flex justify-content-start flex-column gap-1">
+                      <div class="heading-text font-neutral-500">
+                        CPU Cores
+                      </div>
+                      <div class="heading-text">
+                        {{ systemData?.CpuCount }}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-4 col-md-4 col-lg-4 col-xl-4">
+                <div class="card-transparent p-2 h-100">
+                  <div class="d-flex flex-row gap-3">
+                    <div class="d-flex justify-content-center align-items-center">
+                      <div class="tag tag-success fit-content d-flex justify-content-center align-items-center pt-1 pb-1 pr-2 pl-2">
+                         <span class="heading-text pi pi-wave-pulse font-green-200"></span>
+                      </div>
+                    </div>
+                    <div class="d-flex justify-content-start flex-column gap-1">
+                      <div class="heading-text font-neutral-500">
+                        Running Processes
+                      </div>
+                      <div class="heading-text">
+                        {{ systemData?.RunningProcesses }}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-4 col-md-4 col-lg-4 col-xl-4">
+                <div class="card-transparent p-2 h-100">
+                  <div class="d-flex flex-row gap-3">
+                    <div class="d-flex justify-content-center align-items-center">
+                      <div class="tag tag-purple fit-content d-flex justify-content-center align-items-center pt-1 pb-1 pr-2 pl-2">
+                         <span class="heading-text pi pi-stopwatch font-purple-400"></span>
+                      </div>
+                    </div>
+                    <div class="d-flex justify-content-start flex-column gap-1">
+                      <div class="heading-text font-neutral-500">
+                        Uptime
+                      </div>
+                      <div class="heading-text">
+                        {{ formatUptime(systemData?.UptimeSeconds) }}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                <div class="card-transparent p-3 h-100">
+                  <div class="d-flex justify-content-between">
+                    <div class="heading-text font-neutral-500">
+                      Processor Model
+                    </div>
+                    <div class="heading-text">
+                      {{ systemData?.CpuModel }}
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-6 col-md-6 col-lg-6 col-xl-6">
+                <div class="card-transparent p-3 h-100">
+                  <div class="d-flex flex-column gap-2">
+                    <div class="heading-text font-neutral-500">
+                      Memory
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center">
+                      <div class="heading-text">
+                        {{ formatMemory(systemData?.MemoryTotalMb) }}
+                      </div>
+                      <div class="value-text">
+                        {{ systemData?.MemoryTotalMb }} MB
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-6 col-md-6 col-lg-6 col-xl-6">
+                <div class="card-transparent p-3 h-100">
+                  <div class="d-flex justify-content-between align-items-center">
+                    <div class="d-flex flex-column gap-2">
+                      <div class="heading-text font-neutral-500">
+                        Boot Time
+                      </div>
+                      <div class="heading-text">
+                        {{ formatBootTime(systemData?.BootTime) }}
+                      </div>
+                    </div>
+                    <div class="heading-text pi pi-power-off font-green-200"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div *ngSwitchCase="'storage'">
+          <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12 mt-2">
+            <div class="row gx-2 gy-2">
+              <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                <div class="card-transparent p-3 h-100">
+                  <div class="d-flex justify-content-between">
+                    <div class="d-flex flex-row gap-2 align-items-center">
+                      <div class="tag tag-purple fit-content d-flex justify-content-center align-items-center pt-1 pb-1 pr-2 pl-2">
+                         <span class="heading-text pi pi-sitemap font-purple-400"></span>
+                      </div>
+                      <div class="heading-text font-neutral-500">
+                        Network Interface
+                      </div>
+                    </div>
+                    <div class="heading-text">
+                      {{ cleanString(systemData?.NetworkInterfaces) }}
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                <div class="d-flex flex-row justify-content-start align-items-center gap-2">
+                  <div class="heading-text pi pi-server font-neutral-500"></div>
+                  <div class="heading-text font-neutral-500">
+                    Disk Usage
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                <div class="card-transparent p-3 h-100">
+                  <div class="row gx-2 gy-2">
+                    <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                      <div class="d-flex justify-content-between">
+                        <div class="heading-text font-neutral-500">
+                          Storage Utilization
+                        </div>
+                        <div class="d-flex flex-row gap-2 w-50 justify-content-end">
+                          <div class="w-80 d-flex justify-content-center align-items-center">
+                            <div class="flex-grow-1">
+                              <p-progressBar
+                                [value]="storageUsagePercent"
+                                [showValue]="false"
+                                [style]="{ position: 'relative', height: '0.6vh', 'border-radius': '2rem'}"
+                                tooltipStyleClass="custom-tooltip"
+                                unit=""
+                              >
+                              </p-progressBar>
+                            </div>
+                          </div>
+                          <div class="heading-text">
+                            {{ storageUsagePercent }}%
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                      <div class="row gx-2 gy-2">
+                        <div class="col-sm-4 col-md-4 col-lg-4 col-xl-4">
+                          <div class="card-neutral-00 h-100">
+                            <div class="d-flex flex-column gap-2 justify-content-center align-items-center">
+                              <div class="value-text">
+                                Total
+                              </div>
+                              <div class="value-text font-neutral-500">
+                                {{ diskInfo.total }}
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="col-sm-4 col-md-4 col-lg-4 col-xl-4">
+                          <div class="card-neutral-00 h-100">
+                            <div class="d-flex flex-column gap-2 justify-content-center align-items-center">
+                              <div class="value-text">
+                                Used
+                              </div>
+                              <div class="value-text font-neutral-500">
+                                {{ diskInfo.used }}
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="col-sm-4 col-md-4 col-lg-4 col-xl-4">
+                          <div class="card-green-900 h-100">
+                            <div class="d-flex flex-column gap-2 justify-content-center align-items-center">
+                              <div class="value-text">
+                                Free
+                              </div>
+                              <div class="value-text font-neutral-500">
+                                {{ diskInfo.available }}
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div *ngSwitchCase="'users'">
+          <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12 mt-2">
+            <div class="row gx-2 gy-2">
+              <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                <div class="d-flex gap-2 flex-row align-items-center">
+                  <div class="heading-text pi pi-users font-neutral-500"></div>
+                  <div class="heading-text">
+                    Active Users
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-3 col-md-3 col-lg-3 col-xl-3">
+                <div class="card-transparent p-2 h-100">
+                  <div class="d-flex justify-content-start flex-column gap-2">
+                    <div class="heading-text font-neutral-500">
+                      Logged In Users
+                    </div>
+                    <div class="heading-text">
+                      {{ cleanString(systemData?.LoggedInUsers) }}
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-3 col-md-3 col-lg-3 col-xl-3">
+                <div class="card-transparent p-2 h-100">
+                  <div class="d-flex justify-content-start flex-column gap-2">
+                    <div class="heading-text font-neutral-500">
+                      Last Logged In
+                    </div>
+                    <div class="heading-text">
+                      {{ cleanString(systemData?.LastLoggedInUser) }}
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-3 col-md-3 col-lg-3 col-xl-3">
+                <div class="card-transparent p-2 h-100">
+                  <div class="d-flex justify-content-start flex-column gap-2">
+                    <div class="heading-text font-neutral-500">
+                      Privileged Users
+                    </div>
+                    <div class="heading-text">
+                      {{ systemData?.PrivilegedUsers?.count }}
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-3 col-md-3 col-lg-3 col-xl-3">
+                <div class="card-transparent p-2 h-100">
+                  <div class="d-flex justify-content-start flex-column gap-2">
+                    <div class="heading-text font-neutral-500">
+                      Non-Privileged Users
+                    </div>
+                    <div class="heading-text">
+                      {{ systemData?.NonPrivilegedUsers?.count }}
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                <div class="d-flex flex-row justify-content-between align-items-center">
+                  <div class="d-flex align-items-center justify-content-center gap-2">
+                    <div class="heading-text pi pi-box font-neutral-500"></div>
+                    <div class="heading-text">
+                      Installed Packages
+                    </div>
+                  </div>
+                  <div class="card-blue-900 d-flex justify-content-end pt-1 pb-1 pl-2 pr-2">
+                    <div class="value-text">
+                      {{ systemData?.InstalledPackages?.count }} total
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                <div class="d-flex gap-1 flex-column max-height-card mh-25">
+                  <div class="card-transparent p-2 h-100 w-100" *ngFor="let package of systemData?.InstalledPackages?.recent">
+                    <div class="heading-text">
+                      {{ package }}
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                <div class="d-flex flex-row align-items-center gap-2">
+                  <div class="heading-text pi pi-box font-neutral-500"></div>
+                  <div class="heading-text">
+                    Major Installed Packages
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                <div class="d-flex gap-1 flex-column max-height-card mh-25">
+                  <div class="card-transparent p-2 h-100 w-100" *ngFor="let package of systemData?.MajorInstalledPackages">
+                    <div class="heading-text">
+                      {{ package }}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div *ngSwitchCase="'patching'">
+          <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12 mt-2">
+            <div class="row gx-2 gy-2">
+              <div class="col-sm-4 col-md-4 col-lg-4 col-xl-4">
+                <div class="card-transparent p-2 h-100">
+                  <div class="d-flex justify-content-start flex-column gap-2">
+                    <div class="heading-text font-neutral-500">
+                      Required Patches
+                    </div>
+                    <div class="heading-text">
+                      {{ systemData?.RequiredPatchCount }}
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-4 col-md-4 col-lg-4 col-xl-4">
+                <div class="card-transparent p-2 h-100">
+                  <div class="d-flex justify-content-start flex-column gap-2">
+                    <div class="heading-text font-neutral-500">
+                      Successful
+                    </div>
+                    <div class="heading-text">
+                      {{ systemData?.PatchRemarks?.successful }}
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-4 col-md-4 col-lg-4 col-xl-4">
+                <div class="card-transparent p-2 h-100">
+                  <div class="d-flex justify-content-start flex-column gap-2">
+                    <div class="heading-text font-neutral-500">
+                      Failed
+                    </div>
+                    <div class="heading-text">
+                      {{ systemData?.PatchRemarks?.failed }}
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                <div class="card-transparent p-2 h-100">
+                  <div class="d-flex justify-content-start flex-column gap-2">
+                    <div class="d-flex flex-row justify-content-between">
+                      <div class="heading-text font-neutral-500">
+                        Last Patch Update
+                      </div>
+                      <div class="heading-text font-neutral-500">
+                        Last Scan
+                      </div>
+                    </div>
+                    <div class="d-flex flex-row justify-content-between">
+                      <div class="heading-text">
+                        {{ formatLastPatchDate(systemData?.LastPatchUpdateDate) }}
+                      </div>
+                      <div class="heading-text">
+                        {{ cleanString(systemData?.PatchRemarks?.timestamp) }}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                <div class="d-flex gap-2 flex-row align-items-center">
+                  <div class="heading-text fa fa-solid fa-arrow-trend-up font-neutral-500"></div>
+                  <div class="heading-text font-neutral-500">
+                    Packages Requiring Update
+                  </div>
+                  <div class="heading-text font-neutral-500">
+                    ({{ systemData?.RequiredPatchCount }})
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                <div class="d-flex gap-1 flex-column max-height-card mh-25">
+                  <div class="card-transparent p-2 h-100 w-100" *ngFor="let package of systemData?.PackagesRequiringUpdate">
+                    <div class="d-flex justify-content-between flex-row">
+                      <div class="d-flex gap-2 align-items-center">
+                        <div class="heading-text pi pi-exclamation-triangle font-caution"></div>
+                        <div class="heading-text multi-line-text-ellipsis lines-1 w-100" [pTooltip]="package">
+                          {{ package }}
+                        </div>
+                      </div>
+                      <div class="d-flex align-items-center justify-content-center card-transparent-no-border border-orange-400 pr-2 pl-2 pt-1 pb-1">
+                        <div class="value-text">
+                          Pending
+                        </div>
+                      </div>  
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                <div class="d-flex gap-2 flex-row align-items-center">
+                  <div class="heading-text fa fa-solid fa-arrow-trend-up font-neutral-500"></div>
+                  <div class="heading-text font-neutral-500">
+                    Failed Packages
+                  </div>
+                  <div class="heading-text font-neutral-500">
+                    ({{ systemData?.PatchRemarks?.failed }})
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                <div class="d-flex gap-1 flex-column max-height-card mh-25">
+                  <div class="card-transparent border-red-800 bg-red-05 p-2 h-100 w-100" *ngFor="let issue of systemData?.PatchRemarks?.details?.error">
+                    <div class="d-flex flex-row justify-content-between align-items-center">
+                      <div class="d-flex flex-row gap-2 align-items-center">
+                        <span class="pi pi-exclamation-triangle font-red large-text"></span>
+                        <div class="d-flex align-items-center">
+                          <div class="d-flex flex-column gap-1 w-100">
+                            <span class="value-text">{{ issue.message }}</span>
+                            <span class="value-text">Remediation: {{ issue.remediation }}</span>
+                            <div class="value-text multi-line-text-ellipsis lines-1" [pTooltip]="issue.package">Package: {{ issue.package }}</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                <div class="d-flex gap-2 flex-row align-items-center">
+                  <div class="heading-text fa fa-solid fa-arrow-trend-up font-neutral-500"></div>
+                  <div class="heading-text font-neutral-500">
+                    Successful Packages
+                  </div>
+                  <div class="heading-text font-neutral-500">
+                    ({{ systemData?.PatchRemarks?.successful }})
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                <div class="d-flex gap-1 flex-column max-height-card mh-25">
+                  <div class="card-transparent border-green-800 bg-green-05 p-2 h-100 w-100" *ngFor="let success of systemData?.PatchRemarks?.details?.installed">
+                    <div class="d-flex flex-row justify-content-between align-items-center">
+                      <div class="d-flex flex-row gap-2 align-items-center">
+                        <span class="pi pi-check-circle font-green large-text"></span>
+                        <div class="d-flex align-items-center">
+                          <div class="d-flex flex-column gap-1 w-100">
+                            <span class="value-text">{{ success.message }}</span>
+                            <span class="value-text">Remediation: {{ success.remediation }}</span>
+                            <div class="value-text multi-line-text-ellipsis lines-1" [pTooltip]="success.package">Package: {{ success.package }}</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                <div class="d-flex gap-2 flex-row align-items-center">
+                  <div class="heading-text fa fa-solid fa-arrow-trend-up font-neutral-500"></div>
+                  <div class="heading-text font-neutral-500">
+                    Met Requirement
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                <div class="d-flex gap-1 flex-column max-height-card mh-25">
+                  <div class="card-transparent border-blue-400 bg-blue-05 p-2 h-100 w-100" *ngFor="let infos of systemData?.PatchRemarks?.details?.info">
+                    <div class="d-flex flex-row justify-content-between align-items-center">
+                      <div class="d-flex flex-row gap-2 align-items-center">
+                        <span class="pi pi-info-circle font-blue large-text"></span>
+                        <div class="d-flex align-items-center">
+                          <div class="d-flex flex-column gap-1 w-100">
+                            <span class="value-text">{{ infos.message }}</span>
+                            <span class="value-text">Remediation: {{ infos.remediation }}</span>
+                            <div class="value-text multi-line-text-ellipsis lines-1" [pTooltip]="infos.package">Package: {{ infos.package }}</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </ng-container>
+    </div>
+  </div>
+</div>
+
+<!-- <div class="container-fluid" *ngIf="!systemData">
+  <div class="text-center p-4">
+    <div class="heading-text">
+      No system information found for IP: {{ targetIp }}
+    </div>
+  </div>
+</div> -->

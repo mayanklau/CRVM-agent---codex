@@ -1,0 +1,126 @@
+//Cards
+.card-transparent-height{
+  background-color: transparent;
+  padding: 1vh;
+}
+
+.card-transparent-no-border{
+  background-color: var(--overlay-content-bg);
+  border-radius: 1vh;
+  padding: 1vh;
+}
+
+.card-transparent-1 {
+  background-color: var(--overlay-content-bg);
+  border: 0.2vh solid var(--neutral-100);
+  border-radius: 1vh;
+  padding: 1vh;
+}
+
+.card-neutral-00{
+  background-color: var(--neutral-00);
+  border: 0.2vh solid var(--neutral-50);
+  border-radius: 0.8vh;
+  padding: 1vh;
+}
+
+.card-vul-title {
+  background-color: rgba(85, 166, 252, 0.05);
+  border-radius: 0.8vh;
+  padding: 1vh;
+}
+
+.card-green-op {
+  background-color: rgba(31, 137, 63, 0.05);
+  border: 0.2vh solid var(--green-500);
+  border-radius: 0.8vh;
+}
+
+.card-blue-op {
+  background-color: rgba(18, 117, 193, 0.05);
+  border: 0.2vh solid var(--blue-300);
+  border-radius: 0.8vh;
+}
+
+.card-orange-op {
+  background-color: rgba(178, 97, 0, 0.05);
+  border: 0.2vh solid var(--orange-300);
+  border-radius: 0.8vh;
+}
+
+.user-avatar {
+  width: 2vw;
+  height: 2vw;
+  background-color: var(--neutral-25);
+  color: var(--text-color);
+  border-radius: 50%;
+}
+
+//helper
+.border-bottom-neutral-25 {
+  border-bottom: 0.2vh solid var(--neutral-25);
+}
+
+.line-yellow-small {
+  width: 0.2vh;
+  height: 2vh;
+  background-color: var(--ey-yellow);
+}
+
+.line-neutral-100 {
+  width: 0.2vh;
+  height: 2vh;
+  background-color: var(--neutral-100);
+}
+
+.w-98 {
+  width: 98%;
+}
+
+.user-circle-worklfow {
+  width: 2vw;
+  height: 4vh;
+  border-radius: 50%;
+  background-color: rgba(18, 117, 193, 0.05);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: 600;
+}
+
+.exploitable-card {
+  background-color: black;
+}
+
+.code-snippet {
+  color: var(--green-100);
+  font-family: monospace;
+  font-size: 0.5rem;
+  padding: 0.5vh;
+  border-radius: 0.5vh;
+  overflow-x: auto;
+  max-height: 30vh;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  margin-top: 0.5vh;
+  margin-bottom: 0;
+}
+
+//Height Class
+.max-height-card {
+  overflow-y: hidden; 
+}
+
+.max-height-card:hover {
+  overflow-y: auto; 
+  scrollbar-width: thin;
+  scrollbar-color: var(--neutral-100) var(--neutral-00);
+}
+
+.mh-50 {
+  max-height: 50vh;
+}
+
+.mh-100 {
+  max-height: 100%;
+}

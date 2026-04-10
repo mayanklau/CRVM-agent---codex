@@ -1,0 +1,70 @@
+<ng-container *ngIf="hasSearchConfig">
+  <div class="d-flex flex-row align-items-center gap-2">
+    <p-dropdown
+      *ngIf="availableFields.length > 1"
+      [options]="availableFields"
+      [(ngModel)]="selectedField"
+      optionLabel="label"
+      appendTo="body"
+      (onChange)="onFieldChange()"
+    >
+      <ng-template pTemplate="selectedItem">
+        <div class="d-flex align-items-center gap-1">
+          <i class="pi pi-filter-fill heading-text"></i>
+          <span class="value-text">{{ selectedField?.label }}</span>
+        </div>
+      </ng-template>
+      <ng-template let-field pTemplate="item">
+        <div class="d-flex align-items-center gap-1">
+          <i class="pi pi-filter heading-text"></i>
+          <span class="value-text">{{ field.label }}</span>
+        </div>
+      </ng-template>
+    </p-dropdown>
+    <div class="position-relative" (clickOutside)="showSuggestions = false">
+       <p-inputGroup>
+        <p-inputGroupAddon>
+          <i class="pi pi-search heading-text text-muted"></i>
+        </p-inputGroupAddon>
+        <input
+          #searchInput
+          pInputText
+          type="text"
+          [placeholder]="currentPlaceholder"
+          [(ngModel)]="searchValue"
+          (input)="onInput(searchInput.value)"
+          (focus)="onInputFocus()"
+          (blur)="onInputBlur()"
+          (keydown)="onKeydown($event)"
+          autocomplete="off"
+        />
+        <div class="d-flex align-items-center justify-content-center p-2 border-clear">
+          <i
+            *ngIf="searchValue"
+            class="pi pi-times text-muted pointer heading-text"
+            (mousedown)="onClear()"
+            title="Clear search"
+          ></i>
+          <span *ngIf="!searchValue">
+            <i class="pi pi-times heading-text"></i>
+          </span>
+        </div>
+        <div
+          *ngIf="showSuggestions && suggestions.length > 0"
+          class="position-absolute top-100 start-0 end-0 rounded-2 bg-neutral-25 mt-1 overflow-auto max-height-card"
+          role="listbox"
+          aria-label="Search suggestions"
+        >
+          <div
+            *ngFor="let s of suggestions"
+            class="p-2 border-bottom-neutral-300 pointer heading-text"
+            role="option"
+            (mousedown)="onSuggestionSelect(s)"
+          >
+            <span [innerHTML]="s.label | highlight: searchValue"></span>
+          </div>
+        </div>
+      </p-inputGroup>
+    </div>
+  </div>
+</ng-container>

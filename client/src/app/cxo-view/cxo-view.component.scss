@@ -1,0 +1,235 @@
+.gauge {
+  height: 10rem;
+  min-width: 8rem;
+  justify-content: center;
+  display: flex;
+}
+
+@media (max-width: 576px) {
+  .gauge {
+    min-width: 40vw;
+  }
+}
+
+//Card
+.card-gradient {
+  padding: 1vh;
+  background-image: linear-gradient(45deg, var(--neutral-25), var(--overlay-content-bg));
+  border-radius: 0.5vh;
+  border: 0.2vh solid var(--neutral-100);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  .card-body {
+    padding: 1vh;
+  }
+}
+
+.card-neutral-25 {
+  padding: 1vh;
+  background-color: var(--neutral-25);
+  border-radius: 0.5vh;
+  border: 0.2vh solid var(--neutral-100);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  .card-body {
+    padding: 1vh;
+  }
+}
+
+.card-transparent-border-25 {
+  background-color: transparent;
+  border: 0.2vh solid var(--neutral-25);
+  border-radius: 0.8vh;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-transparent-border-200 {
+  background-color: transparent;
+  border: 0.2vh solid var(--neutral-200);
+  border-radius: 0.8vh;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-transparent {
+  background-color: transparent;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-neutral-0-no-border {
+  padding: 1vh;
+  background-color: var(--neutral-00);
+  border-radius: 0.5vh;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  .card-body {
+    padding: 1vh;
+  }
+}
+
+.card-height {
+  background-color: transparent;
+}
+
+.card-open {
+  background-color: rgba(18, 117, 193, 0.1);
+  border: 0.2vh solid var(--blue-500);
+  border-radius: 0.8vh;
+  padding: 2vh;
+}
+
+.card-close {
+  background-color: rgba(38, 160, 75, 0.1);
+  border: 0.2vh solid var(--green-400);
+  border-radius: 0.8vh;
+  padding: 2vh;
+}
+
+.card-wip {
+  background-color: rgba(208, 114, 0, 0.1);
+  border: 0.2vh solid var(--orange-400);
+  border-radius: 0.8vh;
+  padding: 2vh;
+}
+
+.card-sla {
+  background-color: rgba(255, 0, 0, 0.1);
+  border: 0.2vh solid #ff0000;
+  border-radius: 0.8vh;
+  padding: 2vh;
+}
+
+.card-api {
+  background-color: rgba(39, 172, 170, 0.1);
+  border: 0.2vh solid var(--teal-300);
+  border-radius: 0.8vh;
+  padding: 1vh;
+}
+
+.card-manual {
+  background-color: rgba(114, 75, 195, 0.1);
+  border: 0.2vh solid var(--purple-600);
+  border-radius: 0.8vh;
+  padding: 1vh;
+}
+
+.card-blue-500 {
+  background-color: var(--blue-500);
+  border-radius: 0.8vh;
+  padding: 1vh;
+}
+
+.card-blue-gradient {
+  background: radial-gradient(
+    circle,
+    rgba(10, 85, 142, 0.15) 0%,
+    rgba(3, 24, 40, 0.3) 100%
+  );
+  padding: 1vh;
+  border-radius: 0.6vh;
+  border: 0.2vh solid rgba(24, 140, 229, 0.4);
+}
+
+.card-asset {
+  background-color: rgba(18, 117, 193, 0.16);
+  border-radius: 0.8vh;
+  padding: 1vh;
+}
+
+.card-green-gradient {
+  background: linear-gradient(135deg, var(--green-800), var(--green-500));
+  padding: 1vh;
+  border-radius: 0.8vh;
+  box-shadow: 0 0.5vh 1vh rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+//Helper
+.font-neutral-600 {
+  color: var(--neutral-600);
+}
+
+.font-blue-500 {
+  color: var(--blue-500);
+}
+
+.font-green-400 {
+  color: var(--green-400);
+}
+
+.font-orange-400 {
+  color: var(--orange-400);
+}
+
+.font-red-0 {
+  color: #ff0000;
+}
+
+.fit-content {
+  width: fit-content;
+}
+
+.circle-container {
+  width: 17vh;
+  height: 17vh;
+  border: 1.3vh solid var(--ey-yellow);
+  border-radius: 50%;
+  background-color: transparent;
+}
+
+.border-purple-600 {
+  border: 0.2vh solid var(--purple-600) !important;
+}
+
+.line-blue {
+  height: 0.1vh;
+  background-color: var(--blue-500);
+  width: 100%;
+}
+
+.w-20 {
+  width: 20%;
+}
+
+.w-80 {
+  width: 80%;
+}
+
+.arrow-line {
+  position: relative;
+  height: 0.3vh;
+  background: linear-gradient(to right, rgba(255, 255, 0, 0) 0%, yellow 80%);
+  margin: 20px 0;
+}
+
+.arrow-line::after {
+  content: "";
+  position: absolute;
+  right: -0.2vh;
+  top: 50%;
+  transform: translateY(-50%);
+  border-top: 1.4vh solid transparent;
+  border-bottom: 1.4vh solid transparent;
+  border-left: 1.5vh solid yellow;
+}
+
+::ng-deep .progress-res .p-progressbar .p-progressbar-value {
+  background-image: linear-gradient(
+    90deg,
+    var(--ey-yellow),
+    var(--orange-400)
+  ) !important;
+}
+
+.width-progress {
+  min-width: 18vh;
+  max-width: 18vh;
+}
+
+.w-80 {
+  width: 80%;
+}
+
+.line-white {
+  background-color: #ffffff;
+  height: 0.2vh;
+}

@@ -1,0 +1,1010 @@
+<!-- <div class="flex justify-content-end mb-1">
+  <div class="flex flex-row gap-1">
+    <div class="flex flex-row download-container gap-1 mt-2">
+      <div class="download-holder pointer" (click)="toggleDownloadMenu($event)">
+        <i class="pi pi-download download-btn"></i>
+        <span>Download</span>
+      </div>
+      <p-tieredMenu
+        #downloadMenu
+        [model]="menuItems"
+        [popup]="true"
+        appendTo="body"
+      ></p-tieredMenu>
+    </div>
+  </div>
+</div>
+<p-table
+  [value]="popupData"
+  [(selection)]="selectedPatches"
+  selectionMode="multiple"
+  responsiveLayout="scroll"
+  [rows]="5"
+  [responsive]="true"
+  [paginator]="true"
+  [(rows)]="pageSize"
+  (onLazyLoad)="onPageChange($event)"
+  [scrollable]="true"
+  scrollHeight="70vh"
+  [lazy]="type === 'prioritized' ? false : true"
+  [totalRecords]="totalRecords"
+  [showCurrentPageReport]="true"
+  currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
+>
+  <ng-template pTemplate="header">
+    <tr>
+      <th *ngFor="let header of model[config.data.type].tableHeaders">
+        {{ header.tableHeader }}
+      </th>
+    </tr>
+  </ng-template>
+  <ng-template pTemplate="body" let-product>
+    <tr>
+      <td
+        *ngFor="let data of model[config.data.type].tableDetails"
+      >
+        <ng-container
+        >
+          <div [pTooltip]="product[data.tableDetail]" class="multi-line-text-ellipsis lines-1">
+            {{ product[data.tableDetail] }}
+          </div>
+        </ng-container>
+      </td>
+    </tr>
+  </ng-template>
+</p-table> -->
+<div [ngSwitch]="typeAe">
+  <div *ngSwitchCase="'typo'">
+    <div class="container-fluid mt-2">
+      <div class="row g-3 max-height-card">
+        <div class="col-md-3 col-lg-3" *ngFor="let item of typoList">
+          <div class="card-neutral-00 p-3 h-100">
+            <div class="d-flex flex-column gap-1">
+              <div
+                class="d-flex flex-row justify-content-between align-items-center"
+              >
+                <span class="heading-text font-muted">Domain Name</span>
+                <span class="heading-text">{{ item.DomainName }}</span>
+              </div>
+              <div
+                class="d-flex flex-row justify-content-between align-items-center"
+              >
+                <span class="heading-text font-muted">Typo Squat</span>
+                <span class="heading-text">{{ item.TypoSquat }}</span>
+              </div>
+              <div
+                class="d-flex flex-row justify-content-between align-items-center"
+              >
+                <span class="heading-text font-muted">Type of Fuzzer</span>
+                <span class="heading-text tag tag-success">{{
+                  item.FuzzerType
+                }}</span>
+              </div>
+              <div
+                class="d-flex flex-row justify-content-between align-items-center"
+              >
+                <span class="heading-text font-muted">IP Address</span>
+                <span class="heading-text tag tag-label">{{
+                  item.IpAddress
+                }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngSwitchCase="'leaked'">
+    <div class="container-fluid mt-2">
+      <div class="row g-3 max-height-card">
+        <div
+          class="col-lg-3 col-md-6 col-sm-12"
+          *ngFor="let item of leakedCreds; let i = index"
+        >
+          <div class="card-neutral-00 p-3 h-100">
+            <div class="d-flex align-items-center gap-2 mb-3">
+              <p-avatar
+                [label]="item.Email.charAt(0)"
+                shape="circle"
+              ></p-avatar>
+              <span class="heading-text">{{ item.Email }}</span>
+            </div>
+            <div class="d-flex align-items-center justify-content-between">
+              <span class="heading-text font-muted">Password :</span>
+              <span class="heading-text tag tag-label">{{
+                item.Password
+              }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngSwitchCase="'owasp'">
+    <div class="container-fluid mt-2">
+      <div class="row g-3 max-height-card">
+        <div class="col-md-3 col-lg-3" *ngFor="let item of owaspList">
+          <div class="card-neutral-00 p-3 h-100">
+            <div class="d-flex flex-column gap-1">
+              <div
+                class="d-flex flex-row justify-content-between align-items-center"
+              >
+                <span class="heading-text font-muted w-50">Domain Name</span>
+                <span class="heading-text w-50">{{ item.Affected }}</span>
+              </div>
+              <div
+                class="d-flex flex-row justify-content-between align-items-center"
+              >
+                <span class="heading-text font-muted w-50">OWASP</span>
+                <span class="heading-text tag tag-label fit-content">{{
+                  item.OwaspId
+                }}</span>
+              </div>
+              <div
+                class="d-flex flex-row justify-content-between align-items-center"
+              >
+                <span class="heading-text font-muted w-50">Title</span>
+                <span
+                  class="heading-text w-50 text-ellipsis"
+                  pTooltip="{{ item.Title }}"
+                  tooltipPosition="top"
+                  >{{ item.Title }}</span
+                >
+              </div>
+              <div
+                class="d-flex flex-row justify-content-between align-items-center"
+              >
+                <span class="heading-text font-muted w-50">Severity</span>
+                <span
+                  class="value-text pill pill-success fit-content font-black"
+                  >{{ item.Severity }}</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngSwitchCase="'port'">
+    <div class="container-fluid mt-2">
+      <div class="row g-3 max-height-card">
+        <div class="col-md-3 col-lg-3" *ngFor="let item of portList">
+          <div class="card-neutral-00 p-3 h-100">
+            <div class="d-flex flex-column gap-2">
+              <div
+                class="d-flex flex-row justify-content-between align-items-center"
+              >
+                <div class="d-flex flex-row gap-2 align-items-center">
+                  <i class="pi pi-server heading-text font-blue"></i>
+                  <div class="d-flex flex-column">
+                    <span class="heading-text">Port</span>
+                    <span class="heading-text">{{ item.Port }}</span>
+                  </div>
+                </div>
+                <div
+                  class="pill font-black value-text"
+                  [ngClass]="{
+                    'pill-success': item.State?.toLowerCase() === 'open',
+                    'pill-failure': item.State?.toLowerCase() === 'closed'
+                  }"
+                >
+                  {{ item.State }}
+                </div>
+              </div>
+              <div class="row align-items-center">
+                <div class="col">
+                  <div class="d-flex flex-column gap-1 align-items-center">
+                    <span class="heading-text font-muted">IP Address</span>
+                    <span class="heading-text">{{ item.IpAddress }}</span>
+                  </div>
+                </div>
+                <div class="col-auto">
+                  <div class="short-line"></div>
+                </div>
+                <div class="col">
+                  <div class="d-flex flex-column gap-1 align-items-center">
+                    <span class="heading-text font-muted">Name</span>
+                    <span class="heading-text">{{ item.Name }}</span>
+                  </div>
+                </div>
+                <div class="col-auto">
+                  <div class="short-line"></div>
+                </div>
+                <div class="col">
+                  <div class="d-flex flex-column gap-1 align-items-center">
+                    <span class="heading-text font-muted">Protocol</span>
+                    <span class="heading-text">{{ item.Protocol }}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<div *ngSwitchCase="'codebase'">
+    <div class="container-fluid mt-2">
+      <div class="row g-3 max-height-card">
+        <div class="col-md-3 col-lg-3">
+          <div class="card-neutral-00 p-3 h-100">
+            <div class="d-flex flex-column gap-1">
+              <div
+                class="d-flex flex-row justify-content-between align-items-center"
+              >
+                <span class="heading-text font-muted w-50">Repository Name</span>
+                <span class="heading-text font-bold w-50"></span>
+              </div>
+              <div
+                class="d-flex flex-row justify-content-between align-items-center"
+              >
+                <span class="heading-text font-muted w-50">Repository URL</span>
+                <span class="heading-text font-bold "></span>
+              </div>
+              <div
+                class="d-flex flex-row justify-content-between align-items-center"
+              >
+                <span class="heading-text font-muted w-50">Repository Files</span>
+                <span class="heading-text font-bold "></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngSwitchCase="'email'">
+    <div class="container-fluid mt-2">
+      <div class="row gx-2 gy-2">
+        <div class="col-md-12 col-lg-12 col-xl-12 col-sm-12">
+          <div class="card-neutral-25 pl-3 pr-3">
+            <div class="row gx-2">
+              <div class="col-md-6 col-lg-6 col-xl-6 col-sm-6">
+                <div class="row gy-2 gx-2">
+                  <div class="col-md-12 col-lg-12 col-xl-12 col-sm-12">
+                    <div
+                      class="d-flex justify-content-start align-items-center gap-2"
+                    >
+                      <div class="pi pi-globe font-white heading-text"></div>
+                      <div class="value-text">Domain Overview</div>
+                    </div>
+                  </div>
+                  <div class="col-md-12 col-lg-12 col-xl-12 col-sm-12">
+                    <div class="heading-text">
+                      {{ emailGateway.domainName }}
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6 col-lg-6 col-xl-6 col-sm-6">
+                <div class="row gy-2">
+                  <div class="col-md-12 col-lg-12 col-xl-12 col-sm-12">
+                    <div class="d-flex justify-content-end">
+                      <div class="heading-text">
+                        Score : {{ emailGateway.score }}
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-12 col-lg-12 col-xl-12 col-sm-12">
+                    <div class="d-flex justify-content-end">
+                      <div class="col-md-2 col-lg-2 col-xl-2 col-sm-2">
+                        <div class="card-active">
+                          <div
+                            class="d-flex justify-content-center align-items-center value-text font-black"
+                          >
+                            Active
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 col-lg-4 col-xl-4 col-sm-4">
+          <div class="card-transparent p-3 h-100">
+            <div class="row gx-2 gy-2">
+              <div class="col-md-12 col-lg-12 col-xl-12 col-sm-12">
+                <div class="d-flex justify-content-start flex-column">
+                  <div class="d-flex flex-row gap-2">
+                    <div class="pi pi-shield font-white large-text"></div>
+                    <div class="value-text">DMARC</div>
+                  </div>
+                  <div class="sub-value-text">
+                    Domain-based Message Authentication
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-12 col-lg-12 col-xl-12 col-sm-12">
+                <div class="d-flex justify-content-start">
+                  <div class="col-md-9 col-lg-9 col-xl-9 col-sm-9">
+                    <div class="class-policy">
+                      <div
+                        class="d-flex justify-content-center align-items-center"
+                      >
+                        Policy : {{ dmarcProperties["policy"] }}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-12 col-lg-12 col-xl-12 col-sm-12">
+                <div class="d-flex justify-content-start flex-row gap-2">
+                  <div class="value-text text-bold">RUA</div>
+                  <div class="value-text">
+                    {{ dmarcProperties["rua"] }}
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-12 col-lg-12 col-xl-12 col-sm-12">
+                <div class="d-flex justify-content-start flex-row gap-2">
+                  <div class="value-text text-bold">RUF</div>
+                  <div class="value-text">
+                    {{ dmarcProperties["ruf"] }}
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-12 col-lg-12 col-xl-12 col-sm-12">
+                <div class="d-flex justify-content-start flex-row gap-2">
+                  <div class="value-text text-bold">Coverage</div>
+                  <div class="value-text">
+                    {{ dmarcProperties["percentage"] }}%
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-12 col-lg-12 col-xl-12 col-sm-12">
+                <div class="d-flex justify-content-start flex-row gap-2">
+                  <div class="value-text text-bold">Version</div>
+                  <div class="value-text">
+                    {{ dmarcProperties["version"] }}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 col-lg-4 col-xl-4 col-sm-4">
+          <div class="card-transparent p-3 h-100">
+            <div class="row gx-2 gy-2">
+              <div class="col-md-12 col-lg-12 col-xl-12 col-sm-12">
+                <div class="d-flex justify-content-start flex-column">
+                  <div class="d-flex flex-row gap-2">
+                    <div class="pi pi-check-circle font-white large-text"></div>
+                    <div class="value-text">SPF</div>
+                  </div>
+                  <div class="sub-value-text">Sender Policy Framework</div>
+                </div>
+              </div>
+              <div class="col-md-12 col-lg-12 col-xl-12 col-sm-12">
+                <div class="d-flex justify-content-start">
+                  <div class="col-md-4 col-lg-4 col-xl-4 col-sm-4">
+                    <div class="class-purple">
+                      <div
+                        class="d-flex justify-content-center align-items-center"
+                      >
+                        <div class="value-text text-purple">
+                          {{ dkimRecord.keyType }} - {{ dkimRecord.notes }}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 col-lg-4 col-xl-4 col-sm-4">
+          <div class="card-transparent p-3 h-100">
+            <div class="row gx-2 gy-2">
+              <div class="col-md-12 col-lg-12 col-xl-12 col-sm-12">
+                <div class="d-flex justify-content-start flex-column">
+                  <div class="d-flex flex-row gap-2">
+                    <div class="pi pi-key font-white large-text"></div>
+                    <div class="value-text">DKIM</div>
+                  </div>
+                  <div class="sub-value-text">
+                    Digital signature verification
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-12 col-lg-12 col-xl-12 col-sm-12">
+                <div class="d-flex justify-content-start">
+                  <div class="col-md-6 col-lg-6 col-xl-6 col-sm-6">
+                    <div class="class-purple">
+                      <div
+                        class="d-flex justify-content-center align-items-center"
+                      >
+                        <div class="value-text text-purple">
+                          {{ dkimRecord.keyType }} - {{ dkimRecord.notes }}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-12 col-lg-12 col-xl-12 col-sm-12">
+                <div class="d-flex justify-content-start flex-row gap-2">
+                  <div class="value-text text-bold">Selector</div>
+                  <div class="value-text">
+                    {{ emailGateway.dkim_selector }}
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-12 col-lg-12 col-xl-12 col-sm-12">
+                <div class="d-flex justify-content-start flex-row gap-2">
+                  <div class="value-text text-bold">Key Type</div>
+                  <div class="value-text">
+                    {{ dkimRecord.keyType }}
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-12 col-lg-12 col-xl-12 col-sm-12">
+                <div class="d-flex justify-content-start flex-row gap-2">
+                  <div class="value-text text-bold">Version</div>
+                  <div class="value-text">
+                    {{ dkimRecord.version }}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 col-lg-4 col-xl-4 col-sm-4">
+          <div class="card-transparent p-3 h-100">
+            <div class="row gx-2 gy-2">
+              <div class="col-md-12 col-lg-12 col-xl-12 col-sm-12">
+                <div class="d-flex justify-content-start flex-column">
+                  <div class="d-flex flex-row gap-2">
+                    <div class="pi pi-server font-white large-text"></div>
+                    <div class="value-text">Mail Servers (MX)</div>
+                  </div>
+                  <div class="sub-value-text">
+                    Mail exchange server configuration
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-12 col-lg-12 col-xl-12 col-sm-12">
+                <div class="card-transparent-h bottom-border">
+                  <div class="row gx-2">
+                    <div class="col-md-5 col-lg-5 col-xl-5 col-sm-5">
+                      <div class="value-text text-bold">Primary IP</div>
+                    </div>
+                    <div class="col-md-7 col-lg-7 col-xl-7 col-sm-7">
+                      <div class="card-neutral-100-no-border">
+                        <div
+                          class="d-flex justify-content-center align-items-center value-text"
+                        >
+                          {{ emailGateway["mx-IP"] }}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-12 col-lg-12 col-xl-12 col-sm-12">
+                <div class="d-flex justify-content-start value-text text-bold">
+                  MX Hosts
+                </div>
+              </div>
+              <div class="col-md-12 col-lg-12 col-xl-12 col-sm-12">
+                <div class="d-flex justify-content-start flex-column">
+                  <div
+                    class="value-text"
+                    *ngFor="let hosts of emailGatewayHosts"
+                  >
+                    {{ hosts }}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-8 col-lg-8 col-xl-8 col-sm-8">
+          <div class="row gx-2 gy-2">
+            <div class="col-md-12 col-lg-12 col-xl-12 col-sm-12">
+              <div class="card-transparent pl-3 pr-3">
+                <div class="row gx-2 gy-2">
+                  <div class="col-md-12 col-lg-12 col-xl-12 col-sm-12">
+                    <div class="d-flex flex-row gap-2">
+                      <div class="pi pi-lock font-white large-text"></div>
+                      <div class="value-text">Security Features</div>
+                    </div>
+                  </div>
+                  <div
+                    class="col-md-6 col-lg-6 col-xl-6 col-sm-6 d-flex justify-content-start"
+                  >
+                    <div
+                      class="d-flex justify-content-start gap-2 align-items-center"
+                    >
+                      <i class="pi pi-times-circle close-icon value-text"></i>
+                      <div class="value-text">STARTTLS</div>
+                    </div>
+                  </div>
+                  <div
+                    class="col-md-6 col-lg-6 col-xl-6 col-sm-6 d-flex justify-content-end"
+                  >
+                    <div
+                      class="class-disabled d-flex justify-content-center align-items-center"
+                    >
+                      {{ emailGateway.starttls }}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-12 col-lg-12 col-xl-12 col-sm-12">
+              <div class="card-transparent pl-3 pr-3">
+                <div class="row gx-2">
+                  <div class="col-md-12 col-lg-12 col-xl-12 col-sm-12">
+                    <div class="d-flex justify-content-start">
+                      <div class="value-text">Raw DNS Records</div>
+                    </div>
+                  </div>
+                  <div class="col-md-12 col-lg-12 col-xl-12 col-sm-12">
+                    <div class="d-flex justify-content-start">
+                      <div class="value-text text-bold">DKIM Public Key</div>
+                    </div>
+                  </div>
+                  <div class="col-md-12 col-lg-12 col-xl-12 col-sm-12">
+                    <div class="card-blue-800-record">
+                      <div
+                        class="value-text"
+                        [innerHTML]="formattedPublicKey"
+                      ></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngSwitchCase="'domain'">
+    <div class="container-fluid mt-2">
+      <div class="row g-3 max-height-card-domain">
+        <div
+          class="col-md-6 col-lg-6 col-xl-6 col-sm-6"
+          *ngFor="let domain of subDomainDetails; let i = index"
+        >
+          <div class="card-transparent p-3">
+            <div class="row gx-2">
+              <div class="col-md-8 col-lg-8 col-xl-8 col-sm-8">
+                <div class="row gx-2 gy-2">
+                  <div class="col-md-12 col-lg-12 col-xl-12 col-sm-12">
+                    <div
+                      class="d-flex justify-content-start align-items-center gap-2"
+                    >
+                      <div class="pi pi-shield font-white heading-text"></div>
+                      <div class="value-text">
+                        {{ domain.url }}
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-8 col-lg-8 col-xl-8 col-sm-8">
+                    <div
+                      class="d-flex justify-content-start align-items-center flex-row gap-2"
+                    >
+                      <div class="value-text">HOST</div>
+                      <div class="value-text tag tag-label">
+                        {{ domain.certInfo.host }}
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-11 col-lg-11 col-xl-11 col-sm-11">
+                    <div
+                      class="d-flex justify-content-start align-items-center flex-row gap-2"
+                    >
+                      <div class="value-text">IP</div>
+                      <div class="value-text tag tag-label">
+                        {{ domain.certInfo.resolved_ip }}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-4 col-lg-4 col-xl-4 col-sm-4">
+                <div class="d-flex justify-content-end">
+                  <div
+                    class="tag tag-blue bg-blue-900 d-flex flex-column justify-content-center align-items-center"
+                  >
+                    <div class="heading-text text-bold">Grade</div>
+                    <div class="heading-text text-bold">
+                      {{ domain["ssl/tlsScore"] }}
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-12 col-lg-12 col-xl-12 col-sm-12">
+                <div class="card-transparent-no-border">
+                  <div class="row gx-2">
+                    <div class="col-md-12 col-lg-12 col-xl-12 col-sm-12">
+                      <div class="d-flex justify-content-start flex-row gap-2">
+                        <div class="value-text w-25">Algorithm</div>
+                        <div class="value-text w-75">
+                          {{ domain.certInfo.cert_alg }}
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-md-12 col-lg-12 col-xl-12 col-sm-12">
+                      <div class="d-flex justify-content-start flex-row gap-2">
+                        <div class="value-text w-25">Issuer</div>
+                        <div class="value-text w-75">
+                          {{ domain.certInfo.issuer_cn }}
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-md-12 col-lg-12 col-xl-12 col-sm-12">
+                      <div class="d-flex justify-content-start flex-row gap-2">
+                        <div class="value-text w-25">SANs</div>
+                        <div class="value-text w-75">
+                          {{ domain.certInfo.cert_sans }}
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-md-12 col-lg-12 col-xl-12 col-sm-12">
+                      <div class="d-flex justify-content-start flex-row gap-2">
+                        <div class="value-text w-25">SHA1</div>
+                        <div class="value-text multi-line-text-ellipsis w-75">
+                          {{ domain.certInfo.cert_sha1 }}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-12 col-lg-12 col-xl-12 col-sm-12">
+                <div class="row gx-2 gy-2">
+                  <div class="col-md-7 col-lg-7 col-xl-7 col-sm-7">
+                    <div class="row gx-2 gy-2">
+                      <div class="col-md-12 col-lg-12 col-xl-12 col-sm-12">
+                        <div class="row gx-2 gy-2 align-items-center">
+                          <div class="col-md-2 col-lg-2 col-xl-2 col-sm-2">
+                            <div class="card-transparent-h-no-pad h-100">
+                              <div
+                                class="d-flex justify-content-center align-items-center"
+                              >
+                                <div
+                                  class="pi pi-clock font-white heading-text"
+                                ></div>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="col-md-5 col-lg-5 col-xl-5 col-sm-5">
+                            <div class="card-transparent-h-no-pad h-100">
+                              <div
+                                class="d-flex justify-content-start align-items-center"
+                              >
+                                <div class="value-text">Valid from</div>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="col-md-5 col-lg-5 col-xl-5 col-sm-5">
+                            <div class="card-transparent-h-no-pad h-100">
+                              <div
+                                class="d-flex justify-content-end align-items-center"
+                              >
+                                <div class="sub-value-text">
+                                  {{ domain.certInfo.valid_from }}
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="col-md-12 col-lg-12 col-xl-12 col-sm-12">
+                        <div class="row gx-2 gy-2 align-items-center">
+                          <div class="col-md-2 col-lg-2 col-xl-2 col-sm-2">
+                            <div class="card-transparent-h-no-pad h-100">
+                              <div
+                                class="d-flex justify-content-center align-items-center"
+                              >
+                                <div
+                                  class="pi pi-clock font-white heading-text"
+                                ></div>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="col-md-5 col-lg-5 col-xl-5 col-sm-5">
+                            <div class="card-transparent-h-no-pad h-100">
+                              <div
+                                class="d-flex justify-content-start align-items-center"
+                              >
+                                <div class="value-text">Valid till</div>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="col-md-5 col-lg-5 col-xl-5 col-sm-5">
+                            <div class="card-transparent-h-no-pad h-100">
+                              <div
+                                class="d-flex justify-content-end align-items-center"
+                              >
+                                <div class="sub-value-text">
+                                  {{ domain.certInfo.valid_till }}
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="col-md-12 col-lg-12 col-xl-12 col-sm-12">
+                        <div class="row gx-2 gy-2 align-items-center">
+                          <div class="col-md-2 col-lg-2 col-xl-2 col-sm-2">
+                            <div class="card-transparent-h-no-pad h-100">
+                              <div
+                                class="d-flex justify-content-center align-items-center"
+                              >
+                                <div
+                                  class="dot-red"
+                                  *ngIf="!domain.certInfo.hsts_header_enabled"
+                                ></div>
+                                <div
+                                  class="dot-green"
+                                  *ngIf="domain.certInfo.hsts_header_enabled"
+                                ></div>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="col-md-5 col-lg-5 col-xl-5 col-sm-5">
+                            <div class="card-transparent-h-no-pad h-100">
+                              <div
+                                class="d-flex justify-content-start align-items-center"
+                              >
+                                <div class="value-text">HSTS Header :</div>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="col-md-5 col-lg-5 col-xl-5 col-sm-5">
+                            <div class="card-transparent-h-no-pad h-100">
+                              <div
+                                class="d-flex justify-content-end align-items-center"
+                              >
+                                <div class="value-text">
+                                  {{
+                                    domain.certInfo.hsts_header_enabled
+                                      ? "Enabled"
+                                      : "Not Enabled"
+                                  }}
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-5 col-lg-5 col-xl-5 col-sm-5">
+                    <div
+                      class="card-transparent-h-no-pad h-100 d-flex align-items-center"
+                    >
+                      <div
+                        class="card-days-to-expire d-flex justify-content-center align-items-center text-center"
+                      >
+                        <div class="value-text font-red-300">
+                          {{ domain.certInfo.valid_days_to_expire }} days to
+                          expire
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngSwitchCase="'sentiment'">
+    <div class="container-fluid mt-2">
+      <div class="row d-flex justify-content-between gx-2 gy-2">
+        <div class="col-md-4 col-lg-3 col-sm-3 col-xl-3">
+          <div class="card-neutral-25">
+            <div class="card-body">
+              <div
+                class="d-flex flex-row justify-content-between align-items-center"
+              >
+                <span class="heading-text">Total Online Mentions for EY</span>
+                <span class="main-count-text">{{ totalMentionsCount }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-5 col-md-5"></div>
+        <div class="col-lg-4 col-md-3">
+          <div class="row gx-2 gy-2">
+            <div class="col-lg-5 col-md-6">
+              <div class="h-100">
+                <div class="card-body">
+                  <div class="d-flex flex-column gap-2">
+                    <span class="heading-text">Sentiment</span>
+                    <p-dropdown
+                      [options]="sentimentFilterOptions"
+                      [(ngModel)]="selectedSentiment"
+                      (onChange)="applyCombinedFilters()"
+                      optionLabel="label"
+                      optionValue="value"
+                      placeholder="Filter Sentiment"
+                    ></p-dropdown>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-7 col-md-6">
+              <div class="h-100">
+                <div class="card-body">
+                  <div class="d-flex flex-column gap-2">
+                    <span class="heading-text">Categories</span>
+                    <p-dropdown
+                      [options]="categoryFilterOptions"
+                      [(ngModel)]="selectedCategory"
+                      (onChange)="applyCombinedFilters()"
+                      placeholder="Filter Categories"
+                      optionLabel="label"
+                      optionValue="value"
+                    ></p-dropdown>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container-fluid mt-2">
+      <div class="row gx-2 gy-2">
+        <div class="col-md-6 col-lg-6 col-sm-6 col-xl-6">
+          <div class="card-transparent h-100">
+            <span class="heading-text">All Posts Mentioning EY</span>
+            <div class="max-height-card">
+              <p-table
+                [value]="posts"
+                [scrollable]="true"
+                scrollHeight="100%"
+                role="region"
+                aria-labelledby="nerHeading"
+                tabindex="0"
+              >
+                <ng-template pTemplate="body" let-post>
+                  <tr>
+                    <td>
+                      <div
+                        class="ner-highlighted-text"
+                        [innerHTML]="getHighlightedContent(post)"
+                      ></div>
+                      <div class="ner-meta-row">
+                        <a
+                          [href]="post.link"
+                          target="_blank"
+                          rel="noopener"
+                          class="ner-link"
+                          >View Post</a
+                        >
+                        <span class="ner-timestamp">{{
+                          post.timestamp | date : "medium"
+                        }}</span>
+                      </div>
+                    </td>
+                  </tr>
+                </ng-template>
+              </p-table>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3 col-lg-3 col-sm-3 col-xl-3">
+          <div class="card-neutral-00 h-100">
+            <span class="heading-text" id="sentimentHeading"
+              >Frequency of Mentions for EY by Sentiment</span
+            >
+            <div
+              class="card-body d-flex flex-row justify-content-between align-items-center"
+            >
+              <p-chart
+                type="doughnut"
+                [data]="filteredSentimentData"
+                [options]="doughnutOptions"
+                role="region"
+                style="width: 100%"
+                aria-labelledby="sentimentHeading"
+                tabindex="0"
+              ></p-chart>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3 col-lg-3 col-sm-3 col-xl-3">
+          <div class="card-neutral-00 h-100">
+            <span class="heading-text" id="wordCloudHeading">Word Cloud</span>
+            <div
+              class="card-body d-flex justify-content-between align-items-center"
+            >
+              <div
+                #wordCloudContainer
+                class="word-cloud-container w-100 h-100"
+                role="region"
+                aria-labelledby="wordCloudHeading"
+                tabindex="0"
+              ></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container-fluid mt-2">
+      <div class="row gx-2 gy-2">
+        <div class="col-md-6 col-lg-6 col-sm-6 col-xl-6">
+          <div class="card-neutral-00 h-100">
+            <span class="heading-text" id="categoryPieHeading"
+              >Different Categories of Mentions</span
+            >
+            <div
+              class="card-body d-flex justify-content-between align-items-center"
+            >
+              <p-chart
+                type="bar"
+                [data]="categoryOfMentions"
+                [options]="sentimentBarOptions"
+                style="width: 100%"
+                height="40vh"
+                role="region"
+                aria-labelledby="categoryPieHeading"
+                tabindex="0"
+              ></p-chart>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-6 col-sm-6 col-xl-6">
+          <div class="card-transparent h-100">
+            <span class="heading-text"
+              >Change in Public Sentiment Over Time</span
+            >
+            <div
+              class="card-body d-flex justify-content-between align-items-center"
+            >
+              <p-chart
+                type="line"
+                [data]="sentimentLineChartData"
+                [options]="sentimentLineChartOptions"
+                style="width: 100%"
+                height="40vh"
+                role="region"
+                aria-label="Line chart showing sentiment trend over time"
+                tabindex="0"
+              ></p-chart>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngSwitchDefault>
+    <span class="heading-text text-danger">
+      No view configured for {{ typeAe }}
+    </span>
+  </div>
+  <div
+    class="d-flex justify-content-center mt-4"
+    *ngIf="totalRecords > pageSize"
+  >
+    <p-paginator
+      [rows]="pageSize"
+      [totalRecords]="totalRecords"
+      [rowsPerPageOptions]="[10, 20, 40]"
+      (onPageChange)="onPageChange($event)"
+    >
+    </p-paginator>
+  </div>
+</div>

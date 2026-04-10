@@ -1,0 +1,99 @@
+.asset-scorecard {
+  background-color: #f8f8f5;
+  // border: 1px solid #ccc;
+  border-radius: 10px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  width: 330px;
+  height: 180px;
+  background-color: #ffd800;
+  margin-left: 50px;
+  margin-right: 50px;
+}
+
+.asset-card-body {
+  padding: 20px;
+  text-align: left;
+}
+
+.globallabel {
+  font-size: 20px;
+  color: #504f4f;
+  margin: auto;
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.assetvalue {
+  font-size: 27px;
+  font-weight: bold;
+  color: rgb(0, 0, 0);
+  padding-top: 10px;
+  padding-left: 60px;
+}
+
+.asset-card1 {
+  background-color: #f8f8f5;
+  border: 1px solid #ccc;
+  border-radius: 20px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  width: 330px;
+  height: 160px;
+  background-color: transparent;
+}
+
+.asset-card-body1 {
+  padding: 20px;
+  text-align: left;
+}
+
+.label1 {
+  font-size: 20px;
+  color: black;
+  margin: auto;
+  text-align: center;
+}
+
+.neutral-25 {
+  display: flex;
+  padding: 1rem;
+  // border: 1px solid #e5e7eb;
+  background: #fdda0d;
+  font-size: 16px;
+  color: black;
+  border-top-right-radius: 20px;
+  border-top-left-radius: 20px;
+}
+
+.value1 {
+  font-size: 27px;
+  font-weight: bold;
+  color: rgb(255, 255, 255);
+  padding-top: 10px;
+  padding-left: 60px;
+}
+
+.value {
+  font-size: 16px;
+  color: rgb(255, 255, 255);
+  display: inline-block;
+}
+
+.centered-tab-menu {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  background-color: transparent;
+  padding-top: 20px;
+}
+
+.centered-tab-menu1 {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  background-color: transparent;
+  padding-top: 20px;
+}
+
+.break {
+  padding-left: 60px;
+}

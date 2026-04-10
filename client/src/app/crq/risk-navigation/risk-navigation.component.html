@@ -1,0 +1,19 @@
+<p-tabView [(activeIndex)]="activeTab" (onChange)="onTabChange($event)">
+  <p-tabPanel *ngFor="let tab of dynamicTabs; let i = index" [header]="tab.MenuName">
+      <ng-container *ngIf="activeTab === i">
+        <app-crq-dashboard *ngIf="activeTab === 0"></app-crq-dashboard>
+        <app-asset-risk-monitor *ngIf="activeTab === 1"></app-asset-risk-monitor>
+        <app-risk-economics-monitor *ngIf="activeTab === 2"></app-risk-economics-monitor>
+        <app-threat-impact *ngIf="activeTab === 3"></app-threat-impact>
+        <app-security-control-mapping *ngIf="activeTab === 4"></app-security-control-mapping>
+        <app-heat-map  *ngIf="activeTab === 5"></app-heat-map >
+        <app-kpi-metrics *ngIf="activeTab === 6"></app-kpi-metrics>
+        <app-crq-mitre *ngIf="activeTab === 7"></app-crq-mitre>  
+        <app-executive-dashboard *ngIf="activeTab === 8"></app-executive-dashboard>
+        <!-- <app-crq-simulation *ngIf="activeTab === 8"></app-crq-simulation> -->
+        <!-- <app-crq-workflow *ngIf="activeTab === 8"></app-crq-workflow> -->
+        <app-exec-dashboard *ngIf="activeTab === 9"></app-exec-dashboard>
+      </ng-container>
+  </p-tabPanel>
+</p-tabView>
+  

@@ -1,0 +1,59 @@
+<div *ngIf="attackData || defendData">
+  <div class="grid card" style="margin: 2vh">
+    <div class="flex">
+      
+      <div *ngFor="let data of attackData" class="col" style="margin: 1vh">
+        <div class="headingcard" style="justify-content: center">
+          <div class="headinglabel">{{ data.tacticName }}</div>
+        </div>
+        <div *ngIf="data['child']?.length" class="flex">
+          <div class="col" display="inline-block">
+            <ng-container *ngFor="let detail of data['child']; let i = index">
+              <div class="flex attack-card">
+                <div class="label">{{ detail["techniqueName"] }}</div>
+              </div>
+
+              <div *ngIf="detail['child']?.length" class="flex">
+                <div class="col" display="inline-block">
+                  <ng-container
+                    *ngFor="let child of detail['child']; let i = index"
+                  >
+                    <div class="flex attack-card-subchild">
+                      <div class="label1">{{ child["techniqueName"] }}</div>
+                    </div>
+                  </ng-container>
+                </div>
+              </div>
+            </ng-container>
+          </div>
+        </div>
+      </div>
+      <p-divider layout="vertical"></p-divider>
+      <div *ngFor="let data of defendData" class="col" style="margin: 1vh">
+        <div class="headingcard1" style="justify-content: center">
+          <div class="headinglabel">{{ data.tacticName }}</div>
+        </div>
+        <div *ngIf="data['child']; length" class="flex">
+          <div class="col" display="inline-block">
+            <ng-container *ngFor="let detail of data['child']; let i = index">
+              <div class="flex defend-card">
+                <div class="label">{{ detail["techniqueName"] }}</div>
+              </div>
+              <div *ngIf="detail['child']?.length" class="flex">
+                <div class="col" display="inline-block">
+                  <ng-container
+                    *ngFor="let child of detail['child']; let i = index"
+                  >
+                    <div class="flex defend-card-subchild">
+                      <div class="label1">{{ child["techniqueName"] }}</div>
+                    </div>
+                  </ng-container>
+                </div>
+              </div>
+            </ng-container>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

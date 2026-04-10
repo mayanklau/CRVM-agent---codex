@@ -1,0 +1,179 @@
+<div class="container-fluid px-4 py-0 position-fixed top-0 w-100 z-3">
+  <div class="row align-items-center">
+    <div class="col-lg-6 col-md-6 mb-2 mb-md-0">
+      <div class="d-flex align-items-center flex-wrap">
+        <i
+          class="pi pi-bars fs-5 pointer"
+          (click)="toggleSideBar()"
+          tabindex="0"
+          (keydown.enter)="toggleSideBar()"
+        ></i>
+        <div class="d-flex align-items-center gap-2 flex-wrap">
+          <div class="logo-box">
+            <img [src]="eyLogoSrc" alt="EY Logo" class="ey-logo"/>
+          </div>
+          <div class="d-flex flex-column gap-0">
+            <div class="mb-0 heading-lg">
+             Cybersecurity Performance Management
+            </div>
+            <small class="value-text">Visualise | Analyse | Govern</small>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-6 col-md-6 ">
+      <div class="d-flex justify-content-start justify-content-md-end align-items-center flex-wrap gap-3">
+        <ng-template #tooltipContent>
+          <div class="tooltip-content">
+            Zone
+            <i
+              class="pi pi-info-circle zone-icon pointer"
+              (click)="navigateToZones()"
+              tabindex="0"
+              (keydown.enter)="navigateToZones()"
+              aria-label="Navigating to Zones"
+              role="button"
+            ></i>
+          </div>
+        </ng-template>
+        <p-tieredMenu
+          class="reportmenuitem"
+          #datasourcemenu
+          [model]="dataSourceItems"
+          [popup]="true"
+        ></p-tieredMenu>
+        <div
+        class="ng-header-right-item"
+        [pTooltip]="tooltipContent"
+        [autoHide]="false"
+      >
+        <i
+          class="pi pi-building header-icon"
+          (click)="datasourcemenu.toggle($event)"
+          tabindex="0"
+          (keydown.enter)="datasourcemenu.toggle($event)"
+          aria-label="Zones"
+          role="button"
+        ></i>
+      </div>
+        <div
+        class="ng-header-right-item"
+        pTooltip="Info"
+        (click)="info()"
+        tabindex="0"
+        (keydown.enter)="info()"
+        aria-label="Info"
+        role="button"
+      >
+        <i class="pi pi-info-circle header-icon"></i>
+      </div>
+        <div
+        class="ng-header-right-item"
+        pTooltip="Search"
+        (click)="search()"
+        tabindex="0"
+        (keydown.enter)="search()"
+        aria-label="Search"
+        role="button"
+      >
+        <i class="pi pi-search header-icon"></i>
+      </div>
+        <ng-container *ngIf="showIntegration">
+          <div
+            class="ng-header-right-item"
+            pTooltip="Integrations"
+            (click)="integration()"
+            tabindex="0"
+            (keydown.enter)="integration()"
+            aria-label="Integrations"
+            role="button"
+          >
+            <i class="pi pi-link header-icon"></i>
+          </div>
+        </ng-container>
+        <p-avatar 
+          [label]="userData" 
+          class="pointer mb-1"
+          shape="circle"
+          (click)="op.toggle($event)"
+          tabindex="0"
+          (keydown.enter)="op.toggle($event)"
+          aria-label="User"
+          role="button"
+        ></p-avatar>
+      </div>
+    </div>
+  </div>
+</div>
+
+<p-dialog
+  [draggable]="false"
+  [modal]="true"
+  [(visible)]="Search"
+  [style]="{ width: '25rem' }"
+>
+  <ng-template pTemplate="header">
+    <div class="dialog-header"></div>
+  </ng-template>
+  <div style="scale: 0.8">
+    <app-search (searchComplete)="searchClose()"></app-search>
+  </div>
+</p-dialog>
+
+<p-dialog
+  [draggable]="false"
+  header="Would you like to continue the session?"
+  [(visible)]="tokenExpiry"
+  [modal]="true"
+  class="ticket"
+  [closable]="false"
+>
+  <div class="flex flex-row justify-content-center gap-3 p-3">
+    <div class="cancel pointer" (click)="continue()">Continue</div>
+    <div class="logout-popup pointer" (click)="logoutUser()">Logout</div>
+  </div>
+</p-dialog>
+<p-overlayPanel #op>
+  <div class="flex flex-column gap-2">
+    <div class="flex flex-row gap-2">
+      <div
+        class="user-circle pointer"
+        (click)="op.toggle($event)"
+        tabindex="0"
+        (keydown.enter)="op.toggle($event)"
+        aria-label="User Details"
+        role="button"
+      >
+        {{ userData }}
+      </div>
+      <div class="flex flex-column gap-1">
+        <div class="heading-text">{{ userDetail?.Name }}</div>
+        <div class="heading-text">{{ userDetail?.EmailId }}</div>
+      </div>
+    </div>
+    <div class="line"></div>
+    <div class="d-flex flex-row gap-2 align-items-center p-2">
+      <div
+        class="ey-secondary-button pointer d-flex flex-row align-items-center gap-2"
+        (click)="userDetails(op)"
+        tabindex="0"
+        (keydown.enter)="op.toggle($event)"
+        aria-label="Settings"
+        role="button"
+      >
+        <div class="pi pi-cog heading-text"></div>
+        <div class="heading-text">Settings</div>
+      </div>
+      <div
+        class="pointer ey-primary-button"
+        (click)="logout()"
+        tabindex="0"
+        (keydown.enter)="logout()"
+        aria-label="Log Out"
+        role="button"
+      >
+        <div class="heading-text font-black">LOGOUT</div>
+      </div>
+    </div>
+  </div>
+</p-overlayPanel>

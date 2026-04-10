@@ -1,0 +1,87 @@
+.user-avatar {
+  border-radius: 50%;
+  background-color: var(--purple-600);
+  color: var(--text-color);
+  align-items: center;
+  font-weight: 600;
+}
+
+.users {
+  padding: 1.5vh;
+}
+
+.users:hover {
+  background-color: var(--neutral-25);
+  color: var(--text-color) !important;
+}
+
+.theme-change {
+  border-radius: 0.5vh;
+  padding: 1vh;
+  background-color: var(--neutral-00);
+}
+
+.selected-option {
+  background-color: var(--neutral-25);
+  color: var(--text-color) !important;
+  border-right: 0.4vh solid var(--blue-500);
+}
+
+.card-settings {
+  border-radius: 0.6vh;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  padding: 1vh;
+  background-color: var(--neutral-200);
+  border: 0.2vh solid var(--neutral-100);
+
+  .card-body {
+    padding: 1vh;
+  }
+}
+
+.card-neutral-50 {
+  border-radius: 0.6vh;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  padding-top: 1vh;
+  background-color: var(--neutral-50);
+  border: 0.2vh solid var(--neutral-100);
+
+  .card-body {
+    padding: 1vh;
+  }
+}
+
+.card-overlay-content-bg {
+  border-radius: 0.6vh;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  padding: 1vh;
+  background-color: var(--overlay-content-bg);
+
+  .card-body {
+    padding: 1vh;
+  }
+}
+
+.card-overlay-content-bg-border {
+  border-radius: 0.6vh;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  padding: 1vh;
+  background-color: var(--overlay-content-bg);
+  border: 0.2vh solid var(--neutral-100);
+
+  .card-body {
+    padding: 1vh;
+  }
+}
+
+.min-height-card {
+  max-height: 75vh;
+  scrollbar-width: thin;
+  scrollbar-color: var(--neutral-25) var(--overlay-content-bg);
+  min-height: 75vh;
+  overflow-y: auto;
+}

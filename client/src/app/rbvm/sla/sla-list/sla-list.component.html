@@ -1,0 +1,44 @@
+<p-table
+  [value]="details"
+  responsiveLayout="scroll"
+  [rows]="5"
+  [responsive]="true"
+  [paginator]="true"
+  [(rows)]="pageSize"
+  (onLazyLoad)="onPageChange($event)"
+  [scrollable]="true"
+  scrollHeight="70vh"
+  [lazy]="true"
+  [totalRecords]="totalRecords"
+  [showCurrentPageReport]="true"
+  currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
+>
+  <ng-template pTemplate="header">
+    <tr>
+      <th>Host IP</th>
+      <th>Vulnerability</th>
+      <th>Priority</th>
+      <th>Department Name</th>
+      <th>Subject</th>
+      <th>Description</th>
+      <th>Requester Email Id</th>
+      <th>Technician Email Id</th>
+      <th>Request Type</th>
+      <th>Due Date</th>
+    </tr>
+  </ng-template>
+  <ng-template pTemplate="body" let-sla>
+    <tr>
+      <td>{{ sla.HostIP }}</td>
+      <td>{{ sla.vulnerability }}</td>
+      <td>{{ sla.Priority }}</td>
+      <td>{{ sla.DepartmentName }}</td>
+      <td>{{ sla.Subject }}</td>
+      <td>{{ sla.Description }}</td>
+      <td>{{ sla.RequesterEmailId }}</td>
+      <td>{{ sla.TechnicianEmailId }}</td>
+      <td>{{ sla.RequestType }}</td>
+      <td>{{ sla.DueDate | date : "yyyy-MM-dd" }}</td>
+    </tr>
+  </ng-template>
+</p-table>

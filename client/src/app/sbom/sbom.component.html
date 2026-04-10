@@ -1,0 +1,112 @@
+<div *ngIf="!showSourceList" class="tab-section-container">
+  <p-tabView [(activeIndex)]="activeTab">
+    <p-tabPanel header="Inventory">
+      <div class="mt-2">
+        <app-inventory-overview></app-inventory-overview>
+      </div>
+    </p-tabPanel>
+    <p-tabPanel header="Asset Discovery">
+      <app-asset-discovery></app-asset-discovery>
+    </p-tabPanel>
+  </p-tabView>
+
+  <div class="right-action-btn">
+    <div
+      style="
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+      "
+    >
+      <div style="text-align: center">
+        <button
+          pButton
+          type="button"
+          class="ey-secondary-button"
+          icon="pi pi-cog"
+          (click)="openSettingsDialog()"
+          pTooltip="Settings"
+          tooltipPosition="top"
+        ></button>
+      </div>
+      <div style="text-align: center">
+        <button
+          pButton
+          type="button"
+          class="ey-primary-button"
+          (click)="toggleSourceList()"
+        >
+          Source Listing
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="showSourceList">
+  <app-source-listing></app-source-listing>
+</div>
+
+<p-dialog
+  header="Source Settings"
+  [(visible)]="showSettingsDialog"
+  [modal]="true"
+  [style]="{ width: '70vw' }"
+  [closable]="true"
+  [draggable]="false"
+  [resizable]="false"
+>
+  <p-table
+    [value]="settingsData"
+    [loading]="settingsLoading"
+    [paginator]="true"
+    [rows]="settingsPageSize"
+    [totalRecords]="settingsTotalRecords"
+    [showCurrentPageReport]="true"
+    currentPageReportTemplate="{first} - {last} of {totalRecords}"
+    [rowsPerPageOptions]="[10, 20, 30, 50]"
+    [lazy]="true"
+    (onPage)="onSettingsPageChange($event)"
+    responsiveLayout="scroll"
+    [resizableColumns]="true"
+    styleClass="p-datatable-striped"
+    [scrollable]="true"
+    scrollHeight="60vh"
+  >
+    <ng-template pTemplate="header">
+      <tr>
+        <th>Repository Name</th>
+        <th>Repository URL</th>
+        <th>Scan Status</th>
+        <th>Code Base</th>
+        <th>Version</th>
+        <th>Edition</th>
+        <th>Actions</th>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="body" let-source>
+      <tr>
+        <td>{{ source.repositoryName }}</td>
+        <td>{{ source.repositoryUrl }}</td>
+        <td>{{ source.scanStatus }}</td>
+        <td>{{ source.codeBase }}</td>
+        <td>{{ source.codeBaseVersion }}</td>
+        <td>{{ source.codeBaseEdition }}</td>
+        <td>
+          <button
+            pButton
+            icon="pi pi-trash"
+            class="p-button-danger p-button-rounded p-button-sm"
+            (click)="softDeleteSource(source.sourceId)"
+            pTooltip="Delete Source"
+            tooltipPosition="top"
+          ></button>
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+</p-dialog>
+
+<p-toast key="exportToast" position="top-right"></p-toast>
